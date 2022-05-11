@@ -1,14 +1,24 @@
 import React, {useEffect, useState} from 'react';
-import {View, Text, TouchableOpacity, Dimensions} from 'react-native';
+import {
+  View,
+  Text,
+  Dimensions,
+  FlatList,
+  ActivityIndicator,
+  TouchableOpacity,
+} from 'react-native';
+import moment from 'moment';
+import GetRequests from '../../apis/Dashboard/getRequests';
+import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import LeadCard from '../../components/leadCard';
-import GetRequests from '../../apis/Dashboard/getRequests';
 
 const Dashboard = ({navigation}) => {
   const {width, height} = Dimensions.get('window');
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [type, setType] = useState(6);
   const cards = [
     {id: 6, name: 'Incoming Leads', color: COLORS.blue1},
@@ -17,13 +27,18 @@ const Dashboard = ({navigation}) => {
     {id: 4, name: 'Pending Client Reply', color: COLORS.blue2},
   ];
 
-  // useEffect(() => {
-  //   GetRequests(5, 1, type)
-  //     .then(response => {
-  //       console.log(response?.requests);
-  //     })
-  //     .catch(error => console.log('GetRequests', error));
-  // }, [type]);
+  useEffect(() => {
+    setLoading(true);
+    GetRequests(5, 1, type)
+      .then(response => {
+        setLoading(false);
+        setRequests(response);
+      })
+      .catch(error => {
+        setLoading(false);
+        console.error('GetRequests', error);
+      });
+  }, [type]);
 
   return (
     <View style={styles.mainView}>
@@ -35,57 +50,58 @@ const Dashboard = ({navigation}) => {
         rightImageStyle={{left: width / 12}}
       />
 
-      <View style={{alignItems: 'center'}}>
-        <View
-          style={{
-            flexDirection: 'row',
-            width: width * 0.95,
-            justifyContent: 'space-between',
-          }}>
-          <Card
-            color={COLORS.blue1}
-            text="Incoming Leads"
-            onPress={() => setType(6)}
-          />
-          <Card
-            color={COLORS.green}
-            text="Monthly Leads"
-            onPress={() => setType(8)}
-          />
+      <>
+        <View style={{alignItems: 'center'}}>
+          <View
+            style={{
+              flexDirection: 'row',
+              width: width * 0.95,
+              justifyContent: 'space-between',
+            }}>
+            <Card
+              color={COLORS.blue1}
+              text="Incoming Leads"
+              onPress={() => setType(6)}
+            />
+            <Card
+              color={COLORS.green}
+              text="Monthly Leads"
+              onPress={() => setType(8)}
+            />
+          </View>
+
+          <View
+            style={{
+              flexDirection: 'row',
+              width: width * 0.95,
+              justifyContent: 'space-between',
+              marginTop: 10,
+            }}>
+            <Card
+              color={COLORS.orange}
+              text="pending Operator Reply"
+              onPress={() => setType(2)}
+            />
+            <Card
+              color={COLORS.blue2}
+              text="Pending Client Reply"
+              onPress={() => setType(4)}
+            />
+          </View>
         </View>
 
-        <View
-          style={{
-            flexDirection: 'row',
-            width: width * 0.95,
-            justifyContent: 'space-between',
-            marginTop: 10,
-          }}>
-          <Card
-            color={COLORS.orange}
-            text="pending Operator Reply"
-            onPress={() => setType(2)}
-          />
-          <Card
-            color={COLORS.blue2}
-            text="Pending Client Reply"
-            onPress={() => setType(4)}
-          />
-        </View>
-      </View>
-
-      <View style={{marginTop: height / 20}}>
         <View
           style={{
             flexDirection: 'row',
             width: width * 0.9,
             alignSelf: 'center',
             justifyContent: 'space-between',
+            marginTop: height / 20,
           }}>
           <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
             {cards.filter(item => item.id == type)[0].name}
           </Text>
-          {type != 4 ? (
+          {requests?.requests?.length > 4 && !loading ? (
             <TouchableOpacity>
               <Text
                 style={{
@@ -99,191 +115,56 @@ const Dashboard = ({navigation}) => {
             </TouchableOpacity>
           ) : null}
         </View>
-      </View>
 
-      {type == 6 ? (
-        <>
-          <LeadCard
-            email="Aya@gcssd.com"
-            arrival="Arrival: 30 April, 2022"
-            tag="Cororate Sales"
-            world="N/A"
-            flag="Egyption"
-            id=" 857152"
-            onPress={() =>
-              navigation.navigate('leadDetails', {
-                lead: {
-                  email: 'Aya@gcssd.com',
-                  salesEmail: 'Yassminalaa@Memphis.com',
-                  arrival: 'Arrival: 30 April, 2022',
-                  tag: 'Cororate Sales',
-                  world: 'N/A',
-                  flag: 'Egyption',
-                  id: ' 857152',
-                  saleName: 'Yassmin Alaa',
-                  time: '2 days, 19 hours ago',
-                  submmitDate: '05 March, 2022',
-                  submmitTime: '04:17 PM',
-                  status: cards.filter(item => item.id == type)[0],
-                },
-              })
-            }
-          />
-
-          <LeadCard
-            email="Gcssd@gmail.com"
-            arrival="Arrival: 01 June, 2022"
-            tag="Cororate Sales"
-            world="N/A"
-            flag="Egyption"
-            id="857150"
-            onPress={() =>
-              navigation.navigate('leadDetails', {
-                lead: {
-                  email: 'Gcssd@gmail.com',
-                  salesEmail: 'Atefmoustafa@Memphis.com',
-                  arrival: 'Arrival: 01 June, 2022',
-                  tag: 'Cororate Sales',
-                  world: 'N/A',
-                  flag: 'Egyption',
-                  id: '857150',
-                  saleName: 'Atef Moustafa',
-                  time: '2 days, 19 hours ago',
-                  submmitDate: '21 May, 2022',
-                  submmitTime: '01:15 PM',
-                  status: cards.filter(item => item.id == type)[0],
-                },
-              })
-            }
-          />
-        </>
-      ) : type == 8 ? (
-        <>
-          <LeadCard
-            email="Aya@gcssd.com"
-            arrival="Arrival: 30 April, 2022"
-            tag="Cororate Sales"
-            world="N/A"
-            flag="Egyption"
-            id=" 857152"
-            onPress={() =>
-              navigation.navigate('leadDetails', {
-                lead: {
-                  email: 'Aya@gcssd.com',
-                  salesEmail: 'Yassminalaa@Memphis.com',
-                  arrival: 'Arrival: 30 April, 2022',
-                  tag: 'Cororate Sales',
-                  world: 'N/A',
-                  flag: 'Egyption',
-                  id: ' 857152',
-                  saleName: 'Yassmin Alaa',
-                  time: '2 days, 19 hours ago',
-                  submmitDate: '05 March, 2022',
-                  submmitTime: '04:17 PM',
-                  status: cards.filter(item => item.id == type)[0],
-                },
-              })
-            }
-          />
-
-          <LeadCard
-            email="nkhaled@gcssd.com"
-            arrival="Arrival: 01 May, 2022"
-            tag="Cororate Sales"
-            world="N/A"
-            flag="Egyption"
-            id="857144"
-            onPress={() =>
-              navigation.navigate('leadDetails', {
-                lead: {
-                  email: 'Gcssd@gmail.com',
-                  salesEmail: 'Ahmedfayez@Memphis.com',
-                  arrival: 'Arrival: 01 June, 2022',
-                  tag: 'Cororate Sales',
-                  world: 'N/A',
-                  flag: 'Egyption',
-                  id: '857150',
-                  saleName: 'Ahmed Fayez',
-                  time: '2 days, 19 hours ago',
-                  submmitDate: '21 May, 2022',
-                  submmitTime: '01:15 PM',
-                  status: cards.filter(item => item.id == type)[0],
-                },
-              })
-            }
-          />
-
-          <LeadCard
-            email="Gcssd@gmail.com"
-            arrival="Arrival: 01 June, 2022"
-            tag="Cororate Sales"
-            world="N/A"
-            flag="Egyption"
-            id="857150"
-            onPress={() =>
-              navigation.navigate('leadDetails', {
-                lead: {
-                  email: 'Gcssd@gmail.com',
-                  salesEmail: 'Atefmoustafa@Memphis.com',
-                  arrival: 'Arrival: 01 June, 2022',
-                  tag: 'Cororate Sales',
-                  world: 'N/A',
-                  flag: 'Egyption',
-                  id: '857150',
-                  saleName: 'Atef Moustafa',
-                  time: '2 days, 19 hours ago',
-                  submmitDate: '21 May, 2022',
-                  submmitTime: '01:15 PM',
-                  status: cards.filter(item => item.id == type)[0],
-                },
-              })
-            }
-          />
-        </>
-      ) : type == 2 ? (
-        <LeadCard
-          email="nkhaled@gcssd.com"
-          arrival="Arrival: 01 May, 2022"
-          tag="Cororate Sales"
-          world="N/A"
-          flag="Egyption"
-          id="857144"
-          onPress={() =>
-            navigation.navigate('leadDetails', {
-              lead: {
-                email: 'Gcssd@gmail.com',
-                salesEmail: 'Ahmedfayez@Memphis.com',
-                arrival: 'Arrival: 01 June, 2022',
-                tag: 'Cororate Sales',
-                world: 'N/A',
-                flag: 'Egyption',
-                id: '857150',
-                saleName: 'Ahmed Fayez',
-                time: '2 days, 19 hours ago',
-                submmitDate: '21 April, 2022',
-                submmitTime: '10:30 PM',
-                status: cards.filter(item => item.id == type)[0],
-              },
-            })
-          }
-        />
-      ) : type == 4 ? (
-        <View
-          style={{
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: height / 2,
-          }}>
-          <Text
+        {loading ? (
+          <View style={{height: height / 2, justifyContent: 'center'}}>
+            <ActivityIndicator color={COLORS.green} />
+          </View>
+        ) : requests?.requests?.length > 0 ? (
+          <FlatList
+            style={{marginTop: 10}}
+            data={requests.requests}
+            renderItem={({item, index}) => (
+              <LeadCard
+                viewStyle={{
+                  marginBottom:
+                    requests.requests.length - 1 == index ? height / 10 : 0,
+                }}
+                email={item.Client.email}
+                arrival={moment(new Date(item.Request.arrival_date)).format(
+                  'DD MMMM, Y',
+                )}
+                tag={item.Department.name}
+                world={item.Source.source}
+                flag={item.Client?.Country?.nationality}
+                id={item.Request.id}
+                onPress={() =>
+                  navigation.navigate('leadDetails', {
+                    lead: item,
+                    statuses: requests.statuses,
+                    statusColor: cards.filter(item => item.id == type)[0].color,
+                  })
+                }
+              />
+            )}></FlatList>
+        ) : (
+          <View
             style={{
-              color: cards.filter(item => item.id == type)[0].color,
-              fontWeight: '500',
-              fontSize: 12,
+              alignItems: 'center',
+              justifyContent: 'center',
+              height: height / 2,
             }}>
-            No Content Found
-          </Text>
-        </View>
-      ) : null}
+            <Text
+              style={{
+                color: COLORS.green,
+                fontWeight: '500',
+                fontSize: 12,
+              }}>
+              No Content Found
+            </Text>
+          </View>
+        )}
+      </>
     </View>
   );
 };

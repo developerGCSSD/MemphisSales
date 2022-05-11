@@ -14,17 +14,21 @@ const LeadDetailsCard = ({
   submmitDate,
   submmitTime,
   status,
+  statusColor,
+  overdue,
+  overdueColor,
 }) => {
   const rowItem = (image, text) => (
     <View style={styles.rowItemView}>
-      {image == 'Status' ? (
+      {image == 'Status' || image == 'Overdue' ? (
         <View
           style={{
-            backgroundColor: status.color,
+            backgroundColor: image == 'Status' ? statusColor : overdueColor,
             width: 10,
             height: 10,
             borderRadius: 5,
             marginRight: 5,
+            top: 3,
           }}></View>
       ) : (
         <Image style={styles.rowItemImage} source={image} />
@@ -92,10 +96,8 @@ const LeadDetailsCard = ({
       <View style={{marginBottom: 10}}>
         <Text style={styles.header}>Status</Text>
 
-        {Row(
-          'Status',
-          status.name == 'Incoming Leads' ? 'New Request' : status.name,
-        )}
+        {Row('Status', status)}
+        {Row('Overdue', overdue)}
       </View>
     </View>
   );

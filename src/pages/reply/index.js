@@ -1,5 +1,12 @@
 import React, {useState} from 'react';
-import {View, Text, Dimensions, TouchableOpacity} from 'react-native';
+import {
+  View,
+  Text,
+  Dimensions,
+  TouchableOpacity,
+  ActivityIndicator,
+} from 'react-native';
+import SendMessage from '../../apis/Dashboard/sendMessage';
 import Header from '../../components/header';
 import Input from '../../components/input';
 import {COLORS} from '../../res/colors';
@@ -8,7 +15,9 @@ import styles from './styles';
 const Reply = ({navigation, route}) => {
   const {width, height} = Dimensions.get('window');
   const request = route.params.lead;
-  const [subject, setSubject] = useState('');
+  const [subject, setSubject] = useState(request.Request.subject);
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false);
 
   return (
     <View style={styles.mainView}>
@@ -48,7 +57,7 @@ const Reply = ({navigation, route}) => {
             paddingHorizontal: 10,
             paddingBottom: 5,
           }}
-          value={request.salesEmail}
+          value={request.Staff.work_mail}
           nonEditable={true}
         />
       </View>
@@ -84,7 +93,7 @@ const Reply = ({navigation, route}) => {
             paddingHorizontal: 10,
             paddingBottom: 5,
           }}
-          value={request.email}
+          value={request.Client.email}
           nonEditable={true}
         />
       </View>
@@ -121,9 +130,7 @@ const Reply = ({navigation, route}) => {
             paddingHorizontal: 10,
             paddingBottom: 5,
           }}
-          value={
-            subject.length > 0 ? subject : 'RE: Abu Dhabi Tour from Dubai Port'
-          }
+          value={subject}
           onChangeText={val => setSubject(val)}
         />
       </View>
@@ -140,12 +147,15 @@ const Reply = ({navigation, route}) => {
           height: height / 2,
         }}
         inputStyle={{
-          paddingBottom: height / 20,
           paddingHorizontal: 10,
+          paddingTop: 20,
+          paddingBottom: height / 20,
           width: '100%',
           height: height / 2,
           textAlignVertical: 'top',
         }}
+        value={message}
+        onChangeText={val => setMessage(val)}
       />
 
       <TouchableOpacity
@@ -158,8 +168,24 @@ const Reply = ({navigation, route}) => {
           borderRadius: 2,
           marginRight: width / 20,
           marginBottom: height / 10,
+          minWidth: width / 4,
         }}
         onPress={() => {
+          setLoading(true);
+          SendMessage(request.Request.id, 5, {
+            to_re_mail: request.Staff.work_mail,
+            from_mail: request.Client.email,
+            reply: message,
+            subject: subject,
+          })
+            .then(response => {
+              console.log('res', response);
+              navigation.goBack();
+            })
+            .catch(error => {
+              setLoading(false);
+              console.error('SendMessage', error);
+            });
           // Toast.show({
           //   position: 'bottom',
           //   bottomOffset: 20,
@@ -168,16 +194,19 @@ const Reply = ({navigation, route}) => {
           //   text2: 'This is some something 👋',
           // });
           //navigation.navigate('Reply');
-          navigation.goBack();
         }}>
-        <Text
-          style={{
-            color: COLORS.white,
-            fontSize: 12,
-            fontWeight: '400',
-          }}>
-          Send message
-        </Text>
+        {loading ? (
+          <ActivityIndicator color={COLORS.white} />
+        ) : (
+          <Text
+            style={{
+              color: COLORS.white,
+              fontSize: 12,
+              fontWeight: '400',
+            }}>
+            Send message
+          </Text>
+        )}
       </TouchableOpacity>
     </View>
   );

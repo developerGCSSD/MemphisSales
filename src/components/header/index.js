@@ -7,6 +7,7 @@ import {
   View,
   ActivityIndicator,
 } from 'react-native';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Header = ({
@@ -160,7 +161,7 @@ const Header = ({
             alignItems: 'flex-end',
             ...rightViewStyle,
           }}
-          color="#26C281"
+          color={COLORS.green}
         />
       )}
     </View>

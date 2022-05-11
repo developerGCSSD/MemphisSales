@@ -5,16 +5,16 @@ const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   rowItemView: {
     flexDirection: 'row',
-    alignItems: 'center',
-    width: '48%',
+    width: '50%',
   },
 
-  rowItemImage: {width: 10, height: 10, marginRight: 5},
+  rowItemImage: {width: 10, height: 10, marginRight: 5, marginTop: 3},
 
   rowItemText: {
     fontSize: 12,
     fontWeight: '400',
     color: COLORS.black,
+    width: '85%',
   },
 
   rowView: {

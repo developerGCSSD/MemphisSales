@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import styles from './styles';
 
-const LeadCard = ({email, arrival, tag, world, flag, id, onPress}) => {
+const LeadCard = ({email, arrival, tag, world, flag, id, onPress,viewStyle}) => {
   const rowItem = (image, text) => (
     <View style={styles.rowItemView}>
       <Image style={styles.rowItemImage} source={image} />
@@ -19,7 +19,7 @@ const LeadCard = ({email, arrival, tag, world, flag, id, onPress}) => {
   );
 
   return (
-    <TouchableOpacity style={styles.mainView} onPress={onPress}>
+    <TouchableOpacity style={{...styles.mainView, ...viewStyle}} onPress={onPress}>
       <View style={{marginBottom: 10}}>
         <Text style={styles.header}>Client Details</Text>
 
