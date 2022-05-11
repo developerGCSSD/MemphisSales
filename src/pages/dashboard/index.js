@@ -5,7 +5,6 @@ import {
   Dimensions,
   FlatList,
   ActivityIndicator,
-  TouchableOpacity,
 } from 'react-native';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
@@ -101,19 +100,6 @@ const Dashboard = ({navigation}) => {
           <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
             {cards.filter(item => item.id == type)[0].name}
           </Text>
-          {requests?.requests?.length > 4 && !loading ? (
-            <TouchableOpacity>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color: COLORS.blue1,
-                  textDecorationLine: 'underline',
-                }}>
-                View All
-              </Text>
-            </TouchableOpacity>
-          ) : null}
         </View>
 
         {loading ? (

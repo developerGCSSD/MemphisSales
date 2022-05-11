@@ -40,6 +40,8 @@ const LeadDetails = ({navigation, route}) => {
   const removeHtmlEntity = /&#?[a-z0-9]+;/g;
   const removeHtmlCodeRegx = /(<([^>]+)>)/gi;
 
+  console.log(lead.Request.id)
+  
   useEffect(() => {
     setLoading(true);
     GetRequestMessages(lead.Request.id)
