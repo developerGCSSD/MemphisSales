@@ -1,20 +1,29 @@
-import React, {useState} from 'react';
-import {View, Text, TouchableOpacity, Image, Dimensions} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {View, Text, TouchableOpacity, Dimensions} from 'react-native';
 import Header from '../../components/header';
 import Card from '../../components/card';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 import LeadCard from '../../components/leadCard';
+import GetRequests from '../../apis/Dashboard/getRequests';
 
 const Dashboard = ({navigation}) => {
   const {width, height} = Dimensions.get('window');
-  const [type, setType] = useState(1);
+  const [type, setType] = useState(6);
   const cards = [
-    {id: 1, name: 'Incoming Leads', color: COLORS.blue1},
-    {id: 2, name: 'Monthly Leads', color: COLORS.green},
-    {id: 3, name: 'pending Operator Reply', color: COLORS.orange},
+    {id: 6, name: 'Incoming Leads', color: COLORS.blue1},
+    {id: 8, name: 'Monthly Leads', color: COLORS.green},
+    {id: 2, name: 'pending Operator Reply', color: COLORS.orange},
     {id: 4, name: 'Pending Client Reply', color: COLORS.blue2},
   ];
+
+  // useEffect(() => {
+  //   GetRequests(5, 1, type)
+  //     .then(response => {
+  //       console.log(response?.requests);
+  //     })
+  //     .catch(error => console.log('GetRequests', error));
+  // }, [type]);
 
   return (
     <View style={styles.mainView}>
@@ -36,12 +45,12 @@ const Dashboard = ({navigation}) => {
           <Card
             color={COLORS.blue1}
             text="Incoming Leads"
-            onPress={() => setType(1)}
+            onPress={() => setType(6)}
           />
           <Card
             color={COLORS.green}
             text="Monthly Leads"
-            onPress={() => setType(2)}
+            onPress={() => setType(8)}
           />
         </View>
 
@@ -55,7 +64,7 @@ const Dashboard = ({navigation}) => {
           <Card
             color={COLORS.orange}
             text="pending Operator Reply"
-            onPress={() => setType(3)}
+            onPress={() => setType(2)}
           />
           <Card
             color={COLORS.blue2}
@@ -76,21 +85,23 @@ const Dashboard = ({navigation}) => {
           <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
             {cards.filter(item => item.id == type)[0].name}
           </Text>
-          <TouchableOpacity>
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '400',
-                color: COLORS.blue1,
-                textDecorationLine: 'underline',
-              }}>
-              View All
-            </Text>
-          </TouchableOpacity>
+          {type != 4 ? (
+            <TouchableOpacity>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontWeight: '400',
+                  color: COLORS.blue1,
+                  textDecorationLine: 'underline',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
       </View>
 
-      {type == 1 ? (
+      {type == 6 ? (
         <>
           <LeadCard
             email="Aya@gcssd.com"
@@ -103,6 +114,7 @@ const Dashboard = ({navigation}) => {
               navigation.navigate('leadDetails', {
                 lead: {
                   email: 'Aya@gcssd.com',
+                  salesEmail: 'Yassminalaa@Memphis.com',
                   arrival: 'Arrival: 30 April, 2022',
                   tag: 'Cororate Sales',
                   world: 'N/A',
@@ -129,6 +141,7 @@ const Dashboard = ({navigation}) => {
               navigation.navigate('leadDetails', {
                 lead: {
                   email: 'Gcssd@gmail.com',
+                  salesEmail: 'Atefmoustafa@Memphis.com',
                   arrival: 'Arrival: 01 June, 2022',
                   tag: 'Cororate Sales',
                   world: 'N/A',
@@ -144,7 +157,7 @@ const Dashboard = ({navigation}) => {
             }
           />
         </>
-      ) : type == 2 ? (
+      ) : type == 8 ? (
         <>
           <LeadCard
             email="Aya@gcssd.com"
@@ -157,6 +170,7 @@ const Dashboard = ({navigation}) => {
               navigation.navigate('leadDetails', {
                 lead: {
                   email: 'Aya@gcssd.com',
+                  salesEmail: 'Yassminalaa@Memphis.com',
                   arrival: 'Arrival: 30 April, 2022',
                   tag: 'Cororate Sales',
                   world: 'N/A',
@@ -183,6 +197,7 @@ const Dashboard = ({navigation}) => {
               navigation.navigate('leadDetails', {
                 lead: {
                   email: 'Gcssd@gmail.com',
+                  salesEmail: 'Ahmedfayez@Memphis.com',
                   arrival: 'Arrival: 01 June, 2022',
                   tag: 'Cororate Sales',
                   world: 'N/A',
@@ -209,6 +224,7 @@ const Dashboard = ({navigation}) => {
               navigation.navigate('leadDetails', {
                 lead: {
                   email: 'Gcssd@gmail.com',
+                  salesEmail: 'Atefmoustafa@Memphis.com',
                   arrival: 'Arrival: 01 June, 2022',
                   tag: 'Cororate Sales',
                   world: 'N/A',
@@ -224,7 +240,7 @@ const Dashboard = ({navigation}) => {
             }
           />
         </>
-      ) : type == 3 ? (
+      ) : type == 2 ? (
         <LeadCard
           email="nkhaled@gcssd.com"
           arrival="Arrival: 01 May, 2022"
@@ -236,6 +252,7 @@ const Dashboard = ({navigation}) => {
             navigation.navigate('leadDetails', {
               lead: {
                 email: 'Gcssd@gmail.com',
+                salesEmail: 'Ahmedfayez@Memphis.com',
                 arrival: 'Arrival: 01 June, 2022',
                 tag: 'Cororate Sales',
                 world: 'N/A',

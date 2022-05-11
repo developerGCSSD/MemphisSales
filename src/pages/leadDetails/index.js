@@ -144,6 +144,29 @@ const LeadDetails = ({navigation, route}) => {
           </TouchableOpacity>
         </View>
 
+        <TouchableOpacity
+          style={{
+            padding: 8,
+            backgroundColor: COLORS.green,
+            alignItems: 'center',
+            marginTop: 20,
+            alignSelf: 'flex-start',
+            borderRadius: 2,
+            marginLeft: width / 20,
+          }}
+          onPress={() => {
+            navigation.navigate('Reply', {lead: lead});
+          }}>
+          <Text
+            style={{
+              color: COLORS.white,
+              fontSize: 12,
+              fontWeight: '400',
+            }}>
+            New Reply
+          </Text>
+        </TouchableOpacity>
+
         {lead.status.id == 1 ? (
           <>
             <View
@@ -161,77 +184,6 @@ const LeadDetails = ({navigation, route}) => {
                 No Content Found
               </Text>
             </View>
-
-            <Input
-              multiline
-              placeholder="Subject"
-              viewStyle={{
-                width: width * 0.9,
-                borderWidth: 1,
-                borderColor: COLORS.lightGrey1,
-                alignSelf: 'center',
-                marginTop: 15,
-              }}
-              inputStyle={{
-                width: width * 0.9,
-                paddingHorizontal: 10,
-                paddingBottom: 3,
-              }}
-              value={
-                subject.length > 0
-                  ? subject
-                  : 'RE: Abu Dhabi Tour from Dubai Port'
-              }
-              onChangeText={val => setSubject(val)}
-            />
-
-            <Input
-              multiline
-              placeholder="Enter your Message"
-              viewStyle={{
-                width: width * 0.9,
-                borderWidth: 1,
-                borderColor: COLORS.lightGrey1,
-                alignSelf: 'center',
-                marginTop: 15,
-              }}
-              inputStyle={{
-                paddingBottom: height / 20,
-                width: width * 0.9,
-                paddingHorizontal: 10,
-              }}
-            />
-
-            <TouchableOpacity
-              style={{
-                padding: 10,
-                backgroundColor: COLORS.green,
-                alignItems: 'center',
-                marginTop: 20,
-                alignSelf: 'flex-end',
-                borderRadius: 2,
-                marginRight: width / 20,
-                marginBottom: height / 10,
-              }}
-              onPress={() => {
-                Toast.show({
-                  position: 'bottom',
-                  bottomOffset: 20,
-                  type: 'success',
-                  text1: 'Hello',
-                  text2: 'This is some something 👋',
-                });
-                navigation.navigate('Dashboard');
-              }}>
-              <Text
-                style={{
-                  color: COLORS.white,
-                  fontSize: 12,
-                  fontWeight: '400',
-                }}>
-                Send message
-              </Text>
-            </TouchableOpacity>
           </>
         ) : (
           <FlatList
@@ -305,80 +257,7 @@ const LeadDetails = ({navigation, route}) => {
 
                     <View style={styles.lastView}>
                       <Text style={{...styles.msgDate}}>{item.body}</Text>
-
-                      {item.staff_id ? (
-                        <>
-                          <Input
-                            multiline
-                            placeholder="Subject"
-                            viewStyle={{
-                              width: width * 0.9,
-                              borderWidth: 1,
-                              borderColor: COLORS.lightGrey1,
-                              alignSelf: 'center',
-                              marginTop: 15,
-                            }}
-                            inputStyle={{
-                              width: width * 0.9,
-                              paddingHorizontal: 10,
-                              paddingBottom: 3,
-                            }}
-                            value={
-                              subject.length > 0
-                                ? subject
-                                : `RE: ${item.subject}`
-                            }
-                            onChangeText={val => setSubject(val)}
-                          />
-
-                          <Input
-                            multiline
-                            placeholder="Reply to the message"
-                            viewStyle={{
-                              width: width * 0.9,
-                              borderWidth: 1,
-                              borderColor: COLORS.lightGrey1,
-                              alignSelf: 'center',
-                              marginTop: 15,
-                            }}
-                            inputStyle={{
-                              paddingBottom: height / 20,
-                              width: width * 0.9,
-                              paddingHorizontal: 10,
-                            }}
-                          />
-
-                          <TouchableOpacity
-                            style={{
-                              padding: 10,
-                              backgroundColor: COLORS.green,
-                              alignItems: 'center',
-                              marginTop: 20,
-                              alignSelf: 'flex-end',
-                              borderRadius: 2,
-                              marginRight: width / 20,
-                            }}
-                            onPress={() => {
-                              let arr = JSON.parse(JSON.stringify(messageOpen));
-                              arr[index] = !arr[index];
-                              setMessageOpen(arr);
-                            }}>
-                            <Text
-                              style={{
-                                color: COLORS.white,
-                                fontSize: 12,
-                                fontWeight: '400',
-                              }}>
-                              Send message
-                            </Text>
-                          </TouchableOpacity>
-                        </>
-                      ) : null}
                     </View>
-
-                    {/* {inquires.length - 1 == index ? null : (
-                      <View style={styles.lineView}></View>
-                    )} */}
                   </View>
                 )}
               </View>
