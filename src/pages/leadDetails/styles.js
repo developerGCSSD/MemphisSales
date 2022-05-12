@@ -15,6 +15,8 @@ const styles = StyleSheet.create({
 
   flatListView: {
     borderColor: COLORS.lightGrey1,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
     marginBottom: 7,
     paddingVertical: 5,
   },
@@ -31,13 +33,9 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 
-  msgView1: {width: '60%'},
+  msgView1: {},
 
-  msgView2: {
-    flexDirection: 'row',
-    width: '30%',
-    justifyContent: 'space-between',
-  },
+  msgView2: {},
 
   salesName: {
     fontSize: 12,
@@ -78,7 +76,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
     paddingBottom: 15,
   },
-  
+
   lineView: {
     height: 1,
     width: width * 0.94,

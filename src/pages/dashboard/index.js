@@ -27,7 +27,6 @@ const Dashboard = ({navigation}) => {
   ];
 
   useEffect(() => {
-    setLoading(true);
     GetRequests(5, 1, type)
       .then(response => {
         setLoading(false);
@@ -60,12 +59,18 @@ const Dashboard = ({navigation}) => {
             <Card
               color={COLORS.blue1}
               text="Incoming Leads"
-              onPress={() => setType(6)}
+              onPress={() => {
+                setLoading(true);
+                setType(6);
+              }}
             />
             <Card
               color={COLORS.green}
               text="Monthly Leads"
-              onPress={() => setType(8)}
+              onPress={() => {
+                setLoading(true);
+                setType(8);
+              }}
             />
           </View>
 
@@ -79,12 +84,18 @@ const Dashboard = ({navigation}) => {
             <Card
               color={COLORS.orange}
               text="pending Operator Reply"
-              onPress={() => setType(2)}
+              onPress={() => {
+                setLoading(true);
+                setType(2);
+              }}
             />
             <Card
               color={COLORS.blue2}
               text="Pending Client Reply"
-              onPress={() => setType(4)}
+              onPress={() => {
+                setLoading(true);
+                setType(4);
+              }}
             />
           </View>
         </View>
@@ -95,7 +106,7 @@ const Dashboard = ({navigation}) => {
             width: width * 0.9,
             alignSelf: 'center',
             justifyContent: 'space-between',
-            marginTop: height / 20,
+            marginTop: 20,
           }}>
           <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
             {cards.filter(item => item.id == type)[0].name}

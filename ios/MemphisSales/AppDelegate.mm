@@ -1,4 +1,5 @@
 #import "AppDelegate.h"
+#import <Firebase.h>
 
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
@@ -24,6 +25,8 @@
 }
 @end
 #endif
+
+FirebaseApp.configure()
 
 @implementation AppDelegate
 

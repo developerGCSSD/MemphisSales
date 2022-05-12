@@ -9,13 +9,14 @@ import {
   FlatList,
   Image,
 } from 'react-native';
+import {useIsFocused} from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import moment from 'moment';
+import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
 
 const LeadDetails = ({navigation, route}) => {
   const {width, height} = Dimensions.get('window');
@@ -25,6 +26,7 @@ const LeadDetails = ({navigation, route}) => {
   const [messages, setMessages] = useState([]);
   const [type, setType] = useState('all');
   const [loading, setLoading] = useState(true);
+  const isFocused = useIsFocused();
   let leadStatus = '';
   for (const key in statuses) {
     if (key == lead.Request.request_status_id) leadStatus = statuses[key];
@@ -34,15 +36,9 @@ const LeadDetails = ({navigation, route}) => {
     {name: 'shortRunLeads', color: COLORS.orange},
     {name: 'longRunLeads', color: COLORS.green},
   ];
-  const [messageOpen, setMessageOpen] = useState(
-    Array(messages.length).fill(false),
-  );
-  const removeHtmlEntity = /&#?[a-z0-9]+;/g;
-  const removeHtmlCodeRegx = /(<([^>]+)>)/gi;
 
-  console.log(lead.Request.id)
-  
   useEffect(() => {
+    console.log('back', lead.Request.id);
     setLoading(true);
     GetRequestMessages(lead.Request.id)
       .then(response => {
@@ -53,7 +49,7 @@ const LeadDetails = ({navigation, route}) => {
         setLoading(false);
         console.error('GetRequests', error);
       });
-  }, []);
+  }, [isFocused]);
 
   // const statusColor = [
   //   {id: [6], color: COLORS.blue1},
@@ -133,7 +129,7 @@ const LeadDetails = ({navigation, route}) => {
             style={{
               flexDirection: 'row',
               justifyContent: 'space-between',
-              paddingHorizontal: 15,
+              paddingHorizontal: 20,
               padding: 10,
             }}>
             <TouchableOpacity onPress={() => setType('all')}>
@@ -230,82 +226,59 @@ const LeadDetails = ({navigation, route}) => {
                     borderBottomWidth:
                       messages[type].length - 1 == index ? 0 : 1,
                   }}>
-                  {!messageOpen[index] ? (
+                  {item.staff_id ? null : (
                     <TouchableOpacity
                       onPress={() => {
-                        let arr = Array(messages[type].length).fill(false);
-                        arr[index] = true;
-                        setMessageOpen(arr);
+                        navigation.navigate('Reply', {lead: lead});
                       }}
-                      style={styles.quesOpacity}>
-                      <View style={styles.view}>
-                        <View style={styles.msgView1}>
-                          <Text style={styles.salesName}>
-                            {item.real_sender}
-                          </Text>
-
-                          <Text style={styles.msgName}>
-                            {item?.subject == ' ' || item.subject?.length == 0
-                              ? 'no subject'
-                              : item.subject}
-                          </Text>
-                        </View>
-
-                        <View style={styles.msgView2}>
-                          <Text style={styles.msgDate}>
-                            {item.created.split(' ')[0]}
-                          </Text>
-
-                          <Image
-                            style={styles.arrowImage}
-                            source={require('../../../assets/images/bottomArrow2.png')}></Image>
-                        </View>
-                      </View>
-                    </TouchableOpacity>
-                  ) : (
-                    <View
                       style={{
-                        padding: 10,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        width: '10%',
                       }}>
-                      <TouchableOpacity
-                        onPress={() => {
-                          let arr = JSON.parse(JSON.stringify(messageOpen));
-                          arr[index] = !arr[index];
-                          setMessageOpen(arr);
+                      <Image
+                        style={styles.arrowImage}
+                        source={require('../../../assets/images/reply.png')}></Image>
+                    </TouchableOpacity>
+                  )}
+
+                  <TouchableOpacity
+                    onPress={() => {
+                      navigation.navigate('Reply', {lead: lead, message: item});
+                    }}
+                    style={{
+                      ...styles.quesOpacity,
+                      width: item.staff_id ? '100%' : '95%',
+                      //backgroundColor:'red'
+                    }}>
+                    <View style={styles.view}>
+                      <View
+                        style={{
+                          ...styles.msgView1,
+                          width: item.staff_id ? '75%' : '68%',
                         }}>
-                        <View style={styles.view}>
-                          <View style={styles.msgView1}>
-                            <Text style={styles.salesName}>
-                              {item.real_sender}
-                            </Text>
+                        <Text style={styles.salesName}>
+                          {item.real_sender?.trim()}
+                        </Text>
 
-                            <Text style={styles.msgName}>
-                              {item.subject != ' '
-                                ? item.subject
-                                : 'no subject'}
-                            </Text>
-                          </View>
+                        <Text style={styles.msgName}>
+                          {item?.subject == ' ' || item.subject?.length == 0
+                            ? 'no subject'
+                            : item.subject.trim()}
+                        </Text>
+                      </View>
 
-                          <View style={styles.msgView2}>
-                            <Text style={styles.msgDate}>
-                              {item.created.split(' ')[0]}
-                            </Text>
-
-                            <Image
-                              source={require('../../../assets/images/upArrow.png')}></Image>
-                          </View>
-                        </View>
-                      </TouchableOpacity>
-
-                      <View style={styles.lastView}>
-                        <Text style={{...styles.msgDate}}>
-                          {item.message
-                            .replace(removeHtmlCodeRegx, '')
-                            .replace(removeHtmlEntity, '')}
+                      <View
+                        style={{
+                          ...styles.msgView2,
+                          width: item.staff_id ? '20%' : '26.5%',
+                        }}>
+                        <Text style={styles.msgDate}>
+                          {item.created.split(' ')[0]}
                         </Text>
                       </View>
                     </View>
-                  )}
+                  </TouchableOpacity>
                 </View>
               )}></FlatList>
           ) : (
