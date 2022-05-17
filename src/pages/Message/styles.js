@@ -1,8 +1,9 @@
 import {StyleSheet} from 'react-native';
+import {COLORS} from '../../res/colors';
 
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: 'white',
+    backgroundColor: COLORS.white,
     flex: 1,
   },
 });

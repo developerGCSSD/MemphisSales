@@ -1,8 +1,8 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Dashboard from '../pages/dashboard';
 import LeadDetails from '../pages/leadDetails';
-import Reply from '../pages/reply';
+import Dashboard from '../pages/dashboard';
+import Message from '../pages/Message';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -15,19 +15,19 @@ export default function DashboardStack({route}) {
       <Stack.Screen
         name="Dashboard"
         component={Dashboard}
-        options={{headerShown: false}}
+        options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
         name="leadDetails"
         component={LeadDetails}
-        options={{headerShown: false}}
+        options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
-        name="Reply"
-        component={Reply}
-        options={{headerShown: false}}
+        name="Message"
+        component={Message}
+        options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>
   );

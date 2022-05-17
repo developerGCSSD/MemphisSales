@@ -10,11 +10,11 @@ import {
   Image,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
-import Toast from 'react-native-toast-message';
 import moment from 'moment';
 import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import Header from '../../components/header';
+import { overdueColors } from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -24,18 +24,13 @@ const LeadDetails = ({navigation, route}) => {
   const statuses = route.params?.statuses;
   const lead = route.params.lead;
   const [messages, setMessages] = useState([]);
-  const [type, setType] = useState('all');
   const [loading, setLoading] = useState(true);
+  const [type, setType] = useState('all');
   const isFocused = useIsFocused();
   let leadStatus = '';
   for (const key in statuses) {
     if (key == lead.Request.request_status_id) leadStatus = statuses[key];
   }
-  const overdueColor = [
-    {name: 'lastMinuteLeads', color: '#df4759'},
-    {name: 'shortRunLeads', color: COLORS.orange},
-    {name: 'longRunLeads', color: COLORS.green},
-  ];
 
   useEffect(() => {
     console.log('back', lead.Request.id);
@@ -50,13 +45,6 @@ const LeadDetails = ({navigation, route}) => {
         console.error('GetRequests', error);
       });
   }, [isFocused]);
-
-  // const statusColor = [
-  //   {id: [6], color: COLORS.blue1},
-  //   {id: [2, 3, 4], color: COLORS.orange},
-  //   {id: [5, 7, 8, 9], color: COLORS.blue2},
-  //   {id: [1], color: COLORS.green},
-  // ];
 
   return (
     <View style={styles.mainView}>
@@ -107,7 +95,7 @@ const LeadDetails = ({navigation, route}) => {
             }
             overdueColor={
               lead.Request.overdue_status_key
-                ? overdueColor.filter(
+                ? overdueColors.filter(
                     item => item.name == lead.Request.overdue_status_key,
                   )[0].color
                 : COLORS.orange
@@ -195,7 +183,7 @@ const LeadDetails = ({navigation, route}) => {
               marginLeft: width / 20,
             }}
             onPress={() => {
-              navigation.navigate('Reply', {lead: lead});
+              navigation.navigate('Message', {lead: lead});
             }}>
             <Text
               style={{
@@ -229,7 +217,7 @@ const LeadDetails = ({navigation, route}) => {
                   {item.staff_id ? null : (
                     <TouchableOpacity
                       onPress={() => {
-                        navigation.navigate('Reply', {lead: lead});
+                        navigation.navigate('Message', {lead: lead});
                       }}
                       style={{
                         justifyContent: 'center',
@@ -244,7 +232,7 @@ const LeadDetails = ({navigation, route}) => {
 
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Reply', {lead: lead, message: item});
+                      navigation.navigate('Message', {lead: lead, message: item});
                     }}
                     style={{
                       ...styles.quesOpacity,

@@ -6,11 +6,13 @@ import {
   FlatList,
   ActivityIndicator,
 } from 'react-native';
+import crashlytics from '@react-native-firebase/crashlytics';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
+import {dashboardCards} from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -19,13 +21,7 @@ const Dashboard = ({navigation}) => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState(6);
-  const cards = [
-    {id: 6, name: 'Incoming Leads', color: COLORS.blue1},
-    {id: 8, name: 'Monthly Leads', color: COLORS.green},
-    {id: 2, name: 'pending Operator Reply', color: COLORS.orange},
-    {id: 4, name: 'Pending Client Reply', color: COLORS.blue2},
-  ];
-
+  
   useEffect(() => {
     GetRequests(5, 1, type)
       .then(response => {
@@ -33,6 +29,7 @@ const Dashboard = ({navigation}) => {
         setRequests(response);
       })
       .catch(error => {
+        crashlytics().recordError(error);
         setLoading(false);
         console.error('GetRequests', error);
       });
@@ -49,13 +46,8 @@ const Dashboard = ({navigation}) => {
       />
 
       <>
-        <View style={{alignItems: 'center'}}>
-          <View
-            style={{
-              flexDirection: 'row',
-              width: width * 0.95,
-              justifyContent: 'space-between',
-            }}>
+        <View style={styles.cardsMainView}>
+          <View style={styles.cardsView}>
             <Card
               color={COLORS.blue1}
               text="Incoming Leads"
@@ -76,9 +68,7 @@ const Dashboard = ({navigation}) => {
 
           <View
             style={{
-              flexDirection: 'row',
-              width: width * 0.95,
-              justifyContent: 'space-between',
+              ...styles.cardsView,
               marginTop: 10,
             }}>
             <Card
@@ -100,25 +90,19 @@ const Dashboard = ({navigation}) => {
           </View>
         </View>
 
-        <View
-          style={{
-            flexDirection: 'row',
-            width: width * 0.9,
-            alignSelf: 'center',
-            justifyContent: 'space-between',
-            marginTop: 20,
-          }}>
-          <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
-            {cards.filter(item => item.id == type)[0].name}
+        <View style={styles.headerView}>
+          <Text style={styles.header}>
+            {dashboardCards.filter(item => item.id == type)[0].name}
           </Text>
         </View>
 
         {loading ? (
-          <View style={{height: height / 2, justifyContent: 'center'}}>
+          <View style={styles.loadView}>
             <ActivityIndicator color={COLORS.green} />
           </View>
         ) : requests?.requests?.length > 0 ? (
           <FlatList
+            showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
             data={requests.requests}
             renderItem={({item, index}) => (
@@ -139,26 +123,16 @@ const Dashboard = ({navigation}) => {
                   navigation.navigate('leadDetails', {
                     lead: item,
                     statuses: requests.statuses,
-                    statusColor: cards.filter(item => item.id == type)[0].color,
+                    statusColor: dashboardCards.filter(
+                      item => item.id == type,
+                    )[0].color,
                   })
                 }
               />
             )}></FlatList>
         ) : (
-          <View
-            style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: height / 2,
-            }}>
-            <Text
-              style={{
-                color: COLORS.green,
-                fontWeight: '500',
-                fontSize: 12,
-              }}>
-              No Content Found
-            </Text>
+          <View style={styles.emptyView}>
+            <Text style={styles.emptyText}>No Content Found</Text>
           </View>
         )}
       </>
