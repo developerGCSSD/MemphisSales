@@ -1,12 +1,14 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
   Dimensions,
   FlatList,
   ActivityIndicator,
+  SafeAreaView,
 } from 'react-native';
 import crashlytics from '@react-native-firebase/crashlytics';
+import {useIsFocused} from '@react-navigation/native';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
@@ -21,7 +23,15 @@ const Dashboard = ({navigation}) => {
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState(6);
-  
+  const isFocused = useIsFocused();
+  let flatListRef = useRef();
+
+  useEffect(() => {
+    flatListRef.current != undefined
+      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
+      : null;
+  }, [isFocused]);
+
   useEffect(() => {
     GetRequests(5, 1, type)
       .then(response => {
@@ -31,12 +41,12 @@ const Dashboard = ({navigation}) => {
       .catch(error => {
         crashlytics().recordError(error);
         setLoading(false);
-        console.error('GetRequests', error);
+        console.error('GetRequestsCall', error);
       });
   }, [type]);
 
   return (
-    <View style={styles.mainView}>
+    <SafeAreaView style={styles.mainView}>
       <Header
         leftIconImage={require('../../../assets/images/menu.png')}
         leftIconImageStyle={{width: 20, height: 15}}
@@ -102,6 +112,7 @@ const Dashboard = ({navigation}) => {
           </View>
         ) : requests?.requests?.length > 0 ? (
           <FlatList
+            ref={flatListRef}
             showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
             data={requests.requests}
@@ -136,7 +147,7 @@ const Dashboard = ({navigation}) => {
           </View>
         )}
       </>
-    </View>
+    </SafeAreaView>
   );
 };
 

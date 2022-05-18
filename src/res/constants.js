@@ -1,4 +1,11 @@
+import {HTMLContentModel, HTMLElementModel} from 'react-native-render-html';
+import { actions } from 'react-native-pell-rich-editor';
+import table from '@native-html/table-plugin';
+import WebView from 'react-native-webview';
+import {Dimensions} from 'react-native';
 import {COLORS} from './colors';
+
+const {width, height} = Dimensions.get('window');
 
 export const textColors = [
   {color: 'aliceblue', settingColor: '#f0f8ff'},
@@ -167,6 +174,86 @@ export const overdueColors = [
   {name: 'longRunLeads', color: COLORS.green},
 ];
 
+export const overdue_status_key = [
+  {return: 'lastMinuteLeads', display: 'Last Minute Leads'},
+  {return: 'shortRunLeads', display: 'Short Run Leads'},
+  {return: 'longRunLeads', display: 'Long Run Leads'},
+];
+
+export const topTabData = [
+  {text: 'All Messages', type: 'all'},
+  {text: 'Bookmarkes', type: 'bookmark'},
+  {text: 'Sent', type: 'sales_replies'},
+  {text: 'Client Replies', type: 'client_replies'},
+];
+
+const renderers = {
+  table,
+};
+
+export const htmlConfig = {
+  renderers,
+  WebView,
+  renderersProps: {
+    table: {
+      animationType: 'animated',
+      tableStyleSpecs: {
+        outerBorderWidthPx: 1,
+        rowsBorderWidthPx: 1,
+        columnsBorderWidthPx: 1,
+        fitContainerWidth: false,
+      },
+    },
+  },
+  defaultWebViewProps: {containerStyle: {width: width * 0.9}},
+};
+
+export const fontElementModel = HTMLElementModel.fromCustomModel({
+  tagName: 'font',
+  contentModel: HTMLContentModel.mixed,
+  getUADerivedStyleFromAttributes({face, color, size}) {
+    let style = {};
+    if (face) {
+      style.fontFamily = face;
+    }
+    if (color) {
+      style.color = color;
+    }
+    if (size) {
+      style.fontSize = `${
+        fontSizes.filter(item => item.settingSize == size)[0].size
+      }px`;
+    }
+
+    return style;
+  },
+});
+
+export const RichToolbarActions = [
+  actions.setBold,
+  actions.setItalic,
+  actions.setUnderline,
+  actions.setStrikethrough,
+  actions.alignLeft,
+  actions.alignCenter,
+  actions.alignRight,
+  actions.alignFull,
+  actions.insertBulletsList,
+  actions.insertOrderedList,
+  actions.insertLink,
+  'foreColor',
+  'backColor',
+  'fontSize',
+  actions.indent,
+  actions.outdent,
+  actions.blockquote,
+  actions.undo,
+  actions.redo,
+  actions.removeFormat,
+  actions.line,
+  actions.setSubscript,
+  actions.setSuperscript,
+];
 // const statusColor = [
 //   {id: [6], color: COLORS.blue1},
 //   {id: [2, 3, 4], color: COLORS.orange},

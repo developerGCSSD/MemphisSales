@@ -8,13 +8,18 @@ import {
   ActivityIndicator,
   FlatList,
   Image,
+  SafeAreaView,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import moment from 'moment';
 import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import Header from '../../components/header';
-import { overdueColors } from '../../res/constants';
+import {
+  overdueColors,
+  overdue_status_key,
+  topTabData,
+} from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -42,12 +47,12 @@ const LeadDetails = ({navigation, route}) => {
       })
       .catch(error => {
         setLoading(false);
-        console.error('GetRequests', error);
+        console.error('GetRequestMessagesCall', error);
       });
   }, [isFocused]);
 
   return (
-    <View style={styles.mainView}>
+    <SafeAreaView style={styles.mainView}>
       <Header
         leftIcon
         leftPress={() => navigation.goBack()}
@@ -58,16 +63,7 @@ const LeadDetails = ({navigation, route}) => {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <>
-          <Text
-            style={{
-              fontSize: 14,
-              fontWeight: '700',
-              color: COLORS.blue1,
-              width: width * 0.9,
-              alignSelf: 'center',
-            }}>
-            Lead {lead.Request.id}
-          </Text>
+          <Text style={styles.headerText}>Lead {lead.Request.id}</Text>
 
           <LeadDetailsCard
             email={lead.Client.email}
@@ -85,13 +81,9 @@ const LeadDetails = ({navigation, route}) => {
             status={leadStatus}
             statusColor={statusColor}
             overdue={
-              lead.Request.overdue_status_key == 'lastMinuteLeads'
-                ? 'Last Minute Leads'
-                : lead.Request.overdue_status_key == 'shortRunLeads'
-                ? 'Short Run Leads'
-                : lead.Request.overdue_status_key == 'longRunLeads'
-                ? 'Long Run Leads'
-                : 'Missing Date'
+              overdue_status_key.filter(
+                item => item.return == lead.Request.overdue_status_key,
+              )[0]?.display ?? 'Missing Date'
             }
             overdueColor={
               lead.Request.overdue_status_key
@@ -102,101 +94,37 @@ const LeadDetails = ({navigation, route}) => {
             }
           />
 
-          <Text
-            style={{
-              fontSize: 14,
-              fontWeight: '700',
-              color: COLORS.blue1,
-              width: width * 0.9,
-              alignSelf: 'center',
-            }}>
-            Communication
-          </Text>
+          <Text style={styles.headerText}>Communication</Text>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              paddingHorizontal: 20,
-              padding: 10,
-            }}>
-            <TouchableOpacity onPress={() => setType('all')}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color: type == 'all' ? COLORS.black : 'rgba(51, 51, 51, 0.5)',
-                }}>
-                All Messages
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setType('bookmark')}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color:
-                    type == 'bookmark' ? COLORS.black : 'rgba(51, 51, 51, 0.5)',
-                }}>
-                Bookmarkes
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setType('sales_replies')}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color:
-                    type == 'sales_replies'
-                      ? COLORS.black
-                      : 'rgba(51, 51, 51, 0.5)',
-                }}>
-                Sent
-              </Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity onPress={() => setType('client_replies')}>
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color:
-                    type == 'client_replies'
-                      ? COLORS.black
-                      : 'rgba(51, 51, 51, 0.5)',
-                }}>
-                Client Replies
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <FlatList
+            horizontal
+            contentContainerStyle={styles.topTabList}
+            data={topTabData}
+            renderItem={({item}) => (
+              <TouchableOpacity onPress={() => setType(item.type)}>
+                <Text
+                  style={{
+                    ...styles.topTabText,
+                    color:
+                      type == item.type
+                        ? COLORS.black
+                        : 'rgba(51, 51, 51, 0.5)',
+                  }}>
+                  {item.text}
+                </Text>
+              </TouchableOpacity>
+            )}></FlatList>
 
           <TouchableOpacity
-            style={{
-              padding: 8,
-              backgroundColor: COLORS.green,
-              alignItems: 'center',
-              marginTop: 10,
-              alignSelf: 'flex-start',
-              borderRadius: 2,
-              marginLeft: width / 20,
-            }}
+            style={styles.newReplyOpacity}
             onPress={() => {
               navigation.navigate('Message', {lead: lead});
             }}>
-            <Text
-              style={{
-                color: COLORS.white,
-                fontSize: 12,
-                fontWeight: '400',
-              }}>
-              New Reply
-            </Text>
+            <Text style={styles.newReplyText}>New Reply</Text>
           </TouchableOpacity>
 
           {loading ? (
-            <View style={{paddingTop: height / 10, justifyContent: 'center'}}>
+            <View style={styles.loadingView}>
               <ActivityIndicator color={COLORS.green} />
             </View>
           ) : messages[type]?.length > 0 ? (
@@ -219,11 +147,7 @@ const LeadDetails = ({navigation, route}) => {
                       onPress={() => {
                         navigation.navigate('Message', {lead: lead});
                       }}
-                      style={{
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        width: '10%',
-                      }}>
+                      style={styles.replyOpacity}>
                       <Image
                         style={styles.arrowImage}
                         source={require('../../../assets/images/reply.png')}></Image>
@@ -232,17 +156,18 @@ const LeadDetails = ({navigation, route}) => {
 
                   <TouchableOpacity
                     onPress={() => {
-                      navigation.navigate('Message', {lead: lead, message: item});
+                      navigation.navigate('Message', {
+                        lead: lead,
+                        message: item,
+                      });
                     }}
                     style={{
                       ...styles.quesOpacity,
                       width: item.staff_id ? '100%' : '95%',
-                      //backgroundColor:'red'
                     }}>
                     <View style={styles.view}>
                       <View
                         style={{
-                          ...styles.msgView1,
                           width: item.staff_id ? '75%' : '68%',
                         }}>
                         <Text style={styles.salesName}>
@@ -258,7 +183,6 @@ const LeadDetails = ({navigation, route}) => {
 
                       <View
                         style={{
-                          ...styles.msgView2,
                           width: item.staff_id ? '20%' : '26.5%',
                         }}>
                         <Text style={styles.msgDate}>
@@ -270,25 +194,13 @@ const LeadDetails = ({navigation, route}) => {
                 </View>
               )}></FlatList>
           ) : (
-            <View
-              style={{
-                alignItems: 'center',
-                justifyContent: 'center',
-                paddingTop: 30,
-              }}>
-              <Text
-                style={{
-                  color: COLORS.green,
-                  fontWeight: '500',
-                  fontSize: 12,
-                }}>
-                No Content Found
-              </Text>
+            <View style={styles.noContentView}>
+              <Text style={styles.noContentText}>No Content Found</Text>
             </View>
           )}
         </>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

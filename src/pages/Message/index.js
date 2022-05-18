@@ -8,23 +8,26 @@ import {
   ScrollView,
   SafeAreaView,
 } from 'react-native';
-import {actions, RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
+import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Foundation from 'react-native-vector-icons/Foundation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import RenderHTML, {
-  HTMLContentModel,
-  HTMLElementModel,
-} from 'react-native-render-html';
+import AwesomeAlert from 'react-native-awesome-alerts';
+import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
-import table from '@native-html/table-plugin';
-import WebView from 'react-native-webview';
+import {decode} from 'html-entities';
 import SendMessage from '../../apis/Dashboard/sendMessage';
 import AddLinkModal from '../../components/addLinkModal';
 import StyleModal from '../../components/styleModal';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import {fontSizes, textColors} from '../../res/constants';
+import {
+  fontElementModel,
+  fontSizes,
+  htmlConfig,
+  RichToolbarActions,
+  textColors,
+} from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -34,6 +37,7 @@ const Message = ({navigation, route}) => {
   const messageDetails = route.params.message;
   const [toEmails, setToEmails] = useState([request.Client.email]);
   const [subject, setSubject] = useState(request.Request.subject);
+  const [subjectAlert, setSubjectAlert] = useState(false);
   const [message, setMessage] = useState('');
   const [toCount, setToCount] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -45,105 +49,71 @@ const Message = ({navigation, route}) => {
   const [colorModal, setColorModal] = useState(false);
   const [color, setColor] = useState('');
   const [colorType, setColorType] = useState('');
+  const initialErrors = {
+    toMails: [''],
+    message: '',
+  };
+  const [errorsScheme, setErrorsScheme] = useState(initialErrors);
   let editor = useRef();
   const iconSize = 15;
-  const renderers = {
-    table,
+
+  const checkValidation = () => {
+    if (toCount == 1 && toEmails[0].trim() == '') {
+      setErrorsScheme({...errorsScheme, toMails: ['To email is required']});
+      return false;
+    }
+
+    if (message.trim().length == 0) {
+      setErrorsScheme({...errorsScheme, message: ['Message is required']});
+      return false;
+    } else {
+      let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
+      const invalidEmails = [];
+      toEmails.map((email, index) => {
+        if (!emailRegex.test(email)) invalidEmails.push(index);
+      });
+
+      console.log(invalidEmails);
+      let emailsErrors = [];
+      if (invalidEmails.length > 0) {
+        for (let index = 0; index < toCount; index++) {
+          if (invalidEmails.includes(index))
+            emailsErrors[index] = 'Invalid email';
+          else emailsErrors[index] = '';
+        }
+        setErrorsScheme({...errorsScheme, toMails: emailsErrors});
+        return false;
+      } else {
+        setErrorsScheme(initialErrors);
+        return true;
+      }
+    }
   };
 
-  const htmlConfig = {
-    renderers,
-    WebView,
-    renderersProps: {
-      table: {
-        animationType: 'animated',
-        tableStyleSpecs: {
-          outerBorderWidthPx: 1,
-          rowsBorderWidthPx: 1,
-          columnsBorderWidthPx: 1,
-          fitContainerWidth: false,
-        },
-      },
-    },
-    defaultWebViewProps: {containerStyle: {width: width * 0.9}},
+  const callSendMessage = () => {
+    SendMessage(request.Request.id, 5, {
+      to_re_mail: toEmails.join(),
+      from_mail: request.Staff.system_mail,
+      reply: message,
+      subject: subject,
+      submitted_by: 1,
+    })
+      .then(response => {
+        console.log('SendMessageResponse', response);
+        Toast.show({
+          position: 'bottom',
+          bottomOffset: height / 12,
+          type: 'success',
+          text1: 'Message',
+          text2: `Message sent successfully ${decode('&#9996;')}`,
+        });
+        navigation.goBack();
+      })
+      .catch(error => {
+        setLoading(false);
+        console.error('SendMessageCall', error.response);
+      });
   };
-
-  const fontElementModel = HTMLElementModel.fromCustomModel({
-    tagName: 'font',
-    contentModel: HTMLContentModel.mixed,
-    getUADerivedStyleFromAttributes({face, color, size}) {
-      let style = {};
-      if (face) {
-        style.fontFamily = face;
-      }
-      if (color) {
-        style.color = color;
-      }
-      if (size) {
-        style.fontSize = `${
-          fontSizes.filter(item => item.settingSize == size)[0].size
-        }px`;
-      }
-
-      return style;
-    },
-  });
-
-  const customHTMLElementModels = {font: fontElementModel};
-
-  const renderTo = () => {
-    let ret = [];
-    for (let i = 0; i < toCount; i++)
-      ret.push(
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            width: width * 0.79,
-            marginTop: i > 0 ? 10 : 0,
-          }}>
-          <Input
-            placeholder="To"
-            viewStyle={{
-              width: messageDetails ? '100%' : '88%',
-              borderWidth: 1,
-              borderColor: COLORS.lightGrey1,
-              alignSelf: 'center',
-              paddingBottom: 5,
-            }}
-            inputStyle={{
-              width: '100%',
-              paddingHorizontal: 10,
-            }}
-            value={toEmails[i]}
-            onChangeText={text => {
-              let emails = [...toEmails];
-              emails[i] = text;
-              setToEmails(emails);
-            }}
-            nonEditable={messageDetails}
-            keyboardType={'email-address'}
-          />
-
-          {messageDetails ? null : (
-            <TouchableOpacity
-              style={{width: '10%', alignItems: 'center'}}
-              onPress={() =>
-                i == 0 ? setToCount(toCount + 1) : setToCount(toCount - 1)
-              }>
-              {i == 0 ? (
-                <Ionicons name="add-circle" color={COLORS.green} size={25} />
-              ) : (
-                <Ionicons name="remove-circle" color={COLORS.green} size={25} />
-              )}
-            </TouchableOpacity>
-          )}
-        </View>,
-      );
-    return ret;
-  };
-
   //console.log(toEmails.join(), 'TO');
 
   return (
@@ -152,6 +122,36 @@ const Message = ({navigation, route}) => {
         leftIcon
         leftPress={() => navigation.goBack()}
         centerText={messageDetails ? 'Show Message' : 'Send Message'}
+      />
+
+      <AwesomeAlert
+        show={subjectAlert}
+        showProgress={false}
+        message={'Do you want to send without a subject?'}
+        title={'Empty subject'}
+        closeOnTouchOutside={true}
+        closeOnHardwareBackPress={true}
+        showConfirmButton={true}
+        showCancelButton={true}
+        confirmText={'Ok'}
+        confirmButtonColor={COLORS.green}
+        onConfirmPressed={() => {
+          setSubjectAlert(false);
+          setLoading(true);
+          callSendMessage();
+        }}
+        cancelText={'Cancel'}
+        cancelButtonColor={COLORS.green}
+        onCancelPressed={() => {
+          setSubjectAlert(false);
+        }}
+        contentContainerStyle={styles.alertContentContainer}
+        confirmButtonStyle={styles.alertConfirmButton}
+        cancelButtonStyle={styles.alertConfirmButton}
+        confirmButtonTextStyle={styles.alertConfirmButtonText}
+        cancelButtonTextStyle={styles.alertConfirmButtonText}
+        titleStyle={styles.alertTitle}
+        onDismiss={() => setSubjectAlert(false)}
       />
 
       <ScrollView style={styles.mainView} showsVerticalScrollIndicator={false}>
@@ -195,36 +195,13 @@ const Message = ({navigation, route}) => {
           insertLink={() => editor.current.insertLink(linkText, link)}
         />
 
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            width: width * 0.93,
-            alignSelf: 'center',
-            justifyContent: 'space-between',
-          }}>
-          <Text
-            style={{
-              color: COLORS.black,
-              fontWeight: '500',
-              fontSize: 12,
-            }}>
-            From
-          </Text>
+        <View style={styles.textInputView}>
+          <Text style={styles.text}>From</Text>
 
           <Input
             placeholder="From"
-            viewStyle={{
-              width: '85%',
-              borderWidth: 1,
-              borderColor: COLORS.lightGrey1,
-              alignSelf: 'center',
-            }}
-            inputStyle={{
-              width: '100%',
-              paddingHorizontal: 10,
-              paddingBottom: 5,
-            }}
+            viewStyle={styles.inputView}
+            inputStyle={styles.input}
             value={request.Staff.work_mail}
             nonEditable={true}
           />
@@ -232,57 +209,98 @@ const Message = ({navigation, route}) => {
 
         <View
           style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            width: width * 0.93,
-            alignSelf: 'center',
-            justifyContent: 'space-between',
+            ...styles.textInputView,
             marginTop: 10,
           }}>
-          <Text
-            style={{
-              color: COLORS.black,
-              fontWeight: '500',
-              fontSize: 12,
-            }}>
-            To
-          </Text>
+          <Text style={styles.text}>To</Text>
 
-          <View>{renderTo()}</View>
+          <View>
+            {[...Array(toCount)].map((item, index) => (
+              <View>
+                <View
+                  key={index}
+                  style={{
+                    ...styles.textInputView,
+                    width: width * 0.79,
+                    marginTop: index > 0 ? 10 : 0,
+                  }}>
+                  <Input
+                    placeholder="To"
+                    viewStyle={{
+                      ...styles.inputView,
+                      paddingBottom: 5,
+                      width: messageDetails ? '100%' : '88%',
+                    }}
+                    inputStyle={{
+                      ...styles.input,
+                      paddingBottom: 0,
+                    }}
+                    value={toEmails[index]}
+                    onChangeText={text => {
+                      let emails = [...toEmails];
+                      emails[index] = text;
+                      setToEmails(emails);
+                      let errors = errorsScheme.toMails;
+                      errors[index] = '';
+                      setErrorsScheme({...errorsScheme, toMails: errors});
+                    }}
+                    nonEditable={messageDetails}
+                    keyboardType={'email-address'}
+                  />
+
+                  {messageDetails ? null : (
+                    <TouchableOpacity
+                      style={styles.addEmailOpacity}
+                      onPress={() => {
+                        if (index == 0) {
+                          setToCount(toCount + 1);
+                          setToEmails([...toEmails, '']);
+                        } else {
+                          setToEmails(
+                            toEmails.filter(item => item != toEmails[index]),
+                          );
+                          setToCount(toCount - 1);
+                        }
+                      }}>
+                      {index == 0 ? (
+                        <Ionicons
+                          name="add-circle"
+                          color={COLORS.green}
+                          size={25}
+                        />
+                      ) : (
+                        <Ionicons
+                          name="remove-circle"
+                          color={COLORS.green}
+                          size={25}
+                        />
+                      )}
+                    </TouchableOpacity>
+                  )}
+                </View>
+
+                {errorsScheme.toMails[index] ? (
+                  <Text style={{right: 10, ...styles.errorText}}>
+                    {errorsScheme.toMails[index]}
+                  </Text>
+                ) : null}
+              </View>
+            ))}
+          </View>
         </View>
 
         <View
           style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            width: width * 0.93,
-            alignSelf: 'center',
-            justifyContent: 'space-between',
+            ...styles.textInputView,
             marginTop: 10,
           }}>
-          <Text
-            style={{
-              color: COLORS.black,
-              fontWeight: '500',
-              fontSize: 12,
-            }}>
-            Subject
-          </Text>
+          <Text style={styles.text}>Subject</Text>
 
           <Input
             multiline
             placeholder="Subject"
-            viewStyle={{
-              width: '85%',
-              borderWidth: 1,
-              borderColor: COLORS.lightGrey1,
-              alignSelf: 'center',
-            }}
-            inputStyle={{
-              width: '100%',
-              paddingHorizontal: 10,
-              paddingBottom: 5,
-            }}
+            viewStyle={styles.inputView}
+            inputStyle={styles.input}
             value={messageDetails ? messageDetails.subject.trim() : subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
@@ -290,15 +308,7 @@ const Message = ({navigation, route}) => {
         </View>
 
         {messageDetails ? (
-          <View
-            style={{
-              width: width * 0.93,
-              alignSelf: 'center',
-              marginVertical: 15,
-              borderColor: COLORS.lightGrey1,
-              borderWidth: 1,
-              padding: 10,
-            }}>
+          <View style={styles.messageView}>
             <RenderHTML
               source={{
                 html: messageDetails?.message.replace(
@@ -311,31 +321,22 @@ const Message = ({navigation, route}) => {
               renderersProps={{
                 ...htmlConfig.renderersProps,
               }}
-              customHTMLElementModels={customHTMLElementModels}
+              customHTMLElementModels={{font: fontElementModel}}
               debug={false}
             />
           </View>
         ) : (
-          <View style={{minHeight: height / 2.2, marginTop: 15}}>
+          <View style={styles.editorView}>
             <RichEditor
               ref={editor}
               placeholder={'Enter your Message'}
               useContainer={true}
               style={{flex: 1}}
-              editorStyle={{
-                backgroundColor: COLORS.white,
-                placeholderColor: COLORS.lightGrey1,
-              }}
-              containerStyle={{
-                backgroundColor: COLORS.white,
-                width: width * 0.95,
-                alignSelf: 'center',
-                borderWidth: 1,
-                borderColor: COLORS.lightGrey1,
-                borderRadius: 5,
-              }}
+              editorStyle={styles.editor}
+              containerStyle={styles.editorContainer}
               onChange={async text => {
                 setMessage(text);
+                setErrorsScheme({...errorsScheme, message: ''});
                 console.log(text);
               }}
             />
@@ -351,31 +352,7 @@ const Message = ({navigation, route}) => {
                 setColorModal(true);
               }}
               fontSize={() => setFontModal(true)}
-              actions={[
-                actions.setBold,
-                actions.setItalic,
-                actions.setUnderline,
-                actions.setStrikethrough,
-                actions.alignLeft,
-                actions.alignCenter,
-                actions.alignRight,
-                actions.alignFull,
-                actions.insertBulletsList,
-                actions.insertOrderedList,
-                actions.insertLink,
-                'foreColor',
-                'backColor',
-                'fontSize',
-                actions.indent,
-                actions.outdent,
-                actions.blockquote,
-                actions.undo,
-                actions.redo,
-                actions.removeFormat,
-                actions.line,
-                actions.setSubscript,
-                actions.setSuperscript,
-              ]}
+              actions={RichToolbarActions}
               iconMap={{
                 foreColor: ({tintColor}) => (
                   <Foundation
@@ -405,58 +382,33 @@ const Message = ({navigation, route}) => {
               selectedIconTint={COLORS.orange}
               onInsertLink={() => setLinkModal(true)}
             />
+
+            {errorsScheme.message ? (
+              <Text style={styles.errorText}>{errorsScheme.message}</Text>
+            ) : null}
           </View>
         )}
 
         {messageDetails ? null : (
           <TouchableOpacity
+            disabled={loading}
             style={{
-              padding: 10,
-              backgroundColor: COLORS.green,
-              alignItems: 'center',
-              marginTop: 20,
-              alignSelf: 'flex-end',
-              borderRadius: 2,
-              marginRight: width / 20,
-              marginBottom: height / 12,
-              minWidth: width / 4,
+              ...styles.sendOpacity,
+              backgroundColor: loading ? COLORS.lightGrey1 : COLORS.green,
             }}
             onPress={() => {
-              setLoading(true);
-              SendMessage(request.Request.id, 5, {
-                to_re_mail: toEmails.join(),
-                from_mail: request.Staff.system_mail,
-                reply: message,
-                subject: subject,
-                submitted_by: 1,
-              })
-                .then(response => {
-                  console.log('SendMessageResponse', response);
-                  Toast.show({
-                    position: 'bottom',
-                    bottomOffset: height / 8,
-                    type: 'success',
-                    text1: 'Hello',
-                    text2: 'This is some something 👋',
-                  });
-                  navigation.goBack();
-                })
-                .catch(error => {
-                  setLoading(false);
-                  console.error('SendMessageCall', error.response);
-                });
+              if (checkValidation()) {
+                if (subject.trim().length == 0) setSubjectAlert(true);
+                else {
+                  setLoading(true);
+                  callSendMessage();
+                }
+              }
             }}>
             {loading ? (
               <ActivityIndicator color={COLORS.white} />
             ) : (
-              <Text
-                style={{
-                  color: COLORS.white,
-                  fontSize: 12,
-                  fontWeight: '400',
-                }}>
-                Send message
-              </Text>
+              <Text style={styles.sendText}>Send message</Text>
             )}
           </TouchableOpacity>
         )}

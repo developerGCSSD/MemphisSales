@@ -1,7 +1,6 @@
 import React from 'react';
 import {Image} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import Toast from 'react-native-toast-message';
 import DashboardStack from './DashboardStack';
 import MyLeadsStack from './MyLeadsStack';
 import AddLeadStack from './AddLeadStack';
@@ -12,9 +11,6 @@ export default function BottomTab({navigation}) {
   const Tab = createBottomTabNavigator();
 
   return (
-    <>
-      <Toast ref={ref => Toast.setRef(ref)} />
-
       <Tab.Navigator
         screenOptions={{
           tabBarHideOnKeyboard: true,
@@ -133,6 +129,5 @@ export default function BottomTab({navigation}) {
           }}
         />
       </Tab.Navigator>
-    </>
   );
 }
