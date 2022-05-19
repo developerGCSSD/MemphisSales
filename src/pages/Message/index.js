@@ -36,7 +36,7 @@ const Message = ({navigation, route}) => {
   const request = route.params.lead;
   const messageDetails = route.params.message;
   const [toEmails, setToEmails] = useState([request.Client.email]);
-  const [subject, setSubject] = useState(request.Request.subject);
+  const [subject, setSubject] = useState(request.Request.subject ?? '');
   const [subjectAlert, setSubjectAlert] = useState(false);
   const [message, setMessage] = useState('');
   const [toCount, setToCount] = useState(1);
@@ -58,12 +58,12 @@ const Message = ({navigation, route}) => {
   const iconSize = 15;
 
   const checkValidation = () => {
-    if (toCount == 1 && toEmails[0].trim() == '') {
+    if (toCount == 1 && toEmails[0]?.trim() == '') {
       setErrorsScheme({...errorsScheme, toMails: ['To email is required']});
       return false;
     }
 
-    if (message.trim().length == 0) {
+    if (message?.trim().length == 0) {
       setErrorsScheme({...errorsScheme, message: ['Message is required']});
       return false;
     } else {
@@ -301,7 +301,7 @@ const Message = ({navigation, route}) => {
             placeholder="Subject"
             viewStyle={styles.inputView}
             inputStyle={styles.input}
-            value={messageDetails ? messageDetails.subject.trim() : subject}
+            value={messageDetails ? messageDetails.subject?.trim() : subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
           />
@@ -398,7 +398,7 @@ const Message = ({navigation, route}) => {
             }}
             onPress={() => {
               if (checkValidation()) {
-                if (subject.trim().length == 0) setSubjectAlert(true);
+                if (subject?.trim().length == 0) setSubjectAlert(true);
                 else {
                   setLoading(true);
                   callSendMessage();

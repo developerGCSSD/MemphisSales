@@ -33,6 +33,7 @@ const Dashboard = ({navigation}) => {
   }, [isFocused]);
 
   useEffect(() => {
+    !loading ? setLoading(true) : null;
     GetRequests(5, 1, type)
       .then(response => {
         setLoading(false);
@@ -43,7 +44,7 @@ const Dashboard = ({navigation}) => {
         setLoading(false);
         console.error('GetRequestsCall', error);
       });
-  }, [type]);
+  }, [type, isFocused]);
 
   return (
     <SafeAreaView style={styles.mainView}>
