@@ -1,8 +1,8 @@
 import React from 'react';
-import {View, Text, FlatList, TouchableOpacity, Dimensions} from 'react-native';
+import {View, Text, TouchableOpacity, Dimensions} from 'react-native';
 import Modal from 'react-native-modal';
-import {COLORS} from '../../res/colors';
 import Input from '../input';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const AddLinkModal = ({
@@ -12,20 +12,11 @@ const AddLinkModal = ({
   onchangeLink,
   insertLink,
 }) => {
-  const {width, height} = Dimensions.get('window');
-
   const item = (onPress, title, color) => (
-    <TouchableOpacity
-      onPress={onPress}
-      style={{
-        width: '50%',
-        alignItems: 'center',
-        justifyContent: 'center',
-      }}>
+    <TouchableOpacity onPress={onPress} style={styles.itemOpacity}>
       <Text
         style={{
-          fontSize: 14,
-          fontWeight: '400',
+          ...styles.itemText,
           color: color ?? COLORS.blue1,
         }}>
         {title}
@@ -35,74 +26,30 @@ const AddLinkModal = ({
 
   return (
     <Modal onBackdropPress={closeModal} isVisible={modalVisible}>
-      <View
-        style={{
-          backgroundColor: COLORS.white,
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: 5,
-          paddingHorizontal: 20,
-          paddingTop: 20,
-        }}>
-        <Text
-          style={{
-            fontWeight: 'bold',
-            fontSize: 14,
-            color: COLORS.blue1,
-            alignSelf: 'flex-start',
-            marginBottom: 20,
-          }}>
-          Link
-        </Text>
+      <View style={styles.mainView}>
+        <Text style={styles.header}>Link</Text>
 
         <Input
           viewStyle={{
-            borderWidth: 1,
-            borderColor: COLORS.lightGrey1,
-            alignSelf: 'center',
+            ...styles.inputView,
             marginBottom: 20,
-            width: '100%',
           }}
-          inputStyle={{
-            width: '100%',
-            paddingHorizontal: 10,
-            paddingBottom: 5,
-          }}
+          inputStyle={styles.input}
           placeholder={'Text to display'}
           onChangeText={onchangeText}></Input>
 
         <Input
-          viewStyle={{
-            borderWidth: 1,
-            borderColor: COLORS.lightGrey1,
-            alignSelf: 'center',
-            width: '100%',
-          }}
-          inputStyle={{
-            paddingHorizontal: 10,
-            paddingBottom: 5,
-            width: '100%',
-          }}
+          viewStyle={styles.inputView}
+          inputStyle={styles.input}
           placeholder={'Link'}
           onChangeText={onchangeLink}></Input>
 
-        <View
-          style={{
-            height: 1,
-            width: width * 0.9,
-            backgroundColor: COLORS.lightGrey1,
-            marginTop: 30,
-          }}></View>
+        <View style={styles.itemView}></View>
 
         <View style={{flexDirection: 'row'}}>
           {item(closeModal, 'Cancel', COLORS.darkBlack)}
 
-          <View
-            style={{
-              height: 50,
-              width: 1,
-              backgroundColor: COLORS.lightGrey1,
-            }}></View>
+          <View style={styles.line}></View>
 
           {item(() => {
             closeModal();

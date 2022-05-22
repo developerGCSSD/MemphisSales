@@ -12,47 +12,26 @@ const StyleModal = ({
   listText,
   isSelected,
   onPress,
+  onModalHide,
 }) => {
-  const {width, height} = Dimensions.get('window');
-
   return (
-    <Modal onBackdropPress={closeModal} isVisible={modalVisible}>
-      <View
-        style={{
-          maxHeight: height / 2,
-          width: width / 1.5,
-          alignSelf: 'center',
-        }}>
-        <View
-          style={{
-            borderTopEndRadius: 5,
-            borderTopStartRadius: 5,
-            backgroundColor: COLORS.orange,
-            paddingVertical: 15,
-          }}>
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: '500',
-              color: COLORS.black,
-              marginLeft: 10,
-            }}>
-            {header}
-          </Text>
+    <Modal
+      onBackdropPress={closeModal}
+      isVisible={modalVisible}
+      onModalHide={onModalHide}>
+      <View style={styles.mainView}>
+        <View style={styles.headerView}>
+          <Text style={styles.header}>{header}</Text>
         </View>
 
         <FlatList
-          style={{alignSelf: 'center', width: width / 1.5}}
+          style={styles.flatList}
           data={data}
           renderItem={({item, index}) => (
             <TouchableOpacity
               style={{
+                ...styles.opacity,
                 backgroundColor: isSelected(item) ? '#dcdcdc' : COLORS.white,
-                width: '100%',
-                paddingVertical: 5,
-                paddingHorizontal: 10,
-                borderBottomColor: '#dcdcdc',
-                borderBottomWidth: 1,
                 borderBottomEndRadius: index == data.length - 1 ? 5 : 0,
                 borderBottomStartRadius: index == data.length - 1 ? 5 : 0,
               }}

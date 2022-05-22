@@ -47,7 +47,8 @@ const Message = ({navigation, route}) => {
   const [fontModal, setFontModal] = useState(false);
   const [fontSize, setFontSize] = useState(2);
   const [colorModal, setColorModal] = useState(false);
-  const [color, setColor] = useState('');
+  const [foreColor, setForeColor] = useState('#000000');
+  const [backColor, setBackColor] = useState('#ffffff');
   const [colorType, setColorType] = useState('');
   const initialErrors = {
     toMails: [''],
@@ -105,7 +106,7 @@ const Message = ({navigation, route}) => {
           bottomOffset: height / 12,
           type: 'success',
           text1: 'Message',
-          text2: `Message sent successfully ${decode('&#9996;')}`,
+          text2: `Message sent successfully ${decode('&#10004;')}`,
         });
         navigation.goBack();
       })
@@ -163,27 +164,44 @@ const Message = ({navigation, route}) => {
           isSelected={item => fontSize == item.settingSize}
           listText={item => `${item.size}px`}
           onPress={item => {
-            editor.current.setFontSize(item.settingSize);
             setFontSize(item.settingSize);
             setFontModal(false);
+          }}
+          onModalHide={() => {
+            setTimeout(() => {
+              editor.current?.focusContentEditor();
+            }, 200);
+            editor.current.setFontSize(fontSize);
           }}
         />
 
         <StyleModal
           modalVisible={colorModal}
           closeModal={() => setColorModal(false)}
-          header={colorType == 'fore' ? 'Text Forecolor' : 'Text Backcolor'}
+          header={colorType == 'fore' ? 'Font Color' : 'Text Highlight Color'}
           data={textColors}
-          isSelected={item => color == item.settingColor}
+          isSelected={item =>
+            colorType == 'fore'
+              ? foreColor == item.settingColor
+              : backColor == item.settingColor
+          }
           listText={item => item.color}
           onPress={item => {
             colorType == 'fore'
-              ? editor.current.setForeColor(item.settingColor)
-              : colorType == 'back'
-              ? editor.current.setHiliteColor(item.settingColor)
-              : null;
-            setColor(item.settingColor);
+              ? setForeColor(item.settingColor)
+              : setBackColor(item.settingColor);
             setColorModal(false);
+          }}
+          onModalHide={() => {
+            setTimeout(() => {
+              editor.current?.focusContentEditor();
+            }, 200);
+            colorType == 'fore'
+              ? editor.current.setForeColor(foreColor)
+              : colorType == 'back'
+              ? editor.current.setHiliteColor(backColor)
+              : null;
+            editor.current?.focusContentEditor();
           }}
         />
 
@@ -355,18 +373,34 @@ const Message = ({navigation, route}) => {
               actions={RichToolbarActions}
               iconMap={{
                 foreColor: ({tintColor}) => (
-                  <Foundation
-                    name="text-color"
-                    size={iconSize}
-                    color={tintColor}
-                  />
+                  <>
+                    <Foundation
+                      name="text-color"
+                      size={iconSize}
+                      color={tintColor}
+                    />
+                    <View
+                      style={{
+                        backgroundColor: foreColor,
+                        width: iconSize - 2,
+                        height: 4,
+                      }}></View>
+                  </>
                 ),
                 backColor: ({tintColor}) => (
-                  <Foundation
-                    name="background-color"
-                    size={iconSize}
-                    color={tintColor}
-                  />
+                  <>
+                    <Foundation
+                      name="background-color"
+                      size={iconSize}
+                      color={tintColor}
+                    />
+                    <View
+                      style={{
+                        backgroundColor: backColor,
+                        width: iconSize - 2,
+                        height: 4,
+                      }}></View>
+                  </>
                 ),
                 fontSize: ({tintColor}) => (
                   <FontAwesome

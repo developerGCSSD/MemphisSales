@@ -62,7 +62,10 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  editorView: {minHeight: height / 2.2, marginTop: 15},
+  editorView: {
+    minHeight: height / 2.2,
+    marginTop: 15,
+  },
 
   editor: {
     backgroundColor: COLORS.white,

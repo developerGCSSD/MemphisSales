@@ -8,6 +8,14 @@ const styles = StyleSheet.create({
     width: '50%',
   },
 
+  rowItemView2: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 5,
+    top: 3,
+  },
+
   rowItemImage: {width: 10, height: 10, marginRight: 5, top: 3},
 
   rowItemText: {
