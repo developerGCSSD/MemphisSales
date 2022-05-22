@@ -7,7 +7,6 @@ import {
   ActivityIndicator,
   SafeAreaView,
 } from 'react-native';
-import crashlytics from '@react-native-firebase/crashlytics';
 import {useIsFocused} from '@react-navigation/native';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
@@ -27,6 +26,7 @@ const Dashboard = ({navigation}) => {
   let flatListRef = useRef();
 
   useEffect(() => {
+    console.log('fo');
     flatListRef.current != undefined
       ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
       : null;
@@ -40,7 +40,6 @@ const Dashboard = ({navigation}) => {
         setRequests(response);
       })
       .catch(error => {
-        crashlytics().recordError(error);
         setLoading(false);
         console.error('GetRequestsCall', error);
       });
