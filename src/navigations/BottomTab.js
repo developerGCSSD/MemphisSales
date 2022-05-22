@@ -5,6 +5,7 @@ import DashboardStack from './DashboardStack';
 import MyLeadsStack from './MyLeadsStack';
 import AddLeadStack from './AddLeadStack';
 import ProfileStack from './ProfileStack';
+import {COLORS} from '../res/colors';
 
 export default function BottomTab({navigation}) {
   const Tab = createBottomTabNavigator();
@@ -16,7 +17,7 @@ export default function BottomTab({navigation}) {
         unmountOnBlur: true,
         tabBarShowLabel: false,
         tabBarStyle: {
-          backgroundColor: 'white',
+          backgroundColor: COLORS.white,
         },
       }}
       initialRouteName="DashboardStack">
