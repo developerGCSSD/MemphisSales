@@ -1,33 +1,39 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
   Dimensions,
   FlatList,
   ActivityIndicator,
+  SafeAreaView,
 } from 'react-native';
+import { useIsFocused } from '@react-navigation/native';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import {COLORS} from '../../res/colors';
+import { dashboardCards } from '../../res/constants';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
-const Dashboard = ({navigation}) => {
-  const {width, height} = Dimensions.get('window');
+const Dashboard = ({ navigation }) => {
+  const { width, height } = Dimensions.get('window');
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState(6);
-  const cards = [
-    {id: 6, name: 'Incoming Leads', color: COLORS.blue1},
-    {id: 8, name: 'Monthly Leads', color: COLORS.green},
-    {id: 2, name: 'pending Operator Reply', color: COLORS.orange},
-    {id: 4, name: 'Pending Client Reply', color: COLORS.blue2},
-  ];
+  const isFocused = useIsFocused();
+  let flatListRef = useRef();
 
   useEffect(() => {
-    setLoading(true);
+    console.log('fo');
+    flatListRef.current != undefined
+      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
+      : null;
+  }, [isFocused]);
+
+  useEffect(() => {
+    !loading ? setLoading(true) : null;
     GetRequests(5, 1, type)
       .then(response => {
         setLoading(false);
@@ -35,82 +41,90 @@ const Dashboard = ({navigation}) => {
       })
       .catch(error => {
         setLoading(false);
-        console.error('GetRequests', error);
+        console.error('GetRequestsCall', error);
       });
-  }, [type]);
+  }, [type, isFocused]);
 
   return (
-    <View style={styles.mainView}>
+    <SafeAreaView style={styles.mainView}>
       <Header
         leftIconImage={require('../../../assets/images/menu.png')}
-        leftIconImageStyle={{width: 20, height: 15}}
+        leftIconImageStyle={{ width: 20, height: 15 }}
         centerText="Dashboard"
         rightImage={require('../../../assets/images/greyNotifications.png')}
-        rightImageStyle={{left: width / 12}}
+        rightImageStyle={{ left: width / 12 }}
       />
 
       <>
-        <View style={{alignItems: 'center'}}>
-          <View
-            style={{
-              flexDirection: 'row',
-              width: width * 0.95,
-              justifyContent: 'space-between',
-            }}>
+        <View style={styles.cardsMainView}>
+          <View style={styles.cardsView}>
             <Card
               color={COLORS.blue1}
               text="Incoming Leads"
-              onPress={() => setType(6)}
+              onPress={() => {
+                if (type != 6) {
+                  setLoading(true);
+                  setType(6)
+                }
+              }}
             />
             <Card
               color={COLORS.green}
               text="Monthly Leads"
-              onPress={() => setType(8)}
+              onPress={() => {
+                if (type != 8) {
+                  setLoading(true);
+                  setType(8)
+                }
+              }}
             />
           </View>
 
           <View
             style={{
-              flexDirection: 'row',
-              width: width * 0.95,
-              justifyContent: 'space-between',
+              ...styles.cardsView,
               marginTop: 10,
             }}>
             <Card
               color={COLORS.orange}
               text="pending Operator Reply"
-              onPress={() => setType(2)}
+              onPress={() => {
+                if (type != 2) {
+                  setLoading(true);
+                  setType(2)
+                }
+              }}
             />
             <Card
               color={COLORS.blue2}
               text="Pending Client Reply"
-              onPress={() => setType(4)}
+              onPress={() => {
+                if (type != 4) {
+                  setLoading(true);
+                  setType(4)
+                }
+              }}
             />
           </View>
         </View>
 
-        <View
-          style={{
-            flexDirection: 'row',
-            width: width * 0.9,
-            alignSelf: 'center',
-            justifyContent: 'space-between',
-            marginTop: height / 20,
-          }}>
-          <Text style={{fontSize: 14, fontWeight: '700', color: COLORS.blue1}}>
-            {cards.filter(item => item.id == type)[0].name}
+        <View style={styles.headerView}>
+          <Text style={styles.header}>
+            {dashboardCards.filter(item => item.id == type)[0].name}
           </Text>
         </View>
 
         {loading ? (
-          <View style={{height: height / 2, justifyContent: 'center'}}>
+          <View style={styles.loadView}>
             <ActivityIndicator color={COLORS.green} />
           </View>
         ) : requests?.requests?.length > 0 ? (
           <FlatList
-            style={{marginTop: 10}}
+            ref={flatListRef}
+            showsVerticalScrollIndicator={false}
+            style={{ marginTop: 10 }}
             data={requests.requests}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
@@ -128,30 +142,20 @@ const Dashboard = ({navigation}) => {
                   navigation.navigate('leadDetails', {
                     lead: item,
                     statuses: requests.statuses,
-                    statusColor: cards.filter(item => item.id == type)[0].color,
+                    statusColor: dashboardCards.filter(
+                      item => item.id == type,
+                    )[0].color,
                   })
                 }
               />
             )}></FlatList>
         ) : (
-          <View
-            style={{
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: height / 2,
-            }}>
-            <Text
-              style={{
-                color: COLORS.green,
-                fontWeight: '500',
-                fontSize: 12,
-              }}>
-              No Content Found
-            </Text>
+          <View style={styles.emptyView}>
+            <Text style={styles.emptyText}>No Content Found</Text>
           </View>
         )}
       </>
-    </View>
+    </SafeAreaView>
   );
 };
 

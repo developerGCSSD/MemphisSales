@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>955467528121-mgoul41ju8tlv4mv0kcvghququivm26r.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.955467528121-mgoul41ju8tlv4mv0kcvghququivm26r</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>955467528121-3l88et4vg6p14l70b9vud0arigokrrjb.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyAQKtQYVTmQd1LsakuOO4EM94cpkng8JIc</string>
+	<key>GCM_SENDER_ID</key>
+	<string>955467528121</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.gcssd.memphis.sales</string>
+	<key>PROJECT_ID</key>
+	<string>memphis-sales</string>
+	<key>STORAGE_BUCKET</key>
+	<string>memphis-sales.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:955467528121:ios:f658f5831504a81b64a868</string>
+</dict>
+</plist>

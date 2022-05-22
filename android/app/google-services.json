@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "955467528121",
+    "project_id": "memphis-sales",
+    "storage_bucket": "memphis-sales.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:955467528121:android:3c3864b5e4203cb264a868",
+        "android_client_info": {
+          "package_name": "com.memphissales"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "955467528121-3l88et4vg6p14l70b9vud0arigokrrjb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.memphissales",
+            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
+          }
+        },
+        {
+          "client_id": "955467528121-4nvd2615t3l1c2etla1cvviap4g04uel.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDNzdTpFmXihPAatw9QAEPvmDf6GzHJsQ8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "955467528121-4nvd2615t3l1c2etla1cvviap4g04uel.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

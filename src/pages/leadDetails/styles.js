@@ -4,9 +4,44 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: 'white',
+    backgroundColor: COLORS.white,
     flex: 1,
   },
+
+  headerText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.blue1,
+    width: width * 0.9,
+    alignSelf: 'center',
+  },
+
+  topTabList: {
+    flexGrow: 1,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    padding: 10,
+  },
+
+  topTabText: {fontSize: 12, fontWeight: '400'},
+
+  newReplyOpacity: {
+    padding: 8,
+    backgroundColor: COLORS.green,
+    alignItems: 'center',
+    marginTop: 10,
+    alignSelf: 'flex-start',
+    borderRadius: 2,
+    marginLeft: width / 20,
+  },
+
+  newReplyText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+
+  loadingView: {paddingTop: height / 10, justifyContent: 'center'},
 
   flatList: {
     width: '95%',
@@ -15,9 +50,19 @@ const styles = StyleSheet.create({
 
   flatListView: {
     borderColor: COLORS.lightGrey1,
+    justifyContent: 'space-between',
+    flexDirection: 'row',
     marginBottom: 7,
     paddingVertical: 5,
   },
+
+  replyOpacity: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: '10%',
+  },
+
+  arrowImage: {width: 16, height: 16},
 
   quesOpacity: {
     backgroundColor: COLORS.white,
@@ -29,14 +74,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-  },
-
-  msgView1: {width: '60%'},
-
-  msgView2: {
-    flexDirection: 'row',
-    width: '30%',
-    justifyContent: 'space-between',
   },
 
   salesName: {
@@ -58,32 +95,16 @@ const styles = StyleSheet.create({
     textAlign: 'justify',
   },
 
-  arrowImage: {width: 20, height: 20},
-
-  inputView: {
-    width: width * 0.9,
-    borderWidth: 1,
-    borderColor: COLORS.lightGrey1,
-    alignSelf: 'center',
-    marginTop: 15,
+  noContentView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: height / 10,
   },
 
-  multiInput: {
-    paddingBottom: height / 20,
-    width: width * 0.9,
-    paddingHorizontal: 10,
-  },
-
-  lastView: {
-    marginTop: 10,
-    paddingBottom: 15,
-  },
-  
-  lineView: {
-    height: 1,
-    width: width * 0.94,
-    backgroundColor: 'rgba(117, 117, 117, 0.5)',
-    alignSelf: 'center',
+  noContentText: {
+    color: COLORS.green,
+    fontWeight: '500',
+    fontSize: 12,
   },
 });
 
