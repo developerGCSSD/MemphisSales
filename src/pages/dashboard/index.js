@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,18 +7,18 @@ import {
   ActivityIndicator,
   SafeAreaView,
 } from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 import moment from 'moment';
 import GetRequests from '../../apis/Dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import {dashboardCards} from '../../res/constants';
-import {COLORS} from '../../res/colors';
+import { dashboardCards } from '../../res/constants';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
-const Dashboard = ({navigation}) => {
-  const {width, height} = Dimensions.get('window');
+const Dashboard = ({ navigation }) => {
+  const { width, height } = Dimensions.get('window');
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState(6);
@@ -28,7 +28,7 @@ const Dashboard = ({navigation}) => {
   useEffect(() => {
     console.log('fo');
     flatListRef.current != undefined
-      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
+      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
       : null;
   }, [isFocused]);
 
@@ -49,10 +49,10 @@ const Dashboard = ({navigation}) => {
     <SafeAreaView style={styles.mainView}>
       <Header
         leftIconImage={require('../../../assets/images/menu.png')}
-        leftIconImageStyle={{width: 20, height: 15}}
+        leftIconImageStyle={{ width: 20, height: 15 }}
         centerText="Dashboard"
         rightImage={require('../../../assets/images/greyNotifications.png')}
-        rightImageStyle={{left: width / 12}}
+        rightImageStyle={{ left: width / 12 }}
       />
 
       <>
@@ -62,16 +62,20 @@ const Dashboard = ({navigation}) => {
               color={COLORS.blue1}
               text="Incoming Leads"
               onPress={() => {
-                setLoading(true);
-                setType(6);
+                if (type != 6) {
+                  setLoading(true);
+                  setType(6)
+                }
               }}
             />
             <Card
               color={COLORS.green}
               text="Monthly Leads"
               onPress={() => {
-                setLoading(true);
-                setType(8);
+                if (type != 8) {
+                  setLoading(true);
+                  setType(8)
+                }
               }}
             />
           </View>
@@ -85,16 +89,20 @@ const Dashboard = ({navigation}) => {
               color={COLORS.orange}
               text="pending Operator Reply"
               onPress={() => {
-                setLoading(true);
-                setType(2);
+                if (type != 2) {
+                  setLoading(true);
+                  setType(2)
+                }
               }}
             />
             <Card
               color={COLORS.blue2}
               text="Pending Client Reply"
               onPress={() => {
-                setLoading(true);
-                setType(4);
+                if (type != 4) {
+                  setLoading(true);
+                  setType(4)
+                }
               }}
             />
           </View>
@@ -114,9 +122,9 @@ const Dashboard = ({navigation}) => {
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
-            style={{marginTop: 10}}
+            style={{ marginTop: 10 }}
             data={requests.requests}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
