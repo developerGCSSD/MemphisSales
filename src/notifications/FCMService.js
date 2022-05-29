@@ -1,6 +1,6 @@
 import messaging from '@react-native-firebase/messaging';
-import notifee, {AndroidStyle} from '@notifee/react-native';
-import {Platform} from 'react-native';
+import notifee, { AndroidStyle } from '@notifee/react-native';
+import { Platform } from 'react-native';
 
 export const notificationRegister = (onRegister, onOpenNotification) => {
   createNotificationsListners(onRegister, onOpenNotification);
@@ -73,10 +73,10 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
         name: 'Default Channel',
       });
 
-      Platform.OS == 'ios' ? notifee.requestPermission() : null;
+      Platform.OS == 'ios' ? notifee.requestPermission().then((res) => console.log('Permission granted for', res)).catch((err) => console.log('Permission denied', err)) : null;
 
       // Display a notification
-      await notifee.displayNotification({
+      notifee.displayNotification({
         title: notification.title,
         body: notification.body,
         android: {
@@ -98,6 +98,13 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
             },
           ],
         },
+      }).then((res) => {
+        console.log('FOREGROUND RES', res);
+
+
+      }).catch((err) => {
+        console.log('FOREGROUND ERR', err);
+
       });
     }
   });
