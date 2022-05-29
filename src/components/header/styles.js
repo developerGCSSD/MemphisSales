@@ -21,10 +21,10 @@ const styles = StyleSheet.create({
   image: {width: 20, height: 20},
 
   countView: {
-    bottom: 10,
+    bottom: 5,
     left: 12,
     backgroundColor: COLORS.green,
-    height: 20,
+    minHeight: 20,
     minWidth: 20,
     borderRadius: 10,
     alignItems: 'center',
@@ -57,7 +57,8 @@ const styles = StyleSheet.create({
 
   filterOpacity: {
     width: width / 6,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
+    zIndex: 1,
   },
 
   rightText: {

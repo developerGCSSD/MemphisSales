@@ -492,7 +492,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.gcssd.memphis.sales;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MemphisSales.app/MemphisSales";
 			};
@@ -516,7 +516,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.gcssd.memphis.sales;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MemphisSales.app/MemphisSales";
 			};
@@ -542,7 +542,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.gcssd.memphis.sales;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
 				PRODUCT_NAME = MemphisSales;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -569,7 +569,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.gcssd.memphis.sales;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
 				PRODUCT_NAME = MemphisSales;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

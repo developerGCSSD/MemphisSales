@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -7,34 +7,46 @@ import {
   ActivityIndicator,
   SafeAreaView,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
+import {useIsFocused} from '@react-navigation/native';
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
 import moment from 'moment';
-import GetRequests from '../../apis/Dashboard/getRequests';
+import {getNotifications} from '../../redux/actions/settingDataActions';
+import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import { dashboardCards } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {dashboardCards} from '../../res/constants';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
-const Dashboard = ({ navigation }) => {
-  const { width, height } = Dimensions.get('window');
+const Dashboard = props => {
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
+  const getType = route.params?.type;
+  const [unReadedNotifications, setUnReadedNotifications] = useState(0);
+  const [type, setType] = useState(getType ?? 6);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [type, setType] = useState(6);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
 
   useEffect(() => {
-    console.log('fo');
     flatListRef.current != undefined
-      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
+      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
       : null;
+
+    props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
   }, [isFocused]);
 
   useEffect(() => {
     !loading ? setLoading(true) : null;
-    GetRequests(5, 1, type)
+    GetRequests(
+      props.systemUser.id,
+      props.systemUser.company_id,
+      type,
+      props.systemUser.token,
+    )
       .then(response => {
         setLoading(false);
         setRequests(response);
@@ -45,14 +57,30 @@ const Dashboard = ({ navigation }) => {
       });
   }, [type, isFocused]);
 
+  useEffect(() => {
+    let unRead = [];
+    if (props.notifications) {
+      unRead = props.notifications?.requestNotifications.filter(
+        notify => notify?.StaffNotification.read == false,
+      );
+      setUnReadedNotifications(unRead.length);
+      console.log('finish');
+    }
+  }, [props.notifications]);
+
   return (
     <SafeAreaView style={styles.mainView}>
       <Header
         leftIconImage={require('../../../assets/images/menu.png')}
-        leftIconImageStyle={{ width: 20, height: 15 }}
+        leftIconImageStyle={{width: 20, height: 15}}
         centerText="Dashboard"
-        rightImage={require('../../../assets/images/greyNotifications.png')}
-        rightImageStyle={{ left: width / 12 }}
+        notifications
+        notificationsCount={unReadedNotifications}
+        notificationsPress={() => navigation.navigate('Notifications')}
+        notificationsViewStyle={{
+          left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
+          width: width / 8,
+        }}
       />
 
       <>
@@ -64,7 +92,7 @@ const Dashboard = ({ navigation }) => {
               onPress={() => {
                 if (type != 6) {
                   setLoading(true);
-                  setType(6)
+                  setType(6);
                 }
               }}
             />
@@ -74,7 +102,7 @@ const Dashboard = ({ navigation }) => {
               onPress={() => {
                 if (type != 8) {
                   setLoading(true);
-                  setType(8)
+                  setType(8);
                 }
               }}
             />
@@ -91,7 +119,7 @@ const Dashboard = ({ navigation }) => {
               onPress={() => {
                 if (type != 2) {
                   setLoading(true);
-                  setType(2)
+                  setType(2);
                 }
               }}
             />
@@ -101,7 +129,7 @@ const Dashboard = ({ navigation }) => {
               onPress={() => {
                 if (type != 4) {
                   setLoading(true);
-                  setType(4)
+                  setType(4);
                 }
               }}
             />
@@ -122,9 +150,9 @@ const Dashboard = ({ navigation }) => {
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
-            style={{ marginTop: 10 }}
+            style={{marginTop: 10}}
             data={requests.requests}
-            renderItem={({ item, index }) => (
+            renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
@@ -159,4 +187,16 @@ const Dashboard = ({ navigation }) => {
   );
 };
 
-export default Dashboard;
+const mapStateToProps = state => {
+  //console.log(state, 'SPLASH');
+  return {
+    notifications: state.settingDataReducer?.notifications?.data,
+    systemUser: state.authReducer?.systemUser?.data,
+  };
+};
+
+const mapDispatchToProps = dispatch => {
+  return bindActionCreators({getNotifications}, dispatch);
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(Dashboard);
