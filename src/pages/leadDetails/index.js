@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -11,8 +11,8 @@ import {
   SafeAreaView,
   Pl,
 } from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
-import {connect} from 'react-redux';
+import { useIsFocused } from '@react-navigation/native';
+import { connect } from 'react-redux';
 import moment from 'moment';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
@@ -22,12 +22,12 @@ import {
   overdue_status_key,
   topTabData,
 } from '../../res/constants';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const LeadDetails = props => {
-  const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { width, height } = Dimensions.get('window');
   const statusColor = route.params?.statusColor;
   const statuses = route.params?.statuses;
   const lead = route.params.lead;
@@ -42,8 +42,8 @@ const LeadDetails = props => {
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
       ? props.notifications.requestNotifications.filter(
-          notify => notify?.StaffNotification.read == false,
-        ).length
+        notify => notify?.StaffNotification.read == false,
+      ).length
       : 0;
 
   useEffect(() => {
@@ -102,8 +102,8 @@ const LeadDetails = props => {
             overdueColor={
               lead.Request.overdue_status_key
                 ? overdueColors.filter(
-                    item => item.name == lead.Request.overdue_status_key,
-                  )[0].color
+                  item => item.name == lead.Request.overdue_status_key,
+                )[0].color
                 : COLORS.orange
             }
           />
@@ -114,7 +114,7 @@ const LeadDetails = props => {
             horizontal
             contentContainerStyle={styles.topTabList}
             data={topTabData}
-            renderItem={({item}) => (
+            renderItem={({ item }) => (
               <TouchableOpacity onPress={() => setType(item.type)}>
                 <Text
                   style={{
@@ -132,7 +132,7 @@ const LeadDetails = props => {
           <TouchableOpacity
             style={styles.newReplyOpacity}
             onPress={() => {
-              navigation.navigate('Message', {lead: lead});
+              navigation.navigate('Message', { lead: lead });
             }}>
             <Text style={styles.newReplyText}>New Reply</Text>
           </TouchableOpacity>
@@ -147,7 +147,7 @@ const LeadDetails = props => {
               data={messages[type]}
               style={styles.flatList}
               keyboardShouldPersistTaps="handled"
-              renderItem={({item, index}) => (
+              renderItem={({ item, index }) => (
                 <View
                   style={{
                     ...styles.flatListView,
@@ -159,7 +159,7 @@ const LeadDetails = props => {
                   {item.staff_id ? null : (
                     <TouchableOpacity
                       onPress={() => {
-                        navigation.navigate('Message', {lead: lead});
+                        navigation.navigate('Message', { lead: lead });
                       }}
                       style={styles.replyOpacity}>
                       <Image
@@ -187,8 +187,8 @@ const LeadDetails = props => {
                               ? '75%'
                               : '70%'
                             : Platform.OS == 'android'
-                            ? '68%'
-                            : '63%',
+                              ? '68%'
+                              : '63%',
                         }}>
                         <Text style={styles.salesName}>
                           {item.real_sender?.trim()}
@@ -208,8 +208,8 @@ const LeadDetails = props => {
                               ? '20%'
                               : '25%'
                             : Platform.OS == 'android'
-                            ? '26.5%'
-                            : '32.2%',
+                              ? '26.5%'
+                              : '32.2%',
                         }}>
                         <Text style={styles.msgDate}>
                           {item.created.split(' ')[0]}
