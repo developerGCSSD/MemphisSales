@@ -27,7 +27,7 @@ const AddLinkModal = ({
   return (
     <Modal onBackdropPress={closeModal} isVisible={modalVisible}>
       <View style={styles.mainView}>
-        <Text style={styles.header}>Link</Text>
+        <Text style={styles.header}>Add Link</Text>
 
         <Input
           viewStyle={{

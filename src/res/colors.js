@@ -6,7 +6,8 @@ export const COLORS = {
   blue1: '#3C71C6',
   blue2: '#4B8DF8',
   orange: '#F5A31B',
-  red:'#ED1C24',
+  red: '#ED1C24',
   grey1: '#757575',
+  grey3: '#F5F3F3',
   lightGrey1: '#BABABA',
 };
