@@ -182,9 +182,9 @@ export const overdue_status_key = [
 
 export const topTabData = [
   {text: 'All Messages', type: 'all'},
-  {text: 'Bookmarkes', type: 'bookmark'},
-  {text: 'Sent', type: 'sales_replies'},
   {text: 'Client Replies', type: 'client_replies'},
+  {text: 'Sent', type: 'sales_replies'},
+  {text: 'Bookmarkes', type: 'bookmark'},
 ];
 
 const renderers = {
