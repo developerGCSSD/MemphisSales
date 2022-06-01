@@ -9,7 +9,7 @@ import {
   FlatList,
   Image,
   SafeAreaView,
-  Pl,
+  Platform,
 } from 'react-native';
 import { useIsFocused } from '@react-navigation/native';
 import { connect } from 'react-redux';
@@ -59,6 +59,8 @@ const LeadDetails = props => {
         console.error('GetRequestMessagesCall', error);
       });
   }, [isFocused]);
+
+  //console.log(messages[type][0]);
 
   return (
     <SafeAreaView style={styles.mainView}>
