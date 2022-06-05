@@ -6,31 +6,33 @@ import {
   TouchableOpacity,
   Text,
   Image,
+  SafeAreaView,
+  Platform
 } from 'react-native';
-import {connect} from 'react-redux';
-import {COLORS} from '../../res/colors';
-import {removeUserSession} from '../../res/Methods';
+import { connect } from 'react-redux';
+import { COLORS } from '../../res/colors';
+import { removeUserSession } from '../../res/Methods';
 import styles from './styles';
 
 const Menu = props => {
-  const {width, height} = Dimensions.get('window');
-  const {navigation} = props;
+  const { width, height } = Dimensions.get('window');
+  const { navigation } = props;
 
   return (
-    <View style={styles.mainView}>
+    <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={{
           marginBottom: height / 30,
-          height: height / 10,
+          height: Platform.OS == 'ios' ? height / 11.5 : height / 10,
           width: width,
           alignItems: 'center',
           justifyContent: 'center',
           padding: 10,
         }}
         source={require('../../../assets/images/rectangle.png')}>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Image source={require('../../../assets/images/user.png')}></Image>
-          <Text style={{color: COLORS.white, marginLeft: 10}}>
+          <Text style={{ color: COLORS.white, marginLeft: 10 }}>
             {props.systemData.name}
           </Text>
         </View>
@@ -49,9 +51,9 @@ const Menu = props => {
           width: width / 2,
           alignItems: 'center',
         }}>
-        <Text style={{color: 'white'}}>Logout</Text>
+        <Text style={{ color: 'white' }}>Logout</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 };
 
