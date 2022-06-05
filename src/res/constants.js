@@ -167,7 +167,7 @@ export const dashboardCards = [
   {id: 2, name: 'Pending Operator Reply'},
   {id: 4, name: 'Pending Client Reply'},
   {id: 20, name: 'Confirmed Files'},
-  {id: 10, name: 'Delegated Requests'},
+  {id: 30, name: 'Delegated Requests'},
 ];
 
 export const myleadsCards = [

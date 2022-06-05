@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
   SafeAreaView,
   ImageBackground,
+  Platform,
 } from 'react-native';
 import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
@@ -111,7 +112,7 @@ const Message = props => {
         console.log('SendMessageResponse', response);
         Toast.show({
           position: 'bottom',
-          bottomOffset: Platform.OS == 'android' ? height / 12 : height / 9,
+          bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6,
           type: 'success',
           text1: 'Message',
           text2: `Message sent successfully ${decode('&#10004;')}`,
@@ -128,7 +129,10 @@ const Message = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{marginBottom: height / 30, height: height / 10}}
+        style={{
+          marginBottom: height / 30,
+          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+        }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon

@@ -42,12 +42,7 @@ const LeadDetails = props => {
     if (key == lead.Request.request_status_id)
       leadStatus = {name: statuses[key], key: key};
   }
-  console.log(
-    typeof parseInt(leadStatus.key),
-    parseInt(leadStatus.key),
-    statusColor.filter(item => item.id.includes(parseInt(leadStatus.key)))[0]
-      ?.color,
-  );
+  console.log(messages, type);
 
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
@@ -75,7 +70,10 @@ const LeadDetails = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{marginBottom: height / 30, height: height / 10}}
+        style={{
+          marginBottom: height / 30,
+          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+        }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
@@ -131,7 +129,7 @@ const LeadDetails = props => {
                 ? overdueColors.filter(
                     item => item.name == lead.Request.overdue_status_key,
                   )[0].color
-                : COLORS.purple
+                : COLORS.orange
             }
           />
 
