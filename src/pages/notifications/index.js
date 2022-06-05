@@ -6,6 +6,7 @@ import {
   View,
   Text,
   ImageBackground,
+  Platform,
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
@@ -29,7 +30,7 @@ const Notifications = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{height: height / 10}}
+        style={{height: Platform.OS == 'android' ? height / 10 : height / 11.5}}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon

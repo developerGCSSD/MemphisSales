@@ -6,6 +6,8 @@ import {
   Dimensions,
   ImageBackground,
   ActivityIndicator,
+  SafeAreaView,
+  Platform,
 } from 'react-native';
 import {connect} from 'react-redux';
 import {bindActionCreators} from 'redux';
@@ -40,9 +42,12 @@ const MyLeads = props => {
   }, [props.notifications]);
 
   return (
-    <View style={styles.mainView}>
+    <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{marginBottom: height / 30, height: height / 10}}
+        style={{
+          marginBottom: height / 30,
+          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+        }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftText={''}
@@ -154,7 +159,7 @@ const MyLeads = props => {
           <Text style={styles.emptyText}>No Content Found</Text>
         </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 

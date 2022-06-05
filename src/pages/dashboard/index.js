@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -6,24 +6,25 @@ import {
   FlatList,
   ActivityIndicator,
   SafeAreaView,
-  ImageBackground, Platform
+  ImageBackground,
+  Platform,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
 import moment from 'moment';
-import { getNotifications } from '../../redux/actions/settingDataActions';
+import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import { dashboardCards } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {dashboardCards} from '../../res/constants';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Dashboard = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(0);
   const [type, setType] = useState(getType ?? 6);
@@ -34,7 +35,7 @@ const Dashboard = props => {
 
   useEffect(() => {
     flatListRef.current != undefined
-      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
+      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
       : null;
 
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
@@ -72,7 +73,10 @@ const Dashboard = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{ marginBottom: height / 30, height: Platform.OS == 'android' ? height / 10 : height / 11.5 }}
+        style={{
+          marginBottom: height / 30,
+          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+        }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftText={''}
@@ -84,7 +88,7 @@ const Dashboard = props => {
             left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
@@ -157,12 +161,12 @@ const Dashboard = props => {
             />
 
             <Card
-              color={type == 10 ? COLORS.darkBlue : COLORS.lightBlue}
+              color={type == 30 ? COLORS.darkBlue : COLORS.lightBlue}
               text="Delegated Requests"
               onPress={() => {
-                if (type != 10) {
+                if (type != 30) {
                   setLoading(true);
-                  setType(10);
+                  setType(30);
                 }
               }}
             />
@@ -183,9 +187,9 @@ const Dashboard = props => {
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
-            style={{ marginTop: 10 }}
+            style={{marginTop: 10}}
             data={requests.requests}
-            renderItem={({ item, index }) => (
+            renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
@@ -229,7 +233,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({ getNotifications }, dispatch);
+  return bindActionCreators({getNotifications}, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(Dashboard);
