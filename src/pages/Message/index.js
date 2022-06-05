@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   SafeAreaView,
+  ImageBackground,
 } from 'react-native';
 import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
@@ -126,11 +127,16 @@ const Message = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Header
-        leftIcon
-        leftPress={() => navigation.goBack()}
-        centerText={messageDetails ? 'Show Message' : 'Send Message'}
-      />
+      <ImageBackground
+        style={{marginBottom: height / 30, height: height / 10}}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header
+          leftIcon
+          leftPress={() => navigation.goBack()}
+          centerText={messageDetails ? 'Show Message' : 'Send Message'}
+          mainViewStyle={{top: 15}}
+        />
+      </ImageBackground>
 
       <AwesomeAlert
         show={subjectAlert}
@@ -142,14 +148,14 @@ const Message = props => {
         showConfirmButton={true}
         showCancelButton={true}
         confirmText={'Ok'}
-        confirmButtonColor={COLORS.green}
+        confirmButtonColor={COLORS.purple}
         onConfirmPressed={() => {
           setSubjectAlert(false);
           setLoading(true);
           callSendMessage();
         }}
         cancelText={'Cancel'}
-        cancelButtonColor={COLORS.green}
+        cancelButtonColor={COLORS.purple}
         onCancelPressed={() => {
           setSubjectAlert(false);
         }}
@@ -292,13 +298,13 @@ const Message = props => {
                       {index == 0 ? (
                         <Ionicons
                           name="add-circle"
-                          color={COLORS.green}
+                          color={COLORS.purple}
                           size={25}
                         />
                       ) : (
                         <Ionicons
                           name="remove-circle"
-                          color={COLORS.green}
+                          color={COLORS.purple}
                           size={25}
                         />
                       )}
@@ -422,7 +428,7 @@ const Message = props => {
               iconSize={iconSize}
               iconTint={COLORS.lightGrey1}
               disabledIconTint={COLORS.lightGrey1}
-              selectedIconTint={COLORS.orange}
+              selectedIconTint={COLORS.purple}
               onInsertLink={() => setLinkModal(true)}
             />
 
@@ -437,7 +443,7 @@ const Message = props => {
             disabled={loading}
             style={{
               ...styles.sendOpacity,
-              backgroundColor: loading ? COLORS.lightGrey1 : COLORS.green,
+              backgroundColor: loading ? COLORS.lightGrey1 : COLORS.blue,
             }}
             onPress={() => {
               if (checkValidation()) {

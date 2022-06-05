@@ -1,5 +1,12 @@
 import React, {useEffect} from 'react';
-import {Dimensions, FlatList, SafeAreaView, View, Text} from 'react-native';
+import {
+  Dimensions,
+  FlatList,
+  SafeAreaView,
+  View,
+  Text,
+  ImageBackground,
+} from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import NotificationSection from '../../components/notificationSection';
@@ -21,13 +28,18 @@ const Notifications = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Header
-        leftIcon
-        leftPress={() => {
-          navigation.goBack();
-        }}
-        centerText={'Notifications'}
-      />
+      <ImageBackground
+        style={{height: height / 10}}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header
+          leftIcon
+          leftPress={() => {
+            navigation.goBack();
+          }}
+          centerText={'Notifications'}
+          mainViewStyle={{top: 15}}
+        />
+      </ImageBackground>
 
       {notifications?.requestNotifications?.length == 0 ? (
         <View
@@ -36,7 +48,7 @@ const Notifications = props => {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Text style={{fontSize: 16, color: COLORS.green, fontWeight: '500'}}>
+          <Text style={{fontSize: 16, color: COLORS.purple, fontWeight: '500'}}>
             No content found
           </Text>
         </View>

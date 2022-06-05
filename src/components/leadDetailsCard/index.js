@@ -92,8 +92,7 @@ const LeadDetailsCard = ({
       <View style={{marginBottom: 10}}>
         <Text style={styles.header}>Status</Text>
 
-        {Row('Status', status)}
-        {Row('Overdue', overdue)}
+        {Row('Status', status, 'Overdue', overdue)}
       </View>
     </View>
   );

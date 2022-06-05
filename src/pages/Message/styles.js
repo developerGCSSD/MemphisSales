@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
   inputView: {
     width: '85%',
     borderWidth: 1,
-    borderColor: COLORS.lightGrey1,
+    borderColor: COLORS.lightGrey3,
     alignSelf: 'center',
   },
 
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     width: width * 0.93,
     alignSelf: 'center',
     marginVertical: 15,
-    borderColor: COLORS.lightGrey1,
+    borderColor: COLORS.lightGrey3,
     borderWidth: 1,
     padding: 10,
   },
@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     width: width * 0.95,
     alignSelf: 'center',
     borderWidth: 1,
-    borderColor: COLORS.lightGrey1,
+    borderColor: COLORS.lightGrey3,
     borderRadius: 5,
   },
 

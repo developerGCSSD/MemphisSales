@@ -23,21 +23,26 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 
+  shadow: {
+    shadowColor: COLORS.darkBlack,
+    shadowOffset: {width: 3, height: 3},
+    shadowOpacity: 0.15,
+    shadowRadius: 3,
+  },
+
   mainView: {
-    backgroundColor: 'rgba(38, 194, 129, 0.03)',
-    borderColor: 'rgba(38, 194, 129, 0.2)',
-    borderWidth: 1,
+    backgroundColor: COLORS.white,
     borderRadius: 3,
     width: width * 0.9,
     alignSelf: 'center',
-    marginTop: 10,
+    marginTop: 15,
     padding: 10,
   },
 
   header: {
     fontSize: 12,
     fontWeight: '400',
-    color: COLORS.green,
+    color: COLORS.purple,
     marginBottom: 5,
   },
 });

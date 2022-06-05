@@ -7,7 +7,7 @@ import {
   View,
   ActivityIndicator,
 } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Header = ({
@@ -70,7 +70,7 @@ const Header = ({
           {leftIcon ? (
             <Image
               style={styles.image}
-              source={require('../../../assets/images/backArrow.png')}></Image>
+              source={require('../../../assets/images/whiteBack.png')}></Image>
           ) : (
             <Image
               style={{...styles.image, ...leftImageStyle}}
@@ -122,7 +122,7 @@ const Header = ({
           }}>
           <Image
             style={{...styles.image, ...notificationImageStyle}}
-            source={require('../../../assets/images/greyNotifications.png')}></Image>
+            source={require('../../../assets/images/notifications.png')}></Image>
 
           {notificationsCount > 0 ? (
             <View style={styles.countView}>
@@ -161,7 +161,7 @@ const Header = ({
             alignItems: 'flex-end',
             ...rightViewStyle,
           }}
-          color={COLORS.green}
+          color={COLORS.purple}
         />
       )}
     </View>

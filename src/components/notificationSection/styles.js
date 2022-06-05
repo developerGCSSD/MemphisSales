@@ -6,7 +6,7 @@ const styles = StyleSheet.create({
   mainView: {
     flexDirection: 'row',
     padding: 20,
-    borderBottomColor: COLORS.lightGrey1,
+    borderBottomColor: COLORS.lightGrey3,
     borderBottomWidth: 1,
     width: width * 0.95,
   },

@@ -27,6 +27,8 @@
     "react-native": "0.68.1",
     "react-native-awesome-alerts": "^1.5.2",
     "react-native-cn-richtext-editor": "^1.0.43",
+    "react-native-drop-shadow": "0.0.4",
+    "react-native-encrypted-storage": "^4.0.2",
     "react-native-gesture-handler": "^2.4.2",
     "react-native-image-picker": "^4.8.3",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",

@@ -2,6 +2,7 @@ import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Splash from '../pages/splash';
 import BottomTab from './BottomTab';
+import Login from '../pages/login';
 
 export default function AuthStack({navigation}) {
   const Stack = createNativeStackNavigator();
@@ -13,6 +14,12 @@ export default function AuthStack({navigation}) {
       <Stack.Screen
         name="Splash"
         component={Splash}
+        options={{headerShown: false}}
+      />
+
+      <Stack.Screen
+        name="Login"
+        component={Login}
         options={{headerShown: false}}
       />
 

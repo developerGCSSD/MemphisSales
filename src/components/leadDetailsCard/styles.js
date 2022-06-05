@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 12,
     fontWeight: '400',
-    color: COLORS.green,
+    color: COLORS.purple,
     marginBottom: 5,
   },
 });

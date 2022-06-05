@@ -6,6 +6,7 @@ import {
   FlatList,
   ActivityIndicator,
   SafeAreaView,
+  ImageBackground,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
@@ -70,24 +71,28 @@ const Dashboard = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Header
-        leftIconImage={require('../../../assets/images/menu.png')}
-        leftIconImageStyle={{width: 20, height: 15}}
-        centerText="Dashboard"
-        notifications
-        notificationsCount={unReadedNotifications}
-        notificationsPress={() => navigation.navigate('Notifications')}
-        notificationsViewStyle={{
-          left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
-          width: width / 8,
-        }}
-      />
+      <ImageBackground
+        style={{marginBottom: height / 30, height: height / 10}}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header
+          leftText={''}
+          centerText="Dashboard"
+          notifications
+          notificationsCount={unReadedNotifications}
+          notificationsPress={() => navigation.navigate('Notifications')}
+          notificationsViewStyle={{
+            left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
+            width: width / 8,
+          }}
+          mainViewStyle={{top: 15}}
+        />
+      </ImageBackground>
 
       <>
         <View style={styles.cardsMainView}>
           <View style={styles.cardsView}>
             <Card
-              color={COLORS.blue1}
+              color={type == 6 ? COLORS.darkBlue : COLORS.lightBlue}
               text="Incoming Leads"
               onPress={() => {
                 if (type != 6) {
@@ -97,7 +102,7 @@ const Dashboard = props => {
               }}
             />
             <Card
-              color={COLORS.green}
+              color={type == 8 ? COLORS.darkBlue : COLORS.lightBlue}
               text="Monthly Leads"
               onPress={() => {
                 if (type != 8) {
@@ -114,8 +119,8 @@ const Dashboard = props => {
               marginTop: 10,
             }}>
             <Card
-              color={COLORS.orange}
-              text="pending Operator Reply"
+              color={type == 2 ? COLORS.darkBlue : COLORS.lightBlue}
+              text="Pending Operator Reply"
               onPress={() => {
                 if (type != 2) {
                   setLoading(true);
@@ -124,12 +129,40 @@ const Dashboard = props => {
               }}
             />
             <Card
-              color={COLORS.blue2}
+              color={type == 4 ? COLORS.darkBlue : COLORS.lightBlue}
               text="Pending Client Reply"
               onPress={() => {
                 if (type != 4) {
                   setLoading(true);
                   setType(4);
+                }
+              }}
+            />
+          </View>
+
+          <View
+            style={{
+              ...styles.cardsView,
+              marginTop: 10,
+            }}>
+            <Card
+              color={type == 20 ? COLORS.darkBlue : COLORS.lightBlue}
+              text="Confirmed Files"
+              onPress={() => {
+                if (type != 20) {
+                  setLoading(true);
+                  setType(20);
+                }
+              }}
+            />
+
+            <Card
+              color={type == 10 ? COLORS.darkBlue : COLORS.lightBlue}
+              text="Delegated Requests"
+              onPress={() => {
+                if (type != 10) {
+                  setLoading(true);
+                  setType(10);
                 }
               }}
             />
@@ -144,7 +177,7 @@ const Dashboard = props => {
 
         {loading ? (
           <View style={styles.loadView}>
-            <ActivityIndicator color={COLORS.green} />
+            <ActivityIndicator color={COLORS.purple} />
           </View>
         ) : requests?.requests?.length > 0 ? (
           <FlatList
@@ -188,7 +221,7 @@ const Dashboard = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'SPLASH');
+  //console.log(state, 'DASHBOARD');
   return {
     notifications: state.settingDataReducer?.notifications?.data,
     systemUser: state.authReducer?.systemUser?.data,

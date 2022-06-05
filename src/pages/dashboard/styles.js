@@ -4,7 +4,7 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.grey,
     flex: 1,
   },
 
@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
 
-  header: {fontSize: 14, fontWeight: '700', color: COLORS.blue1},
+  header: {fontSize: 14, fontWeight: '700', color: COLORS.purple},
 
   loadView: {height: height / 2, justifyContent: 'center'},
 
@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
   },
 
   emptyText: {
-    color: COLORS.green,
+    color: COLORS.purple,
     fontWeight: '500',
     fontSize: 12,
   },

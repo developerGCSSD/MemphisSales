@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
 
   image: {
     width: 315,
-    height: 94,
+    height: 100,
   },
 });
 

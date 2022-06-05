@@ -4,14 +4,14 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.grey,
     flex: 1,
   },
 
   headerText: {
     fontSize: 14,
     fontWeight: '700',
-    color: COLORS.blue1,
+    color: COLORS.purple,
     width: width * 0.9,
     alignSelf: 'center',
   },
@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
 
   newReplyOpacity: {
     padding: 8,
-    backgroundColor: COLORS.green,
+    backgroundColor: COLORS.blue,
     alignItems: 'center',
     marginTop: 10,
     alignSelf: 'flex-start',
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
   },
 
   flatListView: {
-    borderColor: COLORS.lightGrey1,
+    borderColor: COLORS.lightGrey3,
     justifyContent: 'space-between',
     flexDirection: 'row',
     marginBottom: 7,
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   arrowImage: {width: 16, height: 16},
 
   quesOpacity: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.grey,
     padding: 10,
   },
 
@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   msgName: {
     fontSize: 12,
     fontWeight: '500',
-    color: COLORS.green,
+    color: COLORS.purple,
   },
 
   msgDate: {
@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
 
   noContentText: {
-    color: COLORS.green,
+    color: COLORS.purple,
     fontWeight: '500',
     fontSize: 12,
   },
