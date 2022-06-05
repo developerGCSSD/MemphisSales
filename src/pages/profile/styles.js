@@ -3,10 +3,9 @@ import {COLORS} from '../../res/colors';
 
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.grey,
     flex: 1,
     alignItems: 'center',
-    justifyContent: 'center',
   },
 });
 

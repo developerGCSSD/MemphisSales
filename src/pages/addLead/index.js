@@ -1,12 +1,18 @@
 import React from 'react';
-import {View, Text} from 'react-native';
-import {COLORS} from '../../res/colors';
+import {View, ImageBackground, Dimensions} from 'react-native';
+import Header from '../../components/header';
 import styles from './styles';
 
 const AddLead = () => {
+  const {width, height} = Dimensions.get('window');
+
   return (
     <View style={styles.mainView}>
-      <Text style={{color: COLORS.black}}>AddLead</Text>
+      <ImageBackground
+        style={{marginBottom: height / 30, height: height / 10}}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header leftText={''} centerText="Add Lead" mainViewStyle={{top: 15}} />
+      </ImageBackground>
     </View>
   );
 };

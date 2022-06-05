@@ -12,14 +12,14 @@ const styles = StyleSheet.create({
   headerView: {
     borderTopEndRadius: 5,
     borderTopStartRadius: 5,
-    backgroundColor: COLORS.orange,
+    backgroundColor: COLORS.purple,
     paddingVertical: 15,
   },
 
   header: {
     fontSize: 12,
     fontWeight: '500',
-    color: COLORS.black,
+    color: COLORS.white,
     marginLeft: 10,
   },
 

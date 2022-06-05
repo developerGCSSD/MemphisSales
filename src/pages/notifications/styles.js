@@ -4,7 +4,7 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: COLORS.white,
+    backgroundColor: COLORS.grey,
     height: height,
     alignItems: 'center',
   },

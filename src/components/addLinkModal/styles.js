@@ -26,14 +26,14 @@ const styles = StyleSheet.create({
   header: {
     fontWeight: 'bold',
     fontSize: 14,
-    color: COLORS.blue1,
+    color: COLORS.purple,
     alignSelf: 'flex-start',
     marginBottom: 20,
   },
 
   inputView: {
     borderWidth: 1,
-    borderColor: COLORS.lightGrey1,
+    borderColor: COLORS.lightGrey3,
     alignSelf: 'center',
     width: '100%',
   },
@@ -47,14 +47,14 @@ const styles = StyleSheet.create({
   itemView: {
     height: 1,
     width: width * 0.9,
-    backgroundColor: COLORS.lightGrey1,
+    backgroundColor: COLORS.lightGrey3,
     marginTop: 30,
   },
 
   line: {
     height: 50,
     width: 1,
-    backgroundColor: COLORS.lightGrey1,
+    backgroundColor: COLORS.lightGrey3,
   },
 });
 

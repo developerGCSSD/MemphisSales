@@ -1,19 +1,17 @@
 import React, {useEffect} from 'react';
 import {View, Image} from 'react-native';
 import notifee, {EventType} from '@notifee/react-native';
-import {bindActionCreators} from 'redux';
+import {connect, useDispatch} from 'react-redux';
 import SyncStorage from 'sync-storage';
-import {connect} from 'react-redux';
 import {notificationRegister} from '../../notifications/FCMService';
-import {systemLogin} from '../../redux/actions/authActions';
 import styles from './styles';
+import {removeUserSession, retrieveUserSession} from '../../res/Methods';
 
 const Splash = props => {
   const {navigation} = props;
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    SyncStorage.set('stop', false);
-
     const onRegister = token => {
       console.log('APP ONREGISTER NOTIFICATIONS', token);
       SyncStorage.set('FCMToken', token);
@@ -35,20 +33,22 @@ const Splash = props => {
           break;
       }
     });
+
+    //removeUserSession('userToken');
+
+    retrieveUserSession('userToken')
+      .then(userData => {
+        console.log(typeof userData);
+        if (userData) {
+          dispatch({type: 'RETRIEVE_DATA', payload: JSON.parse(userData)});
+        } else setTimeout(() => navigation.replace('Login'), 3000);
+      })
+      .catch(error => console.error('RETRIEVE TOKEN', error));
   }, []);
 
   useEffect(() => {
-    if (SyncStorage.get('stop') === false) {
-      props.systemLogin(() => {
-        if (
-          props.systemData?.status == 200 &&
-          SyncStorage.get('stop') === false
-        ) {
-          SyncStorage.set('stop', true);
-          setTimeout(() => navigation.replace('BottomTab'), 3000);
-        }
-      });
-    }
+    if (props.systemData?.data?.id)
+      setTimeout(() => navigation.replace('BottomTab'), 3000);
   }, [props.systemData]);
 
   return (
@@ -62,13 +62,10 @@ const Splash = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'SPLASH');
+  //console.log(state, 'LOGIN');
   return {
     systemData: state.authReducer.systemUser,
   };
 };
 
-const mapDispatchToProps = dispatch =>
-  bindActionCreators({systemLogin}, dispatch);
-
-export default connect(mapStateToProps, mapDispatchToProps)(Splash);
+export default connect(mapStateToProps, null)(Splash);

@@ -1,5 +1,5 @@
 import {HTMLContentModel, HTMLElementModel} from 'react-native-render-html';
-import { actions } from 'react-native-pell-rich-editor';
+import {actions} from 'react-native-pell-rich-editor';
 import table from '@native-html/table-plugin';
 import WebView from 'react-native-webview';
 import {Dimensions} from 'react-native';
@@ -162,16 +162,32 @@ export const fontSizes = [
 ];
 
 export const dashboardCards = [
-  {id: 6, name: 'Incoming Leads', color: COLORS.blue1},
-  {id: 8, name: 'Monthly Leads', color: COLORS.green},
-  {id: 2, name: 'pending Operator Reply', color: COLORS.orange},
-  {id: 4, name: 'Pending Client Reply', color: COLORS.blue2},
+  {id: 6, name: 'Incoming Leads'},
+  {id: 8, name: 'Monthly Leads'},
+  {id: 2, name: 'Pending Operator Reply'},
+  {id: 4, name: 'Pending Client Reply'},
+  {id: 20, name: 'Confirmed Files'},
+  {id: 10, name: 'Delegated Requests'},
+];
+
+export const myleadsCards = [
+  {id: 6, name: 'New Requests'},
+  {id: 8, name: 'Contacted'},
+  {id: 2, name: 'Negotiations'},
+  {id: 4, name: 'Confirmed Deals'},
 ];
 
 export const overdueColors = [
   {name: 'lastMinuteLeads', color: '#df4759'},
   {name: 'shortRunLeads', color: COLORS.orange},
   {name: 'longRunLeads', color: COLORS.green},
+];
+
+export const statusColor = [
+  {id: [6], color: COLORS.lightBlue},
+  {id: [2, 3, 4], color: COLORS.orange},
+  {id: [5, 7, 8, 9], color: '#df4759'},
+  {id: [1], color: COLORS.green},
 ];
 
 export const overdue_status_key = [
@@ -254,9 +270,3 @@ export const RichToolbarActions = [
   actions.setSubscript,
   actions.setSuperscript,
 ];
-// const statusColor = [
-//   {id: [6], color: COLORS.blue1},
-//   {id: [2, 3, 4], color: COLORS.orange},
-//   {id: [5, 7, 8, 9], color: COLORS.blue2},
-//   {id: [1], color: COLORS.green},
-// ];

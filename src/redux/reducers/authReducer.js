@@ -7,6 +7,11 @@ export default authReducer = (state = {}, action) => {
         ...state,
         systemUser: action.payload,
       };
+    case 'RETRIEVE_DATA':
+      return {
+        ...state,
+        systemUser: action.payload,
+      };
     default:
       return state;
   }

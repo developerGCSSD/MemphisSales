@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -10,9 +10,10 @@ import {
   Image,
   SafeAreaView,
   Platform,
+  ImageBackground,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { connect } from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import {connect} from 'react-redux';
 import moment from 'moment';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
@@ -20,15 +21,16 @@ import Header from '../../components/header';
 import {
   overdueColors,
   overdue_status_key,
+  statusColor,
   topTabData,
 } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const LeadDetails = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
-  const statusColor = route.params?.statusColor;
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
+  //const statusColor = route.params?.statusColor;
   const statuses = route.params?.statuses;
   const lead = route.params.lead;
   const [messages, setMessages] = useState([]);
@@ -37,13 +39,21 @@ const LeadDetails = props => {
   const isFocused = useIsFocused();
   let leadStatus = '';
   for (const key in statuses) {
-    if (key == lead.Request.request_status_id) leadStatus = statuses[key];
+    if (key == lead.Request.request_status_id)
+      leadStatus = {name: statuses[key], key: key};
   }
+  console.log(
+    typeof parseInt(leadStatus.key),
+    parseInt(leadStatus.key),
+    statusColor.filter(item => item.id.includes(parseInt(leadStatus.key)))[0]
+      ?.color,
+  );
+
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
       ? props.notifications.requestNotifications.filter(
-        notify => notify?.StaffNotification.read == false,
-      ).length
+          notify => notify?.StaffNotification.read == false,
+        ).length
       : 0;
 
   useEffect(() => {
@@ -64,18 +74,29 @@ const LeadDetails = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Header
-        leftIcon
-        leftPress={() => navigation.goBack()}
-        centerText="Lead Details"
-        notifications
-        notificationsCount={notificationsCount}
-        notificationsPress={() => navigation.navigate('Notifications')}
-        notificationsViewStyle={{
-          left: notificationsCount > 0 ? width / 6 : width / 4.5,
-          width: width / 8,
-        }}
-      />
+      <ImageBackground
+        style={{marginBottom: height / 30, height: height / 10}}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header
+          leftIcon
+          leftPress={() => {
+            navigation.goBack();
+          }}
+          leftViewStyle={{bottom: 7}}
+          centerText="Lead Details"
+          centerViewStyle={{right: 10}}
+          rightImage={require('../../../assets/images/search.png')}
+          rightImageStyle={{right: width / 11}}
+          notifications
+          notificationsCount={notificationsCount}
+          notificationsPress={() => navigation.navigate('Notifications')}
+          notificationsViewStyle={{
+            left: notificationsCount > 0 ? width / 6 : width / 4.5,
+            width: width / 8,
+          }}
+          mainViewStyle={{top: 15}}
+        />
+      </ImageBackground>
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <>
@@ -94,8 +115,12 @@ const LeadDetails = props => {
             time={moment(lead.Request.last_message_time).fromNow()}
             submmitDate={moment(lead.Request.created).format('DD MMMM, Y')}
             submmitTime={moment(lead.Request.created).format('hh:mm A')}
-            status={leadStatus}
-            statusColor={statusColor}
+            status={leadStatus.name}
+            statusColor={
+              statusColor.filter(item =>
+                item.id.includes(parseInt(leadStatus.key)),
+              )[0]?.color
+            }
             overdue={
               overdue_status_key.filter(
                 item => item.return == lead.Request.overdue_status_key,
@@ -104,9 +129,9 @@ const LeadDetails = props => {
             overdueColor={
               lead.Request.overdue_status_key
                 ? overdueColors.filter(
-                  item => item.name == lead.Request.overdue_status_key,
-                )[0].color
-                : COLORS.orange
+                    item => item.name == lead.Request.overdue_status_key,
+                  )[0].color
+                : COLORS.purple
             }
           />
 
@@ -116,7 +141,7 @@ const LeadDetails = props => {
             horizontal
             contentContainerStyle={styles.topTabList}
             data={topTabData}
-            renderItem={({ item }) => (
+            renderItem={({item}) => (
               <TouchableOpacity onPress={() => setType(item.type)}>
                 <Text
                   style={{
@@ -134,14 +159,14 @@ const LeadDetails = props => {
           <TouchableOpacity
             style={styles.newReplyOpacity}
             onPress={() => {
-              navigation.navigate('Message', { lead: lead });
+              navigation.navigate('Message', {lead: lead});
             }}>
             <Text style={styles.newReplyText}>New Reply</Text>
           </TouchableOpacity>
 
           {loading ? (
             <View style={styles.loadingView}>
-              <ActivityIndicator color={COLORS.green} />
+              <ActivityIndicator color={COLORS.purple} />
             </View>
           ) : messages[type]?.length > 0 ? (
             <FlatList
@@ -149,7 +174,7 @@ const LeadDetails = props => {
               data={messages[type]}
               style={styles.flatList}
               keyboardShouldPersistTaps="handled"
-              renderItem={({ item, index }) => (
+              renderItem={({item, index}) => (
                 <View
                   style={{
                     ...styles.flatListView,
@@ -161,7 +186,7 @@ const LeadDetails = props => {
                   {item.staff_id ? null : (
                     <TouchableOpacity
                       onPress={() => {
-                        navigation.navigate('Message', { lead: lead });
+                        navigation.navigate('Message', {lead: lead});
                       }}
                       style={styles.replyOpacity}>
                       <Image
@@ -189,8 +214,8 @@ const LeadDetails = props => {
                               ? '75%'
                               : '70%'
                             : Platform.OS == 'android'
-                              ? '68%'
-                              : '63%',
+                            ? '68%'
+                            : '63%',
                         }}>
                         <Text style={styles.salesName}>
                           {item.real_sender?.trim()}
@@ -210,8 +235,8 @@ const LeadDetails = props => {
                               ? '20%'
                               : '25%'
                             : Platform.OS == 'android'
-                              ? '26.5%'
-                              : '32.2%',
+                            ? '26.5%'
+                            : '32.2%',
                         }}>
                         <Text style={styles.msgDate}>
                           {item.created.split(' ')[0]}
