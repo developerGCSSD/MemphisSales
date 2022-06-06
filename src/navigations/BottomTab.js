@@ -1,15 +1,15 @@
-import React, {useEffect, useState} from 'react';
-import {Image, Dimensions, Keyboard} from 'react-native';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import React, { useEffect, useState } from 'react';
+import { Image, Dimensions, Keyboard } from 'react-native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DashboardStack from './DashboardStack';
 import MyLeadsStack from './MyLeadsStack';
 import AddLeadStack from './AddLeadStack';
 import ProfileStack from './ProfileStack';
 import MenuStack from './MenuStack';
-import {COLORS} from '../res/colors';
+import { COLORS } from '../res/colors';
 
-export default function BottomTab({navigation}) {
-  const {width, height} = Dimensions.get('window');
+export default function BottomTab({ navigation }) {
+  const { width, height } = Dimensions.get('window');
   const [keyboardIsOpen, setKeyboardIsOpen] = useState(false);
   const Tab = createBottomTabNavigator();
 
@@ -72,15 +72,15 @@ export default function BottomTab({navigation}) {
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({focused}) =>
+          tabBarIcon: ({ focused }) =>
             focused ? (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
                 source={require('../../assets/images/myLeadsBg.png')}
               />
             ) : (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
                 source={require('../../assets/images/myLeads.png')}
               />
             ),
@@ -100,15 +100,15 @@ export default function BottomTab({navigation}) {
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({focused}) =>
+          tabBarIcon: ({ focused }) =>
             focused ? (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
                 source={require('../../assets/images/addLeadBg.png')}
               />
             ) : (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
                 source={require('../../assets/images/addLead.png')}
               />
             ),
@@ -121,7 +121,7 @@ export default function BottomTab({navigation}) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('DashboardStack', {screen: 'Dashboard'});
+            navigation.navigate('DashboardStack', { screen: 'Dashboard' });
           },
         }}
         options={{
@@ -145,20 +145,20 @@ export default function BottomTab({navigation}) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('ProfileStack', {screen: 'Profile'});
+            navigation.navigate('ProfileStack', { screen: 'Profile' });
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({focused}) =>
+          tabBarIcon: ({ focused }) =>
             focused ? (
               <Image
-                style={{width: 25, height: 25, left: 10, bottom: 2}}
+                style={{ width: 25, height: 25, left: 10, bottom: 2 }}
                 source={require('../../assets/images/profileBg.png')}
               />
             ) : (
               <Image
-                style={{width: 25, height: 25, left: 10, bottom: 2}}
+                style={{ width: 25, height: 25, left: 10, bottom: 2 }}
                 source={require('../../assets/images/profile.png')}
               />
             ),
@@ -171,20 +171,20 @@ export default function BottomTab({navigation}) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('MenuStack', {screen: 'Menu'});
+            navigation.navigate('MenuStack', { screen: 'Menu' });
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({focused}) =>
+          tabBarIcon: ({ focused }) =>
             focused ? (
               <Image
-                style={{width: 25, height: 25, bottom: 2}}
+                style={{ width: 25, height: 25, bottom: 2 }}
                 source={require('../../assets/images/menuBg.png')}
               />
             ) : (
               <Image
-                style={{width: 25, height: 25, bottom: 2}}
+                style={{ width: 25, height: 25, bottom: 2 }}
                 source={require('../../assets/images/menu.png')}
               />
             ),
