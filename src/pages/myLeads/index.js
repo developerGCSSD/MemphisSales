@@ -1,5 +1,5 @@
-import {useIsFocused} from '@react-navigation/native';
-import React, {useState, useEffect} from 'react';
+import { useIsFocused } from '@react-navigation/native';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -9,17 +9,18 @@ import {
   SafeAreaView,
   Platform,
 } from 'react-native';
-import {connect} from 'react-redux';
-import {bindActionCreators} from 'redux';
-import {getNotifications} from '../../redux/actions/settingDataActions';
-import {myleadsCards} from '../../res/constants';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
+import { getNotifications } from '../../redux/actions/settingDataActions';
+import { myleadsCards } from '../../res/constants';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const MyLeads = props => {
-  const {width, height} = Dimensions.get('window');
+  const { navigation } = props
+  const { width, height } = Dimensions.get('window');
   const [unReadedNotifications, setUnReadedNotifications] = useState(0);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -59,7 +60,7 @@ const MyLeads = props => {
             left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
         />
       </ImageBackground>
 
@@ -128,9 +129,9 @@ const MyLeads = props => {
         <FlatList
           ref={flatListRef}
           showsVerticalScrollIndicator={false}
-          style={{marginTop: 10}}
+          style={{ marginTop: 10 }}
           data={requests.requests}
-          renderItem={({item, index}) => (
+          renderItem={({ item, index }) => (
             <LeadCard
               viewStyle={{
                 marginBottom:
@@ -172,7 +173,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({getNotifications}, dispatch);
+  return bindActionCreators({ getNotifications }, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(MyLeads);
