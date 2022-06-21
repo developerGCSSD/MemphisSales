@@ -1,19 +1,19 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import Menu from '../pages/menu';
+import ConfirmedFiles from '../pages/confirmedFiles';
 
-export default function DashboardStack({route}) {
+export default function AddLeadStack({route}) {
   const Stack = createNativeStackNavigator();
   const screen = route.params?.screen;
 
   return (
     <Stack.Navigator
-      initialRouteName={screen ?? 'Menu'}
+      initialRouteName={screen ?? 'ConfirmedFiles'}
       screenOptions={{gestureEnabled: false}}>
       <Stack.Screen
-        name="Menu"
-        component={Menu}
-        options={{headerShown: false, animation: 'none'}}
+        name="ConfirmedFiles"
+        component={ConfirmedFiles}
+        options={{headerShown: false}}
       />
     </Stack.Navigator>
   );

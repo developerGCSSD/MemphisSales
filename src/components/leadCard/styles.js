@@ -30,12 +30,28 @@ const styles = StyleSheet.create({
     shadowRadius: 3,
   },
 
+  newReplyOpacity: {
+    backgroundColor: COLORS.blue,
+    alignItems: 'center',
+    padding: 8,
+    borderRadius: 2,
+    width: width * 0.3,
+    marginTop: 10,
+  },
+
+  newReplyText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+
   mainView: {
     backgroundColor: COLORS.white,
-    borderRadius: 3,
+    alignItems: 'center',
     width: width * 0.9,
     alignSelf: 'center',
-    marginTop: 15,
+    borderRadius: 5,
+    paddingVertical: 15,
     padding: 10,
   },
 

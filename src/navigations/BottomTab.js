@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from 'react';
-import { Image, Dimensions, Keyboard } from 'react-native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, {useEffect, useState} from 'react';
+import {Image, Dimensions, Keyboard} from 'react-native';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import DashboardStack from './DashboardStack';
-import MyLeadsStack from './MyLeadsStack';
-import AddLeadStack from './AddLeadStack';
+import MonthlyLeadsStack from './PendingClientReplyStack';
+import ConfirmedFilesStack from './ConfirmedFilesStack';
 import ProfileStack from './ProfileStack';
-import MenuStack from './MenuStack';
-import { COLORS } from '../res/colors';
+import DelegatedLeadsStack from './DelegatedLeadsStack';
+import {COLORS} from '../res/colors';
 
-export default function BottomTab({ navigation }) {
-  const { width, height } = Dimensions.get('window');
+export default function BottomTab({navigation}) {
+  const {width, height} = Dimensions.get('window');
   const [keyboardIsOpen, setKeyboardIsOpen] = useState(false);
   const Tab = createBottomTabNavigator();
 
@@ -40,8 +40,9 @@ export default function BottomTab({ navigation }) {
     <Tab.Navigator
       screenOptions={{
         tabBarHideOnKeyboard: true,
+        tabBarActiveTintColor: COLORS.blue,
+        tabBarInactiveTintColor: COLORS.grey1,
         unmountOnBlur: true,
-        tabBarShowLabel: false,
         tabBarStyle: {
           backgroundColor: COLORS.white,
           elevation: 0,
@@ -52,7 +53,7 @@ export default function BottomTab({ navigation }) {
             style={{
               width: width,
               bottom: 45,
-              height: keyboardIsOpen ? 0 : height / 6.5,
+              height: keyboardIsOpen ? 0 : height / 7,
             }}
             source={require('../../assets/images/bottomTab.png')}
           />
@@ -60,56 +61,60 @@ export default function BottomTab({ navigation }) {
       }}
       initialRouteName="DashboardStack">
       <Tab.Screen
-        name="MyLeadsStack"
-        component={MyLeadsStack}
+        name="ConfirmedFilesStack"
+        component={ConfirmedFilesStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('MyLeadsStack', {
-              screen: 'MyLeads',
+            navigation.navigate('ConfirmedFilesStack', {
+              screen: 'ConfirmedFiles',
             });
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({ focused }) =>
+          tabBarLabel: 'Files',
+          tabBarLabelStyle: {bottom: 5},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
-                source={require('../../assets/images/myLeadsBg.png')}
+                style={{width: 20, height: 20, bottom: 2}}
+                source={require('../../assets/images/confirmedFilesBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
-                source={require('../../assets/images/myLeads.png')}
+                style={{width: 20, height: 20, bottom: 2}}
+                source={require('../../assets/images/confirmedFiles.png')}
               />
             ),
         }}
       />
 
       <Tab.Screen
-        name="AddLeadStack"
-        component={AddLeadStack}
+        name="DelegatedLeadsStack"
+        component={DelegatedLeadsStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('AddLeadStack', {
-              screen: 'AddLead',
+            navigation.navigate('DelegatedLeadsStack', {
+              screen: 'DelegatedLeads',
             });
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({ focused }) =>
+          tabBarLabel: 'Delegated',
+          tabBarLabelStyle: {right: 10, bottom: 5},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
-                source={require('../../assets/images/addLeadBg.png')}
+                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                source={require('../../assets/images/delegateBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 25, height: 25, right: 10, bottom: 2 }}
-                source={require('../../assets/images/addLead.png')}
+                style={{width: 25, height: 25, right: 10, bottom: 2}}
+                source={require('../../assets/images/delegate.png')}
               />
             ),
         }}
@@ -121,11 +126,12 @@ export default function BottomTab({ navigation }) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('DashboardStack', { screen: 'Dashboard' });
+            navigation.navigate('DashboardStack', {screen: 'Dashboard'});
           },
         }}
         options={{
           headerShown: false,
+          tabBarLabel: '',
           tabBarIcon: () => (
             <Image
               style={{
@@ -140,52 +146,70 @@ export default function BottomTab({ navigation }) {
       />
 
       <Tab.Screen
-        name="ProfileStack"
-        component={ProfileStack}
+        name="PendingClientReplyStack"
+        component={MonthlyLeadsStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('ProfileStack', { screen: 'Profile' });
+            navigation.navigate('PendingClientReplyStack', {
+              screen: 'PendingClientReply',
+            });
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({ focused }) =>
+          tabBarLabel: 'Client',
+          tabBarLabelStyle: {bottom: 5, left: 10},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 25, height: 25, left: 10, bottom: 2 }}
-                source={require('../../assets/images/profileBg.png')}
+                style={{
+                  width: 20,
+                  height: 20,
+                  left: 10,
+                  bottom: 2,
+                  resizeMode: 'contain',
+                }}
+                source={require('../../assets/images/pendingClientReplyBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 25, height: 25, left: 10, bottom: 2 }}
-                source={require('../../assets/images/profile.png')}
+                style={{
+                  width: 20,
+                  height: 20,
+                  left: 10,
+                  bottom: 2,
+                  resizeMode: 'contain',
+                }}
+                source={require('../../assets/images/pendingClientReply.png')}
               />
             ),
         }}
       />
 
       <Tab.Screen
-        name="MenuStack"
-        component={MenuStack}
+        name="ProfileStack"
+        component={ProfileStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('MenuStack', { screen: 'Menu' });
+            navigation.navigate('ProfileStack', {screen: 'Profile'});
           },
         }}
         options={{
           headerShown: false,
-          tabBarIcon: ({ focused }) =>
+          tabBarLabel: 'Profile',
+          tabBarLabelStyle: {bottom: 5},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 25, height: 25, bottom: 2 }}
-                source={require('../../assets/images/menuBg.png')}
+                style={{width: 20, height: 20, bottom: 1}}
+                source={require('../../assets/images/profileBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 25, height: 25, bottom: 2 }}
-                source={require('../../assets/images/menu.png')}
+                style={{width: 20, height: 20, bottom: 1}}
+                source={require('../../assets/images/profile.png')}
               />
             ),
         }}

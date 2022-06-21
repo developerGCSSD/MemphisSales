@@ -1,18 +1,13 @@
 import React from 'react';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
+import {View, Text, Image, TouchableOpacity, Dimensions} from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
+import moment from 'moment';
 import styles from './styles';
+import {COLORS} from '../../res/colors';
 
-const LeadCard = ({
-  email,
-  arrival,
-  tag,
-  world,
-  flag,
-  id,
-  onPress,
-  viewStyle,
-}) => {
+const LeadCard = ({lead, onPress, onAssignmentPress, viewStyle}) => {
+  const {width, height} = Dimensions.get('window');
+
   const rowItem = (image, text) => (
     <View style={styles.rowItemView}>
       <Image style={styles.rowItemImage} source={image} />
@@ -30,6 +25,7 @@ const LeadCard = ({
 
   return (
     <DropShadow style={styles.shadow}>
+  
       <TouchableOpacity
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
@@ -38,9 +34,9 @@ const LeadCard = ({
 
           {Row(
             require('../../../assets/images/user.png'),
-            email,
+            lead.Client.email,
             require('../../../assets/images/calendar.png'),
-            arrival,
+            moment(new Date(lead.Request.arrival_date)).format('DD MMMM, Y'),
           )}
         </View>
 
@@ -49,18 +45,24 @@ const LeadCard = ({
 
           {Row(
             require('../../../assets/images/tag.png'),
-            tag,
+            lead.Department.name,
             require('../../../assets/images/world.png'),
-            world,
+            lead.Source.source,
           )}
 
           {Row(
             require('../../../assets/images/report.png'),
-            flag,
+            lead.Client?.Country?.nationality,
             require('../../../assets/images/info.png'),
-            id,
+            lead.Request.id,
           )}
         </View>
+
+        <TouchableOpacity
+          style={styles.newReplyOpacity}
+          onPress={onAssignmentPress}>
+          <Text style={styles.newReplyText}>Assignments</Text>
+        </TouchableOpacity>
       </TouchableOpacity>
     </DropShadow>
   );

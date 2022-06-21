@@ -14,7 +14,6 @@ import {
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {connect} from 'react-redux';
-import moment from 'moment';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import Header from '../../components/header';
@@ -30,7 +29,6 @@ import styles from './styles';
 const LeadDetails = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
-  //const statusColor = route.params?.statusColor;
   const statuses = route.params?.statuses;
   const lead = route.params.lead;
   const [messages, setMessages] = useState([]);
@@ -42,8 +40,6 @@ const LeadDetails = props => {
     if (key == lead.Request.request_status_id)
       leadStatus = {name: statuses[key], key: key};
   }
-  console.log(messages, type);
-
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
       ? props.notifications.requestNotifications.filter(
@@ -64,8 +60,6 @@ const LeadDetails = props => {
         console.error('GetRequestMessagesCall', error);
       });
   }, [isFocused]);
-
-  //console.log(messages[type][0]);
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -98,21 +92,32 @@ const LeadDetails = props => {
 
       <ScrollView showsVerticalScrollIndicator={false}>
         <>
-          <Text style={styles.headerText}>Lead {lead.Request.id}</Text>
+          <View
+            style={{
+              flexDirection: 'row',
+              width: width * 0.9,
+              alignSelf: 'center',
+              justifyContent: 'space-between',
+            }}>
+            <Text
+              style={{
+                ...styles.headerText,
+                width: '50%',
+              }}>
+              Lead {lead.Request.id}
+            </Text>
+
+            <TouchableOpacity
+              style={{...styles.newReplyOpacity, marginTop: 0}}
+              onPress={() => {
+                navigation.navigate('Assignments', {lead: lead});
+              }}>
+              <Text style={styles.newReplyText}>Assignments</Text>
+            </TouchableOpacity>
+          </View>
 
           <LeadDetailsCard
-            email={lead.Client.email}
-            arrival={moment(new Date(lead.Request.arrival_date)).format(
-              'DD MMMM, Y',
-            )}
-            tag={lead.Department.name}
-            world={lead.Source.source}
-            flag={lead.Client?.Country?.nationality}
-            id={lead.Request.id}
-            saleName={lead.Staff.name}
-            time={moment(lead.Request.last_message_time).fromNow()}
-            submmitDate={moment(lead.Request.created).format('DD MMMM, Y')}
-            submmitTime={moment(lead.Request.created).format('hh:mm A')}
+            lead={lead}
             status={leadStatus.name}
             statusColor={
               statusColor.filter(item =>
@@ -162,7 +167,7 @@ const LeadDetails = props => {
             <Text style={styles.newReplyText}>New Reply</Text>
           </TouchableOpacity>
 
-          {loading ? (
+          {loading || !messages[type] ? (
             <View style={styles.loadingView}>
               <ActivityIndicator color={COLORS.purple} />
             </View>
@@ -177,9 +182,9 @@ const LeadDetails = props => {
                   style={{
                     ...styles.flatListView,
                     marginBottom:
-                      messages[type].length - 1 == index ? height / 10 : 0,
+                      messages[type]?.length - 1 == index ? height / 10 : 0,
                     borderBottomWidth:
-                      messages[type].length - 1 == index ? 0 : 1,
+                      messages[type]?.length - 1 == index ? 0 : 1,
                   }}>
                   {item.staff_id ? null : (
                     <TouchableOpacity

@@ -162,19 +162,9 @@ export const fontSizes = [
 ];
 
 export const dashboardCards = [
-  {id: 6, name: 'Incoming Leads'},
-  {id: 8, name: 'Monthly Leads'},
-  {id: 2, name: 'Pending Operator Reply'},
-  {id: 4, name: 'Pending Client Reply'},
-  {id: 20, name: 'Confirmed Files'},
-  {id: 30, name: 'Delegated Requests'},
-];
-
-export const myleadsCards = [
   {id: 6, name: 'New Requests'},
-  {id: 8, name: 'Contacted'},
-  {id: 2, name: 'Negotiations'},
-  {id: 4, name: 'Confirmed Deals'},
+  {id: 2, name: 'Pending Operator Reply'},
+  {id: 40, name: 'Unassigned Requests'},
 ];
 
 export const overdueColors = [

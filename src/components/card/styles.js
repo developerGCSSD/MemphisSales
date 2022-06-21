@@ -5,27 +5,27 @@ const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   shadow: {
-    flexDirection: 'row',
-    width: width * 0.45,
-    justifyContent: 'space-between',
+    width: '30%',
     shadowColor: COLORS.darkBlack,
-    shadowOffset: {width: 5, height: 4},
+    shadowOffset: {width: 1, height: 3},
     shadowOpacity: 0.2,
-    shadowRadius: 5,
+    shadowRadius: 2,
   },
 
   opacity: {
-    padding: 5,
-    paddingVertical: 15,
-    borderRadius: 3,
+    height: height/8,
     width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.white,
+    padding: 5,
+    borderRadius: 3,
   },
 
   text: {
     fontSize: 12,
     fontWeight: '400',
-    color: COLORS.white,
-    alignSelf: 'center',
+    textAlign: 'center',
   },
 });
 

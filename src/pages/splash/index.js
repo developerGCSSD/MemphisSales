@@ -4,8 +4,8 @@ import notifee, {EventType} from '@notifee/react-native';
 import {connect, useDispatch} from 'react-redux';
 import SyncStorage from 'sync-storage';
 import {notificationRegister} from '../../notifications/FCMService';
+import {retrieveUserSession} from '../../res/Methods';
 import styles from './styles';
-import {removeUserSession, retrieveUserSession} from '../../res/Methods';
 
 const Splash = props => {
   const {navigation} = props;
@@ -38,7 +38,6 @@ const Splash = props => {
 
     retrieveUserSession('userToken')
       .then(userData => {
-        console.log(typeof userData);
         if (userData) {
           dispatch({type: 'RETRIEVE_DATA', payload: JSON.parse(userData)});
         } else setTimeout(() => navigation.replace('Login'), 3000);

@@ -1,18 +1,10 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, TouchableOpacity} from 'react-native';
+import moment from 'moment';
 import styles from './styles';
 
 const LeadDetailsCard = ({
-  email,
-  arrival,
-  tag,
-  world,
-  flag,
-  onPress,
-  saleName,
-  time,
-  submmitDate,
-  submmitTime,
+  lead,
   status,
   statusColor,
   overdue,
@@ -42,15 +34,15 @@ const LeadDetailsCard = ({
   );
 
   return (
-    <View style={styles.mainView} onPress={onPress}>
+    <View style={styles.mainView}>
       <View style={{marginBottom: 10}}>
         <Text style={styles.header}>Client Details</Text>
 
         {Row(
           require('../../../assets/images/user.png'),
-          email,
+          lead.Client.email,
           require('../../../assets/images/calendar.png'),
-          arrival,
+          moment(new Date(lead.Request.arrival_date)).format('DD MMMM, Y'),
         )}
       </View>
 
@@ -59,12 +51,15 @@ const LeadDetailsCard = ({
 
         {Row(
           require('../../../assets/images/tag.png'),
-          tag,
+          lead.Department.name,
           require('../../../assets/images/world.png'),
-          world,
+          lead.Source.source,
         )}
 
-        {Row(require('../../../assets/images/report.png'), flag)}
+        {Row(
+          require('../../../assets/images/report.png'),
+          lead.Client?.Country?.nationality,
+        )}
       </View>
 
       <View style={{marginBottom: 10}}>
@@ -72,9 +67,9 @@ const LeadDetailsCard = ({
 
         {Row(
           require('../../../assets/images/user.png'),
-          saleName,
+          lead.Staff.name,
           require('../../../assets/images/time.png'),
-          time,
+          moment(lead.Request.last_message_time).fromNow(),
         )}
       </View>
 
@@ -83,9 +78,9 @@ const LeadDetailsCard = ({
 
         {Row(
           require('../../../assets/images/calendar.png'),
-          submmitDate,
+          moment(lead.Request.created).format('DD MMMM, Y'),
           require('../../../assets/images/time.png'),
-          submmitTime,
+          moment(lead.Request.created).format('hh:mm A'),
         )}
       </View>
 
