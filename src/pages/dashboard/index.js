@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -9,22 +9,22 @@ import {
   ImageBackground,
   Platform,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
 import moment from 'moment';
-import { getNotifications } from '../../redux/actions/settingDataActions';
+import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import { dashboardCards } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {dashboardCards} from '../../res/constants';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Dashboard = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(0);
   const [type, setType] = useState(getType ?? 6);
@@ -35,7 +35,7 @@ const Dashboard = props => {
 
   useEffect(() => {
     flatListRef.current != undefined
-      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
+      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
       : null;
 
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
@@ -83,94 +83,55 @@ const Dashboard = props => {
           centerText="Dashboard"
           notifications
           notificationsCount={unReadedNotifications}
-          notificationsPress={() => props.navigation.navigate('Notifications')}
+          notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
             left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
+          leftIconImage={require('../../../assets/images/menu.png')}
+          leftIconImageStyle={{width: 20, height: 20, left: 10}}
+          leftPress={() => navigation.navigate('Menu')}
         />
       </ImageBackground>
 
       <>
-        <View style={styles.cardsMainView}>
-          <View style={styles.cardsView}>
-            <Card
-              color={type == 6 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Incoming Leads"
-              onPress={() => {
-                if (type != 6) {
-                  setLoading(true);
-                  setType(6);
-                }
-              }}
-            />
-            <Card
-              color={type == 8 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Monthly Leads"
-              onPress={() => {
-                if (type != 8) {
-                  setLoading(true);
-                  setType(8);
-                }
-              }}
-            />
-          </View>
+        <View style={styles.cardsView}>
+          <Card
+            color={type == 6 ? COLORS.blue : COLORS.black}
+            text="New Requests"
+            onPress={() => {
+              if (type != 6) {
+                setLoading(true);
+                setType(6);
+              }
+            }}
+            image={require('../../../assets/images/incomingLeads.png')}
+          />
 
-          <View
-            style={{
-              ...styles.cardsView,
-              marginTop: 10,
-            }}>
-            <Card
-              color={type == 2 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Pending Operator Reply"
-              onPress={() => {
-                if (type != 2) {
-                  setLoading(true);
-                  setType(2);
-                }
-              }}
-            />
-            <Card
-              color={type == 4 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Pending Client Reply"
-              onPress={() => {
-                if (type != 4) {
-                  setLoading(true);
-                  setType(4);
-                }
-              }}
-            />
-          </View>
+          <Card
+            color={type == 2 ? COLORS.blue : COLORS.black}
+            text="Pending Operator Reply"
+            onPress={() => {
+              if (type != 2) {
+                setLoading(true);
+                setType(2);
+              }
+            }}
+            image={require('../../../assets/images/pendingOperatorReply.png')}
+          />
 
-          <View
-            style={{
-              ...styles.cardsView,
-              marginTop: 10,
-            }}>
-            <Card
-              color={type == 20 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Confirmed Files"
-              onPress={() => {
-                if (type != 20) {
-                  setLoading(true);
-                  setType(20);
-                }
-              }}
-            />
-
-            <Card
-              color={type == 30 ? COLORS.darkBlue : COLORS.lightBlue}
-              text="Delegated Requests"
-              onPress={() => {
-                if (type != 30) {
-                  setLoading(true);
-                  setType(30);
-                }
-              }}
-            />
-          </View>
+          <Card
+            color={type == 40 ? COLORS.blue : COLORS.black}
+            text="Unassigned Requests"
+            onPress={() => {
+              if (type != 40) {
+                setLoading(true);
+                setType(40);
+              }
+            }}
+            image={require('../../../assets/images/unassignedRequests.png')}
+          />
         </View>
 
         <View style={styles.headerView}>
@@ -187,22 +148,15 @@ const Dashboard = props => {
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
-            style={{ marginTop: 10 }}
+            style={{marginTop: 10}}
             data={requests.requests}
-            renderItem={({ item, index }) => (
+            renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
-                    requests.requests.length - 1 == index ? height / 10 : 0,
+                    requests.requests.length - 1 == index ? height / 10 : 15,
                 }}
-                email={item.Client.email}
-                arrival={moment(new Date(item.Request.arrival_date)).format(
-                  'DD MMMM, Y',
-                )}
-                tag={item.Department.name}
-                world={item.Source.source}
-                flag={item.Client?.Country?.nationality}
-                id={item.Request.id}
+                lead={item}
                 onPress={() =>
                   navigation.navigate('leadDetails', {
                     lead: item,
@@ -212,6 +166,9 @@ const Dashboard = props => {
                     )[0].color,
                   })
                 }
+                onAssignmentPress={() => {
+                  navigation.navigate('Assignments', {lead: item});
+                }}
               />
             )}></FlatList>
         ) : (
@@ -233,7 +190,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({ getNotifications }, dispatch);
+  return bindActionCreators({getNotifications}, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(Dashboard);

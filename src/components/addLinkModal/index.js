@@ -17,7 +17,7 @@ const AddLinkModal = ({
       <Text
         style={{
           ...styles.itemText,
-          color: color ?? COLORS.blue1,
+          color: color ?? COLORS.purple,
         }}>
         {title}
       </Text>

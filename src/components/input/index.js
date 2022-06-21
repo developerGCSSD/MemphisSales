@@ -21,6 +21,7 @@ const Input = ({
   date,
   onCalendarPress,
   nonEditable,
+  selection,
 }) => {
   const [passwordHidden, setPasswordHidden] = useState(secureTextEntry);
   const [inputIcon, setInputIcon] = useState(
@@ -51,6 +52,7 @@ const Input = ({
         blurOnSubmit={blurOnSubmit}
         onBlur={onBlur}
         onChangeText={onChangeText}
+        selection={selection}
         onSubmitEditing={onSubmitEditing}></TextInput>
 
       {secureTextEntry ? (

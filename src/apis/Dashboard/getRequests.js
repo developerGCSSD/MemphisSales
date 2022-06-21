@@ -4,7 +4,7 @@ import axios from 'axios';
 const GetRequests = async (salesID, company, type, token) => {
   try {
     const url =
-      type == 8
+      type == 30
         ? `${stagingUrl}/request/get_sales_requests/${salesID}/${company}/0/1`
         : `${stagingUrl}/request/get_sales_requests/${salesID}/${company}/${type}`;
     console.log('GetRequests', url);

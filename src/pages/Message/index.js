@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, {useState, useRef} from 'react';
 import {
   View,
   Text,
@@ -9,16 +9,16 @@ import {
   ImageBackground,
   Platform,
 } from 'react-native';
-import { RichEditor, RichToolbar } from 'react-native-pell-rich-editor';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Foundation from 'react-native-vector-icons/Foundation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
-import { connect } from 'react-redux';
-import { decode } from 'html-entities';
+import {connect} from 'react-redux';
+import {decode} from 'html-entities';
 import SendMessage from '../../apis/dashboard/sendMessage';
 import AddLinkModal from '../../components/addLinkModal';
 import StyleModal from '../../components/styleModal';
@@ -31,12 +31,12 @@ import {
   RichToolbarActions,
   textColors,
 } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Message = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
   const [toEmails, setToEmails] = useState([request.Client.email]);
@@ -64,12 +64,12 @@ const Message = props => {
 
   const checkValidation = () => {
     if (toCount == 1 && toEmails[0]?.trim() == '') {
-      setErrorsScheme({ ...errorsScheme, toMails: ['To email is required'] });
+      setErrorsScheme({...errorsScheme, toMails: ['To email is required']});
       return false;
     }
 
     if (message?.trim().length == 0) {
-      setErrorsScheme({ ...errorsScheme, message: ['Message is required'] });
+      setErrorsScheme({...errorsScheme, message: ['Message is required']});
       return false;
     } else {
       let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
@@ -86,7 +86,7 @@ const Message = props => {
             emailsErrors[index] = 'Invalid email';
           else emailsErrors[index] = '';
         }
-        setErrorsScheme({ ...errorsScheme, toMails: emailsErrors });
+        setErrorsScheme({...errorsScheme, toMails: emailsErrors});
         return false;
       } else {
         setErrorsScheme(initialErrors);
@@ -98,7 +98,7 @@ const Message = props => {
   const callSendMessage = () => {
     SendMessage(
       request.Request.id,
-      5,
+      props.systemUser.id,
       {
         to_re_mail: toEmails.join(),
         from_mail: request.Staff.system_mail,
@@ -125,7 +125,7 @@ const Message = props => {
       });
   };
   //console.log(toEmails.join(), 'TO');
-
+  console.log(messageDetails);
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -138,7 +138,18 @@ const Message = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
+          rightImage={
+            messageDetails
+              ? messageDetails.staff_id
+                ? null
+                : require('../../../assets/images/whiteReply.png')
+              : null
+          }
+          rightImageStyle={{left: width / 13}}
+          rightPress={() => {
+            navigation.navigate('Message', {lead: request});
+          }}
         />
       </ImageBackground>
 
@@ -218,8 +229,8 @@ const Message = props => {
             colorType == 'fore'
               ? editor.current.setForeColor(foreColor)
               : colorType == 'back'
-                ? editor.current.setHiliteColor(backColor)
-                : null;
+              ? editor.current.setHiliteColor(backColor)
+              : null;
             editor.current?.focusContentEditor();
           }}
         />
@@ -239,8 +250,13 @@ const Message = props => {
             placeholder="From"
             viewStyle={styles.inputView}
             inputStyle={styles.input}
-            value={request.Staff.work_mail}
+            value={
+              messageDetails
+                ? messageDetails.real_sender
+                : request.Staff.work_mail
+            }
             nonEditable={true}
+            selection={{start: 0}}
           />
         </View>
 
@@ -279,10 +295,11 @@ const Message = props => {
                       setToEmails(emails);
                       let errors = errorsScheme.toMails;
                       errors[index] = '';
-                      setErrorsScheme({ ...errorsScheme, toMails: errors });
+                      setErrorsScheme({...errorsScheme, toMails: errors});
                     }}
                     nonEditable={messageDetails}
                     keyboardType={'email-address'}
+                    selection={messageDetails ? {start: 0} : null}
                   />
 
                   {messageDetails ? null : (
@@ -317,7 +334,7 @@ const Message = props => {
                 </View>
 
                 {errorsScheme.toMails[index] ? (
-                  <Text style={{ right: 10, ...styles.errorText }}>
+                  <Text style={{right: 10, ...styles.errorText}}>
                     {errorsScheme.toMails[index]}
                   </Text>
                 ) : null}
@@ -341,6 +358,7 @@ const Message = props => {
             value={messageDetails ? messageDetails.subject?.trim() : subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
+            selection={messageDetails ? {start: 0} : null}
           />
         </View>
 
@@ -358,7 +376,7 @@ const Message = props => {
               renderersProps={{
                 ...htmlConfig.renderersProps,
               }}
-              customHTMLElementModels={{ font: fontElementModel }}
+              customHTMLElementModels={{font: fontElementModel}}
               debug={false}
             />
           </View>
@@ -368,12 +386,12 @@ const Message = props => {
               ref={editor}
               placeholder={'Enter your message'}
               useContainer={true}
-              style={{ flex: 1 }}
+              style={{flex: 1}}
               editorStyle={styles.editor}
               containerStyle={styles.editorContainer}
               onChange={async text => {
                 setMessage(text);
-                setErrorsScheme({ ...errorsScheme, message: '' });
+                setErrorsScheme({...errorsScheme, message: ''});
                 console.log(text);
               }}
             />
@@ -391,7 +409,7 @@ const Message = props => {
               fontSize={() => setFontModal(true)}
               actions={RichToolbarActions}
               iconMap={{
-                foreColor: ({ tintColor }) => (
+                foreColor: ({tintColor}) => (
                   <>
                     <Foundation
                       name="text-color"
@@ -406,7 +424,7 @@ const Message = props => {
                       }}></View>
                   </>
                 ),
-                backColor: ({ tintColor }) => (
+                backColor: ({tintColor}) => (
                   <>
                     <Foundation
                       name="background-color"
@@ -421,7 +439,7 @@ const Message = props => {
                       }}></View>
                   </>
                 ),
-                fontSize: ({ tintColor }) => (
+                fontSize: ({tintColor}) => (
                   <FontAwesome
                     name="text-height"
                     size={iconSize - 2}

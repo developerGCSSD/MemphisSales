@@ -1,19 +1,19 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import AddLead from '../pages/addLead';
+import delegatedLeads from '../pages/delegatedLeads';
 
-export default function AddLeadStack({route}) {
+export default function DelegatedLeadsStack({route}) {
   const Stack = createNativeStackNavigator();
   const screen = route.params?.screen;
 
   return (
     <Stack.Navigator
-      initialRouteName={screen ?? 'AddLead'}
+      initialRouteName={screen ?? 'DelegatedLeads'}
       screenOptions={{gestureEnabled: false}}>
       <Stack.Screen
-        name="AddLead"
-        component={AddLead}
-        options={{headerShown: false}}
+        name="DelegatedLeads"
+        component={delegatedLeads}
+        options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>
   );

@@ -12,8 +12,9 @@ const styles = StyleSheet.create({
 
   cardsView: {
     flexDirection: 'row',
-    width: width * 0.95,
     justifyContent: 'space-between',
+    width: width * 0.95,
+    alignSelf: 'center',
   },
 
   headerView: {
