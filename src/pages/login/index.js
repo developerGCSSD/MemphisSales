@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Dimensions,
@@ -8,21 +8,21 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import SyncStorage from 'sync-storage';
-import {Formik} from 'formik';
+import { Formik } from 'formik';
 import * as yup from 'yup';
-import {systemLogin} from '../../redux/actions/authActions';
+import { systemLogin } from '../../redux/actions/authActions';
 import Input from '../../components/input';
 import AuthButton from '../../components/authButton';
 import styles from './styles';
-import {connect} from 'react-redux';
-import {bindActionCreators} from 'redux';
+import { connect } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import AwesomeAlert from 'react-native-awesome-alerts';
-import {COLORS} from '../../res/colors';
-import {storeUserSession} from '../../res/Methods';
-
+import { COLORS } from '../../res/colors';
+import { storeUserSession } from '../../res/Methods';
+import { joinMeeting } from '../ZoomMeeting/utils/zoomHelper'
 const Login = props => {
-  const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation } = props;
+  const { width, height } = Dimensions.get('window');
   const [viewHeight, setViewHeight] = useState(height / 2.1);
   const [errorAlert, setErrorAlert] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -37,13 +37,13 @@ const Login = props => {
   });
 
   const find_dimesions = layout => {
-    const {height} = layout;
+    const { height } = layout;
     setViewHeight(height);
   };
   return (
     <Formik
       initialValues={initialValues}
-      onSubmit={(values, {resetForm}) => {
+      onSubmit={(values, { resetForm }) => {
         setLoading(true);
         const systemLoginData = {
           Staff: {
@@ -57,7 +57,7 @@ const Login = props => {
           response => {
             setLoading(false);
             storeUserSession('userToken', response);
-            resetForm({values: initialValues, errors: {}, touched: {}});
+            resetForm({ values: initialValues, errors: {}, touched: {} });
             navigation.replace('BottomTab');
           },
           error => {
@@ -122,7 +122,7 @@ const Login = props => {
                     />
 
                     {formikProps.errors.username &&
-                    formikProps.touched.username ? (
+                      formikProps.touched.username ? (
                       <Text style={styles.errorText}>
                         {formikProps.errors.username}
                       </Text>
@@ -138,7 +138,7 @@ const Login = props => {
                     />
 
                     {formikProps.errors.password &&
-                    formikProps.touched.password ? (
+                      formikProps.touched.password ? (
                       <Text style={styles.errorText}>
                         {formikProps.errors.password}
                       </Text>
@@ -153,6 +153,18 @@ const Login = props => {
                       onPress={formikProps.handleSubmit}
                       loading={loading}
                     />
+
+
+                    <AuthButton
+                      title="Zoom Meeting"
+                      onPress={() => joinMeeting().then(() => {
+                        navigation.navigate('ZoomMeeting', {
+                          sessionName: 'Test Session Name',
+                          sessionPassword: '12345'
+                        })
+                      })}
+                    />
+
                   </View>
                 </View>
               </View>
@@ -172,6 +184,6 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch =>
-  bindActionCreators({systemLogin}, dispatch);
+  bindActionCreators({ systemLogin }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(Login);
