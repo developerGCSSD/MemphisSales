@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 20,
     alignSelf: 'flex-end',
-    borderRadius: 2,
+    borderRadius: 5,
     marginRight: width / 20,
     marginBottom: height / 12,
     minWidth: width / 3.5,

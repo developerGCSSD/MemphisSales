@@ -7,17 +7,16 @@ const styles = StyleSheet.create({
   shadow: {
     width: '30%',
     shadowColor: COLORS.darkBlack,
-    shadowOffset: {width: 1, height: 3},
+    shadowOffset: {width: 1, height: 2},
     shadowOpacity: 0.2,
     shadowRadius: 2,
   },
 
   opacity: {
-    height: height/8,
+    height: height / 9,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: COLORS.white,
     padding: 5,
     borderRadius: 3,
   },

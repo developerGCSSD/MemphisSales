@@ -1,11 +1,43 @@
-import {StyleSheet} from 'react-native';
-import { COLORS } from '../../res/colors';
+import {StyleSheet, Dimensions} from 'react-native';
+import {COLORS} from '../../res/colors';
 
+const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor:COLORS.grey,
+    backgroundColor: COLORS.grey,
     flex: 1,
+  },
+
+  cardsMainView: {alignItems: 'center'},
+
+  cardsView: {
+    flexDirection: 'row',
+    width: width * 0.95,
+    justifyContent: 'space-between',
+  },
+
+  headerView: {
+    flexDirection: 'row',
+    width: width * 0.9,
+    alignSelf: 'center',
+    justifyContent: 'space-between',
+    marginTop: 20,
+  },
+
+  header: {fontSize: 14, fontWeight: '700', color: COLORS.purple},
+
+  loadView: {justifyContent: 'center'},
+
+  emptyView: {
     alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  emptyText: {
+    color: COLORS.purple,
+    fontWeight: '500',
+    fontSize: 12,
+    marginTop: height / 3.5,
   },
 });
 

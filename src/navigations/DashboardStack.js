@@ -7,6 +7,7 @@ import Dashboard from '../pages/dashboard';
 import Message from '../pages/message';
 import Menu from '../pages/menu';
 import Assignments from '../pages/assignments';
+import Profile from '../pages/profile';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -45,18 +46,6 @@ export default function DashboardStack({route}) {
       <Stack.Screen
         name="Notifications"
         component={Notifications}
-        options={{headerShown: false, animation: 'none'}}
-      />
-
-      <Stack.Screen
-        name="Menu"
-        component={Menu}
-        options={{headerShown: false, animation: 'none'}}
-      />
-
-      <Stack.Screen
-        name="MonthlyLeads"
-        component={MonthlyLeads}
         options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>

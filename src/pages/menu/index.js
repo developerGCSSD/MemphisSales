@@ -29,7 +29,6 @@ const Menu = props => {
           height: Platform.OS == 'ios' ? height / 11.5 : height / 10,
           width: width,
           justifyContent: 'center',
-          alignItems: 'center',
           padding: 10,
         }}
         source={require('../../../assets/images/rectangle.png')}>
@@ -37,53 +36,19 @@ const Menu = props => {
           style={{
             flexDirection: 'row',
             alignItems: 'center',
+            paddingHorizontal: 10,
           }}>
-          <Image source={require('../../../assets/images/user.png')}></Image>
+          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+            <Image
+              style={{width: 50, height: 50}}
+              source={require('../../../assets/images/guestImage.png')}></Image>
+          </TouchableOpacity>
+
           <Text style={{fontSize: 12, color: COLORS.white, marginLeft: 10}}>
             {props.systemData.name}
           </Text>
         </View>
-
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
-          <Image source={require('../../../assets/images/user.png')}></Image>
-          <Text style={{fontSize: 12, color: COLORS.white, marginLeft: 10}}>
-            {props.systemData.system_mail}
-          </Text>
-        </View>
       </ImageBackground>
-
-      <DropShadow
-        style={{
-          shadowColor: COLORS.darkBlack,
-          shadowOffset: {width: 3, height: 4},
-          shadowOpacity: 0.2,
-          shadowRadius: 5,
-        }}>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('MonthlyLeads')}
-          style={{
-            flexDirection: 'row',
-            backgroundColor: COLORS.white,
-            alignItems: 'center',
-            paddingHorizontal: 20,
-            paddingVertical: 15,
-            borderRadius: 10,
-            width: width * 0.9,
-            borderBottomColor: COLORS.lightBlue,
-            borderBottomWidth: 1,
-            marginBottom: 15,
-          }}>
-          <Image
-            style={{width: 15, height: 15, marginRight: 10}}
-            source={require('../../../assets/images/monthly.png')}></Image>
-
-          <Text style={{color: 'black'}}>Monthly Leads</Text>
-        </TouchableOpacity>
-      </DropShadow>
 
       <DropShadow
         style={{

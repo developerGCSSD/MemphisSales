@@ -31,8 +31,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 10,
     alignSelf: 'flex-start',
-    borderRadius: 2,
+    borderRadius: 5,
     marginLeft: width / 20,
+  },
+
+  assginOpacity: {
+    backgroundColor: COLORS.blue,
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 8,
+    borderRadius: 5,
   },
 
   newReplyText: {

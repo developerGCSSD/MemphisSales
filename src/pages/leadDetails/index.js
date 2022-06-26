@@ -30,6 +30,7 @@ const LeadDetails = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const statuses = route.params?.statuses;
+  const typee = route.params?.type;
   const lead = route.params.lead;
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -50,7 +51,7 @@ const LeadDetails = props => {
   useEffect(() => {
     console.log('back', lead.Request.id);
     setLoading(true);
-    GetRequestMessages(lead.Request.id)
+    GetRequestMessages(lead.Request.id, props.systemUser.token)
       .then(response => {
         setLoading(false);
         setMessages(response?.RequestReply);
@@ -108,11 +109,20 @@ const LeadDetails = props => {
             </Text>
 
             <TouchableOpacity
-              style={{...styles.newReplyOpacity, marginTop: 0}}
+              style={styles.assginOpacity}
               onPress={() => {
-                navigation.navigate('Assignments', {lead: lead});
+                navigation.navigate('Assignments', {lead: lead, type: typee});
               }}>
-              <Text style={styles.newReplyText}>Assignments</Text>
+              <Image
+                style={{width: 18, height: 18, marginRight: 10}}
+                source={
+                  typee == 40
+                    ? require('../../../assets/images/assign.png')
+                    : require('../../../assets/images/whiteDelegate.png')
+                }></Image>
+              <Text style={styles.newReplyText}>
+                {typee == 40 ? 'Assign' : 'Delegate'}
+              </Text>
             </TouchableOpacity>
           </View>
 
@@ -167,7 +177,7 @@ const LeadDetails = props => {
             <Text style={styles.newReplyText}>New Reply</Text>
           </TouchableOpacity>
 
-          {loading || !messages[type] ? (
+          {loading || !messages || !messages[type] ? (
             <View style={styles.loadingView}>
               <ActivityIndicator color={COLORS.purple} />
             </View>
@@ -262,6 +272,7 @@ const LeadDetails = props => {
 
 const mapStateToProps = state => {
   return {
+    systemUser: state.authReducer?.systemUser?.data,
     notifications: state.settingDataReducer?.notifications?.data,
   };
 };

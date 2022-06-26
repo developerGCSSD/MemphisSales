@@ -12,7 +12,6 @@ import {
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import moment from 'moment';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
@@ -70,9 +69,7 @@ const MonthlyLeads = props => {
         }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
-          leftIcon
-          leftViewStyle={{bottom: 6}}
-          leftPress={() => navigation.goBack()}
+          leftText=""
           centerText="Monthly Leads"
           notifications
           notificationsCount={unReadedNotifications}
