@@ -19,7 +19,6 @@ import { bindActionCreators } from 'redux';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import { COLORS } from '../../res/colors';
 import { storeUserSession } from '../../res/Methods';
-import { joinMeeting } from '../ZoomMeeting/utils/zoomHelper'
 const Login = props => {
   const { navigation } = props;
   const { width, height } = Dimensions.get('window');
@@ -152,17 +151,6 @@ const Login = props => {
                       title="Sign In"
                       onPress={formikProps.handleSubmit}
                       loading={loading}
-                    />
-
-
-                    <AuthButton
-                      title="Zoom Meeting"
-                      onPress={() => joinMeeting().then(() => {
-                        navigation.navigate('ZoomMeeting', {
-                          sessionName: 'Test Session Name',
-                          sessionPassword: '12345'
-                        })
-                      })}
                     />
 
                   </View>
