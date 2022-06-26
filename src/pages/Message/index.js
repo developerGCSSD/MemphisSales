@@ -14,6 +14,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Foundation from 'react-native-vector-icons/Foundation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
@@ -34,6 +35,7 @@ import {
 import { COLORS } from '../../res/colors';
 import styles from './styles';
 import SendWhatsAppMessage from '../../apis/dashboard/sendWhatsAppMessage'
+import DropDown from '../../components/dropDown'
 const Message = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
@@ -45,7 +47,6 @@ const Message = props => {
   const [message, setMessage] = useState('');
   const [toCount, setToCount] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [loadingWhatsApp, setLoadingWhatsApp] = useState(false);
   const [linkModal, setLinkModal] = useState(false);
   const [linkText, setLinkText] = useState('');
   const [link, setLink] = useState('');
@@ -55,15 +56,18 @@ const Message = props => {
   const [foreColor, setForeColor] = useState('#000000');
   const [backColor, setBackColor] = useState('#ffffff');
   const [colorType, setColorType] = useState('');
+  const [sendType, setSendType] = useState('');
+
   const initialErrors = {
     toMails: [''],
     message: '',
+    sendType: ''
   };
   const [errorsScheme, setErrorsScheme] = useState(initialErrors);
   let editor = useRef();
   const iconSize = 15;
 
-  const checkValidation = () => {
+  const checkEmailValidation = () => {
     if (toCount == 1 && toEmails[0]?.trim() == '') {
       setErrorsScheme({ ...errorsScheme, toMails: ['To email is required'] });
       return false;
@@ -89,7 +93,14 @@ const Message = props => {
         }
         setErrorsScheme({ ...errorsScheme, toMails: emailsErrors });
         return false;
-      } else {
+      }
+
+      if (!sendType) {
+        setErrorsScheme({ ...errorsScheme, sendType: ['Send Type is required'] });
+        return false;
+      }
+
+      else {
         setErrorsScheme(initialErrors);
         return true;
       }
@@ -100,6 +111,11 @@ const Message = props => {
 
     if (message?.trim().length == 0) {
       setErrorsScheme({ ...errorsScheme, message: ['Message is required'] });
+      return false;
+    }
+
+    if (!sendType) {
+      setErrorsScheme({ ...errorsScheme, sendType: ['Send Type is required'] });
       return false;
     }
 
@@ -119,9 +135,9 @@ const Message = props => {
 
       Toast.show({
         position: 'bottom',
-        bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+        bottomOffset: styles.toastOffset,
         type: 'success',
-        text1: 'WhatsApp Message',
+        text1: 'WhatsApp',
         text2: `WhatsApp Message sent successfully ${decode('&#10004;')}`,
       });
       navigation.goBack();
@@ -130,13 +146,13 @@ const Message = props => {
       if (error.response.data.error.code == 131009)
         Toast.show({
           position: 'bottom',
-          bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+          bottomOffset: styles.toastOffset,
           type: 'error',
           text1: 'WhatsApp Message',
           text2: `${request.Client.name}'s Phone Number has No WhatsApp`,
         });
 
-      setLoadingWhatsApp(false)
+      setLoading(true);
     })
 
   }
@@ -159,10 +175,10 @@ const Message = props => {
         console.log('SendMessageResponse', response);
         Toast.show({
           position: 'bottom',
-          bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+          bottomOffset: styles.toastOffset,
           type: 'success',
-          text1: 'Message',
-          text2: `Message sent successfully ${decode('&#10004;')}`,
+          text1: 'E-mail',
+          text2: `E-mail sent successfully ${decode('&#10004;')}`,
         });
         navigation.goBack();
 
@@ -172,6 +188,28 @@ const Message = props => {
         console.error('SendMessageCall', error.response);
       });
   };
+
+
+  const handleSendMessage = () => {
+
+    if (sendType == 'E-Mail') {
+      if (checkEmailValidation()) {
+        if (subject?.trim().length == 0) setSubjectAlert(true);
+        else {
+          setLoading(true);
+          callSendMessage();
+        }
+      }
+    }
+
+    else {
+      if (checkWhatsAppValidation()) {
+        setLoading(true);
+        callSendWhatsAppMessage();
+      }
+
+    }
+  }
 
   const SendButton = ({ onPress, title, loading, style }) => {
     return (
@@ -525,37 +563,29 @@ const Message = props => {
           </View>
         )}
 
+
+
         {messageDetails ? null :
           (
             <View style={styles.sendMessagesRow}>
+              <View style={{ width: '50%' }}>
+                <DropDown
+                  data={['E-Mail', 'WhatsApp']}
+                  placeholder="Send Type"
+                  viewStyle={{ width: '100%' }}
+                  buttonStyle={{ width: '100%' }}
+                  onSelect={item => setSendType(item)}
+                  selectedValue={sendType}
+                />
+                {!!errorsScheme.sendType && <Text style={{ ...styles.errorText, width: '100%', }}>{errorsScheme.sendType}</Text>}
+
+              </View>
 
               <SendButton
-                title='Send Mail'
+                title='Send'
                 loading={loading}
                 style={{ backgroundColor: loading ? COLORS.lightGrey1 : COLORS.blue }}
-                onPress={() => {
-                  if (checkValidation()) {
-                    if (subject?.trim().length == 0) setSubjectAlert(true);
-                    else {
-                      setLoading(true);
-                      callSendMessage();
-                    }
-                  }
-                }}
-              />
-
-
-              <SendButton
-                title='Send WhatsApp'
-                loading={loadingWhatsApp}
-                style={{ backgroundColor: loadingWhatsApp ? COLORS.lightGrey1 : COLORS.green }}
-                onPress={() => {
-                  if (checkWhatsAppValidation()) {
-                    setLoadingWhatsApp(true);
-                    callSendWhatsAppMessage();
-                  }
-
-                }}
+                onPress={handleSendMessage}
               />
 
             </View>
