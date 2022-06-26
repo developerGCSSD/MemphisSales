@@ -1,13 +1,10 @@
 import React from 'react';
-import {View, Text, Image, TouchableOpacity, Dimensions} from 'react-native';
+import {View, Text, Image, TouchableOpacity} from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
 import moment from 'moment';
 import styles from './styles';
-import {COLORS} from '../../res/colors';
 
-const LeadCard = ({lead, onPress, onAssignmentPress, viewStyle}) => {
-  const {width, height} = Dimensions.get('window');
-
+const LeadCard = ({lead, type, onPress, onAssignmentPress, viewStyle}) => {
   const rowItem = (image, text) => (
     <View style={styles.rowItemView}>
       <Image style={styles.rowItemImage} source={image} />
@@ -25,7 +22,6 @@ const LeadCard = ({lead, onPress, onAssignmentPress, viewStyle}) => {
 
   return (
     <DropShadow style={styles.shadow}>
-  
       <TouchableOpacity
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
@@ -59,9 +55,18 @@ const LeadCard = ({lead, onPress, onAssignmentPress, viewStyle}) => {
         </View>
 
         <TouchableOpacity
-          style={styles.newReplyOpacity}
+          style={styles.assginOpacity}
           onPress={onAssignmentPress}>
-          <Text style={styles.newReplyText}>Assignments</Text>
+          <Image
+            style={{width: 18, height: 18, marginRight: 10}}
+            source={
+              type == 40
+                ? require('../../../assets/images/assign.png')
+                : require('../../../assets/images/whiteDelegate.png')
+            }></Image>
+          <Text style={styles.newReplyText}>
+            {type == 40 ? 'Assign' : 'Delegate'}
+          </Text>
         </TouchableOpacity>
       </TouchableOpacity>
     </DropShadow>

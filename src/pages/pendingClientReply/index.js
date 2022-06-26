@@ -12,7 +12,6 @@ import {
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import moment from 'moment';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';

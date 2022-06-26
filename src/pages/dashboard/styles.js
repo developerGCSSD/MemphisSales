@@ -15,6 +15,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: width * 0.95,
     alignSelf: 'center',
+    marginBottom: 5,
   },
 
   headerView: {

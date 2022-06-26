@@ -2,10 +2,10 @@ import React, {useEffect, useState} from 'react';
 import {Image, Dimensions, Keyboard} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import DashboardStack from './DashboardStack';
-import MonthlyLeadsStack from './PendingClientReplyStack';
+import PendingClientReplyStack from './PendingClientReplyStack';
+import MonthlyLeadsStack from './MonyhlyLeadsSatck';
 import ConfirmedFilesStack from './ConfirmedFilesStack';
-import ProfileStack from './ProfileStack';
-import DelegatedLeadsStack from './DelegatedLeadsStack';
+import MenuStack from './MenuStack';
 import {COLORS} from '../res/colors';
 
 export default function BottomTab({navigation}) {
@@ -73,17 +73,17 @@ export default function BottomTab({navigation}) {
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Files',
-          tabBarLabelStyle: {bottom: 5},
+          tabBarLabel: 'Confirmed Files',
+          tabBarLabelStyle: {bottom: 5, left: 10},
           tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{width: 20, height: 20, bottom: 2}}
+                style={{width: 20, height: 20, bottom: 2, left: 10}}
                 source={require('../../assets/images/confirmedFilesBg.png')}
               />
             ) : (
               <Image
-                style={{width: 20, height: 20, bottom: 2}}
+                style={{width: 20, height: 20, bottom: 2, left: 10}}
                 source={require('../../assets/images/confirmedFiles.png')}
               />
             ),
@@ -91,30 +91,30 @@ export default function BottomTab({navigation}) {
       />
 
       <Tab.Screen
-        name="DelegatedLeadsStack"
-        component={DelegatedLeadsStack}
+        name="MonthlyLeadsStack"
+        component={MonthlyLeadsStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('DelegatedLeadsStack', {
-              screen: 'DelegatedLeads',
+            navigation.navigate('MonthlyLeadsStack', {
+              screen: 'MonthlyLeads',
             });
           },
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Delegated',
-          tabBarLabelStyle: {right: 10, bottom: 5},
+          tabBarLabel: 'Monthly',
+          tabBarLabelStyle: {left: 5, bottom: 5},
           tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
-                source={require('../../assets/images/delegateBg.png')}
+                style={{width: 20, height: 20, left: 5, bottom: 2}}
+                source={require('../../assets/images/monthlyLeadsBg.png')}
               />
             ) : (
               <Image
-                style={{width: 25, height: 25, right: 10, bottom: 2}}
-                source={require('../../assets/images/delegate.png')}
+                style={{width: 20, height: 20, left: 5, bottom: 2}}
+                source={require('../../assets/images/monthlyLeads.png')}
               />
             ),
         }}
@@ -147,7 +147,7 @@ export default function BottomTab({navigation}) {
 
       <Tab.Screen
         name="PendingClientReplyStack"
-        component={MonthlyLeadsStack}
+        component={PendingClientReplyStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
@@ -158,7 +158,7 @@ export default function BottomTab({navigation}) {
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Client',
+          tabBarLabel: 'Pending Client',
           tabBarLabelStyle: {bottom: 5, left: 10},
           tabBarIcon: ({focused}) =>
             focused ? (
@@ -188,28 +188,38 @@ export default function BottomTab({navigation}) {
       />
 
       <Tab.Screen
-        name="ProfileStack"
-        component={ProfileStack}
+        name="MenuStack"
+        component={MenuStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('ProfileStack', {screen: 'Profile'});
+            navigation.navigate('MenuStack', {screen: 'Menu'});
           },
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Profile',
+          tabBarLabel: 'Menu',
           tabBarLabelStyle: {bottom: 5},
           tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{width: 20, height: 20, bottom: 1}}
-                source={require('../../assets/images/profileBg.png')}
+                style={{
+                  width: 20,
+                  height: 20,
+                  resizeMode: 'contain',
+                  bottom: 1,
+                }}
+                source={require('../../assets/images/menuBg.png')}
               />
             ) : (
               <Image
-                style={{width: 20, height: 20, bottom: 1}}
-                source={require('../../assets/images/profile.png')}
+                style={{
+                  width: 20,
+                  height: 20,
+                  resizeMode: 'contain',
+                  bottom: 1,
+                }}
+                source={require('../../assets/images/menu.png')}
               />
             ),
         }}

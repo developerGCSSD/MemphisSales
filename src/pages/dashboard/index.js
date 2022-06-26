@@ -12,9 +12,9 @@ import {
 import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import moment from 'moment';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Card from '../../components/card';
@@ -27,11 +27,13 @@ const Dashboard = props => {
   const {width, height} = Dimensions.get('window');
   const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(0);
-  const [type, setType] = useState(getType ?? 6);
+  const [type, setType] = useState(getType ?? 40);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
+  let checkValue =
+    type == 40 ? requests?.unassigned_requests : requests?.requests;
 
   useEffect(() => {
     flatListRef.current != undefined
@@ -43,20 +45,30 @@ const Dashboard = props => {
 
   useEffect(() => {
     !loading ? setLoading(true) : null;
-    GetRequests(
-      props.systemUser.id,
-      props.systemUser.company_id,
-      type,
-      props.systemUser.token,
-    )
-      .then(response => {
-        setLoading(false);
-        setRequests(response);
-      })
-      .catch(error => {
-        setLoading(false);
-        console.error('GetRequestsCall', error);
-      });
+    type == 40
+      ? GetUnassignedRequests(props.systemUser.id, props.systemUser.token)
+          .then(response => {
+            setLoading(false);
+            setRequests(response);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('GetUnassignedRequests', error);
+          })
+      : GetRequests(
+          props.systemUser.id,
+          props.systemUser.company_id,
+          type,
+          props.systemUser.token,
+        )
+          .then(response => {
+            setLoading(false);
+            setRequests(response);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('GetRequestsCall', error);
+          });
   }, [type, isFocused]);
 
   useEffect(() => {
@@ -89,14 +101,23 @@ const Dashboard = props => {
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
-          leftIconImage={require('../../../assets/images/menu.png')}
-          leftIconImageStyle={{width: 20, height: 20, left: 10}}
-          leftPress={() => navigation.navigate('Menu')}
         />
       </ImageBackground>
 
       <>
         <View style={styles.cardsView}>
+          <Card
+            color={type == 40 ? COLORS.blue : COLORS.black}
+            text="Assignments"
+            onPress={() => {
+              if (type != 40) {
+                setLoading(true);
+                setType(40);
+              }
+            }}
+            image={require('../../../assets/images/unassignedRequests.png')}
+          />
+
           <Card
             color={type == 6 ? COLORS.blue : COLORS.black}
             text="New Requests"
@@ -111,7 +132,7 @@ const Dashboard = props => {
 
           <Card
             color={type == 2 ? COLORS.blue : COLORS.black}
-            text="Pending Operator Reply"
+            text="Pending Operator"
             onPress={() => {
               if (type != 2) {
                 setLoading(true);
@@ -120,54 +141,38 @@ const Dashboard = props => {
             }}
             image={require('../../../assets/images/pendingOperatorReply.png')}
           />
-
-          <Card
-            color={type == 40 ? COLORS.blue : COLORS.black}
-            text="Unassigned Requests"
-            onPress={() => {
-              if (type != 40) {
-                setLoading(true);
-                setType(40);
-              }
-            }}
-            image={require('../../../assets/images/unassignedRequests.png')}
-          />
-        </View>
-
-        <View style={styles.headerView}>
-          <Text style={styles.header}>
-            {dashboardCards.filter(item => item.id == type)[0].name}
-          </Text>
         </View>
 
         {loading ? (
           <View style={styles.loadView}>
             <ActivityIndicator color={COLORS.purple} />
           </View>
-        ) : requests?.requests?.length > 0 ? (
+        ) : checkValue?.length > 0 ? (
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
-            data={requests.requests}
+            data={checkValue}
             renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
                   marginBottom:
-                    requests.requests.length - 1 == index ? height / 10 : 15,
+                    checkValue.length - 1 == index ? height / 10 : 15,
                 }}
                 lead={item}
                 onPress={() =>
                   navigation.navigate('leadDetails', {
                     lead: item,
-                    statuses: requests.statuses,
+                    statuses: requests.statuses ?? [],
                     statusColor: dashboardCards.filter(
                       item => item.id == type,
                     )[0].color,
+                    type: type,
                   })
                 }
+                type={type}
                 onAssignmentPress={() => {
-                  navigation.navigate('Assignments', {lead: item});
+                  navigation.navigate('Assignments', {lead: item, type: type});
                 }}
               />
             )}></FlatList>

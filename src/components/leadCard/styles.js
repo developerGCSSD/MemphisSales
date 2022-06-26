@@ -25,18 +25,29 @@ const styles = StyleSheet.create({
 
   shadow: {
     shadowColor: COLORS.darkBlack,
-    shadowOffset: {width: 3, height: 3},
+    shadowOffset: {width: 1, height: 2},
     shadowOpacity: 0.15,
     shadowRadius: 3,
   },
 
   newReplyOpacity: {
     backgroundColor: COLORS.blue,
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
     alignItems: 'center',
     padding: 8,
-    borderRadius: 2,
-    width: width * 0.3,
-    marginTop: 10,
+    borderRadius: 5,
+    marginTop: 5,
+  },
+
+  assginOpacity: {
+    backgroundColor: COLORS.blue,
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 8,
+    borderRadius: 5,
   },
 
   newReplyText: {
