@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import { stagingUrl } from '../baseUrl';
 import axios from 'axios';
 
 const GetRequestMessages = async requestID => {
@@ -6,10 +6,7 @@ const GetRequestMessages = async requestID => {
     const response = await axios.get(
       `${stagingUrl}/request/get_request_data/${requestID}`,
     );
-    console.log(
-      'GetRequestMessages',
-      `${stagingUrl}/request/get_request_data/${requestID}`,
-    );
+    console.log('GetRequestMessages', response.data);
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetRequestMessages', error, error.response);

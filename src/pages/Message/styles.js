@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: {fontSize: 12},
+  alertConfirmButtonText: { fontSize: 12 },
 
   textInputView: {
     flexDirection: 'row',
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
 
-  addEmailOpacity: {width: '10%', alignItems: 'center'},
+  addEmailOpacity: { width: '10%', alignItems: 'center' },
 
   messageView: {
     minHeight: height / 2,
@@ -105,6 +105,11 @@ const styles = StyleSheet.create({
     width: '90%',
     alignSelf: 'center',
   },
+
+  sendMessagesRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+  }
 });
 
 export default styles;
