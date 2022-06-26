@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: {fontSize: 12},
+  alertConfirmButtonText: { fontSize: 12 },
 
   textInputView: {
     flexDirection: 'row',
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
 
-  addEmailOpacity: {width: '10%', alignItems: 'center'},
+  addEmailOpacity: { width: '10%', alignItems: 'center' },
 
   messageView: {
     minHeight: height / 2,
@@ -84,11 +84,7 @@ const styles = StyleSheet.create({
   sendOpacity: {
     padding: 10,
     alignItems: 'center',
-    marginTop: 20,
-    alignSelf: 'flex-end',
     borderRadius: 5,
-    marginRight: width / 20,
-    marginBottom: height / 12,
     minWidth: width / 3.5,
   },
 
@@ -98,6 +94,11 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 
+  sendButtonIcon: {
+    color: COLORS.white,
+    fontSize: width * 0.06,
+  },
+
   errorText: {
     color: COLORS.red,
     fontSize: 12,
@@ -105,6 +106,18 @@ const styles = StyleSheet.create({
     width: '90%',
     alignSelf: 'center',
   },
+
+  sendMessagesRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 10,
+    justifyContent: 'space-between',
+    marginTop: 20,
+    marginBottom: height / 12,
+
+  },
+
+  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5
 });
 
 export default styles;

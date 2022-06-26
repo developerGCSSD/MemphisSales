@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  topTabText: {fontSize: 12, fontWeight: '400'},
+  topTabText: { fontSize: 12, fontWeight: '400' },
 
   newReplyOpacity: {
     padding: 8,
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 
-  loadingView: {paddingTop: height / 10, justifyContent: 'center'},
+  loadingView: { paddingTop: height / 10, justifyContent: 'center' },
 
   flatList: {
     width: '95%',
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     width: '10%',
   },
 
-  arrowImage: {width: 16, height: 16},
+  arrowImage: { width: 16, height: 16 },
 
   quesOpacity: {
     backgroundColor: COLORS.grey,
@@ -116,6 +116,11 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 12,
   },
+
+  actionButtonsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  }
 });
 
 export default styles;

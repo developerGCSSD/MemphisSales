@@ -3,7 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Splash from '../pages/splash';
 import BottomTab from './BottomTab';
 import Login from '../pages/login';
-
+import ZoomMeeting from '../pages/ZoomMeeting/Screens/index'
 export default function AuthStack({ navigation }) {
   const Stack = createNativeStackNavigator();
 
@@ -22,6 +22,13 @@ export default function AuthStack({ navigation }) {
         component={Login}
         options={{ headerShown: false }}
       />
+
+      <Stack.Screen
+        name="ZoomMeeting"
+        component={ZoomMeeting}
+        options={{ headerShown: false }}
+      />
+
 
       <Stack.Screen
         name="BottomTab"
