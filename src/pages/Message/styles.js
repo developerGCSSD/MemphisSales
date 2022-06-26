@@ -1,4 +1,4 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
 import { COLORS } from '../../res/colors';
 
 const { width, height } = Dimensions.get('window');
@@ -84,11 +84,7 @@ const styles = StyleSheet.create({
   sendOpacity: {
     padding: 10,
     alignItems: 'center',
-    marginTop: 20,
-    alignSelf: 'flex-end',
-    borderRadius: 2,
-    marginRight: width / 20,
-    marginBottom: height / 12,
+    borderRadius: 5,
     minWidth: width / 3.5,
   },
 
@@ -96,6 +92,11 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: 12,
     fontWeight: '400',
+  },
+
+  sendButtonIcon: {
+    color: COLORS.white,
+    fontSize: width * 0.06,
   },
 
   errorText: {
@@ -108,8 +109,15 @@ const styles = StyleSheet.create({
 
   sendMessagesRow: {
     flexDirection: 'row',
-    justifyContent: 'flex-end',
-  }
+    alignItems: 'center',
+    padding: 10,
+    justifyContent: 'space-between',
+    marginTop: 20,
+    marginBottom: height / 12,
+
+  },
+
+  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5
 });
 
 export default styles;
