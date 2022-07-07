@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -12,9 +12,8 @@ import {
   Platform,
   ImageBackground,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { connect } from 'react-redux';
-import moment from 'moment';
+import {useIsFocused} from '@react-navigation/native';
+import {connect} from 'react-redux';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import Header from '../../components/header';
@@ -24,14 +23,13 @@ import {
   statusColor,
   topTabData,
 } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
-import { joinMeeting } from '../ZoomMeeting/utils/zoomHelper'
+import {joinMeeting} from '../ZoomMeeting/utils/zoomHelper';
 
 const LeadDetails = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
-  //const statusColor = route.params?.statusColor;
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const statuses = route.params?.statuses;
   const typee = route.params?.type;
   const lead = route.params.lead;
@@ -42,13 +40,13 @@ const LeadDetails = props => {
   let leadStatus = '';
   for (const key in statuses) {
     if (key == lead.Request.request_status_id)
-      leadStatus = { name: statuses[key], key: key };
+      leadStatus = {name: statuses[key], key: key};
   }
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
       ? props.notifications.requestNotifications.filter(
-        notify => notify?.StaffNotification.read == false,
-      ).length
+          notify => notify?.StaffNotification.read == false,
+        ).length
       : 0;
 
   useEffect(() => {
@@ -78,11 +76,9 @@ const LeadDetails = props => {
           leftPress={() => {
             navigation.goBack();
           }}
-          leftViewStyle={{ bottom: 7 }}
+          leftViewStyle={{bottom: 7}}
           centerText="Lead Details"
-          centerViewStyle={{ right: 10 }}
-          rightImage={require('../../../assets/images/search.png')}
-          rightImageStyle={{ right: width / 11 }}
+          centerViewStyle={{right: 10}}
           notifications
           notificationsCount={notificationsCount}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -90,7 +86,7 @@ const LeadDetails = props => {
             left: notificationsCount > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
@@ -131,10 +127,14 @@ const LeadDetails = props => {
 
           <LeadDetailsCard
             lead={lead}
-            status={leadStatus.name}
+            status={typee == null ? lead.RequestStatus.title : leadStatus.name}
             statusColor={
               statusColor.filter(item =>
-                item.id.includes(parseInt(leadStatus.key)),
+                item.id.includes(
+                  parseInt(
+                    typee == null ? lead.RequestStatus.id : leadStatus.key,
+                  ),
+                ),
               )[0]?.color
             }
             overdue={
@@ -145,8 +145,8 @@ const LeadDetails = props => {
             overdueColor={
               lead.Request.overdue_status_key
                 ? overdueColors.filter(
-                  item => item.name == lead.Request.overdue_status_key,
-                )[0].color
+                    item => item.name == lead.Request.overdue_status_key,
+                  )[0].color
                 : COLORS.orange
             }
           />
@@ -157,7 +157,7 @@ const LeadDetails = props => {
             horizontal
             contentContainerStyle={styles.topTabList}
             data={topTabData}
-            renderItem={({ item }) => (
+            renderItem={({item}) => (
               <TouchableOpacity onPress={() => setType(item.type)}>
                 <Text
                   style={{
@@ -176,25 +176,28 @@ const LeadDetails = props => {
             <TouchableOpacity
               style={styles.newReplyOpacity}
               onPress={() => {
-                navigation.navigate('Message', { lead: lead });
+                navigation.navigate('Message', {lead: lead});
               }}>
               <Text style={styles.newReplyText}>New Reply</Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.newReplyOpacity}
-              onPress={() => joinMeeting().then(() => {
-                navigation.navigate('ZoomMeeting', {
-                  sessionName: 'Test Session Name',
-                  sessionPassword: '12345'
+              onPress={() =>
+                joinMeeting().then(() => {
+                  navigation.navigate('ZoomMeeting', {
+                    sessionName: 'Test Session Name',
+                    sessionPassword: '12345',
+                  });
                 })
-              })}
-            >
-              <Text style={{ ...styles.newReplyText, paddingHorizontal: 2 }}>Call</Text>
+              }>
+              <Text style={{...styles.newReplyText, paddingHorizontal: 2}}>
+                Call
+              </Text>
             </TouchableOpacity>
           </View>
 
-          {loading || !messages || !messages[type] ? (
+          {loading || !messages || (messages.length > 0 && !messages[type]) ? (
             <View style={styles.loadingView}>
               <ActivityIndicator color={COLORS.purple} />
             </View>
@@ -204,7 +207,7 @@ const LeadDetails = props => {
               data={messages[type]}
               style={styles.flatList}
               keyboardShouldPersistTaps="handled"
-              renderItem={({ item, index }) => (
+              renderItem={({item, index}) => (
                 <View
                   style={{
                     ...styles.flatListView,
@@ -216,7 +219,7 @@ const LeadDetails = props => {
                   {item.staff_id ? null : (
                     <TouchableOpacity
                       onPress={() => {
-                        navigation.navigate('Message', { lead: lead });
+                        navigation.navigate('Message', {lead: lead});
                       }}
                       style={styles.replyOpacity}>
                       <Image
@@ -244,8 +247,8 @@ const LeadDetails = props => {
                               ? '75%'
                               : '70%'
                             : Platform.OS == 'android'
-                              ? '68%'
-                              : '63%',
+                            ? '68%'
+                            : '63%',
                         }}>
                         <Text style={styles.salesName}>
                           {item.real_sender?.trim()}
@@ -265,8 +268,8 @@ const LeadDetails = props => {
                               ? '20%'
                               : '25%'
                             : Platform.OS == 'android'
-                              ? '26.5%'
-                              : '32.2%',
+                            ? '26.5%'
+                            : '32.2%',
                         }}>
                         <Text style={styles.msgDate}>
                           {item.created.split(' ')[0]}

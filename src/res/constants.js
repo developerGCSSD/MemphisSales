@@ -161,12 +161,6 @@ export const fontSizes = [
   {size: 48, settingSize: 7},
 ];
 
-export const dashboardCards = [
-  {id: 6, name: 'New Requests'},
-  {id: 2, name: 'Pending Operator Reply'},
-  {id: 40, name: 'Unassigned Requests'},
-];
-
 export const overdueColors = [
   {name: 'lastMinuteLeads', color: '#df4759'},
   {name: 'shortRunLeads', color: COLORS.orange},
@@ -174,10 +168,11 @@ export const overdueColors = [
 ];
 
 export const statusColor = [
-  {id: [6], color: COLORS.lightBlue},
+  {id: [6, 14], color: COLORS.lightBlue},
   {id: [2, 3, 4], color: COLORS.orange},
-  {id: [5, 7, 8, 9], color: '#df4759'},
+  {id: [5, 7, 8, 9, 13], color: '#df4759'},
   {id: [1], color: COLORS.green},
+  {id: [10, 11, 12], color: '#d3d3d3'},
 ];
 
 export const overdue_status_key = [
@@ -247,6 +242,7 @@ export const RichToolbarActions = [
   actions.insertBulletsList,
   actions.insertOrderedList,
   actions.insertLink,
+  'payment',
   'foreColor',
   'backColor',
   'fontSize',

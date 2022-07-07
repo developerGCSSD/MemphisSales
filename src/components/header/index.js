@@ -124,11 +124,19 @@ const Header = ({
             style={{...styles.image, ...notificationImageStyle}}
             source={require('../../../assets/images/notifications.png')}></Image>
 
-          {notificationsCount > 0 ? (
-            <View style={styles.countView}>
-              <Text style={styles.countText}>{notificationsCount}</Text>
-            </View>
-          ) : null}
+          {notificationsCount ? (
+            notificationsCount > 0 ? (
+              <View style={styles.countView}>
+                <Text style={styles.countText}>{notificationsCount}</Text>
+              </View>
+            ) : null
+          ) : (
+            <ActivityIndicator
+              color={COLORS.orange}
+              size={12}
+              style={{left: 10, bottom: 5}}
+            />
+          )}
         </TouchableOpacity>
       ) : null}
 

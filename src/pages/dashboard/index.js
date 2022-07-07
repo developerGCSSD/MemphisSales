@@ -11,29 +11,38 @@ import {
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
+import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
+import Search from '../../components/search';
 import Card from '../../components/card';
-import {dashboardCards} from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
+import GetSearchData from '../../apis/dashboard/search';
 
 const Dashboard = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const getType = route.params?.type;
-  const [unReadedNotifications, setUnReadedNotifications] = useState(0);
+  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
+  const [modalVisiable, setModalVisiable] = useState(false);
+  const [searchText, setSearchText] = useState(null);
+  const [text, setText] = useState(null);
   const [type, setType] = useState(getType ?? 40);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   let checkValue =
-    type == 40 ? requests?.unassigned_requests : requests?.requests;
+    searchText && modalVisiable == false
+      ? requests
+      : type == 40
+      ? requests?.unassigned_requests
+      : requests?.requests ?? requests;
 
   useEffect(() => {
     flatListRef.current != undefined
@@ -55,7 +64,8 @@ const Dashboard = props => {
             setLoading(false);
             console.error('GetUnassignedRequests', error);
           })
-      : GetRequests(
+      : type != null
+      ? GetRequests(
           props.systemUser.id,
           props.systemUser.company_id,
           type,
@@ -68,7 +78,8 @@ const Dashboard = props => {
           .catch(error => {
             setLoading(false);
             console.error('GetRequestsCall', error);
-          });
+          })
+      : getSearch();
   }, [type, isFocused]);
 
   useEffect(() => {
@@ -77,10 +88,32 @@ const Dashboard = props => {
       unRead = props.notifications?.requestNotifications.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadedNotifications(unRead.length);
+      setUnReadedNotifications(unRead?.length);
       console.log('finish');
     }
   }, [props.notifications]);
+
+  const getSearch = () => {
+    GetSearchData(searchText, props.systemUser.token)
+      .then(searchData => {
+        setLoading(false);
+        setRequests(searchData);
+      })
+      .catch(error => {
+        setLoading(false);
+        console.error('GetSearchData Call', error);
+      });
+  };
+
+  const search = () => {
+    setModalVisiable(!modalVisiable);
+    setText(searchText);
+    if (searchText?.length > 0) {
+      setType(null);
+      setLoading(true);
+      getSearch();
+    }
+  };
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -93,6 +126,11 @@ const Dashboard = props => {
         <Header
           leftText={''}
           centerText="Dashboard"
+          rightImage={require('../../../assets/images/search.png')}
+          rightImageStyle={{
+            right: unReadedNotifications > 0 ? width / 11 : 15,
+          }}
+          rightPress={() => setModalVisiable(true)}
           notifications
           notificationsCount={unReadedNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -103,6 +141,38 @@ const Dashboard = props => {
           mainViewStyle={{top: 15}}
         />
       </ImageBackground>
+
+      <Modal
+        onBackdropPress={() => {
+          // setSearchText(null);
+          // setText(null);
+          setModalVisiable(!modalVisiable);
+        }}
+        isVisible={modalVisiable}
+        style={{
+          margin: 0,
+          alignItems: 'center',
+          justifyContent: 'flex-start',
+          paddingTop: 10,
+        }}
+        backdropOpacity={0.2}>
+        <Search
+          placeholder="Search"
+          value={searchText}
+          onChange={txt => setSearchText(txt)}
+          onClear={() => {
+            setSearchText(null);
+            setText(null);
+            setType(40);
+          }}
+          onSubmit={search}
+          autoFocus={true}
+          mainViewStyle={{
+            backgroundColor: COLORS.white,
+            width: width * 0.95,
+          }}
+        />
+      </Modal>
 
       <>
         <View style={styles.cardsView}>
@@ -143,6 +213,19 @@ const Dashboard = props => {
           />
         </View>
 
+        {text != null ? (
+          <Text
+            style={{
+              marginHorizontal: width / 15,
+              color: COLORS.purple,
+              marginTop: 5,
+              fontSize: 14,
+            }}>
+            Search result for{' '}
+            <Text style={{color: COLORS.black, fontSize: 12}}>"{text}"</Text>
+          </Text>
+        ) : null}
+
         {loading ? (
           <View style={styles.loadView}>
             <ActivityIndicator color={COLORS.purple} />
@@ -164,9 +247,6 @@ const Dashboard = props => {
                   navigation.navigate('leadDetails', {
                     lead: item,
                     statuses: requests.statuses ?? [],
-                    statusColor: dashboardCards.filter(
-                      item => item.id == type,
-                    )[0].color,
                     type: type,
                   })
                 }

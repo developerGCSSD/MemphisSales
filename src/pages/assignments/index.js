@@ -91,10 +91,14 @@ const Assignments = props => {
           : null;
 
         setBranch({
-          title: branchName,
-          id: lead.Request.branch_id
-            ? parseInt(lead.Request.branch_id)
-            : lead.Request.branch_id,
+          title: type ? branchName : lead.Branch.name,
+          id: type
+            ? lead.Request.branch_id
+              ? parseInt(lead.Request.branch_id)
+              : lead.Request.branch_id
+            : lead.Branch.id
+            ? parseInt(lead.Branch.id)
+            : lead.Branch.id,
         });
 
         setLoading(false);

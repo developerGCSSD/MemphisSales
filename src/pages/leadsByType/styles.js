@@ -31,13 +31,14 @@ const styles = StyleSheet.create({
   emptyView: {
     alignItems: 'center',
     justifyContent: 'center',
-    height: height / 2,
+    height: height,
   },
 
   emptyText: {
     color: COLORS.purple,
     fontWeight: '500',
     fontSize: 12,
+    bottom: height / 5,
   },
 });
 

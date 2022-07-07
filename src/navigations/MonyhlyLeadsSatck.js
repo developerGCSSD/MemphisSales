@@ -1,6 +1,6 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import MonthlyLeads from '../pages/monthlyLeads';
+import MonthlyLeads from '../pages/leadsByType';
 import Assignments from '../pages/assignments';
 import leadDetails from '../pages/leadDetails';
 import Message from '../pages/message';
@@ -19,6 +19,7 @@ export default function MonthlyLeadsStack({route}) {
         component={MonthlyLeads}
         options={{headerShown: false, animation: 'none'}}
       />
+      
       <Stack.Screen
         name="leadDetails"
         component={leadDetails}

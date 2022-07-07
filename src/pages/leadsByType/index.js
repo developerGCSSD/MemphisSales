@@ -19,11 +19,13 @@ import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
-const MonthlyLeads = props => {
-  const {navigation} = props;
+const LeadsByType = props => {
+  const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
-  const [unReadedNotifications, setUnReadedNotifications] = useState(0);
-  const [monthlyRequests, setMonthlyRequests] = useState([]);
+  const type = route.params?.type;
+  const header = route.params?.header;
+  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
+  const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();
 
@@ -47,12 +49,12 @@ const MonthlyLeads = props => {
     GetRequests(
       props.systemUser.id,
       props.systemUser.company_id,
-      30,
+      type ?? 30,
       props.systemUser.token,
     )
       .then(response => {
         setLoading(false);
-        setMonthlyRequests(response);
+        setRequests(response);
       })
       .catch(error => {
         setLoading(false);
@@ -69,13 +71,22 @@ const MonthlyLeads = props => {
         }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
-          leftText=""
-          centerText="Monthly Leads"
+          leftIcon={header}
+          leftText={header ? 'Back' : ''}
+          leftViewStyle={{bottom: 7}}
+          leftPress={() => navigation.goBack()}
+          centerText={header ?? 'Monthly Leads'}
+          centerViewStyle={{
+            width: '60%',
+            right: width / 8,
+            //backgroundColor: 'red',
+          }}
           notifications
           notificationsCount={unReadedNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
+            left: unReadedNotifications > 0 ? -width / 13 : -10,
+            //backgroundColor:'green',
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
@@ -89,23 +100,21 @@ const MonthlyLeads = props => {
             color={COLORS.purple}
           />
         </View>
-      ) : monthlyRequests?.requests?.length > 0 ? (
+      ) : requests?.requests?.length > 0 ? (
         <FlatList
           showsVerticalScrollIndicator={false}
-          data={monthlyRequests.requests}
+          data={requests.requests}
           renderItem={({item, index}) => (
             <LeadCard
               viewStyle={{
                 marginBottom:
-                  monthlyRequests.requests.length - 1 == index
-                    ? height / 10
-                    : 15,
+                  requests.requests.length - 1 == index ? height / 10 : 15,
               }}
               lead={item}
               onPress={() =>
                 navigation.navigate('leadDetails', {
                   lead: item,
-                  statuses: monthlyRequests.statuses,
+                  statuses: requests.statuses,
                 })
               }
               onAssignmentPress={() => {
@@ -134,4 +143,4 @@ const mapDispatchToProps = dispatch => {
   return bindActionCreators({getNotifications}, dispatch);
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(MonthlyLeads);
+export default connect(mapStateToProps, mapDispatchToProps)(LeadsByType);
