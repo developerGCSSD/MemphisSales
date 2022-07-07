@@ -1,7 +1,7 @@
 export default settingDataReducer = (state = {}, action) => {
   switch (action.type) {
     case 'CLEAR':
-      return {languages: state.languages};
+      return {};
     case 'GET_NOTIFICATIONS':
       return {
         ...state,

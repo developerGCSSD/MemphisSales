@@ -22,7 +22,7 @@ import styles from './styles';
 const PendingClientReply = props => {
   const {navigation} = props;
   const {width, height} = Dimensions.get('window');
-  const [unReadedNotifications, setUnReadedNotifications] = useState(0);
+  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   const [monthlyRequests, setMonthlyRequests] = useState([]);
   const [loading, setLoading] = useState(true);
   const isFocused = useIsFocused();

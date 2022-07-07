@@ -17,7 +17,7 @@ import styles from './styles';
 const ConfirmedFiles = props => {
   const {navigation} = props;
   const {width, height} = Dimensions.get('window');
-  const [unReadedNotifications, setUnReadedNotifications] = useState(0);
+  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   const isFocused = useIsFocused();
 
   useEffect(() => {

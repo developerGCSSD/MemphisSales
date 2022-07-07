@@ -10,8 +10,8 @@ import {
   Platform,
   ScrollView,
 } from 'react-native';
-import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
+import MenuItem from '../../components/menuItem/menuItem';
 import {COLORS} from '../../res/colors';
 import {removeUserSession} from '../../res/Methods';
 import styles from './styles';
@@ -20,7 +20,6 @@ const Menu = props => {
   const {width, height} = Dimensions.get('window');
   const {navigation} = props;
 
-  console.log(props.systemData);
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -45,43 +44,142 @@ const Menu = props => {
           </TouchableOpacity>
 
           <Text style={{fontSize: 12, color: COLORS.white, marginLeft: 10}}>
-            {props.systemData.name}
+            {props.systemData?.name}
           </Text>
         </View>
       </ImageBackground>
 
-      <DropShadow
-        style={{
-          shadowColor: COLORS.darkBlack,
-          shadowOffset: {width: 3, height: 3},
-          shadowOpacity: 0.2,
-          shadowRadius: 5,
+      <ScrollView
+        style={{width: width}}
+        contentContainerStyle={{
+          alignItems: 'center',
+          paddingBottom: height / 12,
         }}>
-        <TouchableOpacity
+        <MenuItem
+          title="Cancelled/Refunded Requests"
+          image={require('../../../assets/images/canceled.png')}
+          imageStyle={{width: 16, height: 16}}
           onPress={() => {
-            removeUserSession('userToken').then(() =>
-              navigation.navigate('Login'),
-            );
+            navigation.navigate('LeadsByType', {
+              header: 'Cancelled/Refunded',
+              type: 9,
+            });
           }}
-          style={{
-            flexDirection: 'row',
-            backgroundColor: COLORS.white,
-            alignItems: 'center',
-            paddingHorizontal: 20,
-            paddingVertical: 15,
-            borderRadius: 10,
-            width: width * 0.9,
-            borderBottomColor: COLORS.lightBlue,
-            borderBottomWidth: 1,
-            marginBottom: 15,
-          }}>
-          <Image
-            style={{width: 15, height: 15, marginRight: 10}}
-            source={require('../../../assets/images/logout.png')}></Image>
+        />
 
-          <Text style={{color: 'black'}}>Logout</Text>
-        </TouchableOpacity>
-      </DropShadow>
+        <MenuItem
+          title="Completed/Archived Requests"
+          image={require('../../../assets/images/completed.png')}
+          imageStyle={{width: 16, height: 16}}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Completed/Archived',
+              type: 10,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Refused by Operator Requests"
+          image={require('../../../assets/images/refused.png')}
+          imageStyle={{width: 16, height: 16}}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Refused by Operator',
+              type: 7,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Closed(Unconfirmed) Requests"
+          image={require('../../../assets/images/closed.png')}
+          imageStyle={{width: 16, height: 16}}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Closed(Unconfirmed)',
+              type: 5,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="On Hold Requests"
+          image={require('../../../assets/images/hold.png')}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'On Hold',
+              type: 12,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Pending Reminder Requests"
+          image={require('../../../assets/images/reminder.png')}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Pending Reminder',
+              type: 3,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Chat Archive Requests"
+          image={require('../../../assets/images/archieve.png')}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Chat Archive',
+              type: 11,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Deleted Requests"
+          image={require('../../../assets/images/deleted.png')}
+          imageStyle={{width: 16, height: 16}}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Deleted',
+              type: 8,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Not Available Requests"
+          image={require('../../../assets/images/unavailable.png')}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Not Available',
+              type: 13,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Availability Confirmed Requests"
+          image={require('../../../assets/images/available.png')}
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Availability Confirmed',
+              type: 14,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Logout"
+          image={require('../../../assets/images/logout.png')}
+          onPress={() => {
+            removeUserSession('userToken').then(() => {
+              navigation.navigate('Login');
+            });
+          }}
+        />
+      </ScrollView>
     </SafeAreaView>
   );
 };

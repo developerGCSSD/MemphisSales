@@ -1,7 +1,7 @@
 export default authReducer = (state = {}, action) => {
   switch (action.type) {
     case 'CLEAR':
-      return {systemUser: state.systemUser};
+      return {};
     case 'SYSTEM_LOGIN':
       return {
         ...state,

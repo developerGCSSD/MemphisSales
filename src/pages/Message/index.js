@@ -9,15 +9,15 @@ import {
   ImageBackground,
   Platform,
 } from 'react-native';
-import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Foundation from 'react-native-vector-icons/Foundation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
+import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {decode} from 'html-entities';
 import SendMessage from '../../apis/dashboard/sendMessage';
@@ -36,6 +36,7 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 import SendWhatsAppMessage from '../../apis/dashboard/sendWhatsAppMessage';
 import DropDown from '../../components/dropDown';
+import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 const Message = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
@@ -50,6 +51,7 @@ const Message = props => {
   const [linkModal, setLinkModal] = useState(false);
   const [linkText, setLinkText] = useState('');
   const [link, setLink] = useState('');
+  const [loadingModal, setLoadingModal] = useState(false);
   const [fontModal, setFontModal] = useState(false);
   const [fontSize, setFontSize] = useState(2);
   const [colorModal, setColorModal] = useState(false);
@@ -240,6 +242,14 @@ const Message = props => {
           }}
         />
       </ImageBackground>
+
+      <Modal isVisible={loadingModal} backdropOpacity={0.2}>
+        <ActivityIndicator
+          style={{bottom: height / 15}}
+          color={COLORS.orange}
+          size="large"
+        />
+      </Modal>
 
       <AwesomeAlert
         show={subjectAlert}
@@ -495,6 +505,18 @@ const Message = props => {
                 setColorModal(true);
               }}
               fontSize={() => setFontModal(true)}
+              payment={() => {
+                setLoadingModal(true);
+                GeneratePaymentLink(request.Request.id, props.systemUser.token)
+                  .then(link => {
+                    editor.current.insertLink(link, link);
+                    setLoadingModal(false);
+                  })
+                  .catch(error => {
+                    setLoadingModal(false);
+                    console.error('GeneratePaymentLinkCall', error);
+                  });
+              }}
               actions={RichToolbarActions}
               iconMap={{
                 foreColor: ({tintColor}) => (
@@ -531,6 +553,13 @@ const Message = props => {
                   <FontAwesome
                     name="text-height"
                     size={iconSize - 2}
+                    color={tintColor}
+                  />
+                ),
+                payment: ({tintColor}) => (
+                  <Ionicons
+                    name="cash-outline"
+                    size={iconSize}
                     color={tintColor}
                   />
                 ),

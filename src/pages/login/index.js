@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Dimensions,
@@ -14,7 +14,7 @@ import { systemLogin } from '../../redux/actions/authActions';
 import Input from '../../components/input';
 import AuthButton from '../../components/authButton';
 import styles from './styles';
-import { connect } from 'react-redux';
+import { connect, useDispatch } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import { COLORS } from '../../res/colors';
@@ -25,6 +25,7 @@ const Login = props => {
   const [viewHeight, setViewHeight] = useState(height / 2.1);
   const [errorAlert, setErrorAlert] = useState(false);
   const [loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
 
   const initialValues = {
     username: '',
@@ -34,6 +35,11 @@ const Login = props => {
     username: yup.string().required('Username is required'),
     password: yup.string().required('Password is required'),
   });
+
+  useEffect(() => {
+    dispatch({type: 'CLEAR'});
+
+  }, []);
 
   const find_dimesions = layout => {
     const { height } = layout;
