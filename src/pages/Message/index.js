@@ -127,8 +127,14 @@ const Message = props => {
     const clientPhoneNumber = `${phone_code}${phone}`;
     const tagsFreeMessage = message.replace(/<[^>]*>?/gm, '');
 
-    SendWhatsAppMessage(clientPhoneNumber, tagsFreeMessage)
-      .then(() => {
+    SendWhatsAppMessage(
+      clientPhoneNumber,
+      tagsFreeMessage,
+      request.Request.id,
+      props.systemUser.token,
+    )
+      .then(res => {
+        console.log(res, 'WHATSSSS');
         Toast.show({
           position: 'bottom',
           bottomOffset: styles.toastOffset,
@@ -137,18 +143,20 @@ const Message = props => {
           text2: `WhatsApp Message sent successfully ${decode('&#10004;')}`,
         });
         navigation.goBack();
+        setLoading(false);
       })
       .catch(error => {
-        if (error.response.data.error.code == 131009)
-          Toast.show({
-            position: 'bottom',
-            bottomOffset: styles.toastOffset,
-            type: 'error',
-            text1: 'WhatsApp Message',
-            text2: `${request.Client.name}'s Phone Number has No WhatsApp`,
-          });
+        // if (error.response.data.error.code == 131009)
+        //   Toast.show({
+        //     position: 'bottom',
+        //     bottomOffset: styles.toastOffset,
+        //     type: 'error',
+        //     text1: 'WhatsApp Message',
+        //     text2: `${request.Client.name}'s Phone Number has No WhatsApp`,
+        //   });
 
-        setLoading(true);
+        setLoading(false);
+        console.error('WHATSAPP', error, error.response);
       });
   };
 
