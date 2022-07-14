@@ -49,6 +49,8 @@ const LeadDetails = props => {
         ).length
       : 0;
 
+  console.log(typee);
+
   useEffect(() => {
     console.log('back', lead.Request.id);
     setLoading(true);

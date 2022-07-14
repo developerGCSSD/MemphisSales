@@ -5,15 +5,34 @@ const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   shadow: {
-    width: '30%',
+    width: '31%',
     shadowColor: COLORS.darkBlack,
     shadowOffset: {width: 1, height: 2},
     shadowOpacity: 0.2,
     shadowRadius: 2,
   },
 
+  countView: {
+    top: 5,
+    zIndex: 1,
+    minWidth: '20%',
+    backgroundColor: '#D23A3A',
+    minHeight: 20,
+    borderRadius: 10,
+    alignSelf: 'flex-end',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 5,
+  },
+
+  countText: {
+    fontSize: 10,
+    fontWeight: '500',
+    color: COLORS.white,
+  },
+
   opacity: {
-    height: height / 9,
+    height: height / 8,
     width: '100%',
     alignItems: 'center',
     justifyContent: 'center',

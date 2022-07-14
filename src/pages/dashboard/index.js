@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, {useEffect, useState, useRef, createRef} from 'react';
 import {
   View,
   Text,
@@ -14,15 +14,18 @@ import {bindActionCreators} from 'redux';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
+import {getStatusCount} from '../../redux/actions/settingDataActions';
 import GetRequests from '../../apis/dashboard/getRequests';
 import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
+import FilterRequests from '../../apis/dashboard/filterRequests';
+import GetSearchData from '../../apis/dashboard/search';
+import Filter from '../../components/filter';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Search from '../../components/search';
 import Card from '../../components/card';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import GetSearchData from '../../apis/dashboard/search';
 
 const Dashboard = props => {
   const {navigation, route} = props;
@@ -30,11 +33,13 @@ const Dashboard = props => {
   const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   const [modalVisiable, setModalVisiable] = useState(false);
+  let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [searchText, setSearchText] = useState(null);
   const [text, setText] = useState(null);
   const [type, setType] = useState(getType ?? 40);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [filterData, setFilterData] = useState([]);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   let checkValue =
@@ -50,7 +55,10 @@ const Dashboard = props => {
       : null;
 
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
+    props.getStatusCount(props.systemUser?.id, props.systemUser?.token);
   }, [isFocused]);
+
+  console.log('count', props.statusCount);
 
   useEffect(() => {
     !loading ? setLoading(true) : null;
@@ -63,6 +71,32 @@ const Dashboard = props => {
           .catch(error => {
             setLoading(false);
             console.error('GetUnassignedRequests', error);
+          })
+      : type == 'filter'
+      ? FilterRequests(
+          filterData[0],
+          filterData[1],
+          filterData[2],
+          filterData[3],
+          filterData[4],
+          filterData[5],
+          filterData[6],
+          filterData[7],
+          filterData[8],
+          filterData[9],
+          filterData[10],
+          filterData[11],
+          filterData[12],
+          filterData[13],
+          props.systemUser?.token,
+        )
+          .then(response => {
+            setLoading(false);
+            setRequests(response);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('filter Call', error);
           })
       : type != null
       ? GetRequests(
@@ -80,7 +114,7 @@ const Dashboard = props => {
             console.error('GetRequestsCall', error);
           })
       : getSearch();
-  }, [type, isFocused]);
+  }, [type, filterData, isFocused]);
 
   useEffect(() => {
     let unRead = [];
@@ -89,7 +123,6 @@ const Dashboard = props => {
         notify => notify?.StaffNotification.read == false,
       );
       setUnReadedNotifications(unRead?.length);
-      console.log('finish');
     }
   }, [props.notifications]);
 
@@ -139,8 +172,20 @@ const Dashboard = props => {
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
+          leftIconImage={require('../../../assets/images/filter.png')}
+          leftViewStyle={{bottom: 8}}
+          leftPress={() => RBSheetRef.open()}
         />
       </ImageBackground>
+
+      <Filter
+        RBSheetRef={RBSheetRef}
+        setRef={val => setRBSheetRef(val)}
+        onApply={filterData => {
+          setType('filter');
+          setFilterData(filterData);
+        }}
+      />
 
       <Modal
         onBackdropPress={() => {
@@ -186,6 +231,7 @@ const Dashboard = props => {
               }
             }}
             image={require('../../../assets/images/unassignedRequests.png')}
+            count={props.statusCount ? props.statusCount['0']?.Count : null}
           />
 
           <Card
@@ -198,6 +244,7 @@ const Dashboard = props => {
               }
             }}
             image={require('../../../assets/images/incomingLeads.png')}
+            count={props.statusCount ? props.statusCount['6']?.Count : null}
           />
 
           <Card
@@ -210,6 +257,7 @@ const Dashboard = props => {
               }
             }}
             image={require('../../../assets/images/pendingOperatorReply.png')}
+            count={props.statusCount ? props.statusCount['2']?.Count : null}
           />
         </View>
 
@@ -270,12 +318,13 @@ const mapStateToProps = state => {
   //console.log(state, 'DASHBOARD');
   return {
     notifications: state.settingDataReducer?.notifications?.data,
+    statusCount: state.settingDataReducer?.statusCount?.data,
     systemUser: state.authReducer?.systemUser?.data,
   };
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({getNotifications}, dispatch);
+  return bindActionCreators({getNotifications, getStatusCount}, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(Dashboard);

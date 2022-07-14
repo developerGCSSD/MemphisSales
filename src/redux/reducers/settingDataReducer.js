@@ -7,6 +7,11 @@ export default settingDataReducer = (state = {}, action) => {
         ...state,
         notifications: action.payload,
       };
+    case 'GET_STATUS_COUNT':
+      return {
+        ...state,
+        statusCount: action.payload,
+      };
     default:
       return state;
   }
