@@ -4,7 +4,7 @@ import DropShadow from 'react-native-drop-shadow';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
 
-const Card = ({ color, text, count, onPress, image, cardStyles }) => {
+const Card = ({ color, text, count, onPress, image, disabled, cardStyles }) => {
   const { width, height } = Dimensions.get('window');
 
   return (
@@ -26,6 +26,7 @@ const Card = ({ color, text, count, onPress, image, cardStyles }) => {
           ...styles.opacity,
           backgroundColor: color == COLORS.blue ? COLORS.white : '#F5F5F5',
           marginTop: count && !disabled ? 0 : height / 40,
+          ...cardStyles
         }}>
         <View style={{ height: '60%', justifyContent: 'center' }}>
           <Image style={{ width: 30, height: 30 }} source={image}></Image>
