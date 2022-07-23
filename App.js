@@ -8,8 +8,7 @@ import { Provider } from 'react-redux';
 import { requestPermission } from './src/notifications/FCMService';
 import AuthStack from './src/navigations/AuthStack';
 import storeConfig from './src/redux/store';
-import { ZoomVideoSdkProvider } from '@zoom/react-native-videosdk';
-
+import { initializeZoom } from './src/apis/Zoom/ZoomAPIs'
 const App = () => {
   useEffect(() => {
     const onRegister = token => {
@@ -17,6 +16,8 @@ const App = () => {
       SyncStorage.set('FCMToken', token);
     };
     requestPermission(onRegister);
+
+    initializeZoom()
   }, []);
 
   LogBox.ignoreAllLogs(true);
@@ -24,14 +25,9 @@ const App = () => {
   return (
     <Provider store={storeConfig}>
       <NavigationContainer>
-        <ZoomVideoSdkProvider config={{
-          domain: 'zoom.us',
-          enableLog: true,
 
-        }}>
-          <AuthStack />
-          <Toast />
-        </ZoomVideoSdkProvider>
+        <AuthStack />
+        <Toast />
 
       </NavigationContainer>
 
