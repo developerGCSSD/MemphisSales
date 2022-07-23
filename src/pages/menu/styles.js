@@ -3,7 +3,7 @@ import {COLORS} from '../../res/colors';
 
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.white,
     flex: 1,
     alignItems: 'center',
   },

@@ -11,13 +11,13 @@ import {
 } from 'react-native';
 import Toast from 'react-native-toast-message';
 import {decode} from 'html-entities';
+import {connect} from 'react-redux';
 import GetAssignmentsData from '../../apis/assignments/getAssignmentsData';
 import Assign from '../../apis/assignments/assign';
 import DropDown from '../../components/dropDown';
 import Header from '../../components/header';
 import Input from '../../components/input';
 import {COLORS} from '../../res/colors';
-import {connect} from 'react-redux';
 import styles from './styles';
 
 const Assignments = props => {
@@ -26,8 +26,8 @@ const Assignments = props => {
   const lead = route.params.lead;
   const type = route.params.type;
   const [assignmentData, setAssignmentData] = useState({});
-  const [loading, setLoading] = useState(true);
   const [assignLoading, setAssignLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [assign, setAssign] = useState({
     id: lead.Staff.id,
     title: lead.Staff.name,
@@ -38,12 +38,6 @@ const Assignments = props => {
     id: lead.Department.id,
     title: lead.Department.name,
   });
-
-  console.log(delegate, 'delegate');
-  console.log(assign, 'assign');
-  console.log(department, 'department');
-  console.log(branch, 'branch');
-  console.log(type);
 
   useEffect(() => {
     !loading ? setLoading(true) : null;
@@ -119,23 +113,25 @@ const Assignments = props => {
       lead.Request.id,
       props.systemUser.token,
     )
-      .then(response => {
+      .then(() => {
         Toast.show({
           position: 'bottom',
           bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
           type: 'success',
-          text1: type == 40 ? 'Assignment' : 'Delegation',
+          text1:
+            type == 40 || lead.Request.staff_id == null
+              ? 'Assignment'
+              : 'Delegation',
           text2:
-            type == 40
+            type == 40 || lead.Request.staff_id == null
               ? `Request have been assigned successfully ${decode('&#10004;')}`
               : `Request have been delegated successfully ${decode(
                   '&#10004;',
                 )}`,
         });
-        type == 40
+        type == 40 || lead.Request.staff_id == null
           ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
           : navigation.goBack();
-        console.log(response);
         setAssignLoading(false);
       })
       .catch(error => {
@@ -160,7 +156,11 @@ const Assignments = props => {
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
-          centerText={type == 40 ? 'Assignment' : 'Delegation'}
+          centerText={
+            type == 40 || lead.Request.staff_id == null
+              ? 'Assignment'
+              : 'Delegation'
+          }
           mainViewStyle={{top: 15}}
         />
       </ImageBackground>

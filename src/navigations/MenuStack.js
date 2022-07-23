@@ -1,5 +1,6 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import departmentRequests from '../pages/departmentRequests';
 import Menu from '../pages/menu';
 import Profile from '../pages/profile';
 import LeadsByType from '../pages/leadsByType';
@@ -19,13 +20,19 @@ export default function MenuStack({route}) {
       <Stack.Screen
         name="Menu"
         component={Menu}
-        options={{headerShown: false}}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="DepartmentLeads"
+        component={departmentRequests}
+        options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
         name="LeadsByType"
         component={LeadsByType}
-        options={{headerShown: false}}
+        options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
@@ -55,7 +62,7 @@ export default function MenuStack({route}) {
       <Stack.Screen
         name="Profile"
         component={Profile}
-        options={{headerShown: false}}
+        options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>
   );

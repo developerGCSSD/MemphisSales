@@ -42,7 +42,6 @@ const Header = ({
   notificationsPress,
 }) => {
   const {width, height} = Dimensions.get('window');
-
   return (
     <View
       style={{
@@ -124,13 +123,11 @@ const Header = ({
             style={{...styles.image, ...notificationImageStyle}}
             source={require('../../../assets/images/notifications.png')}></Image>
 
-          {notificationsCount ? (
-            notificationsCount > 0 ? (
-              <View style={styles.countView}>
-                <Text style={styles.countText}>{notificationsCount}</Text>
-              </View>
-            ) : null
-          ) : (
+          {notificationsCount > 0 ? (
+            <View style={styles.countView}>
+              <Text style={styles.countText}>{notificationsCount}</Text>
+            </View>
+          ) : notificationsCount == 0 ? null : (
             <ActivityIndicator
               color={COLORS.orange}
               size={12}

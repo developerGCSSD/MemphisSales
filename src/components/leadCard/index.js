@@ -4,12 +4,21 @@ import DropShadow from 'react-native-drop-shadow';
 import moment from 'moment';
 import styles from './styles';
 
-const LeadCard = ({lead, type, onPress, onAssignmentPress, viewStyle}) => {
+const LeadCard = ({
+  lead,
+  type,
+  assignPermission,
+  onPress,
+  onAssignmentPress,
+  viewStyle,
+}) => {
   const rowItem = (image, text) => (
     <View style={styles.rowItemView}>
       <Image style={styles.rowItemImage} source={image} />
 
-      <Text style={styles.rowItemText}>{text}</Text>
+      <Text numberOfLines={1} style={styles.rowItemText}>
+        {text}
+      </Text>
     </View>
   );
 
@@ -54,20 +63,24 @@ const LeadCard = ({lead, type, onPress, onAssignmentPress, viewStyle}) => {
           )}
         </View>
 
-        <TouchableOpacity
-          style={styles.assginOpacity}
-          onPress={onAssignmentPress}>
-          <Image
-            style={{width: 18, height: 18, marginRight: 10}}
-            source={
-              type == 40
-                ? require('../../../assets/images/assign.png')
-                : require('../../../assets/images/whiteDelegate.png')
-            }></Image>
-          <Text style={styles.newReplyText}>
-            {type == 40 ? 'Assign' : 'Delegate'}
-          </Text>
-        </TouchableOpacity>
+        {assignPermission == 1 ? (
+          <TouchableOpacity
+            style={styles.assginOpacity}
+            onPress={onAssignmentPress}>
+            <Image
+              style={{width: 18, height: 18, marginRight: 10}}
+              source={
+                type == 40 || lead.Request.staff_id == null
+                  ? require('../../../assets/images/assign.png')
+                  : require('../../../assets/images/whiteDelegate.png')
+              }></Image>
+            <Text style={styles.newReplyText}>
+              {type == 40 || lead.Request.staff_id == null
+                ? 'Assign'
+                : 'Delegate'}
+            </Text>
+          </TouchableOpacity>
+        ) : null}
       </TouchableOpacity>
     </DropShadow>
   );

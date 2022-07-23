@@ -1,5 +1,5 @@
-import React from 'react';
-import {View, Text, Image, TouchableOpacity} from 'react-native';
+import React, {useState} from 'react';
+import {View, Text, Image} from 'react-native';
 import moment from 'moment';
 import styles from './styles';
 
@@ -10,26 +10,57 @@ const LeadDetailsCard = ({
   overdue,
   overdueColor,
 }) => {
-  const rowItem = (image, text) => (
-    <View style={styles.rowItemView}>
-      {image == 'Status' || image == 'Overdue' ? (
-        <View
-          style={{
-            ...styles.rowItemView2,
-            backgroundColor: image == 'Status' ? statusColor : overdueColor,
-          }}></View>
-      ) : (
-        <Image style={styles.rowItemImage} source={image} />
-      )}
+  const [number, setNumber] = useState({
+    11: 1,
+    12: 1,
+    21: 1,
+    22: 1,
+    31: 1,
+    32: 1,
+    41: 1,
+    42: 1,
+    51: 1,
+    52: 1,
+    61: 1,
+    62: 1,
+  });
+  const rowItem = (image, text, itemNum) => {
+    return (
+      <View style={styles.rowItemView}>
+        {image == 'Status' || image == 'Overdue' ? (
+          <View
+            style={{
+              ...styles.rowItemView2,
+              backgroundColor: image == 'Status' ? statusColor : overdueColor,
+            }}></View>
+        ) : (
+          <Image style={styles.rowItemImage} source={image} />
+        )}
 
-      <Text style={styles.rowItemText}>{text}</Text>
-    </View>
-  );
+        <Text
+          numberOfLines={number[itemNum]}
+          style={styles.rowItemText}
+          onPress={() => {
+            if (number[itemNum] == 0) {
+              const obj = JSON.parse(JSON.stringify(number));
+              obj[itemNum] = 1;
+              setNumber(obj);
+            } else {
+              const obj = JSON.parse(JSON.stringify(number));
+              obj[itemNum] = 0;
+              setNumber(obj);
+            }
+          }}>
+          {text}
+        </Text>
+      </View>
+    );
+  };
 
-  const Row = (image1, text1, image2, text2) => (
+  const Row = (rowNum, image1, text1, image2, text2) => (
     <View style={styles.rowView}>
-      {rowItem(image1, text1)}
-      {rowItem(image2, text2)}
+      {rowItem(image1, text1, rowNum + '1')}
+      {rowItem(image2, text2, rowNum + '2')}
     </View>
   );
 
@@ -39,6 +70,7 @@ const LeadDetailsCard = ({
         <Text style={styles.header}>Client Details</Text>
 
         {Row(
+          1,
           require('../../../assets/images/user.png'),
           lead.Client.email,
           require('../../../assets/images/calendar.png'),
@@ -50,6 +82,7 @@ const LeadDetailsCard = ({
         <Text style={styles.header}>Lead Details</Text>
 
         {Row(
+          2,
           require('../../../assets/images/tag.png'),
           lead.Department.name,
           require('../../../assets/images/world.png'),
@@ -57,6 +90,7 @@ const LeadDetailsCard = ({
         )}
 
         {Row(
+          3,
           require('../../../assets/images/report.png'),
           lead.Client?.Country?.nationality,
         )}
@@ -66,6 +100,7 @@ const LeadDetailsCard = ({
         <Text style={styles.header}>Activity</Text>
 
         {Row(
+          4,
           require('../../../assets/images/user.png'),
           lead.Staff.name,
           require('../../../assets/images/time.png'),
@@ -77,6 +112,7 @@ const LeadDetailsCard = ({
         <Text style={styles.header}>Submmited on</Text>
 
         {Row(
+          5,
           require('../../../assets/images/calendar.png'),
           moment(lead.Request.created).format('DD MMMM, Y'),
           require('../../../assets/images/time.png'),
@@ -87,7 +123,7 @@ const LeadDetailsCard = ({
       <View style={{marginBottom: 10}}>
         <Text style={styles.header}>Status</Text>
 
-        {Row('Status', status, 'Overdue', overdue)}
+        {Row(6, 'Status', status, 'Overdue', overdue)}
       </View>
     </View>
   );

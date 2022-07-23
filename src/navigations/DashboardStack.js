@@ -1,13 +1,10 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Notifications from '../pages/notifications';
-import MonthlyLeads from '../pages/leadsByType';
 import LeadDetails from '../pages/leadDetails';
 import Dashboard from '../pages/dashboard';
 import Message from '../pages/message';
-import Menu from '../pages/menu';
 import Assignments from '../pages/assignments';
-import Profile from '../pages/profile';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();

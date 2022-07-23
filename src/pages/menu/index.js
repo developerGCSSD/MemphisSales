@@ -7,28 +7,28 @@ import {
   Text,
   Image,
   SafeAreaView,
-  Platform,
   ScrollView,
 } from 'react-native';
 import {connect} from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import {COLORS} from '../../res/colors';
 import {removeUserSession} from '../../res/Methods';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Menu = props => {
   const {width, height} = Dimensions.get('window');
+  const mangerPermission =
+    props.systemData?.AccessPermissions['Leads Manager']._read;
   const {navigation} = props;
 
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'ios' ? height / 11.5 : height / 10,
+          marginBottom: height / 40,
           width: width,
           justifyContent: 'center',
-          padding: 10,
+          padding: 15,
         }}
         source={require('../../../assets/images/rectangle.png')}>
         <View
@@ -50,15 +50,23 @@ const Menu = props => {
       </ImageBackground>
 
       <ScrollView
+        showsVerticalScrollIndicator={false}
         style={{width: width}}
         contentContainerStyle={{
           alignItems: 'center',
           paddingBottom: height / 12,
         }}>
+        {mangerPermission == 1 ? (
+          <MenuItem
+            title="My Department Requests"
+            onPress={() => {
+              navigation.navigate('DepartmentLeads');
+            }}
+          />
+        ) : null}
+
         <MenuItem
           title="Cancelled/Refunded Requests"
-          image={require('../../../assets/images/canceled.png')}
-          imageStyle={{width: 16, height: 16}}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Cancelled/Refunded',
@@ -69,8 +77,6 @@ const Menu = props => {
 
         <MenuItem
           title="Completed/Archived Requests"
-          image={require('../../../assets/images/completed.png')}
-          imageStyle={{width: 16, height: 16}}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Completed/Archived',
@@ -81,8 +87,6 @@ const Menu = props => {
 
         <MenuItem
           title="Refused by Operator Requests"
-          image={require('../../../assets/images/refused.png')}
-          imageStyle={{width: 16, height: 16}}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Refused by Operator',
@@ -93,8 +97,6 @@ const Menu = props => {
 
         <MenuItem
           title="Closed(Unconfirmed) Requests"
-          image={require('../../../assets/images/closed.png')}
-          imageStyle={{width: 16, height: 16}}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Closed(Unconfirmed)',
@@ -105,7 +107,6 @@ const Menu = props => {
 
         <MenuItem
           title="On Hold Requests"
-          image={require('../../../assets/images/hold.png')}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'On Hold',
@@ -116,7 +117,6 @@ const Menu = props => {
 
         <MenuItem
           title="Pending Reminder Requests"
-          image={require('../../../assets/images/reminder.png')}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Pending Reminder',
@@ -127,7 +127,6 @@ const Menu = props => {
 
         <MenuItem
           title="Chat Archive Requests"
-          image={require('../../../assets/images/archieve.png')}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Chat Archive',
@@ -138,8 +137,6 @@ const Menu = props => {
 
         <MenuItem
           title="Deleted Requests"
-          image={require('../../../assets/images/deleted.png')}
-          imageStyle={{width: 16, height: 16}}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Deleted',
@@ -150,7 +147,6 @@ const Menu = props => {
 
         <MenuItem
           title="Not Available Requests"
-          image={require('../../../assets/images/unavailable.png')}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Not Available',
@@ -161,7 +157,6 @@ const Menu = props => {
 
         <MenuItem
           title="Availability Confirmed Requests"
-          image={require('../../../assets/images/available.png')}
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Availability Confirmed',
@@ -172,7 +167,8 @@ const Menu = props => {
 
         <MenuItem
           title="Logout"
-          image={require('../../../assets/images/logout.png')}
+          opacityStyle={{borderBottomWidth: 0}}
+          removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {
               navigation.navigate('Login');

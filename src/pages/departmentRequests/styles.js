@@ -26,18 +26,19 @@ const styles = StyleSheet.create({
 
   header: {fontSize: 14, fontWeight: '700', color: COLORS.purple},
 
-  loadView: {justifyContent: 'center'},
+  loadView: {height: height / 2, justifyContent: 'center'},
 
   emptyView: {
     alignItems: 'center',
     justifyContent: 'center',
+    height: height,
   },
 
   emptyText: {
     color: COLORS.purple,
     fontWeight: '500',
     fontSize: 12,
-    marginTop: height / 4,
+    bottom: height / 5,
   },
 });
 

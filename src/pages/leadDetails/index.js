@@ -16,16 +16,16 @@ import {useIsFocused} from '@react-navigation/native';
 import {connect} from 'react-redux';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
+import {joinMeeting} from '../ZoomMeeting/utils/zoomHelper';
 import Header from '../../components/header';
+import {COLORS} from '../../res/colors';
 import {
   overdueColors,
   overdue_status_key,
   statusColor,
   topTabData,
 } from '../../res/constants';
-import {COLORS} from '../../res/colors';
 import styles from './styles';
-import {joinMeeting} from '../ZoomMeeting/utils/zoomHelper';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
@@ -37,7 +37,13 @@ const LeadDetails = props => {
   const [loading, setLoading] = useState(true);
   const [type, setType] = useState('all');
   const isFocused = useIsFocused();
+  const viewMessagesPermission =
+    props.systemUser?.AccessPermissions['Lead Communications']._read;
+  const replyPermission =
+    props.systemUser?.AccessPermissions['Lead Communications']._create;
   let leadStatus = '';
+  const assignPermission =
+    props.systemUser.AccessPermissions['Assign Sales Leads']._update;
   for (const key in statuses) {
     if (key == lead.Request.request_status_id)
       leadStatus = {name: statuses[key], key: key};
@@ -49,10 +55,7 @@ const LeadDetails = props => {
         ).length
       : 0;
 
-  console.log(typee);
-
   useEffect(() => {
-    console.log('back', lead.Request.id);
     setLoading(true);
     GetRequestMessages(lead.Request.id, props.systemUser.token)
       .then(response => {
@@ -109,22 +112,26 @@ const LeadDetails = props => {
               Lead {lead.Request.id}
             </Text>
 
-            <TouchableOpacity
-              style={styles.assginOpacity}
-              onPress={() => {
-                navigation.navigate('Assignments', {lead: lead, type: typee});
-              }}>
-              <Image
-                style={{width: 18, height: 18, marginRight: 10}}
-                source={
-                  typee == 40
-                    ? require('../../../assets/images/assign.png')
-                    : require('../../../assets/images/whiteDelegate.png')
-                }></Image>
-              <Text style={styles.newReplyText}>
-                {typee == 40 ? 'Assign' : 'Delegate'}
-              </Text>
-            </TouchableOpacity>
+            {assignPermission == 1 ? (
+              <TouchableOpacity
+                style={styles.assginOpacity}
+                onPress={() => {
+                  navigation.navigate('Assignments', {lead: lead, type: typee});
+                }}>
+                <Image
+                  style={{width: 18, height: 18, marginRight: 10}}
+                  source={
+                    typee == 40
+                      ? require('../../../assets/images/assign.png')
+                      : require('../../../assets/images/whiteDelegate.png')
+                  }></Image>
+                <Text style={styles.newReplyText}>
+                  {typee == 40 || lead.Request.staff_id == null
+                    ? 'Assign'
+                    : 'Delegate'}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
 
           <LeadDetailsCard
@@ -153,139 +160,153 @@ const LeadDetails = props => {
             }
           />
 
-          <Text style={styles.headerText}>Communication</Text>
+          {viewMessagesPermission == 1 ? (
+            <>
+              <Text style={styles.headerText}>Communication</Text>
 
-          <FlatList
-            horizontal
-            contentContainerStyle={styles.topTabList}
-            data={topTabData}
-            renderItem={({item}) => (
-              <TouchableOpacity onPress={() => setType(item.type)}>
-                <Text
-                  style={{
-                    ...styles.topTabText,
-                    color:
-                      type == item.type
-                        ? COLORS.black
-                        : 'rgba(51, 51, 51, 0.5)',
-                  }}>
-                  {item.text}
-                </Text>
-              </TouchableOpacity>
-            )}></FlatList>
-
-          <View style={styles.actionButtonsRow}>
-            <TouchableOpacity
-              style={styles.newReplyOpacity}
-              onPress={() => {
-                navigation.navigate('Message', {lead: lead});
-              }}>
-              <Text style={styles.newReplyText}>New Reply</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={styles.newReplyOpacity}
-              onPress={() =>
-                joinMeeting().then(() => {
-                  navigation.navigate('ZoomMeeting', {
-                    sessionName: 'Test Session Name',
-                    sessionPassword: '12345',
-                  });
-                })
-              }>
-              <Text style={{...styles.newReplyText, paddingHorizontal: 2}}>
-                Call
-              </Text>
-            </TouchableOpacity>
-          </View>
-
-          {loading || !messages || (messages.length > 0 && !messages[type]) ? (
-            <View style={styles.loadingView}>
-              <ActivityIndicator color={COLORS.purple} />
-            </View>
-          ) : messages[type]?.length > 0 ? (
-            <FlatList
-              showsVerticalScrollIndicator={false}
-              data={messages[type]}
-              style={styles.flatList}
-              keyboardShouldPersistTaps="handled"
-              renderItem={({item, index}) => (
-                <View
-                  style={{
-                    ...styles.flatListView,
-                    marginBottom:
-                      messages[type]?.length - 1 == index ? height / 10 : 0,
-                    borderBottomWidth:
-                      messages[type]?.length - 1 == index ? 0 : 1,
-                  }}>
-                  {item.staff_id ? null : (
-                    <TouchableOpacity
-                      onPress={() => {
-                        navigation.navigate('Message', {lead: lead});
-                      }}
-                      style={styles.replyOpacity}>
-                      <Image
-                        style={styles.arrowImage}
-                        source={require('../../../assets/images/reply.png')}></Image>
-                    </TouchableOpacity>
-                  )}
+              {replyPermission == 1 ? (
+                <View style={styles.actionButtonsRow}>
+                  <TouchableOpacity
+                    style={styles.newReplyOpacity}
+                    onPress={() => {
+                      navigation.navigate('Message', {lead: lead});
+                    }}>
+                    <Text style={styles.newReplyText}>New Reply</Text>
+                  </TouchableOpacity>
 
                   <TouchableOpacity
-                    onPress={() => {
-                      navigation.navigate('Message', {
-                        lead: lead,
-                        message: item,
-                      });
-                    }}
-                    style={{
-                      ...styles.quesOpacity,
-                      width: item.staff_id ? '100%' : '95%',
-                    }}>
-                    <View style={styles.view}>
-                      <View
-                        style={{
-                          width: item.staff_id
-                            ? Platform.OS == 'android'
-                              ? '75%'
-                              : '70%'
-                            : Platform.OS == 'android'
-                            ? '68%'
-                            : '63%',
-                        }}>
-                        <Text style={styles.salesName}>
-                          {item.real_sender?.trim()}
-                        </Text>
-
-                        <Text style={styles.msgName}>
-                          {item?.subject == ' ' || item.subject?.length == 0
-                            ? 'no subject'
-                            : item.subject.trim()}
-                        </Text>
-                      </View>
-
-                      <View
-                        style={{
-                          width: item.staff_id
-                            ? Platform.OS == 'android'
-                              ? '20%'
-                              : '25%'
-                            : Platform.OS == 'android'
-                            ? '26.5%'
-                            : '32.2%',
-                        }}>
-                        <Text style={styles.msgDate}>
-                          {item.created.split(' ')[0]}
-                        </Text>
-                      </View>
-                    </View>
+                    style={styles.newReplyOpacity}
+                    onPress={() =>
+                      joinMeeting().then(() => {
+                        navigation.navigate('ZoomMeeting', {
+                          sessionName: 'Test Session Name',
+                          sessionPassword: '12345',
+                        });
+                      })
+                    }>
+                    <Text
+                      style={{...styles.newReplyText, paddingHorizontal: 2}}>
+                      Call
+                    </Text>
                   </TouchableOpacity>
                 </View>
-              )}></FlatList>
-          ) : (
-            <View style={styles.noContentView}>
-              <Text style={styles.noContentText}>No Content Found</Text>
-            </View>
-          )}
+              ) : null}
+
+              <FlatList
+                horizontal
+                contentContainerStyle={styles.topTabList}
+                data={topTabData}
+                renderItem={({item}) => (
+                  <TouchableOpacity onPress={() => setType(item.type)}>
+                    <Text
+                      style={{
+                        ...styles.topTabText,
+                        color:
+                          type == item.type
+                            ? COLORS.black
+                            : 'rgba(51, 51, 51, 0.5)',
+                      }}>
+                      {item.text}
+                    </Text>
+                  </TouchableOpacity>
+                )}></FlatList>
+
+              {loading ||
+              !messages ||
+              (messages.length > 0 && !messages[type]) ? (
+                <View style={styles.loadingView}>
+                  <ActivityIndicator color={COLORS.purple} />
+                </View>
+              ) : messages[type]?.length > 0 ? (
+                <FlatList
+                  showsVerticalScrollIndicator={false}
+                  data={messages[type]}
+                  style={styles.flatList}
+                  keyboardShouldPersistTaps="handled"
+                  renderItem={({item, index}) => (
+                    <View
+                      style={{
+                        ...styles.flatListView,
+                        marginBottom:
+                          messages[type]?.length - 1 == index ? height / 10 : 0,
+                        borderBottomWidth:
+                          messages[type]?.length - 1 == index ? 0 : 1,
+                      }}>
+                      {item.staff_id || replyPermission == 0 ? null : (
+                        <TouchableOpacity
+                          onPress={() => {
+                            navigation.navigate('Message', {lead: lead});
+                          }}
+                          style={styles.replyOpacity}>
+                          <Image
+                            style={styles.arrowImage}
+                            source={require('../../../assets/images/reply.png')}></Image>
+                        </TouchableOpacity>
+                      )}
+
+                      <TouchableOpacity
+                        onPress={() => {
+                          navigation.navigate('Message', {
+                            lead: lead,
+                            message: item,
+                          });
+                        }}
+                        style={{
+                          ...styles.quesOpacity,
+                          width:
+                            item.staff_id || replyPermission == 0
+                              ? '100%'
+                              : '95%',
+                        }}>
+                        <View style={styles.view}>
+                          <View
+                            style={{
+                              width:
+                                item.staff_id || replyPermission == 0
+                                  ? Platform.OS == 'android'
+                                    ? '75%'
+                                    : '70%'
+                                  : Platform.OS == 'android'
+                                  ? '68%'
+                                  : '63%',
+                            }}>
+                            <Text style={styles.salesName}>
+                              {item.real_sender?.trim()}
+                            </Text>
+
+                            <Text style={styles.msgName}>
+                              {item?.subject == ' ' || item.subject?.length == 0
+                                ? 'no subject'
+                                : item.subject.trim()}
+                            </Text>
+                          </View>
+
+                          <View
+                            style={{
+                              width:
+                                item.staff_id || replyPermission == 0
+                                  ? Platform.OS == 'android'
+                                    ? '20%'
+                                    : '25%'
+                                  : Platform.OS == 'android'
+                                  ? '26.5%'
+                                  : '32.2%',
+                            }}>
+                            <Text style={styles.msgDate}>
+                              {item.created.split(' ')[0]}
+                            </Text>
+                          </View>
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  )}></FlatList>
+              ) : (
+                <View style={styles.noContentView}>
+                  <Text style={styles.noContentText}>No Content Found</Text>
+                </View>
+              )}
+            </>
+          ) : null}
         </>
       </ScrollView>
     </SafeAreaView>

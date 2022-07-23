@@ -13,14 +13,14 @@ import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import {getStatusCount} from '../../redux/actions/settingDataActions';
-import GetRequests from '../../apis/dashboard/getRequests';
-import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import FilterRequests from '../../apis/dashboard/filterRequests';
+import GetRequests from '../../apis/dashboard/getRequests';
 import GetSearchData from '../../apis/dashboard/search';
-import Filter from '../../components/filter';
 import LeadCard from '../../components/leadCard';
+import Filter from '../../components/filter';
 import Header from '../../components/header';
 import Search from '../../components/search';
 import Card from '../../components/card';
@@ -36,12 +36,21 @@ const Dashboard = props => {
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [searchText, setSearchText] = useState(null);
   const [text, setText] = useState(null);
-  const [type, setType] = useState(getType ?? 40);
-  const [requests, setRequests] = useState([]);
+  const [filter, setFilter] = useState(false);
+  const [requests, setRequests] = useState({});
   const [loading, setLoading] = useState(true);
   const [filterData, setFilterData] = useState([]);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [scrollEnd, setScrollEnd] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
+  const assignPermission =
+    props.systemUser.AccessPermissions['Assign Sales Leads']._update;
+  const [type, setType] = useState(
+    getType ? getType : assignPermission == 1 ? 40 : 6,
+  );
   let checkValue =
     searchText && modalVisiable == false
       ? requests
@@ -58,21 +67,51 @@ const Dashboard = props => {
     props.getStatusCount(props.systemUser?.id, props.systemUser?.token);
   }, [isFocused]);
 
-  console.log('count', props.statusCount);
+  useEffect(() => {
+    currentPage <= totalPages ? getRequests() : setLoadingMore(false);
+  }, [currentPage]);
 
+  //console.log('count', props.statusCount);
   useEffect(() => {
     !loading ? setLoading(true) : null;
+    getRequests();
+  }, [type, filterData, isFocused]);
+
+  useEffect(() => {
+    let unRead = [];
+    if (props.notifications) {
+      unRead = props.notifications?.requestNotifications.filter(
+        notify => notify?.StaffNotification.read == false,
+      );
+      setUnReadedNotifications(unRead?.length);
+    }
+  }, [props.notifications]);
+
+  const getRequests = () => {
     type == 40
-      ? GetUnassignedRequests(props.systemUser.id, props.systemUser.token)
+      ? GetUnassignedRequests(
+          props.systemUser.id,
+          currentPage,
+          10,
+          props.systemUser.token,
+        )
           .then(response => {
             setLoading(false);
-            setRequests(response);
+            const obj = JSON.parse(JSON.stringify(requests));
+            obj.unassigned_requests = requests?.unassigned_requests
+              ? [
+                  ...requests.unassigned_requests,
+                  ...response.unassigned_requests,
+                ]
+              : response.unassigned_requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
           })
           .catch(error => {
             setLoading(false);
             console.error('GetUnassignedRequests', error);
           })
-      : type == 'filter'
+      : filter
       ? FilterRequests(
           filterData[0],
           filterData[1],
@@ -88,6 +127,7 @@ const Dashboard = props => {
           filterData[11],
           filterData[12],
           filterData[13],
+          filterData[14],
           props.systemUser?.token,
         )
           .then(response => {
@@ -103,28 +143,26 @@ const Dashboard = props => {
           props.systemUser.id,
           props.systemUser.company_id,
           type,
+          0,
+          currentPage,
+          10,
           props.systemUser.token,
         )
           .then(response => {
             setLoading(false);
-            setRequests(response);
+            const obj = JSON.parse(JSON.stringify(requests));
+            obj.requests = requests?.requests
+              ? [...requests.requests, ...response.requests]
+              : response.requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
           })
           .catch(error => {
             setLoading(false);
             console.error('GetRequestsCall', error);
           })
       : getSearch();
-  }, [type, filterData, isFocused]);
-
-  useEffect(() => {
-    let unRead = [];
-    if (props.notifications) {
-      unRead = props.notifications?.requestNotifications.filter(
-        notify => notify?.StaffNotification.read == false,
-      );
-      setUnReadedNotifications(unRead?.length);
-    }
-  }, [props.notifications]);
+  };
 
   const getSearch = () => {
     GetSearchData(searchText, props.systemUser.token)
@@ -148,6 +186,11 @@ const Dashboard = props => {
     }
   };
 
+  const handleLoadMore = () => {
+    setCurrentPage(currentPage + 1);
+    setLoadingMore(true);
+  };
+
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -159,11 +202,15 @@ const Dashboard = props => {
         <Header
           leftText={''}
           centerText="Dashboard"
-          rightImage={require('../../../assets/images/search.png')}
+          rightImage={
+            type != 40 && searchText == null
+              ? require('../../../assets/images/filter.png')
+              : null
+          }
           rightImageStyle={{
             right: unReadedNotifications > 0 ? width / 11 : 15,
           }}
-          rightPress={() => setModalVisiable(true)}
+          rightPress={() => RBSheetRef.open()}
           notifications
           notificationsCount={unReadedNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -172,17 +219,19 @@ const Dashboard = props => {
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
-          leftIconImage={require('../../../assets/images/filter.png')}
+          leftIconImage={require('../../../assets/images/search.png')}
           leftViewStyle={{bottom: 8}}
-          leftPress={() => RBSheetRef.open()}
+          leftPress={() => setModalVisiable(true)}
         />
       </ImageBackground>
 
       <Filter
         RBSheetRef={RBSheetRef}
         setRef={val => setRBSheetRef(val)}
+        status={type}
+        filter={filter}
         onApply={filterData => {
-          setType('filter');
+          setFilter(true);
           setFilterData(filterData);
         }}
       />
@@ -220,46 +269,70 @@ const Dashboard = props => {
       </Modal>
 
       <>
-        <View style={styles.cardsView}>
-          <Card
-            color={type == 40 ? COLORS.blue : COLORS.black}
-            text="Assignments"
-            onPress={() => {
-              if (type != 40) {
-                setLoading(true);
-                setType(40);
+        {text == null ? (
+          <View style={styles.cardsView}>
+            <Card
+              color={
+                type == 40 && assignPermission == 1 ? COLORS.blue : COLORS.black
               }
-            }}
-            image={require('../../../assets/images/unassignedRequests.png')}
-            count={props.statusCount ? props.statusCount['0']?.Count : null}
-          />
+              text="Assignments"
+              onPress={() => {
+                if (type != 40) {
+                  setLoading(true);
+                  setFilter(false);
+                  setType(40);
+                  setCurrentPage(1);
+                  setRequests({});
+                  setSearchText(null);
+                  setText(null);
+                }
+              }}
+              image={
+                assignPermission == 0
+                  ? require('../../../assets/images/dimmedUnassignedRequests.png')
+                  : require('../../../assets/images/unassignedRequests.png')
+              }
+              count={props.statusCount ? props.statusCount['0']?.Count : null}
+              disabled={assignPermission == 0}
+            />
 
-          <Card
-            color={type == 6 ? COLORS.blue : COLORS.black}
-            text="New Requests"
-            onPress={() => {
-              if (type != 6) {
-                setLoading(true);
-                setType(6);
-              }
-            }}
-            image={require('../../../assets/images/incomingLeads.png')}
-            count={props.statusCount ? props.statusCount['6']?.Count : null}
-          />
+            <Card
+              color={type == 6 ? COLORS.blue : COLORS.black}
+              text="New Requests"
+              onPress={() => {
+                if (type != 6) {
+                  setLoading(true);
+                  setType(6);
+                  setCurrentPage(1);
+                  setFilter(false);
+                  setRequests({});
+                  setSearchText(null);
+                  setText(null);
+                }
+              }}
+              image={require('../../../assets/images/incomingLeads.png')}
+              count={props.statusCount ? props.statusCount['6']?.Count : null}
+            />
 
-          <Card
-            color={type == 2 ? COLORS.blue : COLORS.black}
-            text="Pending Operator"
-            onPress={() => {
-              if (type != 2) {
-                setLoading(true);
-                setType(2);
-              }
-            }}
-            image={require('../../../assets/images/pendingOperatorReply.png')}
-            count={props.statusCount ? props.statusCount['2']?.Count : null}
-          />
-        </View>
+            <Card
+              color={type == 2 ? COLORS.blue : COLORS.black}
+              text="Pending Operator"
+              onPress={() => {
+                if (type != 2) {
+                  setLoading(true);
+                  setType(2);
+                  setCurrentPage(1);
+                  setFilter(false);
+                  setRequests({});
+                  setSearchText(null);
+                  setText(null);
+                }
+              }}
+              image={require('../../../assets/images/pendingOperatorReply.png')}
+              count={props.statusCount ? props.statusCount['2']?.Count : null}
+            />
+          </View>
+        ) : null}
 
         {text != null ? (
           <Text
@@ -268,6 +341,8 @@ const Dashboard = props => {
               color: COLORS.purple,
               marginTop: 5,
               fontSize: 14,
+              fontWeight: 'bold',
+              bottom: 10,
             }}>
             Search result for{' '}
             <Text style={{color: COLORS.black, fontSize: 12}}>"{text}"</Text>
@@ -284,13 +359,47 @@ const Dashboard = props => {
             showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
             data={checkValue}
+            extraData={checkValue}
+            onEndReached={() => setScrollEnd(true)}
+            onMomentumScrollEnd={() => {
+              scrollEnd && currentPage <= totalPages ? handleLoadMore() : null;
+              setScrollEnd(false);
+            }}
+            onEndReachedThreshold={0.1}
+            ListFooterComponent={() => {
+              return loadingMore ? (
+                <View
+                  style={{
+                    marginTop: 10,
+                    marginBottom: height / 7,
+                  }}>
+                  <ActivityIndicator color={COLORS.purple} size={'large'} />
+                  <Text
+                    style={{
+                      color: COLORS.purple,
+                      fontSize: 14,
+                      fontWeight: 'bold',
+                      textAlign: 'center',
+                      padding: 5,
+                    }}>
+                    Loading...
+                  </Text>
+                </View>
+              ) : (
+                <View
+                  style={{
+                    marginTop: 10,
+                    marginBottom: height / 7,
+                  }}></View>
+              );
+            }}
             renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
-                  marginBottom:
-                    checkValue.length - 1 == index ? height / 10 : 15,
+                  marginBottom: 15,
                 }}
                 lead={item}
+                assignPermission={assignPermission}
                 onPress={() =>
                   navigation.navigate('leadDetails', {
                     lead: item,

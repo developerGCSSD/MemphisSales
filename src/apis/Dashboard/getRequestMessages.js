@@ -12,7 +12,10 @@ const GetRequestMessages = async (requestID, token) => {
         },
       },
     );
-    console.log(`${stagingUrl}/request/get_request_data/${requestID}`);
+    console.log(
+      'GetRequestMessages',
+      `${stagingUrl}/request/get_request_data/${requestID}`,
+    );
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetRequestMessages', error, error.response);
