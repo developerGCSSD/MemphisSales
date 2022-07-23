@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions, Platform} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: {fontSize: 12},
+  alertConfirmButtonText: { fontSize: 12 },
 
   textInputView: {
     flexDirection: 'row',
@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
 
-  addEmailOpacity: {width: '10%', alignItems: 'center'},
+  addEmailOpacity: { width: '10%', alignItems: 'center' },
 
   messageView: {
     minHeight: height / 2,
@@ -61,6 +61,14 @@ const styles = StyleSheet.create({
     borderColor: COLORS.lightGrey3,
     borderWidth: 1,
     padding: 10,
+  },
+
+  imageView: {
+    width: width * 0.9,
+    height: height * 0.5,
+    alignSelf: 'center',
+    margin: 15,
+    resizeMode: 'contain'
   },
 
   editorView: {
@@ -84,9 +92,15 @@ const styles = StyleSheet.create({
 
   sendOpacity: {
     padding: 10,
+    marginTop: 20,
+    marginBottom: height / 12,
+    margin: 20,
     alignItems: 'center',
+    alignSelf: 'flex-end',
     borderRadius: 5,
     minWidth: width / 3.5,
+    width: 'auto',
+    height: 'auto',
   },
 
   sendText: {
@@ -108,16 +122,29 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  sendMessagesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
-    justifyContent: 'space-between',
-    marginTop: 20,
-    marginBottom: height / 12,
+  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+
+  sendMessageContainer: {
+    marginTop: 15,
+    alignSelf: 'center',
   },
 
-  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+  linkStyle: { color: '#0000EE' },
+
+  whatsAppEditorContainer: {
+    minHeight: height / 2.4,
+    paddingTop: 10,
+    paddingHorizontal: 10,
+    fontSize: 16
+  },
+
+  sendMessageOptions: {
+    backgroundColor: '#efefef',
+    minHeight: '8%',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    paddingHorizontal: 10
+  }
 });
 
 export default styles;
