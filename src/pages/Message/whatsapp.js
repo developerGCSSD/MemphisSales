@@ -215,6 +215,7 @@ const WhatsAppMessage = props => {
                                 component={TextInput}
                                 multiline={true}
                                 placeholder="Enter your message"
+                                textAlignVertical='top'
                                 style={{
                                     ...styles.editorContainer, ...styles.whatsAppEditorContainer,
                                 }}
