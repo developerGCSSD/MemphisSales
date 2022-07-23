@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
     color: COLORS.purple,
-    width: width * 0.9,
-    alignSelf: 'center',
+    marginLeft: width * 0.05,
+
   },
 
   topTabList: {
@@ -29,7 +29,6 @@ const styles = StyleSheet.create({
     padding: 8,
     backgroundColor: COLORS.blue,
     alignItems: 'center',
-    marginTop: 10,
     alignSelf: 'flex-start',
     borderRadius: 5,
     marginLeft: width / 20,
@@ -51,7 +50,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 
-  loadingView: { paddingTop: height / 10, justifyContent: 'center' },
+  loadingView: { paddingVertical: height / 10, justifyContent: 'center' },
 
   flatList: {
     width: '95%',
@@ -108,7 +107,7 @@ const styles = StyleSheet.create({
   noContentView: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: height / 10,
+    paddingVertical: height / 8,
   },
 
   noContentText: {
@@ -120,6 +119,20 @@ const styles = StyleSheet.create({
   actionButtonsRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginVertical: 5
+  },
+  cardsView: {
+    flexGrow: 1,
+    marginBottom: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: width * 0.95,
+    alignSelf: 'center',
+  },
+
+  card: {
+    height: height * 0.1,
+    width: width * 0.3,
   }
 });
 

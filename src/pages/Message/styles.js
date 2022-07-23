@@ -62,6 +62,14 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
+  imageView: {
+    width: width * 0.9,
+    height: height * 0.5,
+    alignSelf: 'center',
+    margin: 15,
+    resizeMode: 'contain'
+  },
+
   editorView: {
     minHeight: height / 2.2,
     marginTop: 15,
@@ -83,9 +91,15 @@ const styles = StyleSheet.create({
 
   sendOpacity: {
     padding: 10,
+    marginTop: 20,
+    marginBottom: height / 12,
+    margin: 20,
     alignItems: 'center',
+    alignSelf: 'flex-end',
     borderRadius: 5,
     minWidth: width / 3.5,
+    width: 'auto',
+    height: 'auto',
   },
 
   sendText: {
@@ -107,17 +121,29 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  sendMessagesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
-    justifyContent: 'space-between',
-    marginTop: 20,
-    marginBottom: height / 12,
+  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
 
+  sendMessageContainer: {
+    marginTop: 15,
+    alignSelf: 'center',
   },
 
-  toastOffset: Platform.OS == 'android' ? height / 9 : height / 6.5
+  linkStyle: { color: '#0000EE' },
+
+  whatsAppEditorContainer: {
+    minHeight: height / 2.4,
+    paddingTop: 10,
+    paddingHorizontal: 10,
+    fontSize: 16
+  },
+
+  sendMessageOptions: {
+    backgroundColor: '#efefef',
+    minHeight: '8%',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    paddingHorizontal: 10
+  }
 });
 
 export default styles;
