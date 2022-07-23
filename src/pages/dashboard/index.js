@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef, createRef} from 'react';
+import React, { useEffect, useState, useRef, createRef } from 'react';
 import {
   View,
   Text,
@@ -9,13 +9,13 @@ import {
   ImageBackground,
   Platform,
 } from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
-import {bindActionCreators} from 'redux';
+import { useIsFocused } from '@react-navigation/native';
+import { bindActionCreators } from 'redux';
 import Modal from 'react-native-modal';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
-import {getNotifications} from '../../redux/actions/settingDataActions';
-import {getStatusCount} from '../../redux/actions/settingDataActions';
+import { getNotifications } from '../../redux/actions/settingDataActions';
+import { getStatusCount } from '../../redux/actions/settingDataActions';
 import FilterRequests from '../../apis/dashboard/filterRequests';
 import GetRequests from '../../apis/dashboard/getRequests';
 import GetSearchData from '../../apis/dashboard/search';
@@ -24,12 +24,12 @@ import Filter from '../../components/filter';
 import Header from '../../components/header';
 import Search from '../../components/search';
 import Card from '../../components/card';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Dashboard = props => {
-  const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { width, height } = Dimensions.get('window');
   const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   const [modalVisiable, setModalVisiable] = useState(false);
@@ -55,12 +55,12 @@ const Dashboard = props => {
     searchText && modalVisiable == false
       ? requests
       : type == 40
-      ? requests?.unassigned_requests
-      : requests?.requests ?? requests;
+        ? requests?.unassigned_requests
+        : requests?.requests ?? requests;
 
   useEffect(() => {
     flatListRef.current != undefined
-      ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
+      ? flatListRef.current.scrollToOffset({ animated: true, offset: 0 })
       : null;
 
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
@@ -90,29 +90,29 @@ const Dashboard = props => {
   const getRequests = () => {
     type == 40
       ? GetUnassignedRequests(
-          props.systemUser.id,
-          currentPage,
-          10,
-          props.systemUser.token,
-        )
-          .then(response => {
-            setLoading(false);
-            const obj = JSON.parse(JSON.stringify(requests));
-            obj.unassigned_requests = requests?.unassigned_requests
-              ? [
-                  ...requests.unassigned_requests,
-                  ...response.unassigned_requests,
-                ]
-              : response.unassigned_requests;
-            setRequests(obj);
-            setTotalPages(response.numberOfPages);
-          })
-          .catch(error => {
-            setLoading(false);
-            console.error('GetUnassignedRequests', error);
-          })
+        props.systemUser.id,
+        currentPage,
+        10,
+        props.systemUser.token,
+      )
+        .then(response => {
+          setLoading(false);
+          const obj = JSON.parse(JSON.stringify(response));
+          obj.unassigned_requests = requests?.unassigned_requests
+            ? [
+              ...requests.unassigned_requests,
+              ...response.unassigned_requests,
+            ]
+            : response.unassigned_requests;
+          setRequests(obj);
+          setTotalPages(response.numberOfPages);
+        })
+        .catch(error => {
+          setLoading(false);
+          console.error('GetUnassignedRequests', error);
+        })
       : filter
-      ? FilterRequests(
+        ? FilterRequests(
           filterData[0],
           filterData[1],
           filterData[2],
@@ -138,30 +138,30 @@ const Dashboard = props => {
             setLoading(false);
             console.error('filter Call', error);
           })
-      : type != null
-      ? GetRequests(
-          props.systemUser.id,
-          props.systemUser.company_id,
-          type,
-          0,
-          currentPage,
-          10,
-          props.systemUser.token,
-        )
-          .then(response => {
-            setLoading(false);
-            const obj = JSON.parse(JSON.stringify(requests));
-            obj.requests = requests?.requests
-              ? [...requests.requests, ...response.requests]
-              : response.requests;
-            setRequests(obj);
-            setTotalPages(response.numberOfPages);
-          })
-          .catch(error => {
-            setLoading(false);
-            console.error('GetRequestsCall', error);
-          })
-      : getSearch();
+        : type != null
+          ? GetRequests(
+            props.systemUser.id,
+            props.systemUser.company_id,
+            type,
+            0,
+            currentPage,
+            10,
+            props.systemUser.token,
+          )
+            .then(response => {
+              setLoading(false);
+              const obj = JSON.parse(JSON.stringify(response));
+              obj.requests = requests?.requests
+                ? [...requests.requests, ...response.requests]
+                : response.requests;
+              setRequests(obj);
+              setTotalPages(response.numberOfPages);
+            })
+            .catch(error => {
+              setLoading(false);
+              console.error('GetRequestsCall', error);
+            })
+          : getSearch();
   };
 
   const getSearch = () => {
@@ -218,9 +218,9 @@ const Dashboard = props => {
             left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
           leftIconImage={require('../../../assets/images/search.png')}
-          leftViewStyle={{bottom: 8}}
+          leftViewStyle={{ bottom: 8 }}
           leftPress={() => setModalVisiable(true)}
         />
       </ImageBackground>
@@ -264,6 +264,7 @@ const Dashboard = props => {
           mainViewStyle={{
             backgroundColor: COLORS.white,
             width: width * 0.95,
+            top: Platform.OS == 'ios' ? 10 : 0
           }}
         />
       </Modal>
@@ -345,7 +346,7 @@ const Dashboard = props => {
               bottom: 10,
             }}>
             Search result for{' '}
-            <Text style={{color: COLORS.black, fontSize: 12}}>"{text}"</Text>
+            <Text style={{ color: COLORS.black, fontSize: 12 }}>"{text}"</Text>
           </Text>
         ) : null}
 
@@ -357,7 +358,7 @@ const Dashboard = props => {
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
-            style={{marginTop: 10}}
+            style={{ marginTop: 10 }}
             data={checkValue}
             extraData={checkValue}
             onEndReached={() => setScrollEnd(true)}
@@ -393,7 +394,7 @@ const Dashboard = props => {
                   }}></View>
               );
             }}
-            renderItem={({item, index}) => (
+            renderItem={({ item, index }) => (
               <LeadCard
                 viewStyle={{
                   marginBottom: 15,
@@ -409,7 +410,7 @@ const Dashboard = props => {
                 }
                 type={type}
                 onAssignmentPress={() => {
-                  navigation.navigate('Assignments', {lead: item, type: type});
+                  navigation.navigate('Assignments', { lead: item, type: type });
                 }}
               />
             )}></FlatList>
@@ -433,7 +434,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({getNotifications, getStatusCount}, dispatch);
+  return bindActionCreators({ getNotifications, getStatusCount }, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(Dashboard);
