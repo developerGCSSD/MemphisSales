@@ -17,7 +17,7 @@ const styles = StyleSheet.create({
   },
 
   topTabList: {
-    flexGrow: 1,
+    // flexGrow: 1,
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     padding: 10,
