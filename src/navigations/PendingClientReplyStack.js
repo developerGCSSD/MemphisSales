@@ -3,8 +3,8 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Notifications from '../pages/notifications';
 import LeadDetails from '../pages/leadDetails';
 import Message from '../pages/message';
-import PendingClientReply from '../pages/pendingClientReply';
 import Assignments from '../pages/assignments';
+import leadsByType from '../pages/leadsByType';
 
 export default function PendingClientReplyStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -16,8 +16,9 @@ export default function PendingClientReplyStack({route}) {
       screenOptions={{gestureEnabled: false}}>
       <Stack.Screen
         name="PendingClientReply"
-        component={PendingClientReply}
-        options={{headerShown: false}}
+        component={leadsByType}
+        initialParams={{type: 4, header: 'Pending Client Reply'}}
+        options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen

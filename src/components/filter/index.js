@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {
-  ActivityIndicator,
   Dimensions,
   ScrollView,
   Text,
@@ -19,24 +18,43 @@ import GetLeadTypes from '../../apis/data/getLeadType';
 import {COLORS} from '../../res/colors';
 import Dropdown from '../dropDown';
 import styles from './styles';
-import FilterRequests from '../../apis/dashboard/filterRequests';
 
 const Filter = props => {
   const {width, height} = Dimensions.get('window');
-  const {RBSheetRef, setRef, onApply} = props;
-  const [submitDay, setSubmitDay] = useState();
-  const [submitMonth, setSubmitMonth] = useState();
-  const [submitYear, setSubmitYear] = useState();
-  const [startDay, setStartDay] = useState();
-  const [startMonth, setStartMonth] = useState();
-  const [startYear, setStartYear] = useState();
-  const [department, setDepartment] = useState();
-  const [source, setSource] = useState();
-  const [staff, setStaff] = useState();
-  const [subSource, setSubSource] = useState();
-  const [nationality, setNationality] = useState();
-  const [type, setType] = useState();
-  const [overdue, setOverdue] = useState();
+  const {RBSheetRef, setRef, status, filter, staffFilter, onApply} = props;
+  const initialStates = {
+    submitDay,
+    submitMonth,
+    submitYear,
+    startDay,
+    startMonth,
+    startYear,
+    department,
+    source,
+    staff,
+    subSource,
+    nationality,
+    type,
+    overdue,
+  };
+  const [
+    {
+      submitDay,
+      submitMonth,
+      submitYear,
+      startDay,
+      startMonth,
+      startYear,
+      department,
+      source,
+      staff,
+      subSource,
+      nationality,
+      type,
+      overdue,
+    },
+    setState,
+  ] = useState(initialStates);
   const [data, setData] = useState({
     departments: null,
     sources: null,
@@ -61,6 +79,10 @@ const Filter = props => {
     {key: '11', value: 'November'},
     {key: '12', value: 'December'},
   ];
+
+  useEffect(() => {
+    filter == false ? setState({...initialStates}) : null;
+  }, [filter]);
 
   useEffect(() => {
     Promise.all([
@@ -140,7 +162,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item}
               onSelect={selectedItem => {
-                setSubmitDay(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  submitDay: selectedItem,
+                }));
               }}
               selectedValue={submitDay}
             />
@@ -152,7 +177,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item.value}
               onSelect={selectedItem => {
-                setSubmitMonth(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  submitMonth: selectedItem,
+                }));
               }}
               selectedValue={submitMonth?.value}
             />
@@ -164,7 +192,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item}
               onSelect={selectedItem => {
-                setSubmitYear(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  submitYear: selectedItem,
+                }));
               }}
               selectedValue={submitYear}
             />
@@ -185,7 +216,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item}
               onSelect={selectedItem => {
-                setStartDay(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  startDay: selectedItem,
+                }));
               }}
               selectedValue={startDay}
             />
@@ -197,7 +231,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item.value}
               onSelect={selectedItem => {
-                setStartMonth(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  startMonth: selectedItem,
+                }));
               }}
               selectedValue={startMonth?.value}
             />
@@ -209,7 +246,10 @@ const Filter = props => {
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item}
               onSelect={selectedItem => {
-                setStartYear(selectedItem);
+                setState(prevState => ({
+                  ...prevState,
+                  startYear: selectedItem,
+                }));
               }}
               selectedValue={startYear}
             />
@@ -223,21 +263,6 @@ const Filter = props => {
               marginBottom: 10,
             }}>
             <View>
-              <Text style={styles.text}>Department</Text>
-              <Dropdown
-                placeholder={'All Departments'}
-                data={data.departments}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.name}
-                onSelect={selectedItem => {
-                  setDepartment(selectedItem);
-                }}
-                selectedValue={department?.name}
-              />
-            </View>
-
-            <View>
               <Text style={styles.text}>Source</Text>
               <Dropdown
                 placeholder={'All Sources'}
@@ -246,32 +271,12 @@ const Filter = props => {
                 buttonStyle={{width: '100%'}}
                 rowTextForSelection={item => item.source}
                 onSelect={selectedItem => {
-                  setSource(selectedItem);
+                  setState(prevState => ({
+                    ...prevState,
+                    source: selectedItem,
+                  }));
                 }}
                 selectedValue={source?.source}
-              />
-            </View>
-          </View>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 5,
-              marginBottom: 10,
-            }}>
-            <View>
-              <Text style={styles.text}>Staff</Text>
-              <Dropdown
-                placeholder={'All Staff'}
-                data={data.staff}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.name}
-                onSelect={selectedItem => {
-                  setStaff(selectedItem);
-                }}
-                selectedValue={staff?.name}
-                style={{height: height / 3}}
               />
             </View>
 
@@ -284,10 +289,78 @@ const Filter = props => {
                 buttonStyle={{width: '100%'}}
                 rowTextForSelection={item => item.source}
                 onSelect={selectedItem => {
-                  setSubSource(selectedItem);
+                  setState(prevState => ({
+                    ...prevState,
+                    subSource: selectedItem,
+                  }));
                 }}
                 selectedValue={subSource?.source}
                 style={{height: height / 3}}
+              />
+            </View>
+          </View>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              marginTop: 5,
+              marginBottom: 10,
+            }}>
+            {staffFilter ? (
+              <View>
+                <Text style={styles.text}>Staff</Text>
+                <Dropdown
+                  placeholder={'All Staff'}
+                  data={data.staff}
+                  viewStyle={{width: width * 0.42}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item.name}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      staff: selectedItem,
+                    }));
+                  }}
+                  selectedValue={staff?.name}
+                  style={{height: height / 3}}
+                />
+              </View>
+            ) : (
+              <View>
+                <Text style={styles.text}>Overdue Status</Text>
+                <Dropdown
+                  placeholder={'Overdue Status'}
+                  data={data.overdue}
+                  viewStyle={{width: width * 0.42}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item.title}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      overdue: selectedItem,
+                    }));
+                  }}
+                  selectedValue={overdue?.title}
+                  style={{height: height / 6}}
+                />
+              </View>
+            )}
+
+            <View>
+              <Text style={styles.text}>Department</Text>
+              <Dropdown
+                placeholder={'All Departments'}
+                data={data.departments}
+                viewStyle={{width: width * 0.42}}
+                buttonStyle={{width: '100%'}}
+                rowTextForSelection={item => item.name}
+                onSelect={selectedItem => {
+                  setState(prevState => ({
+                    ...prevState,
+                    department: selectedItem,
+                  }));
+                }}
+                selectedValue={department?.name}
               />
             </View>
           </View>
@@ -308,7 +381,10 @@ const Filter = props => {
                 buttonStyle={{width: '100%'}}
                 rowTextForSelection={item => item.name}
                 onSelect={selectedItem => {
-                  setNationality(selectedItem);
+                  setState(prevState => ({
+                    ...prevState,
+                    nationality: selectedItem,
+                  }));
                 }}
                 selectedValue={nationality?.name}
                 style={{height: height / 3.8}}
@@ -324,7 +400,10 @@ const Filter = props => {
                 buttonStyle={{width: '100%'}}
                 rowTextForSelection={item => item.title}
                 onSelect={selectedItem => {
-                  setType(selectedItem);
+                  setState(prevState => ({
+                    ...prevState,
+                    type: selectedItem,
+                  }));
                 }}
                 selectedValue={type?.title}
                 style={{height: height / 3.8}}
@@ -332,34 +411,40 @@ const Filter = props => {
             </View>
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 5,
-              marginBottom: 10,
-            }}>
-            <View>
-              <Text style={styles.text}>Overdue Status</Text>
-              <Dropdown
-                placeholder={'Overdue Status'}
-                data={data.overdue}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.title}
-                onSelect={selectedItem => {
-                  setOverdue(selectedItem);
-                }}
-                selectedValue={overdue?.title}
-                style={{height: height / 6}}
-              />
+          {staffFilter ? (
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: 5,
+                marginBottom: 10,
+              }}>
+              <View>
+                <Text style={styles.text}>Overdue Status</Text>
+                <Dropdown
+                  placeholder={'Overdue Status'}
+                  data={data.overdue}
+                  viewStyle={{width: width * 0.42}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item.title}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      overdue: selectedItem,
+                    }));
+                  }}
+                  selectedValue={overdue?.title}
+                  style={{height: height / 6}}
+                />
+              </View>
             </View>
-          </View>
+          ) : null}
 
           <TouchableOpacity
             onPress={() => {
               onApply([
                 staff ? staff.id : props.systemUser.id,
+                status ?? 0,
                 submitDay == 'Day' || !submitDay ? 0 : submitDay,
                 submitMonth ? submitMonth.key : 0,
                 submitYear == 'Year' || !submitYear ? 0 : submitYear,
@@ -372,7 +457,7 @@ const Filter = props => {
                 subSource ? subSource.id : 0,
                 type ? type.id : 0,
                 overdue ? overdue.id : 0,
-                0,
+                status == 1 ? 1 : 0,
               ]);
               RBSheetRef.close();
             }}

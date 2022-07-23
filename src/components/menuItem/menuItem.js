@@ -1,40 +1,33 @@
 import React from 'react';
 import {Dimensions, Image, Text, TouchableOpacity} from 'react-native';
-import DropShadow from 'react-native-drop-shadow';
 import {COLORS} from '../../res/colors';
 
-const MenuItem = ({title, image, imageStyle, onPress}) => {
+const MenuItem = ({title, removeArrow, opacityStyle, onPress}) => {
   const {width, height} = Dimensions.get('window');
 
   return (
-    <DropShadow
+    <TouchableOpacity
+      onPress={onPress}
       style={{
-        shadowColor: COLORS.darkBlack,
-        shadowOffset: {width: 3, height: 3},
-        shadowOpacity: 0.2,
-        shadowRadius: 3,
+        flexDirection: 'row',
+        backgroundColor: COLORS.white,
+        borderBottomColor: COLORS.lightGrey3,
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingVertical: 15,
+        width: width * 0.9,
+        borderBottomWidth: 1,
+        ...opacityStyle,
       }}>
-      <TouchableOpacity
-        onPress={onPress}
-        style={{
-          flexDirection: 'row',
-          backgroundColor: COLORS.white,
-          alignItems: 'center',
-          paddingHorizontal: 20,
-          paddingVertical: 15,
-          borderRadius: 10,
-          width: width * 0.9,
-          borderBottomColor: COLORS.lightBlue,
-          borderBottomWidth: 1,
-          marginBottom: 15,
-        }}>
-        <Image
-          style={{width: 15, height: 15, marginRight: 10, ...imageStyle}}
-          source={image}></Image>
+      <Text style={{color: 'black', fontSize: 14, fontWeight: '400'}}>
+        {title}
+      </Text>
 
-        <Text style={{color: 'black'}}>{title}</Text>
-      </TouchableOpacity>
-    </DropShadow>
+      {removeArrow ? null : (
+        <Image
+          source={require('../../../assets/images/rightArrow.png')}></Image>
+      )}
+    </TouchableOpacity>
   );
 };
 

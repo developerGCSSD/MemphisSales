@@ -1,16 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { Image, Dimensions, Keyboard } from 'react-native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, {useEffect, useState} from 'react';
+import {Image, Dimensions, Keyboard} from 'react-native';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import DashboardStack from './DashboardStack';
 import PendingClientReplyStack from './PendingClientReplyStack';
 import MonthlyLeadsStack from './MonyhlyLeadsSatck';
 import ConfirmedFilesStack from './ConfirmedFilesStack';
 import MenuStack from './MenuStack';
-import { COLORS } from '../res/colors';
+import {COLORS} from '../res/colors';
+import {connect} from 'react-redux';
 
-export default function BottomTab({ navigation }) {
-  const { width, height } = Dimensions.get('window');
+const BottomTab = props => {
+  const {width, height} = Dimensions.get('window');
+  const {navigation} = props;
   const [keyboardIsOpen, setKeyboardIsOpen] = useState(false);
+  const assignPermission =
+    props.systemUser?.AccessPermissions['Assign Sales Leads']._update;
   const Tab = createBottomTabNavigator();
 
   useEffect(() => {
@@ -73,17 +77,17 @@ export default function BottomTab({ navigation }) {
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Confirmed Files',
-          tabBarLabelStyle: { bottom: 5, left: 10, width: width * 0.25 },
-          tabBarIcon: ({ focused }) =>
+          tabBarLabel: 'Confirmed',
+          tabBarLabelStyle: {bottom: 5, left: 10, width: width * 0.25},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 20, height: 20, bottom: 2, left: 10 }}
+                style={{width: 20, height: 20, bottom: 2, left: 12}}
                 source={require('../../assets/images/confirmedFilesBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 20, height: 20, bottom: 2, left: 10 }}
+                style={{width: 20, height: 20, bottom: 2, left: 12}}
                 source={require('../../assets/images/confirmedFiles.png')}
               />
             ),
@@ -104,16 +108,16 @@ export default function BottomTab({ navigation }) {
         options={{
           headerShown: false,
           tabBarLabel: 'Monthly',
-          tabBarLabelStyle: { left: 5, bottom: 5 },
-          tabBarIcon: ({ focused }) =>
+          tabBarLabelStyle: {left: 5, bottom: 5},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
-                style={{ width: 20, height: 20, left: 5, bottom: 2 }}
+                style={{width: 20, height: 20, left: 5, bottom: 2}}
                 source={require('../../assets/images/monthlyLeadsBg.png')}
               />
             ) : (
               <Image
-                style={{ width: 20, height: 20, left: 5, bottom: 2 }}
+                style={{width: 20, height: 20, left: 5, bottom: 2}}
                 source={require('../../assets/images/monthlyLeads.png')}
               />
             ),
@@ -126,7 +130,17 @@ export default function BottomTab({ navigation }) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('DashboardStack', { screen: 'Dashboard' });
+            navigation.reset({
+              index: 0,
+              routes: [
+                {
+                  name: 'DashboardStack',
+                  params: {
+                    type: assignPermission == 1 ? 40 : 6,
+                  },
+                },
+              ],
+            });
           },
         }}
         options={{
@@ -159,8 +173,8 @@ export default function BottomTab({ navigation }) {
         options={{
           headerShown: false,
           tabBarLabel: 'Pending Client',
-          tabBarLabelStyle: { bottom: 5, left: 10 },
-          tabBarIcon: ({ focused }) =>
+          tabBarLabelStyle: {bottom: 5, left: 10},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
                 style={{
@@ -193,14 +207,14 @@ export default function BottomTab({ navigation }) {
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.navigate('MenuStack', { screen: 'Menu' });
+            navigation.navigate('MenuStack', {screen: 'Menu'});
           },
         }}
         options={{
           headerShown: false,
           tabBarLabel: 'Menu',
-          tabBarLabelStyle: { bottom: 5 },
-          tabBarIcon: ({ focused }) =>
+          tabBarLabelStyle: {bottom: 5},
+          tabBarIcon: ({focused}) =>
             focused ? (
               <Image
                 style={{
@@ -226,4 +240,13 @@ export default function BottomTab({ navigation }) {
       />
     </Tab.Navigator>
   );
-}
+};
+
+const mapStateToProps = state => {
+  //console.log(state, 'BottomTab');
+  return {
+    systemUser: state.authReducer?.systemUser?.data,
+  };
+};
+
+export default connect(mapStateToProps, null)(BottomTab);

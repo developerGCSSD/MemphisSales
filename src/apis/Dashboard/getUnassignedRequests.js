@@ -1,14 +1,14 @@
 import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
-const GetUnassignedRequests = async (staff_id, token) => {
+const GetUnassignedRequests = async (staff_id, page, count, token) => {
   try {
     console.log(
       'GetUnassignedRequests',
-      `${stagingUrl}/request/get_unassigned_requests/${staff_id}`,
+      `${stagingUrl}/request/get_unassigned_requests/${staff_id}/${page}/${count}`,
     );
     const response = await axios.get(
-      `${stagingUrl}/request/get_unassigned_requests/${staff_id}`,
+      `${stagingUrl}/request/get_unassigned_requests/${staff_id}/${page}/${count}`,
       {
         headers: {
           type: 'api',

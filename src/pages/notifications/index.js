@@ -12,10 +12,10 @@ import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import NotificationSection from '../../components/notificationSection';
 import {getNotifications} from '../../redux/actions/settingDataActions';
+import MarkNotifyAsRead from '../../apis/notification/markNotifyAsRead';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import MarkNotifyAsRead from '../../apis/notification/markNotifyAsRead';
 
 const Notifications = props => {
   const {navigation, notifications} = props;

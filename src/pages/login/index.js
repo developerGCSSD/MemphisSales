@@ -7,18 +7,19 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
+import AwesomeAlert from 'react-native-awesome-alerts';
+import { connect, useDispatch } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import SyncStorage from 'sync-storage';
 import { Formik } from 'formik';
 import * as yup from 'yup';
 import { systemLogin } from '../../redux/actions/authActions';
-import Input from '../../components/input';
 import AuthButton from '../../components/authButton';
+import Input from '../../components/input';
 import styles from './styles';
-import { connect, useDispatch } from 'react-redux';
-import { bindActionCreators } from 'redux';
-import AwesomeAlert from 'react-native-awesome-alerts';
-import { COLORS } from '../../res/colors';
 import { storeUserSession } from '../../res/Methods';
+import { COLORS } from '../../res/colors';
+
 const Login = props => {
   const { navigation } = props;
   const { width, height } = Dimensions.get('window');

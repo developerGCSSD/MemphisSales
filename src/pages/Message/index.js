@@ -20,9 +20,12 @@ import Toast from 'react-native-toast-message';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {decode} from 'html-entities';
+import SendWhatsAppMessage from '../../apis/dashboard/sendWhatsAppMessage';
+import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 import SendMessage from '../../apis/dashboard/sendMessage';
 import AddLinkModal from '../../components/addLinkModal';
 import StyleModal from '../../components/styleModal';
+import DropDown from '../../components/dropDown';
 import Header from '../../components/header';
 import Input from '../../components/input';
 import {
@@ -34,9 +37,7 @@ import {
 } from '../../res/constants';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import SendWhatsAppMessage from '../../apis/dashboard/sendWhatsAppMessage';
-import DropDown from '../../components/dropDown';
-import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
+
 const Message = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
