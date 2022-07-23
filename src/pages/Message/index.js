@@ -4,7 +4,6 @@ import {
   Text,
   Dimensions,
   TouchableOpacity,
-  ActivityIndicator,
   SafeAreaView,
   ImageBackground,
   Platform,
@@ -17,7 +16,6 @@ import Ionicons from 'react-native-vector-icons/Ionicons';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
-import Modal from 'react-native-modal';
 import { connect } from 'react-redux';
 import { decode } from 'html-entities';
 import SendMessage from '../../apis/dashboard/sendMessage';
@@ -34,9 +32,10 @@ import {
 } from '../../res/constants';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
-import { SendWhatsAppMessage } from '../../apis/dashboard/WhatsApp';
-import DropDown from '../../components/dropDown';
 import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
+import LoadingModal from '../../components/LoadingModal'
+import AuthButton from '../../components/authButton';
+
 const Message = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
@@ -58,12 +57,10 @@ const Message = props => {
   const [foreColor, setForeColor] = useState('#000000');
   const [backColor, setBackColor] = useState('#ffffff');
   const [colorType, setColorType] = useState('');
-  const [sendType, setSendType] = useState('');
 
   const initialErrors = {
     toMails: [''],
     message: '',
-    sendType: '',
   };
   const [errorsScheme, setErrorsScheme] = useState(initialErrors);
   let editor = useRef();
@@ -97,68 +94,13 @@ const Message = props => {
         return false;
       }
 
-      if (!sendType) {
-        setErrorsScheme({ ...errorsScheme, sendType: ['Send Type is required'] });
-        return false;
-      } else {
+      else {
         setErrorsScheme(initialErrors);
         return true;
       }
     }
   };
 
-  const checkWhatsAppValidation = () => {
-    if (message?.trim().length == 0) {
-      setErrorsScheme({ ...errorsScheme, message: ['Message is required'] });
-      return false;
-    }
-
-    if (!sendType) {
-      setErrorsScheme({ ...errorsScheme, sendType: ['Send Type is required'] });
-      return false;
-    } else {
-      setErrorsScheme(initialErrors);
-      return true;
-    }
-  };
-
-  const callSendWhatsAppMessage = () => {
-    const { phone_code, phone } = request.Client;
-    const clientPhoneNumber = `${phone_code}${phone}`;
-    const tagsFreeMessage = message.replace(/<[^>]*>?/gm, '');
-
-    SendWhatsAppMessage(
-      clientPhoneNumber,
-      tagsFreeMessage,
-      request.Request.id,
-      props.systemUser.token,
-    )
-      .then(res => {
-        console.log(res, 'WHATSSSS');
-        Toast.show({
-          position: 'bottom',
-          bottomOffset: styles.toastOffset,
-          type: 'success',
-          text1: 'WhatsApp',
-          text2: `WhatsApp Message sent successfully ${decode('&#10004;')}`,
-        });
-        navigation.goBack();
-        setLoading(false);
-      })
-      .catch(error => {
-        // if (error.response.data.error.code == 131009)
-        //   Toast.show({
-        //     position: 'bottom',
-        //     bottomOffset: styles.toastOffset,
-        //     type: 'error',
-        //     text1: 'WhatsApp Message',
-        //     text2: `${request.Client.name}'s Phone Number has No WhatsApp`,
-        //   });
-
-        setLoading(false);
-        console.error('WHATSAPP', error, error.response);
-      });
-  };
 
   const callSendMessage = () => {
     SendMessage(
@@ -191,39 +133,16 @@ const Message = props => {
   };
 
   const handleSendMessage = () => {
-    if (sendType == 'E-Mail') {
-      if (checkEmailValidation()) {
-        if (subject?.trim().length == 0) setSubjectAlert(true);
-        else {
-          setLoading(true);
-          callSendMessage();
-        }
-      }
-    } else {
-      if (checkWhatsAppValidation()) {
+    if (checkEmailValidation()) {
+      if (subject?.trim().length == 0) setSubjectAlert(true);
+      else {
         setLoading(true);
-        callSendWhatsAppMessage();
+        callSendMessage();
       }
     }
   };
 
-  const SendButton = ({ onPress, title, loading, style }) => {
-    return (
-      <TouchableOpacity
-        disabled={loading}
-        style={{
-          ...styles.sendOpacity,
-          ...style,
-        }}
-        onPress={onPress}>
-        {loading ? (
-          <ActivityIndicator color={COLORS.white} />
-        ) : (
-          <Text style={styles.sendText}>{title}</Text>
-        )}
-      </TouchableOpacity>
-    );
-  };
+
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -239,7 +158,7 @@ const Message = props => {
           mainViewStyle={{ top: 15 }}
           rightImage={
             messageDetails
-              ? messageDetails.staff_id
+              ? messageDetails.isSalesMessage
                 ? null
                 : require('../../../assets/images/whiteReply.png')
               : null
@@ -251,13 +170,9 @@ const Message = props => {
         />
       </ImageBackground>
 
-      <Modal isVisible={loadingModal} backdropOpacity={0.2}>
-        <ActivityIndicator
-          style={{ bottom: height / 15 }}
-          color={COLORS.orange}
-          size="large"
-        />
-      </Modal>
+      <LoadingModal isVisible={loadingModal} />
+
+
 
       <AwesomeAlert
         show={subjectAlert}
@@ -358,7 +273,7 @@ const Message = props => {
             inputStyle={styles.input}
             value={
               messageDetails
-                ? messageDetails.real_sender
+                ? messageDetails.sender
                 : request.Staff.work_mail
             }
             nonEditable={true}
@@ -461,7 +376,7 @@ const Message = props => {
             placeholder="Subject"
             viewStyle={styles.inputView}
             inputStyle={styles.input}
-            value={messageDetails ? messageDetails.subject?.trim() : subject}
+            value={messageDetails ? messageDetails.subject : subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
             selection={messageDetails ? { start: 0 } : null}
@@ -472,7 +387,7 @@ const Message = props => {
           <View style={styles.messageView}>
             <RenderHTML
               source={{
-                html: messageDetails?.message.replace(
+                html: messageDetails?.message?.replace(
                   /\bwidth="(\d+)"/g,
                   'width=' + width * 0.87,
                 ),
@@ -586,35 +501,13 @@ const Message = props => {
         )}
 
         {messageDetails ? null : (
-          <View style={styles.sendMessagesRow}>
-            <View style={{ width: '50%' }}>
-              <DropDown
-                data={['E-Mail', 'WhatsApp']}
-                placeholder="Send Type"
-                viewStyle={{ width: '100%' }}
-                buttonStyle={{ width: '100%' }}
-                onSelect={item => {
-                  setErrorsScheme({ ...errorsScheme, sendType: '' });
-                  setSendType(item);
-                }}
-                selectedValue={sendType}
-              />
-              {!!errorsScheme.sendType && (
-                <Text style={{ ...styles.errorText, width: '100%' }}>
-                  {errorsScheme.sendType}
-                </Text>
-              )}
-            </View>
-
-            <SendButton
-              title="Send"
-              loading={loading}
-              style={{
-                backgroundColor: loading ? COLORS.lightGrey1 : COLORS.blue,
-              }}
-              onPress={handleSendMessage}
-            />
-          </View>
+          <AuthButton
+            title="Send"
+            onPress={handleSendMessage}
+            loading={loading}
+            textStyle={styles.sendText}
+            buttonStyle={{ ...styles.sendOpacity, backgroundColor: loading ? COLORS.lightGrey1 : COLORS.blue, }}
+          />
         )}
       </KeyboardAwareScrollView>
     </SafeAreaView>
@@ -622,7 +515,6 @@ const Message = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'SPLASH');
   return {
     systemUser: state.authReducer.systemUser?.data,
   };

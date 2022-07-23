@@ -10,7 +10,7 @@ export const SendWhatsAppMessage = async (
   var data = new URLSearchParams();
   data.append('text', message);
   data.append('type', 'text');
-  data.append('client_phone', recipientPhoneNumber);
+  data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
 
   const response = await axios.post(
@@ -35,11 +35,10 @@ export const getWhatsAppMessages = async (
 ) => {
 
   let data = new URLSearchParams();
-  data.append('size', 10);
+  data.append('size', 100);
   data.append('page', pageNumber);
-  data.append('client_phone', recipientPhoneNumber);
+  data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
-
   const response = await axios.post(
     `${stagingUrl}/travel/whatsapp/get_messages`, data.toString(),
     {
