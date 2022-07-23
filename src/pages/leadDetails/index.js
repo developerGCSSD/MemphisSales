@@ -26,10 +26,11 @@ import {
 } from '../../res/constants';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
-import { joinMeeting } from '../ZoomMeeting/utils/zoomHelper';
 import { getWhatsAppMessages } from '../../apis/dashboard/WhatsApp';
 import Card from '../../components/card'
 import { stagingUrl } from '../../apis/baseUrl'
+import { startZoomMeeting } from '../../apis/Zoom/ZoomAPIs'
+import Toast from 'react-native-toast-message';
 
 const LeadDetails = props => {
   const { navigation, route } = props;
@@ -196,6 +197,21 @@ const LeadDetails = props => {
       </View>
     )
   }
+  const handleZoomMeeting = () => {
+
+    startZoomMeeting(lead.Staff.name, lead.Staff.work_mail).then(joinUrl => {
+      //send joinUrl to backend
+      console.log('joinUrl', joinUrl)
+    }).catch(error => {
+      Toast.show({
+        position: 'bottom',
+        type: 'error',
+        text1: 'Zoom Meeting Error',
+        text2: error.response.data.message,
+      });
+    })
+  }
+
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -318,14 +334,7 @@ const LeadDetails = props => {
 
             <TouchableOpacity
               style={styles.newReplyOpacity}
-              onPress={() =>
-                joinMeeting().then(() => {
-                  navigation.navigate('ZoomMeeting', {
-                    sessionName: 'Test Session Name',
-                    sessionPassword: '12345',
-                  });
-                })
-              }>
+              onPress={handleZoomMeeting}>
               <Text style={{ ...styles.newReplyText, paddingHorizontal: 2 }}>
                 Call
               </Text>
