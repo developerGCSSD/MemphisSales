@@ -30,6 +30,7 @@ import { joinMeeting } from '../ZoomMeeting/utils/zoomHelper';
 import { getWhatsAppMessages } from '../../apis/dashboard/WhatsApp';
 import Card from '../../components/card'
 import { stagingUrl } from '../../apis/baseUrl'
+
 const LeadDetails = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
@@ -222,24 +223,25 @@ const LeadDetails = props => {
         />
       </ImageBackground>
 
-      <View>
-        <FlatList
-          contentContainerStyle={styles.cardsView}
-          horizontal
-          data={communicationTypeData}
-          renderItem={({ item }) => (
+      <View style={styles.cardsView}>
+        {
 
-            <Card
-              color={communicationType == item.type ? COLORS.blue : COLORS.black}
-              text={item.type}
-              onPress={() => { setType('all'), setCommunicationType(item.type) }}
-              image={item.image}
-              count={null}
-              cardStyles={styles.card}
-            />
+          communicationTypeData.map(item => {
+            return (
+              <Card
+                color={communicationType == item.type ? COLORS.blue : COLORS.black}
+                text={item.type}
+                onPress={() => { setType('all'), setCommunicationType(item.type) }}
+                image={item.image}
+                count={null}
+                cardStyles={styles.card}
+              />
+            )
+          })
+        }
 
-          )}></FlatList>
       </View>
+
 
       <ScrollView
         showsVerticalScrollIndicator={false}>
