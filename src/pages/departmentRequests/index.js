@@ -1,5 +1,5 @@
-import { useIsFocused } from '@react-navigation/native';
-import React, { useState, useEffect, createRef } from 'react';
+import {useIsFocused} from '@react-navigation/native';
+import React, {useState, useEffect, createRef} from 'react';
 import {
   View,
   Text,
@@ -10,20 +10,20 @@ import {
   Platform,
   FlatList,
 } from 'react-native';
-import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
 import GetDepartmentRequests from '../../apis/dashboard/getDepartmentRequests';
-import { getNotifications } from '../../redux/actions/settingDataActions';
+import {getNotifications} from '../../redux/actions/settingDataActions';
 import FilterRequests from '../../apis/dashboard/filterRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const DepartmentRequests = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filterData, setFilterData] = useState([]);
@@ -57,6 +57,8 @@ const DepartmentRequests = props => {
     }
   }, [props.notifications]);
 
+  console.log(currentPage);
+
   useEffect(() => {
     !loading ? setLoading(true) : null;
     getRequests();
@@ -65,57 +67,68 @@ const DepartmentRequests = props => {
   const getRequests = () => {
     filter
       ? FilterRequests(
-        filterData[0],
-        filterData[1],
-        filterData[2],
-        filterData[3],
-        filterData[4],
-        filterData[5],
-        filterData[6],
-        filterData[7],
-        filterData[8],
-        filterData[9],
-        filterData[10],
-        filterData[11],
-        filterData[12],
-        filterData[13],
-        filterData[14],
-        props.systemUser?.token,
-      )
-        .then(response => {
-          setLoading(false);
-          setRequests(response);
-        })
-        .catch(error => {
-          setLoading(false);
-          console.error('filter Call', error);
-        })
+          filterData[0],
+          filterData[1],
+          filterData[2],
+          filterData[3],
+          filterData[4],
+          filterData[5],
+          filterData[6],
+          filterData[7],
+          filterData[8],
+          filterData[9],
+          filterData[10],
+          filterData[11],
+          filterData[12],
+          filterData[13],
+          filterData[14],
+          filterData[15],
+          filterData[16],
+          filterData[17],
+          props.systemUser?.token,
+        )
+          .then(response => {
+            setLoading(false);
+            const obj = JSON.parse(JSON.stringify(response));
+            obj.requests = requests?.requests
+              ? [...requests.requests, ...response.requests]
+              : response.requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('filter Call', error);
+          })
       : GetDepartmentRequests(
-        props.systemUser.id,
-        props.systemUser.company_id,
-        0,
-        currentPage,
-        10,
-        props.systemUser.token,
-      )
-        .then(response => {
-          setLoading(false);
-          const obj = JSON.parse(JSON.stringify(response));
-          obj.requests = requests?.requests
-            ? [...requests.requests, ...response.requests]
-            : response.requests;
-          setRequests(obj);
-          setTotalPages(response.numberOfPages);
-        })
-        .catch(error => {
-          setLoading(false);
-          console.error('GetDepartmentRequestsCall', error);
-        });
+          props.systemUser.id,
+          0,
+          currentPage,
+          10,
+          props.systemUser.token,
+        )
+          .then(response => {
+            setLoading(false);
+            const obj = JSON.parse(JSON.stringify(response));
+            obj.requests = requests?.requests
+              ? [...requests.requests, ...response.requests]
+              : response.requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('GetDepartmentRequestsCall', error);
+          });
   };
 
   const handleLoadMore = () => {
     setCurrentPage(currentPage + 1);
     setLoadingMore(true);
+  };
+
+  const clearRequests = () => {
+    setRequests({});
   };
 
   return (
@@ -124,6 +137,10 @@ const DepartmentRequests = props => {
         RBSheetRef={RBSheetRef}
         setRef={val => setRBSheetRef(val)}
         filter={filter}
+        monthly={0}
+        page={currentPage}
+        count={10}
+        clearRequests={clearRequests}
         onApply={filterData => {
           setFilter(true);
           setFilterData(filterData);
@@ -140,13 +157,16 @@ const DepartmentRequests = props => {
         <Header
           leftIcon
           leftText={'Back'}
-          leftViewStyle={{ bottom: 7 }}
+          leftViewStyle={{bottom: 7}}
           leftPress={() => navigation.goBack()}
           rightImage={require('../../../assets/images/filter.png')}
           rightViewStyle={{
             right: unReadedNotifications > 0 ? width / 3.5 : width / 4.3,
           }}
-          rightPress={() => RBSheetRef.open()}
+          rightPress={() => {
+            setCurrentPage(1);
+            RBSheetRef.open();
+          }}
           centerText={'My Department Requests'}
           centerViewStyle={{
             width: '55%',
@@ -159,14 +179,14 @@ const DepartmentRequests = props => {
             left: unReadedNotifications > 0 ? -10 : 10,
             width: width / 8,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
       {loading ? (
         <View style={styles.loadView}>
           <ActivityIndicator
-            style={{ marginTop: height / 10 }}
+            style={{marginTop: height / 10}}
             color={COLORS.purple}
           />
         </View>
@@ -208,7 +228,7 @@ const DepartmentRequests = props => {
                 }}></View>
             );
           }}
-          renderItem={({ item, index }) => (
+          renderItem={({item, index}) => (
             <LeadCard
               viewStyle={{
                 marginBottom: 15,
@@ -223,7 +243,7 @@ const DepartmentRequests = props => {
                 })
               }
               onAssignmentPress={() => {
-                navigation.navigate('Assignments', { lead: item });
+                navigation.navigate('Assignments', {lead: item});
               }}
             />
           )}></FlatList>
@@ -245,7 +265,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({ getNotifications }, dispatch);
+  return bindActionCreators({getNotifications}, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(DepartmentRequests);
