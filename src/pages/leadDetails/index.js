@@ -37,8 +37,8 @@ const LeadDetails = props => {
   const statuses = route.params?.statuses;
   const typee = route.params?.type;
   const lead = route.params.lead;
-  const [messages, setMessages] = useState({ all: [] });
-  const [whatsappMessages, setWhatsappMessages] = useState({ all: [] });
+  const [messages, setMessages] = useState([]);
+  const [whatsappMessages, setWhatsappMessages] = useState([]);
   const [pageNumber, setPageNumber] = useState(1)
   const [onScrollEnd, setOnScrollEnd] = useState(false)
   const [loading, setLoading] = useState(true);
@@ -133,11 +133,14 @@ const LeadDetails = props => {
     if (communicationType == 'WhatsApp') {
       const page = 1
       setPageNumber(page)
+      setWhatsappMessages([])
       getWhatsAppConversation(page)
     }
 
-    else if (communicationType == 'Email')
+    else if (communicationType == 'Email') {
+      setMessages([])
       getEmailMessages()
+    }
     else {
       const replies = { ...messages }
       filterRepliesByMobile(replies)
@@ -510,5 +513,6 @@ const mapStateToProps = state => {
 };
 
 export default connect(mapStateToProps, null)(React.memo(LeadDetails));
+
 
 
