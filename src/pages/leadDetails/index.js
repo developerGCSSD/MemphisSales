@@ -130,6 +130,9 @@ const LeadDetails = props => {
   }
 
   useEffect(() => {
+
+    if (!isFocused) return;
+
     if (communicationType == 'WhatsApp') {
       const page = 1
       setPageNumber(page)
