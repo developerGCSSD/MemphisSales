@@ -3,7 +3,6 @@ import axios from 'axios';
 
 const GetDepartmentRequests = async (
   manager_id,
-  company_id,
   status,
   page_no,
   count,
@@ -11,7 +10,7 @@ const GetDepartmentRequests = async (
 ) => {
   try {
     const response = await axios.get(
-      `${stagingUrl}/request/get_manager_requests/${manager_id}/${company_id}/${status}/${page_no}/${count}`,
+      `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
       {
         headers: {
           type: 'api',
@@ -21,7 +20,7 @@ const GetDepartmentRequests = async (
     );
     console.log(
       'GetDepartmentRequests',
-      `${stagingUrl}/request/get_manager_requests/${manager_id}/${company_id}/${status}/${page_no}/${count}`,
+      `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
     );
     return response.data;
   } catch (error) {

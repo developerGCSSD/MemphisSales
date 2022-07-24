@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     padding: 8,
     borderRadius: 5,
+    marginBottom: 10,
   },
 
   newReplyText: {

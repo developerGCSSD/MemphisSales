@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 5,
     marginLeft: width / 20,
+    width:80
   },
 
   assginOpacity: {
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
 
   card: {
     height: height * 0.1,
-    width: width * 0.3,
+    width: width * 0.28,
   }
 });
 

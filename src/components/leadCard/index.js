@@ -35,7 +35,28 @@ const LeadCard = ({
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
         <View style={{marginBottom: 10}}>
-          <Text style={styles.header}>Client Details</Text>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <Text style={{...styles.header, top: 22}}>Client Details</Text>
+
+            {assignPermission == 1 ? (
+              <TouchableOpacity
+                style={styles.assginOpacity}
+                onPress={onAssignmentPress}>
+                <Image
+                  style={{width: 18, height: 18, marginRight: 10}}
+                  source={
+                    type == 40 || lead.Request.staff_id == null
+                      ? require('../../../assets/images/assign.png')
+                      : require('../../../assets/images/whiteDelegate.png')
+                  }></Image>
+                <Text style={styles.newReplyText}>
+                  {type == 40 || lead.Request.staff_id == null
+                    ? 'Assign'
+                    : 'Delegate'}
+                </Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
 
           {Row(
             require('../../../assets/images/user.png'),
@@ -62,25 +83,6 @@ const LeadCard = ({
             lead.Request.id,
           )}
         </View>
-
-        {assignPermission == 1 ? (
-          <TouchableOpacity
-            style={styles.assginOpacity}
-            onPress={onAssignmentPress}>
-            <Image
-              style={{width: 18, height: 18, marginRight: 10}}
-              source={
-                type == 40 || lead.Request.staff_id == null
-                  ? require('../../../assets/images/assign.png')
-                  : require('../../../assets/images/whiteDelegate.png')
-              }></Image>
-            <Text style={styles.newReplyText}>
-              {type == 40 || lead.Request.staff_id == null
-                ? 'Assign'
-                : 'Delegate'}
-            </Text>
-          </TouchableOpacity>
-        ) : null}
       </TouchableOpacity>
     </DropShadow>
   );

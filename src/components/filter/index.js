@@ -21,7 +21,19 @@ import styles from './styles';
 
 const Filter = props => {
   const {width, height} = Dimensions.get('window');
-  const {RBSheetRef, setRef, status, filter, staffFilter, onApply} = props;
+  const {
+    RBSheetRef,
+    setRef,
+    status,
+    filter,
+    monthly,
+    page,
+    count,
+    clearRequests,
+    staffFilter,
+    onApply,
+  } = props;
+  console.log(page, 'IN FILTER', clearRequests);
   const initialStates = {
     submitDay,
     submitMonth,
@@ -112,7 +124,6 @@ const Filter = props => {
         subSources: [{source: 'All Sub Sources', id: 0}, ...values[3]],
         nationalities: [{name: 'All Countries', id: 0}, ...formatNationality],
         leadTypes: [{title: 'All Types', id: 0}, ...values[5]],
-
         overdue: [{title: 'Overdue Status', id: 0}, ...values[6]],
       });
     });
@@ -148,59 +159,63 @@ const Filter = props => {
           }}
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
-          <Text style={styles.text}>Leads Submitted in</Text>
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginBottom: 10,
-            }}>
-            <Dropdown
-              placeholder={'Day'}
-              data={['Day', ...Array.from({length: 31}, (_, i) => i + 1)]}
-              viewStyle={{width: width / 5}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  submitDay: selectedItem,
-                }));
-              }}
-              selectedValue={submitDay}
-            />
+          {monthly == 0 ? (
+            <>
+              <Text style={styles.text}>Leads Submitted in</Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-between',
+                  marginBottom: 10,
+                }}>
+                <Dropdown
+                  placeholder={'Day'}
+                  data={['Day', ...Array.from({length: 31}, (_, i) => i + 1)]}
+                  viewStyle={{width: width / 5}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      submitDay: selectedItem,
+                    }));
+                  }}
+                  selectedValue={submitDay}
+                />
 
-            <Dropdown
-              placeholder={'Month'}
-              data={monthes}
-              viewStyle={{width: width / 3}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item.value}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  submitMonth: selectedItem,
-                }));
-              }}
-              selectedValue={submitMonth?.value}
-            />
+                <Dropdown
+                  placeholder={'Month'}
+                  data={monthes}
+                  viewStyle={{width: width / 3}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item.value}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      submitMonth: selectedItem,
+                    }));
+                  }}
+                  selectedValue={submitMonth?.value}
+                />
 
-            <Dropdown
-              placeholder={'Year'}
-              data={['Year', ...generateArrayOfYears()]}
-              viewStyle={{width: width / 4}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  submitYear: selectedItem,
-                }));
-              }}
-              selectedValue={submitYear}
-            />
-          </View>
-
+                <Dropdown
+                  placeholder={'Year'}
+                  data={['Year', ...generateArrayOfYears()]}
+                  viewStyle={{width: width / 4}}
+                  buttonStyle={{width: '100%'}}
+                  rowTextForSelection={item => item}
+                  onSelect={selectedItem => {
+                    setState(prevState => ({
+                      ...prevState,
+                      submitYear: selectedItem,
+                    }));
+                  }}
+                  selectedValue={submitYear}
+                />
+              </View>
+            </>
+          ) : null}
+          
           <Text style={styles.text}>Leads Starting on</Text>
 
           <View
@@ -445,6 +460,9 @@ const Filter = props => {
               onApply([
                 staff ? staff.id : props.systemUser.id,
                 status ?? 0,
+                monthly,
+                page,
+                count,
                 submitDay == 'Day' || !submitDay ? 0 : submitDay,
                 submitMonth ? submitMonth.key : 0,
                 submitYear == 'Year' || !submitYear ? 0 : submitYear,
@@ -460,6 +478,7 @@ const Filter = props => {
                 status == 1 ? 1 : 0,
               ]);
               RBSheetRef.close();
+              clearRequests();
             }}
             style={{
               width: width * 0.9,
