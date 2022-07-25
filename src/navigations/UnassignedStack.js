@@ -12,16 +12,16 @@ export default function AddLeadStack({route}) {
 
   return (
     <Stack.Navigator
-      initialRouteName={screen ?? 'ConfirmedFiles'}
+      initialRouteName={screen ?? 'Unassigned'}
       screenOptions={{gestureEnabled: false}}>
       <Stack.Screen
-        name="ConfirmedFiles"
+        name="Unassigned"
         component={leadsByType}
-        initialParams={{type: 1, header: 'Confirmed'}}
+        initialParams={{type: 40, header: 'Unassigned'}}
         options={{headerShown: false, animation: 'none'}}
       />
 
-<Stack.Screen
+      <Stack.Screen
         name="leadDetails"
         component={LeadDetails}
         options={{headerShown: false, animation: 'none'}}

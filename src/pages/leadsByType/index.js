@@ -13,6 +13,7 @@ import {
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import FilterRequests from '../../apis/dashboard/filterRequests';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
@@ -39,6 +40,8 @@ const LeadsByType = props => {
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']._update;
   const isFocused = useIsFocused();
+  let checkValue =
+    type == 40 ? requests?.unassigned_requests : requests?.requests ?? requests;
 
   useEffect(() => {
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
@@ -65,7 +68,30 @@ const LeadsByType = props => {
   }, [isFocused, filterData]);
 
   const getRequests = () => {
-    filter
+    type == 40 && filter == false
+      ? GetUnassignedRequests(
+          props.systemUser.id,
+          currentPage,
+          10,
+          props.systemUser.token,
+        )
+          .then(response => {
+            setLoading(false);
+            const obj = JSON.parse(JSON.stringify(response));
+            obj.unassigned_requests = requests?.unassigned_requests
+              ? [
+                  ...requests.unassigned_requests,
+                  ...response.unassigned_requests,
+                ]
+              : response.unassigned_requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('GetUnassignedRequests', error);
+          })
+      : filter
       ? FilterRequests(
           filterData[0],
           filterData[1],
@@ -159,16 +185,18 @@ const LeadsByType = props => {
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon={
-            header && header != 'Pending Client Reply' && header != 'Confirmed'
+            header && header != 'Pending Client Reply' && header != 'Unassigned'
           }
           leftText={
-            header && header != 'Pending Client Reply' && header != 'Confirmed'
+            header && header != 'Pending Client Reply' && header != 'Unassigned'
               ? 'Back'
               : ''
           }
           leftViewStyle={{bottom: 7}}
           leftPress={() => navigation.goBack()}
-          rightImage={require('../../../assets/images/filter.png')}
+          rightImage={
+            type == 40 ? null : require('../../../assets/images/filter.png')
+          }
           rightViewStyle={{
             right: unReadedNotifications > 0 ? width / 3.5 : width / 4.3,
           }}
@@ -200,11 +228,11 @@ const LeadsByType = props => {
             color={COLORS.purple}
           />
         </View>
-      ) : requests?.requests?.length > 0 ? (
+      ) : checkValue?.length > 0 ? (
         <FlatList
           showsVerticalScrollIndicator={false}
-          data={requests.requests}
-          extraData={requests.requests}
+          data={checkValue}
+          extraData={checkValue}
           onEndReached={() => setScrollEnd(true)}
           onMomentumScrollEnd={() => {
             scrollEnd && currentPage <= totalPages ? handleLoadMore() : null;
