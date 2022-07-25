@@ -33,7 +33,6 @@ const Filter = props => {
     staffFilter,
     onApply,
   } = props;
-  console.log(page, 'IN FILTER', clearRequests);
   const initialStates = {
     submitDay,
     submitMonth,

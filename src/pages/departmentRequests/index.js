@@ -43,6 +43,7 @@ const DepartmentRequests = props => {
   }, [currentPage]);
 
   useEffect(() => {
+    if (!isFocused) return;
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
   }, [isFocused]);
 
@@ -57,9 +58,8 @@ const DepartmentRequests = props => {
     }
   }, [props.notifications]);
 
-  console.log(currentPage);
-
   useEffect(() => {
+    if (!isFocused) return;
     !loading ? setLoading(true) : null;
     getRequests();
   }, [isFocused, filterData]);
@@ -156,7 +156,6 @@ const DepartmentRequests = props => {
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
-          leftText={'Back'}
           leftViewStyle={{bottom: 7}}
           leftPress={() => navigation.goBack()}
           rightImage={require('../../../assets/images/filter.png')}

@@ -24,7 +24,7 @@ const Assignments = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const lead = route.params.lead;
-  const type = route.params.type;
+  const staffID = lead.Request.staff_id;
   const [assignmentData, setAssignmentData] = useState({});
   const [assignLoading, setAssignLoading] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -85,14 +85,10 @@ const Assignments = props => {
           : null;
 
         setBranch({
-          title: type ? branchName : lead.Branch.name,
-          id: type
-            ? lead.Request.branch_id
-              ? parseInt(lead.Request.branch_id)
-              : lead.Request.branch_id
-            : lead.Branch.id
-            ? parseInt(lead.Branch.id)
-            : lead.Branch.id,
+          title: branchName,
+          id: lead.Request.branch_id
+            ? parseInt(lead.Request.branch_id)
+            : lead.Request.branch_id,
         });
 
         setLoading(false);
@@ -118,18 +114,15 @@ const Assignments = props => {
           position: 'bottom',
           bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
           type: 'success',
-          text1:
-            type == 40 || lead.Request.staff_id == null
-              ? 'Assignment'
-              : 'Delegation',
+          text1: staffID == null ? 'Assignment' : 'Delegation',
           text2:
-            type == 40 || lead.Request.staff_id == null
+            staffID == null
               ? `Request have been assigned successfully ${decode('&#10004;')}`
               : `Request have been delegated successfully ${decode(
                   '&#10004;',
                 )}`,
         });
-        type == 40 || lead.Request.staff_id == null
+        staffID == null
           ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
           : navigation.goBack();
         setAssignLoading(false);
@@ -156,11 +149,7 @@ const Assignments = props => {
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
-          centerText={
-            type == 40 || lead.Request.staff_id == null
-              ? 'Assignment'
-              : 'Delegation'
-          }
+          centerText={staffID == null ? 'Assignment' : 'Delegation'}
           mainViewStyle={{top: 15}}
         />
       </ImageBackground>

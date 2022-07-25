@@ -222,7 +222,6 @@ const WhatsAppMessage = props => {
                                 onChangeText={async text => {
                                     setMessage(text);
                                     setErrorsScheme({ ...errorsScheme, message: '' });
-                                    console.log(text);
                                 }}
                             />
 

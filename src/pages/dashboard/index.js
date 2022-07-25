@@ -1,10 +1,8 @@
-import React, {useEffect, useState, useRef, createRef} from 'react';
+import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
   Text,
   Dimensions,
-  FlatList,
-  ActivityIndicator,
   SafeAreaView,
   ImageBackground,
   Platform,
@@ -15,11 +13,6 @@ import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import {getStatusCount} from '../../redux/actions/settingDataActions';
-import FilterRequests from '../../apis/dashboard/filterRequests';
-import GetRequests from '../../apis/dashboard/getRequests';
-import GetSearchData from '../../apis/dashboard/search';
-import LeadCard from '../../components/leadCard';
-import Filter from '../../components/filter';
 import Header from '../../components/header';
 import Search from '../../components/search';
 import Card from '../../components/card';
@@ -27,33 +20,19 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Dashboard = props => {
-  const {navigation, route} = props;
+  const {navigation} = props;
   const {width, height} = Dimensions.get('window');
-  const getType = route.params?.type;
   const [unReadedNotifications, setUnReadedNotifications] = useState(null);
   const [modalVisiable, setModalVisiable] = useState(false);
-  let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [searchText, setSearchText] = useState(null);
-  const [text, setText] = useState(null);
-  const [filter, setFilter] = useState(false);
-  const [requests, setRequests] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [filterData, setFilterData] = useState([]);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [scrollEnd, setScrollEnd] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']._update;
-  const [type, setType] = useState(getType ? getType : 6);
-  let checkValue =
-    searchText && modalVisiable == false
-      ? requests
-      : requests?.requests ?? requests;
 
   useEffect(() => {
+    if (!isFocused) return;
+
     flatListRef.current != undefined
       ? flatListRef.current.scrollToOffset({animated: true, offset: 0})
       : null;
@@ -61,16 +40,6 @@ const Dashboard = props => {
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
     props.getStatusCount(props.systemUser?.id, props.systemUser?.token);
   }, [isFocused]);
-
-  useEffect(() => {
-    currentPage <= totalPages ? getRequests() : setLoadingMore(false);
-  }, [currentPage]);
-
-  //console.log('count', props.statusCount);
-  useEffect(() => {
-    !loading ? setLoading(true) : null;
-    getRequests();
-  }, [type, filterData, isFocused]);
 
   useEffect(() => {
     let unRead = [];
@@ -82,96 +51,13 @@ const Dashboard = props => {
     }
   }, [props.notifications]);
 
-  const getRequests = () => {
-    filter
-      ? FilterRequests(
-          filterData[0],
-          filterData[1],
-          filterData[2],
-          filterData[3],
-          filterData[4],
-          filterData[5],
-          filterData[6],
-          filterData[7],
-          filterData[8],
-          filterData[9],
-          filterData[10],
-          filterData[11],
-          filterData[12],
-          filterData[13],
-          filterData[14],
-          filterData[15],
-          filterData[16],
-          filterData[17],
-          props.systemUser?.token,
-        )
-          .then(response => {
-            setLoading(false);
-            const obj = JSON.parse(JSON.stringify(response));
-            obj.requests = requests?.requests
-              ? [...requests.requests, ...response.requests]
-              : response.requests;
-            setRequests(obj);
-            setTotalPages(response.numberOfPages);
-          })
-          .catch(error => {
-            setLoading(false);
-            console.error('filter Call', error);
-          })
-      : type != null
-      ? GetRequests(
-          props.systemUser.id,
-          type,
-          0,
-          currentPage,
-          10,
-          props.systemUser.token,
-        )
-          .then(response => {
-            setLoading(false);
-            const obj = JSON.parse(JSON.stringify(response));
-            obj.requests = requests?.requests
-              ? [...requests.requests, ...response.requests]
-              : response.requests;
-            setRequests(obj);
-            setTotalPages(response.numberOfPages);
-          })
-          .catch(error => {
-            setLoading(false);
-            console.error('GetRequestsCall', error);
-          })
-      : getSearch();
-  };
-
-  const getSearch = () => {
-    GetSearchData(searchText, props.systemUser.token)
-      .then(searchData => {
-        setLoading(false);
-        setRequests(searchData);
-      })
-      .catch(error => {
-        setLoading(false);
-        console.error('GetSearchData Call', error);
-      });
-  };
-
   const search = () => {
     setModalVisiable(!modalVisiable);
-    setText(searchText);
     if (searchText?.length > 0) {
-      setType(null);
-      setLoading(true);
-      getSearch();
+      navigation.navigate('Search', {
+        searchText: searchText,
+      });
     }
-  };
-
-  const handleLoadMore = () => {
-    setCurrentPage(currentPage + 1);
-    setLoadingMore(true);
-  };
-
-  const clearRequests = () => {
-    setRequests({});
   };
 
   return (
@@ -185,18 +71,6 @@ const Dashboard = props => {
         <Header
           leftText={''}
           centerText="Dashboard"
-          rightImage={
-            type != 40 && searchText == null
-              ? require('../../../assets/images/filter.png')
-              : null
-          }
-          rightImageStyle={{
-            right: unReadedNotifications > 0 ? width / 11 : 15,
-          }}
-          rightPress={() => {
-            setCurrentPage(1);
-            RBSheetRef.open();
-          }}
           notifications
           notificationsCount={unReadedNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -208,23 +82,10 @@ const Dashboard = props => {
           leftIconImage={require('../../../assets/images/search.png')}
           leftViewStyle={{bottom: 8}}
           leftPress={() => setModalVisiable(true)}
+          menu
+          menuPress={() => navigation.navigate('Menu')}
         />
       </ImageBackground>
-
-      <Filter
-        RBSheetRef={RBSheetRef}
-        setRef={val => setRBSheetRef(val)}
-        status={type}
-        filter={filter}
-        monthly={0}
-        page={currentPage}
-        count={10}
-        clearRequests={clearRequests}
-        onApply={filterData => {
-          setFilter(true);
-          setFilterData(filterData);
-        }}
-      />
 
       <Modal
         onBackdropPress={() => {
@@ -246,8 +107,6 @@ const Dashboard = props => {
           onChange={txt => setSearchText(txt)}
           onClear={() => {
             setSearchText(null);
-            setText(null);
-            setType(40);
           }}
           onSubmit={search}
           autoFocus={true}
@@ -259,175 +118,107 @@ const Dashboard = props => {
         />
       </Modal>
 
-      <>
-        {text == null ? (
-          <View style={styles.cardsView}>
-            {/* <Card
-              color={
-                type == 40 && assignPermission == 1 ? COLORS.blue : COLORS.black
-              }
-              text="Assignments"
-              onPress={() => {
-                if (type != 40) {
-                  setLoading(true);
-                  setFilter(false);
-                  setType(40);
-                  setCurrentPage(1);
-                  setRequests({});
-                  setSearchText(null);
-                  setText(null);
-                }
-              }}
-              image={
-                assignPermission == 0
-                  ? require('../../../assets/images/dimmedUnassignedRequests.png')
-                  : require('../../../assets/images/unassignedRequests.png')
-              }
-              count={props.statusCount ? props.statusCount['0']?.Count : null}
-              disabled={assignPermission == 0}
-            /> */}
+      <View style={styles.cardsView}>
+        <Card
+          text="Assignments"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 40,
+              header: 'Assignments',
+            });
+          }}
+          image={
+            assignPermission == 0
+              ? require('../../../assets/images/dimmedAssign.png')
+              : require('../../../assets/images/assignment.png')
+          }
+          count={props.statusCount ? props.statusCount['0']?.Count : null}
+          disabled={assignPermission == 0}
+        />
 
-            <Card
-              color={type == 6 ? COLORS.blue : COLORS.black}
-              text="New Requests"
-              onPress={() => {
-                if (type != 6) {
-                  setLoading(true);
-                  setType(6);
-                  setCurrentPage(1);
-                  setFilter(false);
-                  setRequests({});
-                  setSearchText(null);
-                  setText(null);
-                }
-              }}
-              image={require('../../../assets/images/incomingLeads.png')}
-              count={props.statusCount ? props.statusCount['6']?.Count : null}
-            />
+        <Card
+          text="New Requests"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 6,
+              header: 'New Requests',
+            });
+          }}
+          image={require('../../../assets/images/new.png')}
+          count={props.statusCount ? props.statusCount['6']?.Count : null}
+        />
 
-            <Card
-              color={type == 2 ? COLORS.blue : COLORS.black}
-              text="Pending Operator"
-              onPress={() => {
-                if (type != 2) {
-                  setLoading(true);
-                  setType(2);
-                  setCurrentPage(1);
-                  setFilter(false);
-                  setRequests({});
-                  setSearchText(null);
-                  setText(null);
-                }
-              }}
-              image={require('../../../assets/images/pendingOperatorReply.png')}
-              count={props.statusCount ? props.statusCount['2']?.Count : null}
-            />
+        <Card
+          text="Pending Client"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 4,
+              header: 'Pending Client Reply',
+            });
+          }}
+          image={require('../../../assets/images/client.png')}
+          count={props.statusCount ? props.statusCount['4']?.Count : null}
+        />
+      </View>
 
-            <Card
-              color={type == 1 ? COLORS.blue : COLORS.black}
-              text="Confirmed"
-              onPress={() => {
-                if (type != 1) {
-                  setLoading(true);
-                  setType(1);
-                  setCurrentPage(1);
-                  setFilter(false);
-                  setRequests({});
-                  setSearchText(null);
-                  setText(null);
-                }
-              }}
-              image={require('../../../assets/images/confirmed.png')}
-              count={props.statusCount ? props.statusCount['1']?.Count : null}
-            />
-          </View>
-        ) : null}
+      <View style={styles.cardsView}>
+        <Card
+          text="Pending Operator"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 2,
+              header: 'Pending Operator Reply',
+            });
+          }}
+          image={require('../../../assets/images/operator.png')}
+          count={props.statusCount ? props.statusCount['2']?.Count : null}
+        />
 
-        {text != null ? (
-          <Text
-            style={{
-              marginHorizontal: width / 15,
-              color: COLORS.purple,
-              marginTop: 5,
-              fontSize: 14,
-              fontWeight: 'bold',
-              bottom: 10,
-            }}>
-            Search result for{' '}
-            <Text style={{color: COLORS.black, fontSize: 12}}>"{text}"</Text>
-          </Text>
-        ) : null}
+        <Card
+          text="Confirmed"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 1,
+              header: 'Confirmed',
+            });
+          }}
+          image={require('../../../assets/images/confirmed.png')}
+          count={props.statusCount ? props.statusCount['1']?.Count : null}
+        />
 
-        {loading ? (
-          <View style={styles.loadView}>
-            <ActivityIndicator color={COLORS.purple} />
-          </View>
-        ) : checkValue?.length > 0 ? (
-          <FlatList
-            ref={flatListRef}
-            showsVerticalScrollIndicator={false}
-            style={{marginTop: 10}}
-            data={checkValue}
-            extraData={checkValue}
-            onEndReached={() => setScrollEnd(true)}
-            onMomentumScrollEnd={() => {
-              scrollEnd && currentPage <= totalPages ? handleLoadMore() : null;
-              setScrollEnd(false);
-            }}
-            onEndReachedThreshold={0.1}
-            ListFooterComponent={() => {
-              return loadingMore ? (
-                <View
-                  style={{
-                    marginTop: 10,
-                    marginBottom: height / 7,
-                  }}>
-                  <ActivityIndicator color={COLORS.purple} size={'large'} />
-                  <Text
-                    style={{
-                      color: COLORS.purple,
-                      fontSize: 14,
-                      fontWeight: 'bold',
-                      textAlign: 'center',
-                      padding: 5,
-                    }}>
-                    Loading...
-                  </Text>
-                </View>
-              ) : (
-                <View
-                  style={{
-                    marginTop: 10,
-                    marginBottom: height / 7,
-                  }}></View>
-              );
-            }}
-            renderItem={({item, index}) => (
-              <LeadCard
-                viewStyle={{
-                  marginBottom: 15,
-                }}
-                lead={item}
-                assignPermission={assignPermission}
-                onPress={() =>
-                  navigation.navigate('leadDetails', {
-                    lead: item,
-                    statuses: requests.statuses ?? [],
-                    type: type,
-                  })
-                }
-                type={type}
-                onAssignmentPress={() => {
-                  navigation.navigate('Assignments', {lead: item, type: type});
-                }}
-              />
-            )}></FlatList>
-        ) : (
-          <View style={styles.emptyView}>
-            <Text style={styles.emptyText}>No Content Found</Text>
-          </View>
-        )}
-      </>
+        <Card
+          text="Monthly"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              type: 30,
+              header: 'Monthly',
+            });
+          }}
+          image={require('../../../assets/images/monthly.png')}
+          count={props.statusCount ? props.statusCount['30']?.Count : null} //backend
+        />
+      </View>
+
+      <View style={styles.cardsView}>
+        <Card
+          text="Cancelled"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadByType', {
+              header: 'Cancelled/Refunded',
+              type: 9,
+            });
+          }}
+          image={require('../../../assets/images/canceled.png')}
+          count={props.statusCount ? props.statusCount['2']?.Count : null}
+        />
+      </View>
     </SafeAreaView>
   );
 };

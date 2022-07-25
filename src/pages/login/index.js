@@ -65,7 +65,7 @@ const Login = props => {
             setLoading(false);
             storeUserSession('userToken', response);
             resetForm({ values: initialValues, errors: {}, touched: {} });
-            navigation.replace('BottomTab');
+            navigation.replace('DashboardStack');
           },
           error => {
             setLoading(false);

@@ -58,53 +58,6 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  flatListView: {
-    borderColor: COLORS.lightGrey3,
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    marginBottom: 7,
-    paddingVertical: 5,
-  },
-
-  replyOpacity: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: '10%',
-  },
-
-  arrowImage: { width: 16, height: 16 },
-
-  quesOpacity: {
-    backgroundColor: COLORS.grey,
-    padding: 10,
-  },
-
-  view: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-
-  salesName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.black,
-  },
-
-  msgName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.purple,
-  },
-
-  msgDate: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: COLORS.grey1,
-    textAlign: 'justify',
-  },
-
   noContentView: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -122,6 +75,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginVertical: 5
   },
+
   cardsView: {
     flexGrow: 1,
     marginBottom: 20,

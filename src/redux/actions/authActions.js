@@ -4,7 +4,6 @@ export function systemLogin(data, onSuccess, onError) {
   return function (dispatch) {
     return Login(data).then(
       response => {
-        console.log(response.data);
         dispatch({
           type: 'SYSTEM_LOGIN',
           payload: response,
