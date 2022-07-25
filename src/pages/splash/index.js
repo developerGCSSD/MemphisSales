@@ -47,7 +47,7 @@ const Splash = props => {
 
   useEffect(() => {
     if (props.systemData?.data?.id)
-      setTimeout(() => navigation.replace('BottomTab'), 3000);
+      setTimeout(() => navigation.replace('DashboardStack'), 3000);
   }, [props.systemData]);
 
   return (

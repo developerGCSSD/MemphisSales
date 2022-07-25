@@ -40,6 +40,8 @@ const Header = ({
   notificationsViewStyle,
   notificationImageStyle,
   notificationsPress,
+  menu,
+  menuPress,
 }) => {
   const {width, height} = Dimensions.get('window');
   return (
@@ -49,16 +51,29 @@ const Header = ({
         ...mainViewStyle,
       }}>
       {leftIconImage ? (
-        <TouchableOpacity
-          style={{
-            ...styles.leftOpacity,
-            ...leftViewStyle,
-          }}
-          onPress={leftPress}>
-          <Image
-            style={{...styles.image, ...leftIconImageStyle}}
-            source={leftIconImage}></Image>
-        </TouchableOpacity>
+        <View style={{flexDirection: 'row'}}>
+          {menu ? (
+            <TouchableOpacity
+              style={{width: width / 7.2, top: 2}}
+              onPress={menuPress}>
+              <Image
+                style={{...styles.image, left: width / 15}}
+                source={require('../../../assets/images/whiteMenu.png')}></Image>
+            </TouchableOpacity>
+          ) : null}
+
+          <TouchableOpacity
+            style={{
+              ...styles.leftOpacity,
+              width: menu ? width / 6 : width / 3,
+              ...leftViewStyle,
+            }}
+            onPress={leftPress}>
+            <Image
+              style={{...styles.image, ...leftIconImageStyle}}
+              source={leftIconImage}></Image>
+          </TouchableOpacity>
+        </View>
       ) : (
         <TouchableOpacity
           onPress={leftPress}

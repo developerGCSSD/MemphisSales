@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   },
 
   countView: {
-    top: 5,
+    bottom: 5,
     zIndex: 1,
     minWidth: '20%',
     backgroundColor: '#D23A3A',
@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 5,
     borderRadius: 3,
+    marginBottom: 15,
   },
 
   text: {

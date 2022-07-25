@@ -9,53 +9,74 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import { removeUserSession } from '../../res/Methods';
-import { COLORS } from '../../res/colors';
+import {removeUserSession} from '../../res/Methods';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Menu = props => {
-  const { width, height } = Dimensions.get('window');
+  const {width, height} = Dimensions.get('window');
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']._read;
-  const { navigation } = props;
+  const {navigation} = props;
 
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={{
-          marginBottom: height / 40,
           width: width,
           justifyContent: 'center',
           padding: 15,
+          height: height / 10,
         }}
         source={require('../../../assets/images/rectangle.png')}>
-        <View
+        <TouchableOpacity
+          onPress={() => navigation.goBack()}
           style={{
             flexDirection: 'row',
-            alignItems: 'center',
-            paddingHorizontal: 10,
           }}>
-          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
-            <Image
-              style={{ width: 50, height: 50 }}
-              source={require('../../../assets/images/guestImage.png')}></Image>
-          </TouchableOpacity>
+          <Image
+            style={{width: 15, height: 15}}
+            source={require('../../../assets/images/whiteBack.png')}></Image>
 
-          <Text style={{ fontSize: 12, color: COLORS.white, marginLeft: 10 }}>
-            {props.systemData?.name}
+          <Text
+            style={{
+              color: COLORS.white,
+              fontSize: 12,
+              fontWeight: '400',
+            }}>
+            Back
           </Text>
-        </View>
+        </TouchableOpacity>
       </ImageBackground>
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{ width: width }}
+        style={{width: width}}
         contentContainerStyle={{
           alignItems: 'center',
           paddingBottom: height / 12,
         }}>
+        <View
+          style={{
+            marginVertical: height / 40,
+            flexDirection: 'row',
+            paddingHorizontal: 10,
+            alignItems: 'center',
+            alignSelf: 'flex-start',
+          }}>
+          <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
+            <Image
+              style={{width: 50, height: 50}}
+              source={require('../../../assets/images/guestImage.png')}></Image>
+          </TouchableOpacity>
+
+          <Text style={{fontSize: 12, color: COLORS.black, marginLeft: 10}}>
+            {props.systemData?.name}
+          </Text>
+        </View>
+
         {mangerPermission == 1 ? (
           <MenuItem
             title="My Department Requests"
@@ -64,16 +85,6 @@ const Menu = props => {
             }}
           />
         ) : null}
-
-        <MenuItem
-          title="Cancelled/Refunded Requests"
-          onPress={() => {
-            navigation.navigate('LeadsByType', {
-              header: 'Cancelled/Refunded',
-              type: 9,
-            });
-          }}
-        />
 
         <MenuItem
           title="Completed/Archived Requests"
@@ -167,7 +178,7 @@ const Menu = props => {
 
         <MenuItem
           title="Logout"
-          opacityStyle={{ borderBottomWidth: 0 }}
+          opacityStyle={{borderBottomWidth: 0}}
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {

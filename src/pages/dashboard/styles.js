@@ -15,18 +15,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: width * 0.95,
     alignSelf: 'center',
-    marginBottom: 5,
   },
-
-  headerView: {
-    flexDirection: 'row',
-    width: width * 0.9,
-    alignSelf: 'center',
-    justifyContent: 'space-between',
-    marginTop: 20,
-  },
-
-  header: {fontSize: 14, fontWeight: '700', color: COLORS.purple},
 
   loadView: {height: height / 2, justifyContent: 'center'},
 

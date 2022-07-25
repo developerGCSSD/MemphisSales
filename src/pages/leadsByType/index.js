@@ -44,6 +44,7 @@ const LeadsByType = props => {
     type == 40 ? requests?.unassigned_requests : requests?.requests ?? requests;
 
   useEffect(() => {
+    if (!isFocused) return;
     props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token);
   }, [isFocused]);
 
@@ -63,6 +64,7 @@ const LeadsByType = props => {
   }, [props.notifications]);
 
   useEffect(() => {
+    if (!isFocused) return;
     !loading ? setLoading(true) : null;
     getRequests();
   }, [isFocused, filterData]);
@@ -129,7 +131,7 @@ const LeadsByType = props => {
       : GetRequests(
           props.systemUser.id,
           type ?? 0,
-          header ? 0 : 1,
+          type == 30 ? 1 : 0,
           currentPage,
           10,
           props.systemUser.token,
@@ -142,7 +144,6 @@ const LeadsByType = props => {
               : response.requests;
             setTotalPages(response.numberOfPages);
             setRequests(obj);
-            console.log(response.numberOfPages);
           })
           .catch(error => {
             setLoading(false);
@@ -151,7 +152,6 @@ const LeadsByType = props => {
   };
 
   const handleLoadMore = () => {
-    console.log('MOREEEEEEEEEEE');
     setCurrentPage(currentPage + 1);
     setLoadingMore(true);
   };
@@ -167,7 +167,7 @@ const LeadsByType = props => {
         setRef={val => setRBSheetRef(val)}
         status={type}
         filter={filter}
-        monthly={header ? 0 : 1}
+        monthly={type == 30 ? 1 : 0}
         page={currentPage}
         count={10}
         clearRequests={clearRequests}
@@ -184,14 +184,7 @@ const LeadsByType = props => {
         }}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
-          leftIcon={
-            header && header != 'Pending Client Reply' && header != 'Unassigned'
-          }
-          leftText={
-            header && header != 'Pending Client Reply' && header != 'Unassigned'
-              ? 'Back'
-              : ''
-          }
+          leftIcon
           leftViewStyle={{bottom: 7}}
           leftPress={() => navigation.goBack()}
           rightImage={
@@ -204,7 +197,7 @@ const LeadsByType = props => {
             setCurrentPage(1);
             RBSheetRef.open();
           }}
-          centerText={header ?? 'Monthly Leads'}
+          centerText={header}
           centerViewStyle={{
             width: '55%',
             right: width / 8,

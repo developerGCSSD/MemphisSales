@@ -82,7 +82,6 @@ const Message = props => {
         if (!emailRegex.test(email)) invalidEmails.push(index);
       });
 
-      console.log(invalidEmails);
       let emailsErrors = [];
       if (invalidEmails.length > 0) {
         for (let index = 0; index < toCount; index++) {
@@ -116,7 +115,6 @@ const Message = props => {
       props.systemUser.token,
     )
       .then(response => {
-        console.log('SendMessageResponse', response);
         Toast.show({
           position: 'bottom',
           bottomOffset: styles.toastOffset,
@@ -413,7 +411,6 @@ const Message = props => {
               onChange={async text => {
                 setMessage(text);
                 setErrorsScheme({ ...errorsScheme, message: '' });
-                console.log(text);
               }}
             />
 

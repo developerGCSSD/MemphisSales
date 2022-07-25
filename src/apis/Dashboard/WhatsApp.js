@@ -34,6 +34,8 @@ export const getWhatsAppMessages = async (
   token,
 ) => {
 
+  console.log(recipientPhoneNumber,'NUMBEEER');
+
   let data = new URLSearchParams();
   data.append('size', 10);
   data.append('page', pageNumber);
