@@ -13,7 +13,6 @@ import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
-import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import {getStatusCount} from '../../redux/actions/settingDataActions';
 import FilterRequests from '../../apis/dashboard/filterRequests';
@@ -48,14 +47,10 @@ const Dashboard = props => {
   let flatListRef = useRef();
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']._update;
-  const [type, setType] = useState(
-    getType ? getType : assignPermission == 1 ? 40 : 6,
-  );
+  const [type, setType] = useState(getType ? getType : 6);
   let checkValue =
     searchText && modalVisiable == false
       ? requests
-      : type == 40
-      ? requests?.unassigned_requests
       : requests?.requests ?? requests;
 
   useEffect(() => {
@@ -88,30 +83,7 @@ const Dashboard = props => {
   }, [props.notifications]);
 
   const getRequests = () => {
-    type == 40
-      ? GetUnassignedRequests(
-          props.systemUser.id,
-          currentPage,
-          10,
-          props.systemUser.token,
-        )
-          .then(response => {
-            setLoading(false);
-            const obj = JSON.parse(JSON.stringify(response));
-            obj.unassigned_requests = requests?.unassigned_requests
-              ? [
-                  ...requests.unassigned_requests,
-                  ...response.unassigned_requests,
-                ]
-              : response.unassigned_requests;
-            setRequests(obj);
-            setTotalPages(response.numberOfPages);
-          })
-          .catch(error => {
-            setLoading(false);
-            console.error('GetUnassignedRequests', error);
-          })
-      : filter
+    filter
       ? FilterRequests(
           filterData[0],
           filterData[1],
@@ -290,7 +262,7 @@ const Dashboard = props => {
       <>
         {text == null ? (
           <View style={styles.cardsView}>
-            <Card
+            {/* <Card
               color={
                 type == 40 && assignPermission == 1 ? COLORS.blue : COLORS.black
               }
@@ -313,7 +285,7 @@ const Dashboard = props => {
               }
               count={props.statusCount ? props.statusCount['0']?.Count : null}
               disabled={assignPermission == 0}
-            />
+            /> */}
 
             <Card
               color={type == 6 ? COLORS.blue : COLORS.black}
@@ -349,6 +321,24 @@ const Dashboard = props => {
               }}
               image={require('../../../assets/images/pendingOperatorReply.png')}
               count={props.statusCount ? props.statusCount['2']?.Count : null}
+            />
+
+            <Card
+              color={type == 1 ? COLORS.blue : COLORS.black}
+              text="Confirmed"
+              onPress={() => {
+                if (type != 1) {
+                  setLoading(true);
+                  setType(1);
+                  setCurrentPage(1);
+                  setFilter(false);
+                  setRequests({});
+                  setSearchText(null);
+                  setText(null);
+                }
+              }}
+              image={require('../../../assets/images/confirmed.png')}
+              count={props.statusCount ? props.statusCount['1']?.Count : null}
             />
           </View>
         ) : null}

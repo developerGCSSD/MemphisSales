@@ -1,10 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import {Image, Dimensions, Keyboard} from 'react-native';
+import {Image, Dimensions, Keyboard, Text} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import DashboardStack from './DashboardStack';
 import PendingClientReplyStack from './PendingClientReplyStack';
 import MonthlyLeadsStack from './MonyhlyLeadsSatck';
-import ConfirmedFilesStack from './ConfirmedFilesStack';
+import UnassignedStack from './UnassignedStack';
 import MenuStack from './MenuStack';
 import {COLORS} from '../res/colors';
 import {connect} from 'react-redux';
@@ -65,35 +65,60 @@ const BottomTab = props => {
       }}
       initialRouteName="DashboardStack">
       <Tab.Screen
-        name="ConfirmedFilesStack"
-        component={ConfirmedFilesStack}
+        name="UnassignedStack"
+        component={UnassignedStack}
         listeners={{
           tabPress: async e => {
             e.preventDefault();
-            navigation.reset({
-              index: 0,
-              routes: [
-                {
-                  name: 'ConfirmedFilesStack',
-                },
-              ],
-            });
+            if (assignPermission == 1) {
+              navigation.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: 'UnassignedStack',
+                  },
+                ],
+              });
+            }
           },
         }}
         options={{
           headerShown: false,
-          tabBarLabel: 'Confirmed',
-          tabBarLabelStyle: {bottom: 5, left: 10, width: width * 0.25},
+          tabBarLabel: ({focused}) => {
+            return (
+              <Text
+                style={{
+                  fontSize: 10,
+                  left: width / 12,
+                  bottom: 5,
+                  width: width * 0.25,
+                  color:
+                    assignPermission == 0
+                      ? 'rgba(0,0,0,0.3)'
+                      : focused
+                      ? COLORS.blue
+                      : COLORS.grey1,
+                }}>
+                Unassigned
+              </Text>
+            );
+          },
+
           tabBarIcon: ({focused}) =>
-            focused ? (
+            assignPermission == 0 ? (
               <Image
                 style={{width: 20, height: 20, bottom: 2, left: 12}}
-                source={require('../../assets/images/confirmedFilesBg.png')}
+                source={require('../../assets/images/dimmedUnassignedRequests.png')}
+              />
+            ) : focused ? (
+              <Image
+                style={{width: 20, height: 20, bottom: 2, left: 12}}
+                source={require('../../assets/images/unassignedRequestsBg.png')}
               />
             ) : (
               <Image
                 style={{width: 20, height: 20, bottom: 2, left: 12}}
-                source={require('../../assets/images/confirmedFiles.png')}
+                source={require('../../assets/images/unassignedRequests.png')}
               />
             ),
         }}
@@ -146,7 +171,7 @@ const BottomTab = props => {
                 {
                   name: 'DashboardStack',
                   params: {
-                    type: assignPermission == 1 ? 40 : 6,
+                    type: 6,
                   },
                 },
               ],
