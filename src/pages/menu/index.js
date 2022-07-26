@@ -8,18 +8,19 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
+  Platform,
 } from 'react-native';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import {removeUserSession} from '../../res/Methods';
-import {COLORS} from '../../res/colors';
+import { removeUserSession } from '../../res/Methods';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Menu = props => {
-  const {width, height} = Dimensions.get('window');
+  const { width, height } = Dimensions.get('window');
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']._read;
-  const {navigation} = props;
+  const { navigation } = props;
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -28,7 +29,7 @@ const Menu = props => {
           width: width,
           alignItems: 'center',
           padding: 15,
-          height: height / 8,
+          height: Platform.OS == 'ios' ? height / 9 : height / 7,
           flexDirection: 'row',
         }}
         source={require('../../../assets/images/menuRectangle.png')}>
@@ -38,7 +39,7 @@ const Menu = props => {
             flexDirection: 'row',
           }}>
           <Image
-            style={{width: 15, height: 15}}
+            style={{ width: 15, height: 15 }}
             source={require('../../../assets/images/whiteBack.png')}></Image>
 
           <Text
@@ -46,7 +47,7 @@ const Menu = props => {
               color: COLORS.white,
               fontSize: 12,
               fontWeight: '400',
-              bottom: 2,
+              bottom: Platform.OS == 'android' ? 2 : 0,
             }}>
             Back
           </Text>
@@ -61,7 +62,7 @@ const Menu = props => {
           }}>
           <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image
-              style={{width: 50, height: 50}}
+              style={{ width: 50, height: 50 }}
               source={require('../../../assets/images/guestImage.png')}></Image>
           </TouchableOpacity>
 
@@ -78,7 +79,7 @@ const Menu = props => {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{width: width, marginTop: height / 30}}
+        style={{ width: width, marginTop: height / 30 }}
         contentContainerStyle={{
           alignItems: 'center',
           paddingBottom: height / 12,
@@ -184,7 +185,7 @@ const Menu = props => {
 
         <MenuItem
           title="Logout"
-          opacityStyle={{borderBottomWidth: 0}}
+          opacityStyle={{ borderBottomWidth: 0 }}
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {

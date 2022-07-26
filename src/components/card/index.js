@@ -1,10 +1,10 @@
 import React from 'react';
-import {View, TouchableOpacity, Text, Image} from 'react-native';
+import { View, TouchableOpacity, Text, Image } from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
-const Card = ({color, text, count, onPress, image, disabled, cardStyles}) => {
+const Card = ({ color, text, count, onPress, image, disabled, cardStyles, countStyles }) => {
   return (
     <DropShadow
       style={{
@@ -21,27 +21,27 @@ const Card = ({color, text, count, onPress, image, disabled, cardStyles}) => {
           ...cardStyles,
         }}>
         {count && disabled == false ? (
-          <View style={styles.countView}>
+          <View style={{ ...styles.countView, ...countStyles }}>
             <Text style={styles.countText}>{count}</Text>
           </View>
         ) : null}
 
-        <View style={{alignItems: 'center', top: count || !disabled ? 0 : 10}}>
-          <View style={{height: '60%', justifyContent: 'center'}}>
+        <View style={{ alignItems: 'center', top: count || !disabled ? 0 : 10 }}>
+          <View style={{ height: '60%', justifyContent: 'center' }}>
             <Image
-              style={{width: 30, height: 30, resizeMode: 'contain'}}
+              style={{ width: 30, height: 30, resizeMode: 'contain' }}
               source={image}></Image>
           </View>
 
-          <View style={{height: '40%'}}>
+          <View style={{ height: '40%' }}>
             <Text
               style={{
                 ...styles.text,
                 color: disabled
                   ? 'rgba(0,0,0,0.2)'
                   : color
-                  ? color
-                  : COLORS.black,
+                    ? color
+                    : COLORS.black,
               }}>
               {text}
             </Text>

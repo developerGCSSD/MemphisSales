@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 5,
     marginLeft: width / 20,
-    width:80
+    width: 80
   },
 
   assignOpacity: {
@@ -57,7 +57,6 @@ const styles = StyleSheet.create({
     width: '95%',
     alignSelf: 'center',
   },
-
   noContentView: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -88,6 +87,21 @@ const styles = StyleSheet.create({
   card: {
     height: height * 0.1,
     width: width * 0.28,
+    marginTop: height / 40
+  },
+
+  cardLatestMessageHint: {
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.blue,
+    top: 5,
+    left: 5,
+    width: 8,
+    height: 8,
+    borderRadius: 8 / 2,
+    minWidth: 'auto',
+    minHeight: 'auto',
+    paddingHorizontal: 1,
+
   }
 });
 
