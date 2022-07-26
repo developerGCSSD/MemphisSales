@@ -1,16 +1,22 @@
 import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
-const GetSearchData = async (text, token) => {
+const GetSearchData = async (text, page, count, token) => {
   try {
-    const response = await axios.get(`${stagingUrl}//request/search/${text}`, {
-      headers: {
-        type: 'api',
-        JWToken: token,
+    const response = await axios.get(
+      `${stagingUrl}/request/search/${text}/${page}/${count}`,
+      {
+        headers: {
+          type: 'api',
+          JWToken: token,
+        },
       },
-    });
+    );
 
-    console.log('GetSearchData', `${stagingUrl}//request/search/${text}`);
+    console.log(
+      'GetSearchData',
+      `${stagingUrl}/request/search/${text}/${page}/${count}`,
+    );
 
     return response.data;
   } catch (error) {

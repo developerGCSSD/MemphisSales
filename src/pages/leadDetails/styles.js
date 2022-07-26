@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
     width:80
   },
 
-  assginOpacity: {
+  assignOpacity: {
     backgroundColor: COLORS.blue,
     flexDirection: 'row',
     alignSelf: 'flex-start',

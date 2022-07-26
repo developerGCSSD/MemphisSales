@@ -27,7 +27,7 @@ const LeadsByType = props => {
   const {width, height} = Dimensions.get('window');
   const type = route.params?.type;
   const header = route.params?.header;
-  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
+  const [unReadNotifications, setUnReadNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filterData, setFilterData] = useState([]);
   const [filter, setFilter] = useState(false);
@@ -58,7 +58,7 @@ const LeadsByType = props => {
       unRead = props.notifications?.requestNotifications.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadedNotifications(unRead.length);
+      setUnReadNotifications(unRead.length);
       console.log('finish');
     }
   }, [props.notifications]);
@@ -191,7 +191,7 @@ const LeadsByType = props => {
             type == 40 ? null : require('../../../assets/images/filter.png')
           }
           rightViewStyle={{
-            right: unReadedNotifications > 0 ? width / 3.5 : width / 4.3,
+            right: unReadNotifications > 0 ? width / 3.5 : width / 4.3,
           }}
           rightPress={() => {
             setCurrentPage(1);
@@ -203,16 +203,30 @@ const LeadsByType = props => {
             right: width / 8,
           }}
           notifications
-          notificationsCount={unReadedNotifications}
+          notificationsCount={unReadNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadedNotifications > 0 ? -10 : 10,
+            left: unReadNotifications > 0 ? -10 : 10,
             //backgroundColor: 'green',
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
         />
       </ImageBackground>
+
+      {checkValue?.length > 0 && header == 'Monthly' ? (
+        <Text
+          style={{
+            marginHorizontal: width / 15,
+            color: COLORS.purple,
+            marginTop: 5,
+            fontSize: 14,
+            fontWeight: '500',
+            bottom: 10,
+          }}>
+          Total Monthly Leads ({requests.monthlyCount})
+        </Text>
+      ) : null}
 
       {loading ? (
         <View style={styles.loadView}>
@@ -255,7 +269,7 @@ const LeadsByType = props => {
               <View
                 style={{
                   marginTop: 10,
-                  marginBottom: height / 7,
+                  marginBottom: height / 15,
                 }}></View>
             );
           }}

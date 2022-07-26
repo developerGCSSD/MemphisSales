@@ -191,7 +191,7 @@ const LeadDetails = props => {
 
           {assignPermission == 1 ? (
             <TouchableOpacity
-              style={styles.assginOpacity}
+              style={styles.assignOpacity}
               onPress={() => {
                 navigation.navigate('Assignments', {lead: lead});
               }}>

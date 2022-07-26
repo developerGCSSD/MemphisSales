@@ -5,13 +5,12 @@ import LeadDetails from '../pages/leadDetails';
 import Dashboard from '../pages/dashboard';
 import Message from '../pages/message';
 import WhatsAppMessage from '../pages/message/whatsapp';
-import Menu from '../pages/menu';
 import Assignments from '../pages/assignments';
-import leadsByType from '../pages/leadsByType';
+import LeadsByType from '../pages/leadsByType';
 import Search from '../pages/search';
-import menu from '../pages/menu';
-import departmentRequests from '../pages/departmentRequests';
-import profile from '../pages/profile';
+import Menu from '../pages/menu';
+import DepartmentRequests from '../pages/departmentRequests';
+import Profile from '../pages/profile';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -36,26 +35,26 @@ export default function DashboardStack({route}) {
       />
 
       <Stack.Screen
-        name="LeadByType"
-        component={leadsByType}
+        name="LeadsByType"
+        component={LeadsByType}
         options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
         name="Menu"
-        component={menu}
+        component={Menu}
         options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
         name="Profile"
-        component={profile}
+        component={Profile}
         options={{headerShown: false, animation: 'none'}}
       />
 
       <Stack.Screen
         name="DepartmentLeads"
-        component={departmentRequests}
+        component={DepartmentRequests}
         options={{headerShown: false, animation: 'none'}}
       />
 

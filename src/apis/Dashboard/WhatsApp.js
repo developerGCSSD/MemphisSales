@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { stagingUrl } from '../baseUrl';
+import {stagingUrl} from '../baseUrl';
 
 export const SendWhatsAppMessage = async (
   recipientPhoneNumber,
@@ -33,8 +33,7 @@ export const getWhatsAppMessages = async (
   requestId,
   token,
 ) => {
-
-  console.log(recipientPhoneNumber,'NUMBEEER');
+  console.log(recipientPhoneNumber, 'NUMBEEER');
 
   let data = new URLSearchParams();
   data.append('size', 10);
@@ -42,11 +41,13 @@ export const getWhatsAppMessages = async (
   data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
   const response = await axios.post(
-    `${stagingUrl}/travel/whatsapp/get_messages`, data.toString(),
+    `${stagingUrl}/travel/whatsapp/get_messages`,
+    data.toString(),
     {
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
         JWToken: token,
+        type: 'api',
       },
     },
   );

@@ -24,7 +24,7 @@ import styles from './styles';
 const DepartmentRequests = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
-  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
+  const [unReadNotifications, setUnReadNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filterData, setFilterData] = useState([]);
   const [filter, setFilter] = useState(false);
@@ -53,7 +53,7 @@ const DepartmentRequests = props => {
       unRead = props.notifications?.requestNotifications.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadedNotifications(unRead.length);
+      setUnReadNotifications(unRead.length);
       console.log('finish');
     }
   }, [props.notifications]);
@@ -145,7 +145,6 @@ const DepartmentRequests = props => {
           setFilter(true);
           setFilterData(filterData);
         }}
-        staffFilter={true}
       />
 
       <ImageBackground
@@ -160,7 +159,7 @@ const DepartmentRequests = props => {
           leftPress={() => navigation.goBack()}
           rightImage={require('../../../assets/images/filter.png')}
           rightViewStyle={{
-            right: unReadedNotifications > 0 ? width / 3.5 : width / 4.3,
+            right: unReadNotifications > 0 ? width / 3.5 : width / 4.3,
           }}
           rightPress={() => {
             setCurrentPage(1);
@@ -172,10 +171,10 @@ const DepartmentRequests = props => {
             right: width / 8,
           }}
           notifications
-          notificationsCount={unReadedNotifications}
+          notificationsCount={unReadNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadedNotifications > 0 ? -10 : 10,
+            left: unReadNotifications > 0 ? -10 : 10,
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
@@ -223,7 +222,7 @@ const DepartmentRequests = props => {
               <View
                 style={{
                   marginTop: 10,
-                  marginBottom: height / 3,
+                  marginBottom: height / 15,
                 }}></View>
             );
           }}

@@ -22,8 +22,8 @@ import styles from './styles';
 const Dashboard = props => {
   const {navigation} = props;
   const {width, height} = Dimensions.get('window');
-  const [unReadedNotifications, setUnReadedNotifications] = useState(null);
-  const [modalVisiable, setModalVisiable] = useState(false);
+  const [unReadNotifications, setUnReadNotifications] = useState(null);
+  const [modalVisible, setModalVisible] = useState(false);
   const [searchText, setSearchText] = useState(null);
   const isFocused = useIsFocused();
   let flatListRef = useRef();
@@ -47,12 +47,12 @@ const Dashboard = props => {
       unRead = props.notifications?.requestNotifications.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadedNotifications(unRead?.length);
+      setUnReadNotifications(unRead?.length);
     }
   }, [props.notifications]);
 
   const search = () => {
-    setModalVisiable(!modalVisiable);
+    setModalVisible(!modalVisible);
     if (searchText?.length > 0) {
       navigation.navigate('Search', {
         searchText: searchText,
@@ -72,16 +72,16 @@ const Dashboard = props => {
           leftText={''}
           centerText="Dashboard"
           notifications
-          notificationsCount={unReadedNotifications}
+          notificationsCount={unReadNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadedNotifications > 0 ? width / 6 : width / 4.5,
+            left: unReadNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
           leftIconImage={require('../../../assets/images/search.png')}
           leftViewStyle={{bottom: 8}}
-          leftPress={() => setModalVisiable(true)}
+          leftPress={() => setModalVisible(true)}
           menu
           menuPress={() => navigation.navigate('Menu')}
         />
@@ -91,9 +91,9 @@ const Dashboard = props => {
         onBackdropPress={() => {
           // setSearchText(null);
           // setText(null);
-          setModalVisiable(!modalVisiable);
+          setModalVisible(!modalVisible);
         }}
-        isVisible={modalVisiable}
+        isVisible={modalVisible}
         style={{
           margin: 0,
           alignItems: 'center',
@@ -109,7 +109,6 @@ const Dashboard = props => {
             setSearchText(null);
           }}
           onSubmit={search}
-          autoFocus={true}
           mainViewStyle={{
             backgroundColor: COLORS.white,
             width: width * 0.95,
@@ -123,7 +122,7 @@ const Dashboard = props => {
           text="Assignments"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 40,
               header: 'Assignments',
             });
@@ -141,7 +140,7 @@ const Dashboard = props => {
           text="New Requests"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 6,
               header: 'New Requests',
             });
@@ -154,7 +153,7 @@ const Dashboard = props => {
           text="Pending Client"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 4,
               header: 'Pending Client Reply',
             });
@@ -169,7 +168,7 @@ const Dashboard = props => {
           text="Pending Operator"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 2,
               header: 'Pending Operator Reply',
             });
@@ -182,7 +181,7 @@ const Dashboard = props => {
           text="Confirmed"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 1,
               header: 'Confirmed',
             });
@@ -195,7 +194,7 @@ const Dashboard = props => {
           text="Monthly"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               type: 30,
               header: 'Monthly',
             });
@@ -210,7 +209,7 @@ const Dashboard = props => {
           text="Cancelled"
           onPress={() => {
             setSearchText(null);
-            navigation.navigate('LeadByType', {
+            navigation.navigate('LeadsByType', {
               header: 'Cancelled/Refunded',
               type: 9,
             });
