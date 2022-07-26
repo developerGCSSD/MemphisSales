@@ -20,6 +20,7 @@ export const SendWhatsAppMessage = async (
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
         JWToken: token,
+        type: 'api',
       },
     },
   );
@@ -51,6 +52,6 @@ export const getWhatsAppMessages = async (
       },
     },
   );
-
+  console.log('getWhatsAppMessages', response.data)
   return response.data;
 };
