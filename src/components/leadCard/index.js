@@ -40,7 +40,7 @@ const LeadCard = ({
 
             {assignPermission == 1 ? (
               <TouchableOpacity
-                style={styles.assginOpacity}
+                style={styles.assignOpacity}
                 onPress={onAssignmentPress}>
                 <Image
                   style={{width: 18, height: 18, marginRight: 10}}

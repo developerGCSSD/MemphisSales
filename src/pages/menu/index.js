@@ -26,11 +26,12 @@ const Menu = props => {
       <ImageBackground
         style={{
           width: width,
-          justifyContent: 'center',
+          alignItems: 'center',
           padding: 15,
-          height: height / 10,
+          height: height / 8,
+          flexDirection: 'row',
         }}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={{
@@ -45,26 +46,18 @@ const Menu = props => {
               color: COLORS.white,
               fontSize: 12,
               fontWeight: '400',
+              bottom: 2,
             }}>
             Back
           </Text>
         </TouchableOpacity>
-      </ImageBackground>
 
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        style={{width: width}}
-        contentContainerStyle={{
-          alignItems: 'center',
-          paddingBottom: height / 12,
-        }}>
         <View
           style={{
-            marginVertical: height / 40,
-            flexDirection: 'row',
-            paddingHorizontal: 10,
             alignItems: 'center',
-            alignSelf: 'flex-start',
+            justifyContent: 'center',
+            marginLeft: width / 9,
+            width: width * 0.5,
           }}>
           <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image
@@ -72,11 +65,24 @@ const Menu = props => {
               source={require('../../../assets/images/guestImage.png')}></Image>
           </TouchableOpacity>
 
-          <Text style={{fontSize: 12, color: COLORS.black, marginLeft: 10}}>
+          <Text
+            style={{
+              fontSize: 12,
+              color: COLORS.white,
+              marginTop: 5,
+            }}>
             {props.systemData?.name}
           </Text>
         </View>
+      </ImageBackground>
 
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{width: width, marginTop: height / 30}}
+        contentContainerStyle={{
+          alignItems: 'center',
+          paddingBottom: height / 12,
+        }}>
         {mangerPermission == 1 ? (
           <MenuItem
             title="My Department Requests"

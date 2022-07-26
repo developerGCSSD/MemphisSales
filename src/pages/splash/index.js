@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {View, Image} from 'react-native';
 import notifee, {EventType} from '@notifee/react-native';
 import {connect, useDispatch} from 'react-redux';
@@ -9,11 +9,12 @@ import styles from './styles';
 
 const Splash = props => {
   const {navigation} = props;
+  const [stop, setStop] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
     const onRegister = token => {
-      console.log('APP ONREGISTER NOTIFICATIONS', token);
+      console.log('APP ON REGISTER NOTIFICATIONS', token);
       SyncStorage.set('FCMToken', token);
     };
 
@@ -46,8 +47,10 @@ const Splash = props => {
   }, []);
 
   useEffect(() => {
-    if (props.systemData?.data?.id)
+    if (props.systemData?.data?.id && stop == false) {
+      setStop(true);
       setTimeout(() => navigation.replace('DashboardStack'), 3000);
+    }
   }, [props.systemData]);
 
   return (

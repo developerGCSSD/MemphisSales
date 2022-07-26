@@ -109,7 +109,7 @@ const LeadDetailsCard = ({
       </View>
 
       <View style={{marginBottom: 10}}>
-        <Text style={styles.header}>Submmited on</Text>
+        <Text style={styles.header}>Submitted on</Text>
 
         {Row(
           5,

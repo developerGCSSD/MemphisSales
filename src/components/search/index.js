@@ -1,6 +1,12 @@
 import React from 'react';
-import { Image, SafeAreaView, TextInput, TouchableOpacity, View } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {
+  Image,
+  SafeAreaView,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Search = ({
@@ -10,18 +16,18 @@ const Search = ({
   searchViewStyle,
   imageStyle,
   placeholder,
-  autoFocus,
   value,
   onChange,
   onClear,
-  onSubmit
+  onSubmit,
 }) => {
   return (
     <SafeAreaView>
-      <View style={{
-        ...styles.mainView,
-        ...mainViewStyle,
-      }}>
+      <View
+        style={{
+          ...styles.mainView,
+          ...mainViewStyle,
+        }}>
         <TextInput
           value={value}
           placeholder={placeholder}
@@ -30,7 +36,7 @@ const Search = ({
             ...textInputStyle,
           }}
           placeholderTextColor={placeholderTextColor ?? COLORS.lightGrey2}
-          autoFocus={autoFocus ?? false}
+          autoFocus={true}
           onChangeText={onChange}
           onSubmitEditing={onSubmit}
         />
@@ -42,7 +48,7 @@ const Search = ({
               ...searchViewStyle,
             }}>
             <Image
-              style={{ ...styles.image, ...imageStyle }}
+              style={{...styles.image, ...imageStyle}}
               source={require('../../../assets/images/search.png')}
             />
           </View>
@@ -54,7 +60,7 @@ const Search = ({
               ...searchViewStyle,
             }}>
             <Image
-              style={{ ...styles.image, ...imageStyle }}
+              style={{...styles.image, ...imageStyle}}
               source={require('../../../assets/images/clear.png')}
             />
           </TouchableOpacity>

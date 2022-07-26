@@ -22,6 +22,10 @@ const Search = props => {
   const searchText = route.params.searchText;
   const [requests, setRequests] = useState({});
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [scrollEnd, setScrollEnd] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']._update;
   let flatListRef = useRef();
@@ -30,16 +34,30 @@ const Search = props => {
     getSearch();
   }, []);
 
+  useEffect(() => {
+    currentPage <= totalPages ? getSearch() : setLoadingMore(false);
+  }, [currentPage]);
+
   const getSearch = () => {
-    GetSearchData(searchText, props.systemUser.token)
+    GetSearchData(searchText, currentPage, 10, props.systemUser.token)
       .then(searchData => {
         setLoading(false);
-        setRequests(searchData);
+        const obj = JSON.parse(JSON.stringify(searchData));
+        obj.requests = requests?.requests
+          ? [...requests.requests, ...searchData.requests]
+          : searchData.requests;
+        setRequests(obj);
+        setTotalPages(searchData.numberOfPages);
       })
       .catch(error => {
         setLoading(false);
         console.error('GetSearchData Call', error);
       });
+  };
+
+  const handleLoadMore = () => {
+    setCurrentPage(currentPage + 1);
+    setLoadingMore(true);
   };
 
   return (
@@ -79,16 +97,51 @@ const Search = props => {
           <View style={styles.loadView}>
             <ActivityIndicator color={COLORS.purple} />
           </View>
-        ) : requests?.length > 0 ? (
+        ) : requests?.requests?.length > 0 ? (
           <FlatList
             ref={flatListRef}
             showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
-            data={requests}
+            data={requests.requests}
+            extraData={requests.requests}
+            onEndReached={() => setScrollEnd(true)}
+            onMomentumScrollEnd={() => {
+              scrollEnd && currentPage <= totalPages ? handleLoadMore() : null;
+              setScrollEnd(false);
+            }}
+            onEndReachedThreshold={0.1}
+            ListFooterComponent={() => {
+              return loadingMore ? (
+                <View
+                  style={{
+                    marginTop: 10,
+                    marginBottom: height / 7,
+                  }}>
+                  <ActivityIndicator color={COLORS.purple} size={'large'} />
+                  <Text
+                    style={{
+                      color: COLORS.purple,
+                      fontSize: 14,
+                      fontWeight: 'bold',
+                      textAlign: 'center',
+                      padding: 5,
+                    }}>
+                    Loading...
+                  </Text>
+                </View>
+              ) : (
+                <View
+                  style={{
+                    marginTop: 10,
+                    marginBottom: height / 7,
+                  }}></View>
+              );
+            }}
             renderItem={({item, index}) => (
               <LeadCard
                 viewStyle={{
-                  marginBottom: requests.length - 1 == index ? height / 12 : 15,
+                  marginBottom:
+                    requests.requests.length - 1 == index ? height / 12 : 15,
                 }}
                 lead={item}
                 assignPermission={assignPermission}

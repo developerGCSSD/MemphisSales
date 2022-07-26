@@ -14,6 +14,7 @@ import GetStaff from '../../apis/data/getStaff';
 import GetSubSources from '../../apis/data/getSubSources';
 import GetNationalities from '../../apis/data/getNationalities';
 import GetOverdueTypes from '../../apis/data/getOverdueTypes';
+import GetStatuses from '../../apis/data/getStatuses';
 import GetLeadTypes from '../../apis/data/getLeadType';
 import {COLORS} from '../../res/colors';
 import Dropdown from '../dropDown';
@@ -30,7 +31,6 @@ const Filter = props => {
     page,
     count,
     clearRequests,
-    staffFilter,
     onApply,
   } = props;
   const initialStates = {
@@ -43,6 +43,7 @@ const Filter = props => {
     department,
     source,
     staff,
+    selectedStatus,
     subSource,
     nationality,
     type,
@@ -59,6 +60,7 @@ const Filter = props => {
       department,
       source,
       staff,
+      selectedStatus,
       subSource,
       nationality,
       type,
@@ -70,12 +72,13 @@ const Filter = props => {
     departments: null,
     sources: null,
     staff: null,
+    statuses: null,
     subSources: null,
     nationalities: null,
     leadTypes: null,
     overdue: null,
   });
-  const monthes = [
+  const months = [
     {key: '0', value: 'Month'},
     {key: '01', value: 'January'},
     {key: '02', value: 'February'},
@@ -96,34 +99,46 @@ const Filter = props => {
   }, [filter]);
 
   useEffect(() => {
-    Promise.all([
-      GetDepartments(props.systemUser.token),
-      GetSources(props.systemUser.token),
-      GetStaff(
-        props.systemUser.id,
-        props.systemUser.company_id,
-        props.systemUser.token,
-      ),
-      GetSubSources(props.systemUser.token),
-      GetNationalities(props.systemUser.token),
-      GetLeadTypes(props.systemUser.token),
-      GetOverdueTypes(props.systemUser.token),
-    ]).then(values => {
+    const promise = status
+      ? Promise.all([
+          GetDepartments(props.systemUser.token),
+          GetSources(props.systemUser.token),
+          GetSubSources(props.systemUser.token),
+          GetNationalities(props.systemUser.token),
+          GetLeadTypes(props.systemUser.token),
+          GetOverdueTypes(props.systemUser.token),
+        ])
+      : Promise.all([
+          GetDepartments(props.systemUser.token),
+          GetSources(props.systemUser.token),
+          GetSubSources(props.systemUser.token),
+          GetNationalities(props.systemUser.token),
+          GetLeadTypes(props.systemUser.token),
+          GetOverdueTypes(props.systemUser.token),
+          GetStaff(
+            props.systemUser.id,
+            props.systemUser.company_id,
+            props.systemUser.token,
+          ),
+          GetStatuses(props.systemUser.token),
+        ]);
+    promise.then(values => {
       let formatNationality = [];
-      for (const property in values[4].countries) {
+      for (const property in values[3].countries) {
         formatNationality.push({
           id: property,
-          name: values[4].countries[property],
+          name: values[3].countries[property],
         });
       }
       setData({
         departments: [{name: 'All Departments', id: 0}, ...values[0]],
         sources: [{source: 'All Sources', id: 0}, ...values[1]],
-        staff: [{name: 'All Staff', id: 0}, ...values[2]],
-        subSources: [{source: 'All Sub Sources', id: 0}, ...values[3]],
+        subSources: [{source: 'All Sub Sources', id: 0}, ...values[2]],
         nationalities: [{name: 'All Countries', id: 0}, ...formatNationality],
-        leadTypes: [{title: 'All Types', id: 0}, ...values[5]],
-        overdue: [{title: 'Overdue Status', id: 0}, ...values[6]],
+        leadTypes: [{title: 'All Types', id: 0}, ...values[4]],
+        overdue: [{title: 'Overdue Status', id: 0}, ...values[5]],
+        staff: status ? null : [{name: 'All Staff', id: 0}, ...values[6]],
+        statuses: status ? null : [{name: 'All Statuses', id: 0}, ...values[7]],
       });
     });
   }, []);
@@ -184,7 +199,7 @@ const Filter = props => {
 
                 <Dropdown
                   placeholder={'Month'}
-                  data={monthes}
+                  data={months}
                   viewStyle={{width: width / 3}}
                   buttonStyle={{width: '100%'}}
                   rowTextForSelection={item => item.value}
@@ -214,7 +229,7 @@ const Filter = props => {
               </View>
             </>
           ) : null}
-          
+
           <Text style={styles.text}>Leads Starting on</Text>
 
           <View
@@ -240,7 +255,7 @@ const Filter = props => {
 
             <Dropdown
               placeholder={'Month'}
-              data={monthes}
+              data={months}
               viewStyle={{width: width / 3}}
               buttonStyle={{width: '100%'}}
               rowTextForSelection={item => item.value}
@@ -320,7 +335,7 @@ const Filter = props => {
               marginTop: 5,
               marginBottom: 10,
             }}>
-            {staffFilter ? (
+            {!status ? (
               <View>
                 <Text style={styles.text}>Staff</Text>
                 <Dropdown
@@ -425,7 +440,7 @@ const Filter = props => {
             </View>
           </View>
 
-          {staffFilter ? (
+          {!status ? (
             <View
               style={{
                 flexDirection: 'row',
@@ -433,6 +448,29 @@ const Filter = props => {
                 marginTop: 5,
                 marginBottom: 10,
               }}>
+              {status ? null : (
+                <>
+                  <View>
+                    <Text style={styles.text}>Status</Text>
+                    <Dropdown
+                      placeholder={'Status'}
+                      data={data.statuses}
+                      viewStyle={{width: width * 0.42}}
+                      buttonStyle={{width: '100%'}}
+                      rowTextForSelection={item => item.name}
+                      onSelect={selectedItem => {
+                        setState(prevState => ({
+                          ...prevState,
+                          selectedStatus: selectedItem,
+                        }));
+                      }}
+                      selectedValue={selectedStatus?.name}
+                      style={{height: height / 6}}
+                    />
+                  </View>
+                </>
+              )}
+
               <View>
                 <Text style={styles.text}>Overdue Status</Text>
                 <Dropdown
@@ -458,7 +496,7 @@ const Filter = props => {
             onPress={() => {
               onApply([
                 staff ? staff.id : props.systemUser.id,
-                status ?? 0,
+                status ?? selectedStatus.id ?? 0,
                 monthly,
                 page,
                 count,
