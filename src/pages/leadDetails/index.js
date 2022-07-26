@@ -30,7 +30,8 @@ import Card from '../../components/card'
 import { stagingUrl } from '../../apis/baseUrl'
 import { startZoomMeeting } from '../../apis/Zoom/ZoomAPIs'
 import Toast from 'react-native-toast-message';
-
+import ListFooterComponent from '../../components/ListFooterComponent'
+import MessageCard from '../../components/MessageCard'
 const LeadDetails = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
@@ -38,12 +39,15 @@ const LeadDetails = props => {
   const typee = route.params?.type;
   const lead = route.params.lead;
   const [messages, setMessages] = useState([]);
-  const [whatsappMessages, setWhatsappMessages] = useState([]);
+  const [whatsappMessages, setWhatsappMessages] = useState({ all: [] });
   const [pageNumber, setPageNumber] = useState(1)
   const [onScrollEnd, setOnScrollEnd] = useState(false)
-  const [loading, setLoading] = useState(true);
+  const [emailsLoading, setEmailsLoading] = useState(true);
+  const [whatsAppLoading, setWhatsAppLoading] = useState(true);
   const [type, setType] = useState('all');
   const [communicationType, setCommunicationType] = useState('Email');
+  const [latestMessage, setLatestMessage] = useState('');
+
   const isFocused = useIsFocused();
   const viewMessagesPermission =
     props.systemUser?.AccessPermissions['Lead Communications']._read;
@@ -63,51 +67,62 @@ const LeadDetails = props => {
       ).length
       : 0;
 
-  const filterRepliesByMobile = (replies) => {
+  const filterRepliesByMobile = (replies) => replies?.filter(item => communicationType == 'Email' ? item.from_mobile == false : item.from_mobile == true)
 
-    for (let item of Object.keys(replies)) {
-      replies[item] = replies[item].filter(item => communicationType == 'Email' ? item.from_mobile == false : item.from_mobile == true)
-    }
-
-    setMessages(replies);
-  }
-
-  const getEmailMessages = () => {
-    setLoading(true);
+  const getEmailMessages = ({ getLatestMessage }) => new Promise((resolve, reject) => {
+    setEmailsLoading(true);
     GetRequestMessages(lead.Request.id, props.systemUser.token)
       .then(response => {
-        setLoading(false);
-        console.log('Email Messages: ', response?.RequestReply)
-        filterRepliesByMobile(response?.RequestReply)
+        const replies = response?.RequestReply
+        console.log('Email Messages: ', replies)
+        setMessages(replies)
 
+        if (getLatestMessage) {
+          const fromMobile = replies.all.filter(reply => reply.from_mobile)
+          const fromEmail = replies.all.filter(reply => !reply.from_mobile)
+          const latestEmail = fromEmail.length > 0 ? { date: fromEmail[0]?.created, type: 'Email' } : []
+          const latestMobile = fromMobile.length > 0 ? { date: fromMobile[0]?.created, type: 'Other' } : []
+
+          resolve([latestEmail, latestMobile])
+        }
+
+        else
+          resolve(true)
       })
       .catch(error => {
-        setLoading(false);
         console.error('GetRequestMessagesCall', error);
-      });
+        reject(error)
+      }).finally(() => setEmailsLoading(false));
 
-  }
+  })
 
 
-  const getWhatsAppConversation = (pageNumber) => {
-    setLoading(true);
+  const getWhatsAppConversation = (pageNumber, { getLatestMessage }) => new Promise((resolve, reject) => {
+    setWhatsAppLoading(true);
     const { phone_code, phone } = lead.Client;
     const clientPhoneNumber = `${phone_code}${phone}`;
     getWhatsAppMessages(pageNumber, clientPhoneNumber, lead.Request.id, props.systemUser.token).then(response => {
-      setLoading(false);
-      const allMessages = pageNumber > 1 ? [...whatsappMessages.all, ...response.msg] : response.msg;
+      const allMessages = response.msg == 'client not found' ? [] : pageNumber > 1 ? [...whatsappMessages.all, ...response.msg] : response.msg;
       const clientReplies = allMessages.filter(item => item.WaMes.dir == true)
       const salesReplies = allMessages.filter(item => item.WaMes.dir == false)
 
       setWhatsappMessages({ all: allMessages, client_replies: clientReplies, sales_replies: salesReplies })
       console.log('WhatsApp Messages: ', { all: allMessages, client_replies: clientReplies, sales_replies: salesReplies })
+
+      if (getLatestMessage) {
+        const latestMessage = allMessages.length > 0 && pageNumber == 1 ? { date: allMessages[0]?.WaMes?.created, type: 'WhatsApp' } : []
+        resolve(latestMessage)
+      }
+      else
+        resolve(true)
+
     }).catch(error => {
-      setLoading(false);
       console.error('getWhatsAppConversation Error', error);
-    });
+      reject(error)
+    }).finally(() => setWhatsAppLoading(false));
 
 
-  }
+  })
 
 
   const getScreenName = () => communicationType == 'WhatsApp' ? 'WhatsAppMessage' : 'Message'
@@ -129,109 +144,44 @@ const LeadDetails = props => {
     })
   }
 
+
+  const getLatestDate = (array) => array.reduce((a, b) => {
+    return new Date(a.date) > new Date(b.date) ? a : b;
+  });
+
+  const getMessagesWithLatestIndication = () => {
+
+    if (pageNumber > 1) {
+      setPageNumber(1)
+      setWhatsappMessages({ all: [] })
+    }
+    setMessages([])
+    setLatestMessage('')
+
+    Promise.all([getWhatsAppConversation(1, { getLatestMessage: true }), getEmailMessages({ getLatestMessage: true })]).then(values => {
+      console.log
+      const [whatsApp, [email, other]] = values
+      const dates = [whatsApp, email, other].filter(item => item?.date)
+      setLatestMessage(getLatestDate(dates).type)
+    }).catch(error => console.log('allSettled error', error))
+
+  }
+
+  const handleLoadMore = () => {
+
+    const newPageNumber = pageNumber + 1
+    setPageNumber(newPageNumber);
+    getWhatsAppConversation(newPageNumber, { getLatestMessage: false })
+  }
   useEffect(() => {
 
     if (!isFocused) return;
 
-    if (communicationType == 'WhatsApp') {
-      const page = 1
-      setPageNumber(page)
-      setWhatsappMessages([])
-      getWhatsAppConversation(page)
-    }
+    getMessagesWithLatestIndication()
 
-    else if (communicationType == 'Email') {
-      setMessages([])
-      getEmailMessages()
-    }
-    else {
-      const replies = { ...messages }
-      filterRepliesByMobile(replies)
-    }
+  }, [isFocused]);
 
 
-  }, [isFocused, communicationType]);
-
-
-  const MessageCard = ({ sender, cardMessage, fullMessage, date, isSalesMessage, messageType, index, messages }) => {
-
-    return (
-      <View
-        style={{
-          ...styles.flatListView,
-          marginBottom:
-            messages?.length - 1 == index ? height / 10 : 0,
-          borderBottomWidth:
-            messages?.length - 1 == index ? 0 : 1,
-        }}>
-        {isSalesMessage ? null : (
-          <TouchableOpacity
-            onPress={() => {
-              navigation.navigate(getScreenName(), { lead: lead });
-            }}
-            style={styles.replyOpacity}>
-            <Image
-              style={styles.arrowImage}
-              source={require('../../../assets/images/reply.png')}></Image>
-          </TouchableOpacity>
-        )}
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate(getScreenName(), {
-              lead: lead,
-              message: {
-                isSalesMessage,
-                sender,
-                ...communicationType == 'Email' && { subject: cardMessage },
-                message: fullMessage,
-                messageType
-              },
-
-            });
-          }}
-          style={{
-            ...styles.quesOpacity,
-            width: isSalesMessage ? '100%' : '95%',
-          }}>
-          <View style={styles.view}>
-            <View
-              style={{
-                width: isSalesMessage
-                  ? Platform.OS == 'android'
-                    ? '75%'
-                    : '70%'
-                  : Platform.OS == 'android'
-                    ? '68%'
-                    : '63%',
-              }}>
-              <Text style={styles.salesName}>
-                {sender}
-              </Text>
-
-              <Text numberOfLines={1} style={styles.msgName}>
-                {cardMessage}
-              </Text>
-            </View>
-
-            <View
-              style={{
-                width: isSalesMessage
-                  ? Platform.OS == 'android'
-                    ? '20%'
-                    : '25%'
-                  : Platform.OS == 'android'
-                    ? '26.5%'
-                    : '32.2%',
-              }}>
-              <Text style={styles.msgDate}>
-                {date}
-              </Text>
-            </View>
-          </View>
-        </TouchableOpacity>
-      </View>
-    )
-  }
 
   const HeaderComponent = () => {
 
@@ -360,7 +310,14 @@ const LeadDetails = props => {
     )
   }
 
-  const EmptyComponent = (messages) => {
+  const FooterComponent = () => {
+
+    return (
+      (whatsAppLoading && pageNumber > 1) && <ListFooterComponent viewStyles={{ marginBottom: height * 0.1 }} />
+    )
+  }
+
+  const EmptyLoadingComponent = (messages, loading) => {
 
     return (
 
@@ -418,11 +375,13 @@ const LeadDetails = props => {
               communicationTypeData.map(item => {
                 return (
                   <Card
+                    count={item.type == latestMessage}
+                    disabled={false}
+                    countStyles={styles.cardLatestMessageHint}
                     color={communicationType == item.type ? COLORS.blue : COLORS.black}
                     text={item.type}
                     onPress={() => { setType('all'), setCommunicationType(item.type) }}
                     image={item.image}
-                    count={null}
                     cardStyles={styles.card}
                   />
                 )
@@ -438,9 +397,9 @@ const LeadDetails = props => {
         (communicationType == 'Email' || communicationType == 'Other') ? (
           <FlatList
             ListHeaderComponent={HeaderComponent()}
-            ListEmptyComponent={EmptyComponent(messages)}
+            ListEmptyComponent={EmptyLoadingComponent(messages, emailsLoading)}
             showsVerticalScrollIndicator={false}
-            data={messages[type]}
+            data={filterRepliesByMobile(messages[type])}
             style={styles.flatList}
             keyboardShouldPersistTaps="handled"
             renderItem={({ item, index }) =>
@@ -456,6 +415,8 @@ const LeadDetails = props => {
                 fullMessage={item.message}
                 date={item.created.split(' ')[0]}
                 messageType='text'
+                getScreenName={getScreenName}
+                lead={lead}
               />
             )}></FlatList>
         )
@@ -464,7 +425,7 @@ const LeadDetails = props => {
             (
               <FlatList
                 ListHeaderComponent={HeaderComponent()}
-                ListEmptyComponent={EmptyComponent(whatsappMessages)}
+                ListEmptyComponent={EmptyLoadingComponent(whatsappMessages, whatsAppLoading)}
                 showsVerticalScrollIndicator={false}
                 data={whatsappMessages[type]}
                 style={styles.flatList}
@@ -480,21 +441,18 @@ const LeadDetails = props => {
                     fullMessage={item.WaMes.type == 'text' ? item.WaMes.text : `${stagingUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead.Request.id}`}
                     date={item.WaMes.created.split(' ')[0]}
                     messageType={item.WaMes.type}
+                    getScreenName={getScreenName}
+                    lead={lead}
 
                   />
                 )}
                 onEndReachedThreshold={0.1}
                 onEndReached={() => setOnScrollEnd(true)}
                 onMomentumScrollEnd={() => {
-                  if (onScrollEnd) {
-                    const newPageNumber = pageNumber + 1
-                    setPageNumber(newPageNumber);
-                    getWhatsAppConversation(newPageNumber)
-                  }
+                  onScrollEnd && handleLoadMore()
                   setOnScrollEnd(false)
-
                 }}
-
+                ListFooterComponent={FooterComponent()}
               >
 
               </FlatList>
@@ -516,6 +474,7 @@ const mapStateToProps = state => {
 };
 
 export default connect(mapStateToProps, null)(React.memo(LeadDetails));
+
 
 
 

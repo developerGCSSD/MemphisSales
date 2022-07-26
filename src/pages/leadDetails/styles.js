@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 5,
     marginLeft: width / 20,
-    width:80
+    width: 80
   },
 
   assginOpacity: {
@@ -57,54 +57,6 @@ const styles = StyleSheet.create({
     width: '95%',
     alignSelf: 'center',
   },
-
-  flatListView: {
-    borderColor: COLORS.lightGrey3,
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    marginBottom: 7,
-    paddingVertical: 5,
-  },
-
-  replyOpacity: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: '10%',
-  },
-
-  arrowImage: { width: 16, height: 16 },
-
-  quesOpacity: {
-    backgroundColor: COLORS.grey,
-    padding: 10,
-  },
-
-  view: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
-  },
-
-  salesName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.black,
-  },
-
-  msgName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.purple,
-  },
-
-  msgDate: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: COLORS.grey1,
-    textAlign: 'justify',
-  },
-
   noContentView: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -134,6 +86,22 @@ const styles = StyleSheet.create({
   card: {
     height: height * 0.1,
     width: width * 0.28,
+    marginTop: height / 40
+  },
+
+  cardLatestMessageHint: {
+    position: 'absolute',
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.blue,
+    top: 25,
+    left: 5,
+    width: 8,
+    height: 8,
+    borderRadius: 8 / 2,
+    minWidth: 'auto',
+    minHeight: 'auto',
+    paddingHorizontal: 1,
+
   }
 });
 
