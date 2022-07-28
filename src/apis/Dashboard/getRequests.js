@@ -1,11 +1,23 @@
 import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
-const GetRequests = async (salesID, type, monthly, page, count, token) => {
+const GetRequests = async (
+  salesID,
+  type,
+  monthly,
+  page,
+  count,
+  confirmed,
+  token,
+) => {
   try {
-    const url = `${stagingUrl}/request/get_sales_requests/${salesID}/${
-      monthly == 1 ? 0 : type
-    }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
+    const url = confirmed
+      ? `${stagingUrl}/request/get_sales_requests/${salesID}/${
+          monthly == 1 ? 0 : type
+        }/${monthly == 1 ? 1 : 0}/${page}/${count}/${confirmed}`
+      : `${stagingUrl}/request/get_sales_requests/${salesID}/${
+          monthly == 1 ? 0 : type
+        }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
     console.log('GetRequests', url);
     const response = await axios.get(url, {
       headers: {

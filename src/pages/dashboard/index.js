@@ -119,24 +119,6 @@ const Dashboard = props => {
 
       <View style={styles.cardsView}>
         <Card
-          text="Assignments"
-          onPress={() => {
-            setSearchText(null);
-            navigation.navigate('LeadsByType', {
-              type: 40,
-              header: 'Assignments',
-            });
-          }}
-          image={
-            assignPermission == 0
-              ? require('../../../assets/images/dimmedAssign.png')
-              : require('../../../assets/images/assignment.png')
-          }
-          count={props.statusCount ? props.statusCount['0']?.Count : null}
-          disabled={assignPermission == 0}
-        />
-
-        <Card
           text="New Requests"
           onPress={() => {
             setSearchText(null);
@@ -161,9 +143,7 @@ const Dashboard = props => {
           image={require('../../../assets/images/client.png')}
           count={props.statusCount ? props.statusCount['4']?.Count : null}
         />
-      </View>
 
-      <View style={styles.cardsView}>
         <Card
           text="Pending Operator"
           onPress={() => {
@@ -176,18 +156,66 @@ const Dashboard = props => {
           image={require('../../../assets/images/operator.png')}
           count={props.statusCount ? props.statusCount['2']?.Count : null}
         />
+      </View>
 
+      <View style={styles.cardsView}>
         <Card
-          text="Confirmed"
+          text="Confirmed Files"
           onPress={() => {
             setSearchText(null);
             navigation.navigate('LeadsByType', {
               type: 1,
-              header: 'Confirmed',
+              header: 'Confirmed Files',
             });
           }}
           image={require('../../../assets/images/confirmed.png')}
-          count={props.statusCount ? props.statusCount['1']?.Count : null}
+          count={props.statusCount ? props.statusCount['F_1']?.Count : null}
+        />
+
+        <Card
+          text="Postponed Files"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadsByType', {
+              type: 400,
+              header: 'Postponed Files',
+            });
+          }}
+          image={require('../../../assets/images/postponed.png')}
+          count={props.statusCount ? props.statusCount['F_4']?.Count : null} //backend
+        />
+
+        <Card
+          text="Canceled Files"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadsByType', {
+              type: 500,
+              header: 'Canceled Files',
+            });
+          }}
+          image={require('../../../assets/images/canceled.png')}
+          count={props.statusCount ? props.statusCount['F_5']?.Count : null} //backend
+        />
+      </View>
+
+      <View style={styles.cardsView}>
+        <Card
+          text="Assignments"
+          onPress={() => {
+            setSearchText(null);
+            navigation.navigate('LeadsByType', {
+              type: 40,
+              header: 'Assignments',
+            });
+          }}
+          image={
+            assignPermission == 0
+              ? require('../../../assets/images/dimmedAssign.png')
+              : require('../../../assets/images/assignment.png')
+          }
+          count={props.statusCount ? props.statusCount['0']?.Count : null}
+          disabled={assignPermission == 0}
         />
 
         <Card
@@ -200,22 +228,20 @@ const Dashboard = props => {
             });
           }}
           image={require('../../../assets/images/monthly.png')}
-          count={props.statusCount ? props.statusCount['30']?.Count : null} //backend
+          count={props.statusCount ? props.statusCount['monthly']?.Count : null}
         />
-      </View>
 
-      <View style={styles.cardsView}>
         <Card
-          text="Cancelled"
-          onPress={() => {
-            setSearchText(null);
-            navigation.navigate('LeadsByType', {
-              header: 'Cancelled/Refunded',
-              type: 9,
-            });
-          }}
-          image={require('../../../assets/images/canceled.png')}
-          count={props.statusCount ? props.statusCount['2']?.Count : null}
+          text="Reports"
+          // onPress={() => {
+          //   setSearchText(null);
+          //   navigation.navigate('LeadsByType', {
+          //     type: 30,
+          //     header: 'Monthly',
+          //   });
+          // }}
+          image={require('../../../assets/images/reports.png')}
+          //count={props.statusCount ? props.statusCount['monthly']?.Count : null}
         />
       </View>
     </SafeAreaView>

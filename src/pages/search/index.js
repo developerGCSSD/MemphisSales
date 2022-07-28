@@ -149,7 +149,6 @@ const Search = props => {
                   navigation.navigate('leadDetails', {
                     lead: item,
                     statuses: requests.statuses ?? [],
-                    type: item.Request.request_status_id,
                   })
                 }
                 type={item.Request.request_status_id}

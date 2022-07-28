@@ -10,17 +10,19 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import { removeUserSession } from '../../res/Methods';
-import { COLORS } from '../../res/colors';
+import {removeUserSession} from '../../res/Methods';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Menu = props => {
-  const { width, height } = Dimensions.get('window');
+  const {navigation} = props;
+  const {width, height} = Dimensions.get('window');
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']._read;
-  const { navigation } = props;
+  const assignPermission =
+    props.systemData.AccessPermissions['Assign Sales Leads']._update;
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -39,7 +41,7 @@ const Menu = props => {
             flexDirection: 'row',
           }}>
           <Image
-            style={{ width: 15, height: 15 }}
+            style={{width: 15, height: 15}}
             source={require('../../../assets/images/whiteBack.png')}></Image>
 
           <Text
@@ -62,7 +64,7 @@ const Menu = props => {
           }}>
           <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image
-              style={{ width: 50, height: 50 }}
+              style={{width: 50, height: 50}}
               source={require('../../../assets/images/guestImage.png')}></Image>
           </TouchableOpacity>
 
@@ -79,7 +81,7 @@ const Menu = props => {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{ width: width, marginTop: height / 30 }}
+        style={{width: width, marginTop: height / 30}}
         contentContainerStyle={{
           alignItems: 'center',
           paddingBottom: height / 12,
@@ -94,11 +96,41 @@ const Menu = props => {
         ) : null}
 
         <MenuItem
+          title="Pending Client Reply Requests"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Pending Client Reply',
+              type: 4,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Pending Operator Reply Requests"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Pending Operator Reply',
+              type: 2,
+            });
+          }}
+        />
+
+        <MenuItem
           title="Completed/Archived Requests"
           onPress={() => {
             navigation.navigate('LeadsByType', {
               header: 'Completed/Archived',
               type: 10,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Cancelled/Refunded Requests"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Cancelled/Refunded',
+              type: 9,
             });
           }}
         />
@@ -184,8 +216,60 @@ const Menu = props => {
         />
 
         <MenuItem
+          title="Confirmed Files"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Confirmed Files',
+              type: 1,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Postponed Files"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Postponed Files',
+              type: 400,
+            });
+          }}
+        />
+
+        <MenuItem
+          title="Canceled Files"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Canceled Files',
+              type: 500,
+            });
+          }}
+        />
+
+        {assignPermission == 1 ? (
+          <MenuItem
+            title="Assignments"
+            onPress={() => {
+              navigation.navigate('LeadsByType', {
+                header: 'Assignments',
+                type: 40,
+              });
+            }}
+          />
+        ) : null}
+
+        <MenuItem
+          title="Monthly Requests"
+          onPress={() => {
+            navigation.navigate('LeadsByType', {
+              header: 'Monthly',
+              type: 30,
+            });
+          }}
+        />
+
+        <MenuItem
           title="Logout"
-          opacityStyle={{ borderBottomWidth: 0 }}
+          opacityStyle={{borderBottomWidth: 0}}
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {
