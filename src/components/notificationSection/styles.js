@@ -4,8 +4,7 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    flexDirection: 'row',
-    padding: 20,
+    paddingVertical: 15,
     borderBottomColor: COLORS.lightGrey3,
     borderBottomWidth: 1,
     width: width * 0.95,

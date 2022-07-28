@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
   FlatList,
@@ -23,7 +23,7 @@ const Notifications = props => {
 
   useEffect(() => {
     notifications == undefined
-      ? props.getNotifications(props.systemUser?.id, 1, props.systemUser?.token)
+      ? props.getNotifications(props.systemData?.id, 1, props.systemData?.token)
       : null;
   }, []);
 
@@ -59,21 +59,23 @@ const Notifications = props => {
           data={notifications?.requestNotifications}
           renderItem={({item, index}) => (
             <NotificationSection
+              navigation={navigation}
               title={item.StaffNotification.title}
               date={item.StaffNotification.created}
               image={require('../../../assets/images/guestImage.png')}
               imageUrl={item.StaffNotification.img_url}
               read={item.StaffNotification.read}
-              onPress={() =>
-                MarkNotifyAsRead(item.StaffNotification.id)
-                  .then(() =>
-                    navigation.navigate('DashboardStack', {
-                      screen: 'Dashboard',
-                      type: 2,
-                    }),
-                  )
-                  .catch(error => console.error(error, 'MarkNotifyAsRead'))
-              }
+              onPress={() => {
+                MarkNotifyAsRead(
+                  item.StaffNotification.id,
+                  props.systemData?.token,
+                )
+                  .then(() => {
+                    console.log('DONNNE');
+                    navigation.navigate('Dashboard');
+                  })
+                  .catch(error => console.error(error, 'MarkNotifyAsRead'));
+              }}
               mainViewStyle={{
                 borderBottomWidth:
                   index + 1 == notifications?.requestNotifications?.length

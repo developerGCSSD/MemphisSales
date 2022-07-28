@@ -512,7 +512,6 @@ const Filter = props => {
                 subSource ? subSource.id : 0,
                 type ? type.id : 0,
                 overdue ? overdue.id : 0,
-                status == 1 ? 1 : 0,
               ]);
               RBSheetRef.close();
               clearRequests();

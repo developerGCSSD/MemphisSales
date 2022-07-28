@@ -22,7 +22,7 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const DepartmentRequests = props => {
-  const {navigation, route} = props;
+  const {navigation} = props;
   const {width, height} = Dimensions.get('window');
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
@@ -84,7 +84,6 @@ const DepartmentRequests = props => {
           filterData[14],
           filterData[15],
           filterData[16],
-          filterData[17],
           props.systemUser?.token,
         )
           .then(response => {
@@ -237,7 +236,6 @@ const DepartmentRequests = props => {
                 navigation.navigate('leadDetails', {
                   lead: item,
                   statuses: requests.statuses,
-                  type: item.Request.request_status_id,
                 })
               }
               onAssignmentPress={() => {

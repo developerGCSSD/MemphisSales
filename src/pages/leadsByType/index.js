@@ -21,6 +21,7 @@ import Header from '../../components/header';
 import Filter from '../../components/filter';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
+import Card from '../../components/card';
 
 const LeadsByType = props => {
   const {navigation, route} = props;
@@ -51,6 +52,8 @@ const LeadsByType = props => {
   useEffect(() => {
     currentPage <= totalPages ? getRequests() : setLoadingMore(false);
   }, [currentPage]);
+
+  console.log(currentPage, totalPages, 'lead');
 
   useEffect(() => {
     let unRead = [];
@@ -112,7 +115,7 @@ const LeadsByType = props => {
           filterData[14],
           filterData[15],
           filterData[16],
-          filterData[17],
+          type == 1 ? 1 : type == 400 ? 4 : type == 500 ? 5 : null,
           props.systemUser?.token,
         )
           .then(response => {
@@ -130,10 +133,11 @@ const LeadsByType = props => {
           })
       : GetRequests(
           props.systemUser.id,
-          type ?? 0,
+          type ? (type == 400 || type == 500 ? 1 : type) : 0,
           type == 30 ? 1 : 0,
           currentPage,
           10,
+          type == 1 ? 1 : type == 400 ? 4 : type == 500 ? 5 : null,
           props.systemUser.token,
         )
           .then(response => {
@@ -284,7 +288,6 @@ const LeadsByType = props => {
                 navigation.navigate('leadDetails', {
                   lead: item,
                   statuses: requests.statuses,
-                  type: type,
                 })
               }
               onAssignmentPress={() => {
