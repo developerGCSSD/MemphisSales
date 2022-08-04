@@ -10,6 +10,7 @@ import {
     openSettings
 } from 'react-native-permissions';
 import { Platform, Alert } from 'react-native'
+import { stagingUrl } from '../baseUrl';
 
 async function generateSDKToken() {
 
@@ -198,5 +199,26 @@ export async function startZoomMeeting(userName, email) {
 
             }
         ]);
+
+}
+
+
+export async function sendZoomMeetingInvitation(requestId, joinUrl, token) {
+
+    const data = {
+        token: requestId,
+        link: joinUrl,
+    }
+    const response = await axios.post(`${stagingUrl}/travel_api/save_request_zoom_link`, data,
+        {
+            headers: {
+                'Content-Type': 'application/json',
+                JWToken: token,
+                type: 'api',
+            },
+        },
+    );
+
+    return response.data;
 
 }

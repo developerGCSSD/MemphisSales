@@ -17,7 +17,7 @@ import Toast from 'react-native-toast-message';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import { getWhatsAppMessages } from '../../apis/dashboard/WhatsApp';
-import { startZoomMeeting } from '../../apis/Zoom/ZoomAPIs';
+import { startZoomMeeting, sendZoomMeetingInvitation } from '../../apis/Zoom/ZoomAPIs';
 import MessageCard from '../../components/messageCard';
 import { stagingUrl } from '../../apis/baseUrl';
 import Header from '../../components/header';
@@ -169,8 +169,7 @@ const LeadDetails = props => {
   const handleZoomMeeting = () => {
     startZoomMeeting(lead.Staff.name, lead.Staff.work_mail)
       .then(joinUrl => {
-        //send joinUrl to backend
-        console.log('joinUrl', joinUrl);
+        sendZoomMeetingInvitation(lead.Request.id, joinUrl, props.systemUser.token);
       })
       .catch(error => {
         Toast.show({
