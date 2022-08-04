@@ -4,6 +4,7 @@ import Notifications from '../pages/notifications';
 import LeadDetails from '../pages/leadDetails';
 import Dashboard from '../pages/dashboard';
 import Message from '../pages/message';
+import Reports from '../pages/reports';
 import WhatsAppMessage from '../pages/message/whatsapp';
 import Assignments from '../pages/assignments';
 import LeadsByType from '../pages/leadsByType';
@@ -11,6 +12,9 @@ import Search from '../pages/search';
 import Menu from '../pages/menu';
 import DepartmentRequests from '../pages/departmentRequests';
 import Profile from '../pages/profile';
+import salesKPI from '../pages/salesKPI';
+import confirmationRate from '../pages/confirmationRate';
+import incomePerOperator from '../pages/incomePerOperator';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -85,6 +89,30 @@ export default function DashboardStack({route}) {
       <Stack.Screen
         name="Notifications"
         component={Notifications}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="Reports"
+        component={Reports}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="salesKPI"
+        component={salesKPI}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="confirmationRate"
+        component={confirmationRate}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="incomePerOperator"
+        component={incomePerOperator}
         options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>
