@@ -10,17 +10,17 @@ import {
   ScrollView,
   Platform,
 } from 'react-native';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import {removeUserSession} from '../../res/Methods';
-import {COLORS} from '../../res/colors';
+import { removeUserSession } from '../../res/Methods';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Menu = props => {
-  const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation } = props;
+  const { width, height } = Dimensions.get('window');
   const mangerPermission =
-    props.systemData?.AccessPermissions['Leads Manager']._read;
+    props.systemData?.AccessPermissions['Leads Manager']?._read;
   const assignPermission =
     props.systemData?.AccessPermissions['Assign Sales Leads']._update;
   const salesManagerReports =
@@ -45,7 +45,7 @@ const Menu = props => {
             flexDirection: 'row',
           }}>
           <Image
-            style={{width: 15, height: 15}}
+            style={{ width: 15, height: 15 }}
             source={require('../../../assets/images/whiteBack.png')}></Image>
 
           <Text
@@ -68,7 +68,7 @@ const Menu = props => {
           }}>
           <TouchableOpacity onPress={() => navigation.navigate('Profile')}>
             <Image
-              style={{width: 50, height: 50}}
+              style={{ width: 50, height: 50 }}
               source={require('../../../assets/images/guestImage.png')}></Image>
           </TouchableOpacity>
 
@@ -85,7 +85,7 @@ const Menu = props => {
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{width: width, marginTop: height / 30}}
+        style={{ width: width, marginTop: height / 30 }}
         contentContainerStyle={{
           alignItems: 'center',
           paddingBottom: height / 12,
@@ -282,7 +282,7 @@ const Menu = props => {
 
         <MenuItem
           title="Logout"
-          opacityStyle={{borderBottomWidth: 0}}
+          opacityStyle={{ borderBottomWidth: 0 }}
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {
