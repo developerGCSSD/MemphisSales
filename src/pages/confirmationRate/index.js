@@ -1,4 +1,4 @@
-import React, {createRef, useEffect, useState} from 'react';
+import React, { createRef, useEffect, useState } from 'react';
 import {
   Dimensions,
   ImageBackground,
@@ -10,28 +10,28 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import moment from 'moment';
 import GetConfirmationRate from '../../apis/reports/getConfirmationRate';
 import Header from '../../components/header';
 import ReportFilter from '../../components/reportFilter';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const confirmationRate = props => {
-  const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation } = props;
+  const { width, height } = Dimensions.get('window');
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState(false);
-  const [company, setCompany] = useState({id: props.systemUser.company_id});
+  const [company, setCompany] = useState({ id: props.systemUser.company_id });
   const [startDate, setStartDate] = useState(
     new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   );
   const [endDate, setEndDate] = useState(
     new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
   );
-  const [departments, setDepartments] = useState({id: 0});
+  const [departments, setDepartments] = useState({ id: 0 });
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -62,14 +62,14 @@ const confirmationRate = props => {
     name == 'startDate'
       ? setStartDate(value)
       : name == 'endDate'
-      ? setEndDate(value)
-      : name == 'company'
-      ? setCompany(value)
-      : name == 'departments'
-      ? setDepartments(value)
-      : name == 'filter'
-      ? setFilter(value)
-      : null;
+        ? setEndDate(value)
+        : name == 'company'
+          ? setCompany(value)
+          : name == 'departments'
+            ? setDepartments(value)
+            : name == 'filter'
+              ? setFilter(value)
+              : null;
   };
 
   return (
@@ -102,8 +102,8 @@ const confirmationRate = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText="Leads Confirmation Rate"
-          centerViewStyle={{width: '50%', right: width / 15}}
-          mainViewStyle={{top: 15}}
+          centerViewStyle={{ width: '50%', right: width / 15 }}
+          mainViewStyle={{ top: 15 }}
           rightImage={
             data != null ? require('../../../assets/images/filter.png') : null
           }
@@ -119,7 +119,7 @@ const confirmationRate = props => {
       {loading ? (
         <View>
           <ActivityIndicator
-            style={{marginTop: height / 3.5}}
+            style={{ marginTop: height / 3.5 }}
             color={COLORS.purple}
           />
         </View>
@@ -174,15 +174,16 @@ const confirmationRate = props => {
           </View>
 
           {data?.results.length > 0 ? (
-            <View style={{width: width * 0.9, alignSelf: 'center'}}>
+            <View style={{ width: width * 0.9, alignSelf: 'center' }}>
               <FlatList
+                showsVerticalScrollIndicator={false}
                 data={data.results}
                 contentContainerStyle={{
                   paddingBottom: height / 4,
                   width: width * 0.9,
                   alignSelf: 'center',
                 }}
-                renderItem={({item}) => {
+                renderItem={({ item }) => {
                   const totalIncome =
                     parseFloat(item.default_currency_income) ?? 0.0;
                   const iRequests = item?.irequests ?? 0;
@@ -227,7 +228,7 @@ const confirmationRate = props => {
                         <DropShadow
                           style={{
                             shadowColor: COLORS.darkBlack,
-                            shadowOffset: {width: 1, height: 1},
+                            shadowOffset: { width: 1, height: 1 },
                             shadowOpacity: 0.2,
                             shadowRadius: 2,
                           }}>
@@ -276,9 +277,9 @@ const confirmationRate = props => {
                                 </View>
                               </View>
 
-                              <View style={{flexDirection: 'row'}}>
+                              <View style={{ flexDirection: 'row' }}>
                                 <View>
-                                  <View style={{alignItems: 'flex-start'}}>
+                                  <View style={{ alignItems: 'flex-start' }}>
                                     <Text
                                       style={{
                                         fontSize: 12,
@@ -351,7 +352,7 @@ const confirmationRate = props => {
                         <DropShadow
                           style={{
                             shadowColor: COLORS.darkBlack,
-                            shadowOffset: {width: 1, height: 1},
+                            shadowOffset: { width: 1, height: 1 },
                             shadowOpacity: 0.2,
                             shadowRadius: 2,
                           }}>
@@ -401,9 +402,9 @@ const confirmationRate = props => {
                                 </View>
                               </View>
 
-                              <View style={{flexDirection: 'row'}}>
+                              <View style={{ flexDirection: 'row' }}>
                                 <View>
-                                  <View style={{alignItems: 'flex-start'}}>
+                                  <View style={{ alignItems: 'flex-start' }}>
                                     <Text
                                       style={{
                                         fontSize: 12,
@@ -484,7 +485,7 @@ const confirmationRate = props => {
                 justifyContent: 'center',
               }}>
               <Text
-                style={{fontSize: 12, color: COLORS.purple, fontWeight: '500'}}>
+                style={{ fontSize: 12, color: COLORS.purple, fontWeight: '500' }}>
                 No content found
               </Text>
             </View>

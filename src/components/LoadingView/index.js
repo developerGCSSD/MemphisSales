@@ -4,11 +4,12 @@ import {
     StyleSheet,
     ActivityIndicator,
 } from 'react-native';
-export default function LoadingView() {
+import { COLORS } from '../../res/colors'
+export default function LoadingView({ color }) {
 
     return (
         <View style={styles.container}>
-            <ActivityIndicator size="small" />
+            <ActivityIndicator size="small" color={color || COLORS.purple} />
         </View>
     );
 

@@ -149,7 +149,8 @@ android {
 
     // remove the whole ndk object in case of any problems uploading to play store
         ndk {
-             // abiFilters "armeabi-v7a", "x86"
+            //  abiFilters "armeabi-v7a", "x86"
+             
             abiFilters "armeabi-v7a"
 
         }
