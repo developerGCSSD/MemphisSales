@@ -1,5 +1,6 @@
 #import "AppDelegate.h"
 #import <Firebase.h>
+#import "RNCallKeep.h"
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
@@ -127,5 +128,15 @@ static void ClearKeychainIfNecessary() {
 }
 
 #endif
+
+
+- (BOOL)application:(UIApplication *)application
+continueUserActivity:(NSUserActivity *)userActivity
+restorationHandler:(void(^)(NSArray * __nullable restorableObjects))restorationHandler
+{
+  return [RNCallKeep application:application
+           continueUserActivity:userActivity
+             restorationHandler:restorationHandler];
+}
 
 @end

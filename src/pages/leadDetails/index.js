@@ -32,11 +32,13 @@ import {
 import { COLORS } from '../../res/colors';
 import styles from './styles';
 import ListFooterComponent from '../../components/ListFooterComponent';
+import initializeTwilio from '../Call/twilioHelper'
 const LeadDetails = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
   const statuses = route.params?.statuses;
   const lead = route.params.lead;
+  console.log('lead', lead);
   const staffID = lead.Request.staff_id;
   const [messages, setMessages] = useState([]);
   const [whatsappMessages, setWhatsappMessages] = useState({ all: [] });
@@ -180,6 +182,24 @@ const LeadDetails = props => {
       });
   };
 
+  const handleTwilioCall = async () => {
+
+    try {
+
+      const identity = lead.Staff.name
+      const { phone_code, phone } = lead.Client;
+      const clientPhoneNumber = `${phone_code}${phone}`;
+      const { first_name, last_name } = lead.Client
+      const clientName = `${first_name} ${last_name}`
+      const hasPhoneAccount = await initializeTwilio(identity);
+      navigation.navigate('Call', { clientPhoneNumber, identity, clientName, hasPhoneAccount })
+
+    } catch (error) {
+      console.log(error);
+    }
+
+  }
+
   const getLatestDate = array =>
     array.reduce((a, b) => {
       return new Date(a.date) > new Date(b.date) ? a : b;
@@ -279,11 +299,11 @@ const LeadDetails = props => {
 
         {viewMessagesPermission == 1 ? (
           <>
-            <View style={styles.actionButtonsRow}>
+            <View>
               <Text style={styles.headerText}>Communication</Text>
 
               {replyPermission == 1 ? (
-                <>
+                <View style={styles.actionButtonsRow}>
                   <TouchableOpacity
                     style={styles.newReplyOpacity}
                     onPress={() => {
@@ -296,11 +316,20 @@ const LeadDetails = props => {
                     style={styles.newReplyOpacity}
                     onPress={handleZoomMeeting}>
                     <Text
-                      style={{ ...styles.newReplyText, paddingHorizontal: 2 }}>
+                      style={styles.newReplyText}>
+                      Zoom
+                    </Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.newReplyOpacity}
+                    onPress={handleTwilioCall}>
+                    <Text
+                      style={styles.newReplyText}>
                       Call
                     </Text>
                   </TouchableOpacity>
-                </>
+                </View>
               ) : null}
             </View>
 

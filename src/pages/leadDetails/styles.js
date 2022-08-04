@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.purple,
     marginLeft: width * 0.05,
+    marginBottom: width * 0.02
 
   },
 
@@ -32,7 +33,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     borderRadius: 5,
     marginLeft: width / 20,
-    width: 80
+    minWidth: width * 0.213
   },
 
   assignOpacity: {
