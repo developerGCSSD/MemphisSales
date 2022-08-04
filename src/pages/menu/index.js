@@ -22,7 +22,11 @@ const Menu = props => {
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']._read;
   const assignPermission =
-    props.systemData.AccessPermissions['Assign Sales Leads']._update;
+    props.systemData?.AccessPermissions['Assign Sales Leads']._update;
+  const salesManagerReports =
+    props.systemData?.AccessPermissions['Sales Manager Reports']._read;
+  const salesReports =
+    props.systemData?.AccessPermissions['Sales Reports']._read;
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -266,6 +270,15 @@ const Menu = props => {
             });
           }}
         />
+
+        {salesManagerReports == 1 || salesReports == 1 ? (
+          <MenuItem
+            title="Reports"
+            onPress={() => {
+              navigation.navigate('Reports');
+            }}
+          />
+        ) : null}
 
         <MenuItem
           title="Logout"

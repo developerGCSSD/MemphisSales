@@ -20,6 +20,7 @@ const styles = StyleSheet.create({
     color: COLORS.black,
     textAlign: 'justify',
     marginLeft: 15,
+    width:'90%'
   },
 
   text2: {

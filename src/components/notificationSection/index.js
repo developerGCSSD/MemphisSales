@@ -14,46 +14,24 @@ const NotificationSection = ({
   mainViewStyle,
   onPress,
   read,
+  index,
 }) => {
   const {width, height} = Dimensions.get('window');
   const [loadingModal, setLoadingModal] = useState(false);
   const time = moment(date);
 
   return (
-    <View
-      style={{
-        ...styles.mainView,
-        ...mainViewStyle,
-        backgroundColor: read ? 'white' : COLORS.grey3,
-      }}>
-      <LoadingModal isVisible={loadingModal} />
-
-      <View style={{flexDirection: 'row'}}>
-        <View style={{flexDirection: 'row'}} onPress={onPress}>
-          <Image
-            style={styles.image}
-            source={imageUrl ? {uri: imageUrl} : image}
-          />
-
-          <View style={styles.view}>
-            <Text style={styles.text1}>{title}</Text>
-
-            <Text style={styles.text2}>
-              {`${time.format('MMM DD')} at ${time.format('h:mm A')}`}
-            </Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={{flexDirection: 'row', marginTop: 5}}>
+    <>
+      {/* {index == 0 ? (
         <TouchableOpacity
           style={{
-            marginLeft: width / 8,
-            paddingVertical: 5,
+            marginHorizontal: 10,
+            alignSelf: 'flex-end',
+            paddingVertical: 10,
           }}
           onPress={() => {
             setLoadingModal(true);
-            onPress();
+            onPress(1);
           }}>
           <Text
             style={{
@@ -61,32 +39,79 @@ const NotificationSection = ({
               fontSize: 12,
               fontWeight: '400',
             }}>
-            {read ? 'Mark as unread' : 'Mark as read'}
+            Mark all as read
           </Text>
         </TouchableOpacity>
+      ) : null} */}
 
-        <TouchableOpacity
-          style={{
-            marginLeft: width / 14,
-            paddingVertical: 5,
-          }}
-          onPress={() => {
-            {
-              setLoadingModal(true);
-              navigation.navigate('Dashboard');
-            }
-          }}>
-          <Text
+      <View
+        style={{
+          ...styles.mainView,
+          ...mainViewStyle,
+          backgroundColor: read ? 'white' : COLORS.grey3,
+        }}>
+        <LoadingModal isVisible={loadingModal} />
+
+        <View style={{flexDirection: 'row'}}>
+          <View style={{flexDirection: 'row'}} onPress={onPress}>
+            <Image
+              style={styles.image}
+              source={imageUrl ? {uri: imageUrl} : image}
+            />
+
+            <View style={styles.view}>
+              <Text style={styles.text1}>{title}</Text>
+
+              <Text style={styles.text2}>
+                {`${time.format('MMM DD')} at ${time.format('h:mm A')}`}
+              </Text>
+            </View>
+          </View>
+        </View>
+
+        <View style={{flexDirection: 'row', marginTop: 5}}>
+          <TouchableOpacity
             style={{
-              color: COLORS.purple,
-              fontSize: 12,
-              fontWeight: '400',
+              marginLeft: width / 8,
+              paddingVertical: 5,
+            }}
+            onPress={() => {
+              setLoadingModal(true);
+              onPress(0);
             }}>
-            Remind me after 1 hour
-          </Text>
-        </TouchableOpacity>
+            <Text
+              style={{
+                color: COLORS.purple,
+                fontSize: 12,
+                fontWeight: '400',
+              }}>
+              {read ? 'Mark as unread' : 'Mark as read'}
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{
+              marginLeft: width / 14,
+              paddingVertical: 5,
+            }}
+            onPress={() => {
+              {
+                setLoadingModal(true);
+                navigation.navigate('Dashboard');
+              }
+            }}>
+            <Text
+              style={{
+                color: COLORS.purple,
+                fontSize: 12,
+                fontWeight: '400',
+              }}>
+              Remind me after 1 hour
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
-    </View>
+    </>
   );
 };
 

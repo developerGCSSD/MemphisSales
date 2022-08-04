@@ -1,7 +1,6 @@
 import React, {useEffect, useState, useRef} from 'react';
 import {
   View,
-  Text,
   Dimensions,
   SafeAreaView,
   ImageBackground,
@@ -28,7 +27,11 @@ const Dashboard = props => {
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   const assignPermission =
-    props.systemUser.AccessPermissions['Assign Sales Leads']._update;
+    props.systemUser?.AccessPermissions['Assign Sales Leads']._update;
+  const salesManagerReports =
+    props.systemUser?.AccessPermissions['Sales Manager Reports']._read;
+  const salesReports =
+    props.systemUser?.AccessPermissions['Sales Reports']._read;
 
   useEffect(() => {
     if (!isFocused) return;
@@ -231,18 +234,17 @@ const Dashboard = props => {
           count={props.statusCount ? props.statusCount['monthly']?.Count : null}
         />
 
-        <Card
-          text="Reports"
-          // onPress={() => {
-          //   setSearchText(null);
-          //   navigation.navigate('LeadsByType', {
-          //     type: 30,
-          //     header: 'Monthly',
-          //   });
-          // }}
-          image={require('../../../assets/images/reports.png')}
-          //count={props.statusCount ? props.statusCount['monthly']?.Count : null}
-        />
+        {salesManagerReports == 1 || salesReports == 1 ? (
+          <Card
+            text="Reports"
+            onPress={() => {
+              setSearchText(null);
+              navigation.navigate('Reports');
+            }}
+            image={require('../../../assets/images/reports.png')}
+            //count={props.statusCount ? props.statusCount['monthly']?.Count : null}
+          />
+        ) : null}
       </View>
     </SafeAreaView>
   );

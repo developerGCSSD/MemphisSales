@@ -7,6 +7,7 @@ import {
   Text,
   ImageBackground,
   Platform,
+  TouchableOpacity,
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
@@ -16,9 +17,11 @@ import MarkNotifyAsRead from '../../apis/notification/markNotifyAsRead';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
+import LoadingModal from '../../components/LoadingModal';
 
 const Notifications = props => {
   const {navigation, notifications} = props;
+  const [loadingModal, setLoadingModal] = useState(false);
   const {width, height} = Dimensions.get('window');
 
   useEffect(() => {
@@ -29,6 +32,8 @@ const Notifications = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
+      <LoadingModal isVisible={loadingModal} />
+
       <ImageBackground
         style={{height: Platform.OS == 'android' ? height / 10 : height / 11.5}}
         source={require('../../../assets/images/rectangle.png')}>
@@ -49,7 +54,7 @@ const Notifications = props => {
             alignItems: 'center',
             justifyContent: 'center',
           }}>
-          <Text style={{fontSize: 16, color: COLORS.purple, fontWeight: '500'}}>
+          <Text style={{fontSize: 12, color: COLORS.purple, fontWeight: '500'}}>
             No content found
           </Text>
         </View>
@@ -65,9 +70,15 @@ const Notifications = props => {
               image={require('../../../assets/images/guestImage.png')}
               imageUrl={item.StaffNotification.img_url}
               read={item.StaffNotification.read}
-              onPress={() => {
+              onPress={flag => {
                 MarkNotifyAsRead(
-                  item.StaffNotification.id,
+                  flag == 0
+                    ? {
+                        notification_id: item.StaffNotification.id,
+                      }
+                    : {
+                        staff_id: props.systemData?.id,
+                      },
                   props.systemData?.token,
                 )
                   .then(() => {
@@ -76,6 +87,7 @@ const Notifications = props => {
                   })
                   .catch(error => console.error(error, 'MarkNotifyAsRead'));
               }}
+              index={index}
               mainViewStyle={{
                 borderBottomWidth:
                   index + 1 == notifications?.requestNotifications?.length
