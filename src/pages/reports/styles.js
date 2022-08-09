@@ -5,7 +5,7 @@ const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
-    flex: 1,
+    height: height,
   },
 });
 

@@ -10,6 +10,7 @@ const LeadCard = ({
   assignPermission,
   onPress,
   onAssignmentPress,
+  onReplyPress,
   viewStyle,
 }) => {
   const rowItem = (image, text) => (
@@ -35,8 +36,17 @@ const LeadCard = ({
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
         <View style={{marginBottom: 10}}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-            <Text style={{...styles.header, top: 22}}>Client Details</Text>
+          <View style={{flexDirection: 'row', alignSelf: 'flex-end'}}>
+            {type == 2 ? (
+              <TouchableOpacity
+                style={{...styles.assignOpacity, marginRight: 5}}
+                onPress={onReplyPress}>
+                <Image
+                  style={{width: 15, height: 15, marginRight: 10}}
+                  source={require('../../../assets/images/whiteReply.png')}></Image>
+                <Text style={styles.newReplyText}>Reply</Text>
+              </TouchableOpacity>
+            ) : null}
 
             {assignPermission == 1 ? (
               <TouchableOpacity
@@ -56,6 +66,10 @@ const LeadCard = ({
                 </Text>
               </TouchableOpacity>
             ) : null}
+          </View>
+
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <Text style={styles.header}>Client Details</Text>
           </View>
 
           {Row(

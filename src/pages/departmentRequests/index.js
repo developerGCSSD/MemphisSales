@@ -50,7 +50,7 @@ const DepartmentRequests = props => {
   useEffect(() => {
     let unRead = [];
     if (props.notifications) {
-      unRead = props.notifications?.requestNotifications.filter(
+      unRead = props.notifications?.requestNotifications?.filter(
         notify => notify?.StaffNotification.read == false,
       );
       setUnReadNotifications(unRead.length);
@@ -241,6 +241,10 @@ const DepartmentRequests = props => {
               onAssignmentPress={() => {
                 navigation.navigate('Assignments', {lead: item});
               }}
+              onReplyPress={() => {
+                navigation.navigate('Message', {lead: item});
+              }}
+              type={item.Request.request_status_id}
             />
           )}></FlatList>
       ) : (
