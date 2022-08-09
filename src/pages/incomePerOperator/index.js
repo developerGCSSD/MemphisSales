@@ -1,9 +1,7 @@
-import React, {createRef, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
-  ImageBackground,
   SafeAreaView,
-  Platform,
   Text,
   View,
   ActivityIndicator,
@@ -13,24 +11,12 @@ import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
 import moment from 'moment';
 import GetOperatorIncome from '../../apis/reports/getOperatorIncome';
-import Header from '../../components/header';
-import ReportFilter from '../../components/reportFilter';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const incomePerOperator = props => {
-  const {navigation} = props;
   const {width, height} = Dimensions.get('window');
-  let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState(false);
-  const [startDate, setStartDate] = useState(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 1),
-  );
-  const [endDate, setEndDate] = useState(
-    new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
-  );
-  const [departments, setDepartments] = useState({id: 0});
   const [data, setData] = useState(null);
 
   useEffect(() => {
@@ -39,74 +25,21 @@ const incomePerOperator = props => {
     GetOperatorIncome(
       props.systemUser?.id,
       props.systemUser?.AccessPermissions['Manage All Companies']._update,
-      moment(startDate).format('YYYY-MM-DD'),
-      moment(endDate).format('YYYY-MM-DD'),
-      departments.id,
+      moment(props.startDate).format('YYYY-MM-DD'),
+      moment(props.endDate).format('YYYY-MM-DD'),
+      props.departments.id,
       props.systemUser?.token,
     )
       .then(response => {
         setData(response);
-
+        props.setting('data', response);
         setLoading(false);
       })
       .catch(error => console.error('GetOperatorIncome Call', error));
-  }, [filter]);
-
-  const Setting = (name, value) => {
-    name == 'startDate'
-      ? setStartDate(value)
-      : name == 'endDate'
-      ? setEndDate(value)
-      : name == 'departments'
-      ? setDepartments(value)
-      : name == 'filter'
-      ? setFilter(value)
-      : null;
-  };
+  }, [props.filter]);
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <ReportFilter
-        companyPermission={
-          props.systemUser?.AccessPermissions['Manage All Companies']._update
-        }
-        RBSheetRef={RBSheetRef}
-        setRef={val => setRBSheetRef(val)}
-        response={data}
-        Setting={Setting}
-        data={{
-          startDate: startDate,
-          endDate: endDate,
-          departments: departments,
-          filter: filter,
-        }}
-        operatorIncome
-      />
-
-      <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
-        source={require('../../../assets/images/rectangle.png')}>
-        <Header
-          leftIcon
-          leftPress={() => navigation.goBack()}
-          centerText="Income Per Operator"
-          centerViewStyle={{width: '50%', right: width / 15}}
-          mainViewStyle={{top: 15}}
-          rightImage={
-            data != null ? require('../../../assets/images/filter.png') : null
-          }
-          rightViewStyle={{
-            right: width / 10,
-          }}
-          rightPress={() => {
-            data != null ? RBSheetRef.open() : null;
-          }}
-        />
-      </ImageBackground>
-
       {loading ? (
         <View>
           <ActivityIndicator
@@ -431,7 +364,7 @@ const incomePerOperator = props => {
           ) : (
             <View
               style={{
-                height: height / 1.5,
+                height: height / 2,
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>

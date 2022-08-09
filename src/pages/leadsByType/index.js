@@ -58,7 +58,7 @@ const LeadsByType = props => {
   useEffect(() => {
     let unRead = [];
     if (props.notifications) {
-      unRead = props.notifications?.requestNotifications.filter(
+      unRead = props.notifications?.requestNotifications?.filter(
         notify => notify?.StaffNotification.read == false,
       );
       setUnReadNotifications(unRead.length);
@@ -243,6 +243,7 @@ const LeadsByType = props => {
         <FlatList
           showsVerticalScrollIndicator={false}
           data={checkValue}
+          contentContainerStyle={{paddingVertical: 2}}
           extraData={checkValue}
           onEndReached={() => setScrollEnd(true)}
           onMomentumScrollEnd={() => {
@@ -293,6 +294,10 @@ const LeadsByType = props => {
               onAssignmentPress={() => {
                 navigation.navigate('Assignments', {lead: item});
               }}
+              onReplyPress={() => {
+                navigation.navigate('Message', {lead: item});
+              }}
+              type={type}
             />
           )}></FlatList>
       ) : (

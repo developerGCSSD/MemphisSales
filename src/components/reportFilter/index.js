@@ -17,16 +17,9 @@ import styles from './styles';
 
 const ReportFilter = props => {
   const {width, height} = Dimensions.get('window');
-  const {
-    RBSheetRef,
-    setRef,
-    response,
-    data,
-    Setting,
-    companyPermission,
-    confirmationRate,
-    operatorIncome,
-  } = props;
+  const companyPermission =
+    props.systemUser?.AccessPermissions['Manage All Companies']._update;
+  const {RBSheetRef, setRef, response, data, Setting, type} = props;
   const [startDatePickerVisible, setStartDatePickerVisibility] =
     useState(false);
   const [endDatePickerVisible, setEndDatePickerVisibility] = useState(false);
@@ -58,7 +51,7 @@ const ReportFilter = props => {
           }}
           style={styles.scrollView}
           showsVerticalScrollIndicator={false}>
-          {companyPermission == 1 && !operatorIncome ? (
+          {companyPermission == 1 && type != 3 ? (
             <View>
               <Text style={styles.text}>Company</Text>
 
@@ -76,7 +69,7 @@ const ReportFilter = props => {
             </View>
           ) : null}
 
-          <View style={{marginTop: operatorIncome ? 0 : 10}}>
+          <View style={{marginTop: type == 3 ? 0 : 10}}>
             <Text style={styles.text}>Start Date</Text>
 
             <Input
@@ -162,7 +155,7 @@ const ReportFilter = props => {
             />
           </View>
 
-          {confirmationRate || operatorIncome ? null : (
+          {type == 2 || type == 3 ? null : (
             <>
               <View style={{marginTop: 10}}>
                 <Text style={styles.text}>Staff</Text>

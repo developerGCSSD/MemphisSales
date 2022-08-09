@@ -45,10 +45,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignSelf: 'flex-start',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     padding: 8,
     borderRadius: 5,
-    marginBottom: 10,
+    width: width / 4,
+    height: height / 22,
   },
 
   newReplyText: {

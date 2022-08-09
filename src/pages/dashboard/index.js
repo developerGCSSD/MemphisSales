@@ -47,7 +47,7 @@ const Dashboard = props => {
   useEffect(() => {
     let unRead = [];
     if (props.notifications) {
-      unRead = props.notifications?.requestNotifications.filter(
+      unRead = props.notifications?.requestNotifications?.filter(
         notify => notify?.StaffNotification.read == false,
       );
       setUnReadNotifications(unRead?.length);

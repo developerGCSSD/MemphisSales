@@ -157,6 +157,9 @@ const Search = props => {
                     lead: item,
                   });
                 }}
+                onReplyPress={() => {
+                  navigation.navigate('Message', {lead: item});
+                }}
               />
             )}></FlatList>
         ) : (
