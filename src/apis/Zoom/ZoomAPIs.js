@@ -11,6 +11,7 @@ import {
 } from 'react-native-permissions';
 import { Platform, Alert } from 'react-native'
 import { stagingUrl } from '../baseUrl';
+import { ZOOM_SDK_KEY, ZOOM_SDK_SECRET, ZOOM_OAUTH_ACCOUNT_ID, ZOOM_OAUTH_CLIENT_ID, ZOOM_OAUTH_CLIENT_SECRET } from "@env"
 
 async function generateSDKToken() {
 
@@ -19,19 +20,17 @@ async function generateSDKToken() {
     const oHeader = { alg: 'HS256', typ: 'JWT' }
 
     const oPayload = {
-        sdkKey: 'FEp9wZpoqIRxbWWSgDv5Zw5txvCiTHwKBpZ7',
+        sdkKey: ZOOM_SDK_KEY,
         iat: iat,
         exp: exp,
-        appKey: 'FEp9wZpoqIRxbWWSgDv5Zw5txvCiTHwKBpZ7',
+        appKey: ZOOM_SDK_KEY,
         tokenExp: iat + 86400,
         role: 1
     }
 
     const sHeader = JSON.stringify(oHeader)
     const sPayload = JSON.stringify(oPayload)
-    const sdkSecret = 'T2Dov2W8hO5G1fvMfOq3l25BJuXNwKA8ay0m'
-    const sdkJWT = await KJUR.jws.JWS.sign('HS256', sHeader, sPayload, sdkSecret)
-
+    const sdkJWT = await KJUR.jws.JWS.sign('HS256', sHeader, sPayload, ZOOM_SDK_SECRET)
     return sdkJWT
 }
 
@@ -40,9 +39,9 @@ async function generateOAuthToken() {
     const getClientCredentials = oauth.client(axios.create(), {
         url: `https://zoom.us/oauth/token`,
         grant_type: 'account_credentials',
-        account_id: '3x6DQ94eSEmAQrwlhJ7oHQ',
-        client_id: 'AC487serT7mcDnmXXdoMkg',
-        client_secret: 'i8fuKwLCG33T7FD6HbOrXuq6J45Pu4Zy',
+        account_id: ZOOM_OAUTH_ACCOUNT_ID,
+        client_id: ZOOM_OAUTH_CLIENT_ID,
+        client_secret: ZOOM_OAUTH_CLIENT_SECRET,
     });
 
     const authResponse = await getClientCredentials();
