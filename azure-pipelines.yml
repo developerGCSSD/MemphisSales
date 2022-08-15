@@ -14,7 +14,7 @@ steps:
     displayName: 'Install Node'
     inputs:
       versionSpec: '14.17.0' # you can use your desired version here
-  - script: cd Memphis%20Sales%20App && npm install
+  - script: npm install
     displayName: Install Dependencies
   - script: |
       # Disable autocommit on version bump
