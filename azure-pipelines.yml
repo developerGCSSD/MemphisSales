@@ -3,7 +3,7 @@ trigger:
     include:
       - master
 variables:
-  - group: MuniGov # change it to the name you have set
+  - group: Memphis-Sales # change it to the name you have set
 pool:
   vmImage: 'macos-latest'
 steps:
@@ -14,7 +14,7 @@ steps:
     displayName: 'Install Node'
     inputs:
       versionSpec: '14.17.0' # you can use your desired version here
-  - script: cd AdminView && npm install
+  - script: cd Memphis%20Sales%20App && npm install
     displayName: Install Dependencies
   - script: |
       # Disable autocommit on version bump
@@ -38,7 +38,7 @@ steps:
   - task: ios-bundle-version@1
     displayName: 'Bump iOS version'
     inputs:
-      sourcePath: 'AdminView/ios/AdminView/Info.plist'
+      sourcePath: 'Memphis%20Sales%20App/ios/MemphisSales/Info.plist'
       versionCodeOption: 'buildid'
       versionCode: '$(Build.BuildId)'
       versionName: '$(NEW_VERSION)'
@@ -47,8 +47,8 @@ steps:
   - task: Gradle@2
     displayName: 'Build APK'
     inputs:
-      gradleWrapperFile: 'AdminView/android/gradlew'
-      workingDirectory: 'AdminView/android/'
+      gradleWrapperFile: 'Memphis%20Sales%20App/android/gradlew'
+      workingDirectory: 'Memphis%20Sales%20App/android/'
       options: '-PversionName=$(NEW_VERSION) -PversionCode=$(Build.BuildId)'
       tasks: 'assembleRelease'
       publishJUnitResults: false
@@ -57,7 +57,7 @@ steps:
       gradleOptions: '-Xmx3072m'
       sonarQubeRunAnalysis: false
       spotBugsAnalysis: false
-  - script: cd AdminView/android && ./gradlew clean
+  - script: cd Memphis%20Sales%20App/android && ./gradlew clean
 
   - task: AndroidSigning@3
     displayName: 'Sign APK'
@@ -78,14 +78,14 @@ steps:
     displayName: 'Upload APK to AppCenter'
     inputs:
       serverEndpoint: 'muniGov-AppCenter'
-      appSlug: 'OneGov_App/muniApp-1'
+      appSlug: 'GCSSD/Memphis-Sales-Android'
       appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
       # releaseNotesOption: 'file'
       releaseNotesOption: 'input'
-      releaseNotesInput: 'Muni Test android'
+      releaseNotesInput: 'Memphis-Sales Test android'
       isMandatory: false
       destinationType: 'groups'
-      distributionGroupId: '57046849-7f44-42a9-8a15-9f45e12a9d8e'
+      distributionGroupId: '87ed291e-7ab2-4612-9462-507b53e5fea6'
       isSilent: true
   - script: |
       tag="mobile_$(NEW_VERSION)"
@@ -100,7 +100,7 @@ steps:
   - task: InstallAppleCertificate@2
     displayName: Install Apple Certificate
     inputs:
-      certSecureFile: 'MUNIIII_CERTIFICATE.p12'
+      certSecureFile: 'Memphis-Sales.p12'
       certPwd: '$(AppleCertificatePassword)'
       keychain: 'temp'
       deleteCert: true
@@ -108,12 +108,12 @@ steps:
     displayName: 'Install Apple Provisioning Profile'
     inputs:
       provisioningProfileLocation: 'secureFiles'
-      provProfileSecureFile: 'CI_CD_MUNI_GOV.mobileprovision'
+      provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
     inputs:
-      workingDirectory: 'AdminView/ios'
+      workingDirectory: 'Memphis%20Sales%20App/ios'
       forceRepoUpdate: false
   - task: Xcode@5
     displayName: 'Build IPA'
@@ -121,8 +121,8 @@ steps:
       actions: 'build'
       configuration: 'Release'
       sdk: 'iphoneos'
-      xcWorkspacePath: 'AdminView/ios/AdminView.xcworkspace'
-      scheme: 'AdminView'
+      xcWorkspacePath: 'Memphis%20Sales%20App/ios/MemphisSales.xcworkspace'
+      scheme: 'MemphisSales'
       packageApp: true
       archivePath: '$(Build.ArtifactStagingDirectory)/pack'
       exportPath: 'output'
@@ -149,11 +149,11 @@ steps:
     displayName: 'Upload IPA to AppCenter'
     inputs:
       serverEndpoint: 'muniGov-AppCenter'
-      appSlug: 'OneGov_App/muniGov'
-      appFile: '**/AdminView.ipa' 
+      appSlug: 'GCSSD/Memphis-Sales'
+      appFile: '**/Memphis-Sales.ipa' 
       releaseNotesOption: 'input'
-      releaseNotesInput: 'MuniGov Test ios'
+      releaseNotesInput: 'Memphis-Sales Test IOS Version'
       isMandatory: true
       destinationType: 'groups'
-      distributionGroupId: '87872a01-b50e-4422-85a0-6b02c23a70eb'
+      distributionGroupId: '3abb2834-950c-4107-b3f2-d992485a2238'
       isSilent: true
