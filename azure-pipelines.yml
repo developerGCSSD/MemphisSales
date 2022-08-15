@@ -77,7 +77,7 @@ steps:
   - task: AppCenterDistribute@3
     displayName: 'Upload APK to AppCenter'
     inputs:
-      serverEndpoint: 'muniGov-AppCenter'
+      serverEndpoint: 'Memphis Sales AppCenter'
       appSlug: 'GCSSD/Memphis-Sales-Android'
       appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
       # releaseNotesOption: 'file'
