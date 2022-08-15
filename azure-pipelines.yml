@@ -111,12 +111,12 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
-  - script: pod install --repo-update
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
     inputs:
       workingDirectory: 'ios'
       forceRepoUpdate: false
+  - script: pod install --repo-update
   - task: Xcode@5
     displayName: 'Build IPA'
     inputs:
