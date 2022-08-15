@@ -111,6 +111,7 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
+  - script: pod install --repo-update
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
     inputs:
