@@ -47,8 +47,8 @@ steps:
   - task: Gradle@2
     displayName: 'Build APK'
     inputs:
-      gradleWrapperFile: 'Memphis%20Sales%20App/android/gradlew'
-      workingDirectory: 'Memphis%20Sales%20App/android/'
+      gradleWrapperFile: 'android/gradlew'
+      workingDirectory: 'android/'
       options: '-PversionName=$(NEW_VERSION) -PversionCode=$(Build.BuildId)'
       tasks: 'assembleRelease'
       publishJUnitResults: false
@@ -57,7 +57,7 @@ steps:
       gradleOptions: '-Xmx3072m'
       sonarQubeRunAnalysis: false
       spotBugsAnalysis: false
-  - script: cd Memphis%20Sales%20App/android && ./gradlew clean
+  # - script: cd Memphis%20Sales%20App/android && ./gradlew clean
 
   - task: AndroidSigning@3
     displayName: 'Sign APK'
