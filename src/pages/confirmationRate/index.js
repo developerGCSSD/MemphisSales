@@ -21,18 +21,16 @@ const confirmationRate = props => {
   const [heights, setHeights] = useState([80]);
   const [data, setData] = useState(null);
 
-  console.log(viewHeight, heights);
-
   useEffect(() => {
     loading == false ? setLoading(true) : null;
 
     GetConfirmationRate(
       props.systemUser?.id,
       props.systemUser?.AccessPermissions['Manage All Companies']._update,
-      props.company.id,
+      props.company,
       moment(props.startDate).format('YYYY-MM-DD'),
       moment(props.endDate).format('YYYY-MM-DD'),
-      props.departments.id,
+      props.departments,
       props.systemUser?.token,
     )
       .then(response => {
@@ -42,7 +40,7 @@ const confirmationRate = props => {
           'company',
           response?.companies?.filter(
             item => item.id == props.systemUser.company_id,
-          )[0],
+          )[0]?.id??0,
         );
         setLoading(false);
       })

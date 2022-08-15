@@ -12,9 +12,9 @@ import {
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import GetDepartmentRequests from '../../apis/Dashboard/getDepartmentRequests';
+import GetDepartmentRequests from '../../apis/dashboard/getDepartmentRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import FilterRequests from '../../apis/Dashboard/filterRequests';
+import FilterRequests from '../../apis/dashboard/filterRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
@@ -53,7 +53,7 @@ const DepartmentRequests = props => {
       unRead = props.notifications?.requestNotifications?.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadNotifications(unRead.length);
+      setUnReadNotifications(unRead?.length);
       console.log('finish');
     }
   }, [props.notifications]);
@@ -84,6 +84,7 @@ const DepartmentRequests = props => {
           filterData[14],
           filterData[15],
           filterData[16],
+          null,
           props.systemUser?.token,
         )
           .then(response => {
@@ -236,6 +237,8 @@ const DepartmentRequests = props => {
                 navigation.navigate('leadDetails', {
                   lead: item,
                   statuses: requests.statuses,
+                  smsMaxCount: requests.max_sms_count,
+                  templateDisable: requests.sms_disabled_template,
                 })
               }
               onAssignmentPress={() => {

@@ -2,6 +2,7 @@ import moment from 'moment';
 import React, {useState} from 'react';
 import {
   Dimensions,
+  Image,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -11,7 +12,7 @@ import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import {connect} from 'react-redux';
 import {COLORS} from '../../res/colors';
-import Dropdown from '../dropDown';
+import Dropdown from '../dropdown';
 import Input from '../input';
 import styles from './styles';
 
@@ -20,9 +21,20 @@ const ReportFilter = props => {
   const companyPermission =
     props.systemUser?.AccessPermissions['Manage All Companies']._update;
   const {RBSheetRef, setRef, response, data, Setting, type} = props;
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const [departmentOpen, setDepartmentOpen] = useState(false);
+  const [staffOpen, setStaffOpen] = useState(false);
+  const [currencyOpen, setCurrencyOpen] = useState(false);
   const [startDatePickerVisible, setStartDatePickerVisibility] =
     useState(false);
   const [endDatePickerVisible, setEndDatePickerVisibility] = useState(false);
+  const [departments, setDepartments] = useState([]);
+  const [company, setCompany] = useState(props.systemUser.company_id ?? 0);
+  const [staff, setStaff] = useState(0);
+  const defaultCurrency = response?.currencies?.filter(
+    item => item.name == response.abbrev,
+  )[0]?.id;
+  const [currency, setCurrency] = useState(defaultCurrency ?? 0);
 
   const hideStartDatePicker = () => {
     setStartDatePickerVisibility(false);
@@ -56,15 +68,20 @@ const ReportFilter = props => {
               <Text style={styles.text}>Company</Text>
 
               <Dropdown
-                placeholder={'All Companies'}
-                data={response?.companies}
-                viewStyle={{width: width * 0.9, marginTop: 5}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.name}
-                onSelect={selectedItem => {
-                  Setting('company', selectedItem);
-                }}
-                selectedValue={data?.company.name}
+                placeholder="All Companies"
+                open={companyOpen}
+                value={company}
+                items={[
+                  {label: 'All Companies'},
+                  ...response?.companies.map(item => {
+                    return {label: item.name, value: item.id};
+                  }),
+                ]}
+                setOpen={setCompanyOpen}
+                setValue={setCompany}
+                multiple={true}
+                zIndex={4000}
+                zIndexInverse={1000}
               />
             </View>
           ) : null}
@@ -143,15 +160,17 @@ const ReportFilter = props => {
             <Text style={styles.text}>Department</Text>
 
             <Dropdown
-              placeholder={'All Departments'}
-              data={response?.departments}
-              viewStyle={{width: width * 0.9, marginTop: 5}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item.name}
-              onSelect={selectedItem => {
-                Setting('departments', selectedItem);
-              }}
-              selectedValue={data?.departments.name}
+              placeholder="All Departments"
+              open={departmentOpen}
+              value={departments}
+              items={response?.departments.map(item => {
+                return {label: item.name, value: item.id};
+              })}
+              setOpen={setDepartmentOpen}
+              setValue={setDepartments}
+              multiple={true}
+              zIndex={3000}
+              zIndexInverse={2000}
             />
           </View>
 
@@ -161,16 +180,20 @@ const ReportFilter = props => {
                 <Text style={styles.text}>Staff</Text>
 
                 <Dropdown
-                  placeholder={'All Staff'}
-                  data={response?.staffArray}
-                  viewStyle={{width: width * 0.9, marginTop: 5}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.name}
-                  onSelect={selectedItem => {
-                    Setting('filterStaff', selectedItem);
-                  }}
-                  selectedValue={data?.filterStaff.name}
-                  style={{height: height / 2.8}}
+                  placeholder="All Staff"
+                  open={staffOpen}
+                  value={staff}
+                  items={[
+                    {label: 'All Staff'},
+                    ...response?.staffArray.map(item => {
+                      return {label: item.name, value: item.id};
+                    }),
+                  ]}
+                  setOpen={setStaffOpen}
+                  setValue={setStaff}
+                  multiple={false}
+                  zIndex={2000}
+                  zIndexInverse={3000}
                 />
               </View>
 
@@ -178,16 +201,20 @@ const ReportFilter = props => {
                 <Text style={styles.text}>Currency</Text>
 
                 <Dropdown
-                  placeholder={'All Currencies'}
-                  data={response?.currencies}
-                  viewStyle={{width: width * 0.9, marginTop: 5}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.name}
-                  onSelect={selectedItem => {
-                    Setting('currency', selectedItem);
-                  }}
-                  selectedValue={data?.currency.name}
-                  style={{height: height / 3.8}}
+                  placeholder="All Currencies"
+                  open={currencyOpen}
+                  value={currency}
+                  items={[
+                    {label: 'All Currencies'},
+                    ...response?.currencies.map(item => {
+                      return {label: item.name, value: item.id};
+                    }),
+                  ]}
+                  setOpen={setCurrencyOpen}
+                  setValue={setCurrency}
+                  multiple={false}
+                  zIndex={1000}
+                  zIndexInverse={4000}
                 />
               </View>
             </>
@@ -196,6 +223,10 @@ const ReportFilter = props => {
           <TouchableOpacity
             onPress={() => {
               Setting('filter', !data.filter);
+              Setting('company', company ?? 0);
+              Setting('departments', departments ?? 0);
+              Setting('filterStaff', staff ?? 0);
+              Setting('currency', currency ?? 0);
               RBSheetRef.close();
             }}
             style={{

@@ -74,7 +74,7 @@ const LeadDetailsCard = ({
           require('../../../assets/images/user.png'),
           lead.Client.email,
           require('../../../assets/images/calendar.png'),
-          moment(new Date(lead.Request.arrival_date)).format('DD MMMM, Y'),
+          moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
         )}
       </View>
 
@@ -104,7 +104,7 @@ const LeadDetailsCard = ({
           require('../../../assets/images/user.png'),
           lead.Staff.name,
           require('../../../assets/images/time.png'),
-          moment(lead.Request.last_message_time).fromNow(),
+          moment(lead?.Request?.last_message_time)?.fromNow(),
         )}
       </View>
 
@@ -114,9 +114,9 @@ const LeadDetailsCard = ({
         {Row(
           5,
           require('../../../assets/images/calendar.png'),
-          moment(lead.Request.created).format('DD MMMM, Y'),
+          moment(lead?.Request?.created)?.format('DD MMMM, Y'),
           require('../../../assets/images/time.png'),
-          moment(lead.Request.created).format('hh:mm A'),
+          moment(lead?.Request?.created)?.format('hh:mm A'),
         )}
       </View>
 

@@ -8,12 +8,24 @@ const GetSalesKPI = async (
   company,
   startDate,
   endDate,
-  departmentID,
+  departmentIDs,
   filterStaffID,
   currency_id,
   token,
 ) => {
-  const URL = `${stagingUrl}/request/kpis_report/${staff_id}/${manageAllCompaniesPermission}/${salesManagerReportsPermission}/Company:${company}/date_range:${startDate} - ${endDate}/department_id:${departmentID}/staff_id:${filterStaffID}/currency_id:${currency_id}`;
+  let URL = `${stagingUrl}/request/kpis_report/${staff_id}/${manageAllCompaniesPermission}/${salesManagerReportsPermission}/Company:${company}/date_range:${startDate} - ${endDate}/department_id:`;
+
+  if (departmentIDs.length == 0) {
+    URL += `0/staff_id:${filterStaffID}/currency_id:${currency_id}`;
+  } else {
+    departmentIDs.map((item, index) => {
+      if (departmentIDs.length - 1 != index) {
+        URL += item;
+        URL += ',';
+      } else URL += item;
+    });
+    URL += `/staff_id:${filterStaffID}/currency_id:${currency_id}`;
+  }
 
   console.log('GetSalesKPI', URL);
 

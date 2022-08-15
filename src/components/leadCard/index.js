@@ -37,7 +37,7 @@ const LeadCard = ({
         onPress={onPress}>
         <View style={{marginBottom: 10}}>
           <View style={{flexDirection: 'row', alignSelf: 'flex-end'}}>
-            {type == 2 ? (
+            {type == 2 || type == 6 ? (
               <TouchableOpacity
                 style={{...styles.assignOpacity, marginRight: 5}}
                 onPress={onReplyPress}>
@@ -55,12 +55,12 @@ const LeadCard = ({
                 <Image
                   style={{width: 18, height: 18, marginRight: 10}}
                   source={
-                    type == 40 || lead.Request.staff_id == null
+                    type == 40 || lead?.Request?.staff_id == null
                       ? require('../../../assets/images/assign.png')
                       : require('../../../assets/images/whiteDelegate.png')
                   }></Image>
                 <Text style={styles.newReplyText}>
-                  {type == 40 || lead.Request.staff_id == null
+                  {type == 40 || lead?.Request?.staff_id == null
                     ? 'Assign'
                     : 'Delegate'}
                 </Text>
@@ -74,9 +74,9 @@ const LeadCard = ({
 
           {Row(
             require('../../../assets/images/user.png'),
-            lead.Client.email,
+            lead.Client?.email,
             require('../../../assets/images/calendar.png'),
-            moment(new Date(lead.Request.arrival_date)).format('DD MMMM, Y'),
+            moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
           )}
         </View>
 
@@ -92,9 +92,9 @@ const LeadCard = ({
 
           {Row(
             require('../../../assets/images/report.png'),
-            lead.Client?.Country?.nationality,
+            lead?.Client?.Country?.nationality,
             require('../../../assets/images/info.png'),
-            lead.Request.id,
+            lead?.Request?.id,
           )}
         </View>
       </TouchableOpacity>
