@@ -1,14 +1,160 @@
 import React from 'react';
-import {View, Text} from 'react-native';
-import {COLORS} from '../../res/colors';
+import {
+  Dimensions,
+  ImageBackground,
+  SafeAreaView,
+  Platform,
+  View,
+  Image,
+  Text,
+  ScrollView,
+} from 'react-native';
+import {connect} from 'react-redux';
+import Header from '../../components/header';
+import Input from '../../components/input';
 import styles from './styles';
 
-const Profile = () => {
+const Profile = props => {
+  const {navigation} = props;
+  const {width, height} = Dimensions.get('window');
+
   return (
-    <View style={styles.mainView}>
-      <Text style={{color: COLORS.black}}>Profile</Text>
-    </View>
+    <SafeAreaView style={styles.mainView}>
+      <ImageBackground
+        style={{
+          marginBottom: height / 30,
+          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+        }}
+        source={require('../../../assets/images/rectangle.png')}>
+        <Header
+          leftIcon
+          leftPress={() => navigation.goBack()}
+          centerText="Profile"
+          mainViewStyle={{top: 15}}
+        />
+      </ImageBackground>
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: height / 12}}>
+        <View style={styles.view1}>
+          <Image
+            style={styles.view1Image}
+            source={require('../../../assets/images/guestImage.png')}
+          />
+
+          <Text style={styles.view1Text1}>{props.systemUser.name}</Text>
+
+          <Text style={styles.view1Text2}>{props.systemUser.system_mail}</Text>
+        </View>
+
+        <View style={styles.view2}>
+          <View style={styles.view3}>
+            <Text style={styles.header}>Name</Text>
+
+            <Input
+              placeholder={props.systemUser.name ?? 'Name'}
+              viewStyle={{...styles.inputView, marginTop: 0}}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Username</Text>
+
+            <Input
+              placeholder={props.systemUser.username ?? 'Username'}
+              viewStyle={{...styles.inputView, marginTop: 0}}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>System Mail</Text>
+
+            <Input
+              placeholder={props.systemUser.system_mail ?? 'System Mail'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Personal Mail</Text>
+
+            <Input
+              placeholder={props.systemUser.personal_mail ?? 'Personal Mail'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Work Mail</Text>
+
+            <Input
+              placeholder={props.systemUser.work_email ?? 'Work Mail'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Personal Phone</Text>
+
+            <Input
+              placeholder={props.systemUser.personal_phone ?? 'Personal Phone'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Dob</Text>
+
+            <Input
+              placeholder={props.systemUser.dob ?? 'Dob'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+
+          <View style={styles.view3}>
+            <Text style={styles.header}>Address</Text>
+
+            <Input
+              placeholder={props.systemUser.address ?? 'Address'}
+              viewStyle={styles.inputView}
+              inputStyle={styles.input}
+              multiline
+              profile
+            />
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
-export default Profile;
+const mapStateToProps = state => {
+  //console.log(state, 'PROFILE');
+  return {
+    systemUser: state.authReducer?.systemUser?.data,
+  };
+};
+
+export default connect(mapStateToProps, null)(Profile);

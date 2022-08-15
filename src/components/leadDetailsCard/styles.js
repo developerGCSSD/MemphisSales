@@ -5,16 +5,24 @@ const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   rowItemView: {
     flexDirection: 'row',
-    alignItems: 'center',
-    width: '48%',
+    width: '50%',
   },
 
-  rowItemImage: {width: 10, height: 10, marginRight: 5},
+  rowItemView2: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginRight: 5,
+    top: 3,
+  },
+
+  rowItemImage: {width: 10, height: 10, marginRight: 5, top: 3},
 
   rowItemText: {
     fontSize: 12,
     fontWeight: '400',
     color: COLORS.black,
+    width: '90%',
   },
 
   rowView: {
@@ -33,7 +41,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 12,
     fontWeight: '400',
-    color: COLORS.green,
+    color: COLORS.purple,
     marginBottom: 5,
   },
 });

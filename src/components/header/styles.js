@@ -18,13 +18,13 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
   },
 
-  image: {width: 20, height: 20},
+  image: {width: 15, height: 15},
 
   countView: {
-    bottom: 10,
+    bottom: 5,
     left: 12,
-    backgroundColor: COLORS.green,
-    height: 20,
+    backgroundColor:'#D23A3A',
+    minHeight: 20,
     minWidth: 20,
     borderRadius: 10,
     alignItems: 'center',
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   },
 
   leftText: {
-    color: COLORS.black,
+    color: COLORS.white,
     fontSize: 12,
     fontWeight: '400',
   },
@@ -50,18 +50,19 @@ const styles = StyleSheet.create({
   },
 
   centerText: {
-    color: COLORS.black,
+    color: COLORS.white,
     fontSize: 14,
     fontWeight: '500',
   },
 
   filterOpacity: {
     width: width / 6,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
+    zIndex: 1,
   },
 
   rightText: {
-    color: COLORS.green,
+    color: COLORS.purple,
     fontSize: 14,
     fontWeight: '400',
   },

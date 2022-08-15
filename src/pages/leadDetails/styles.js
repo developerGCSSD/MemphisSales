@@ -4,86 +4,114 @@ import {COLORS} from '../../res/colors';
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: 'white',
+    backgroundColor: COLORS.grey,
     flex: 1,
   },
+
+  headerText: {
+    fontSize: 14,
+    fontWeight: '700',
+    color: COLORS.purple,
+    marginLeft: width * 0.05,
+    marginBottom: width * 0.02,
+  },
+
+  alertContent: {width: width * 0.75, height: 100},
+
+  alertConfirmButton: {
+    minWidth: 70,
+    height: 35,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
+
+  topTabList: {
+    // flexGrow: 1,
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    padding: 10,
+  },
+
+  topTabText: {fontSize: 12, fontWeight: '400'},
+
+  newReplyOpacity: {
+    padding: 7,
+    backgroundColor: COLORS.blue,
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    borderRadius: 5,
+    width: width * 0.2,
+  },
+
+  assignOpacity: {
+    backgroundColor: COLORS.blue,
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 7,
+    borderRadius: 5,
+  },
+
+  newReplyText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+
+  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
 
   flatList: {
     width: '95%',
     alignSelf: 'center',
   },
-
-  flatListView: {
-    borderColor: COLORS.lightGrey1,
-    marginBottom: 7,
-    paddingVertical: 5,
+  noContentView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: height / 8,
   },
 
-  quesOpacity: {
-    backgroundColor: COLORS.white,
-    padding: 10,
+  noContentText: {
+    color: COLORS.purple,
+    fontWeight: '500',
+    fontSize: 12,
   },
 
-  view: {
+  actionButtonsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    width: '100%',
+    justifyContent: 'space-evenly',
+    marginVertical: 5,
   },
 
-  msgView1: {width: '60%'},
-
-  msgView2: {
+  cardsView: {
+    flexGrow: 1,
+    marginBottom: 20,
     flexDirection: 'row',
-    width: '30%',
-    justifyContent: 'space-between',
-  },
-
-  salesName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.black,
-  },
-
-  msgName: {
-    fontSize: 12,
-    fontWeight: '500',
-    color: COLORS.green,
-  },
-
-  msgDate: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: COLORS.grey1,
-    textAlign: 'justify',
-  },
-
-  arrowImage: {width: 20, height: 20},
-
-  inputView: {
-    width: width * 0.9,
-    borderWidth: 1,
-    borderColor: COLORS.lightGrey1,
+    justifyContent: 'space-around',
+    width: width * 0.95,
     alignSelf: 'center',
-    marginTop: 15,
   },
 
-  multiInput: {
-    paddingBottom: height / 20,
-    width: width * 0.9,
-    paddingHorizontal: 10,
+  card: {
+    height: height * 0.1,
+    width: width * 0.28,
+    marginTop: height / 40,
   },
 
-  lastView: {
-    marginTop: 10,
-    paddingBottom: 15,
-  },
-  
-  lineView: {
-    height: 1,
-    width: width * 0.94,
-    backgroundColor: 'rgba(117, 117, 117, 0.5)',
-    alignSelf: 'center',
+  cardLatestMessageHint: {
+    alignSelf: 'flex-start',
+    backgroundColor: COLORS.blue,
+    top: 5,
+    left: 5,
+    width: 8,
+    height: 8,
+    borderRadius: 8 / 2,
+    minWidth: 'auto',
+    minHeight: 'auto',
+    paddingHorizontal: 1,
   },
 });
 

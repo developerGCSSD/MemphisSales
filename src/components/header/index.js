@@ -7,6 +7,7 @@ import {
   View,
   ActivityIndicator,
 } from 'react-native';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Header = ({
@@ -39,9 +40,10 @@ const Header = ({
   notificationsViewStyle,
   notificationImageStyle,
   notificationsPress,
+  menu,
+  menuPress,
 }) => {
   const {width, height} = Dimensions.get('window');
-
   return (
     <View
       style={{
@@ -49,16 +51,29 @@ const Header = ({
         ...mainViewStyle,
       }}>
       {leftIconImage ? (
-        <TouchableOpacity
-          style={{
-            ...styles.leftOpacity,
-            ...leftViewStyle,
-          }}
-          onPress={leftPress}>
-          <Image
-            style={{...styles.image, ...leftIconImageStyle}}
-            source={leftIconImage}></Image>
-        </TouchableOpacity>
+        <View style={{flexDirection: 'row'}}>
+          {menu ? (
+            <TouchableOpacity
+              style={{width: width / 7.2, top: 2}}
+              onPress={menuPress}>
+              <Image
+                style={{...styles.image, left: width / 15}}
+                source={require('../../../assets/images/whiteMenu.png')}></Image>
+            </TouchableOpacity>
+          ) : null}
+
+          <TouchableOpacity
+            style={{
+              ...styles.leftOpacity,
+              width: menu ? width / 6 : width / 3,
+              ...leftViewStyle,
+            }}
+            onPress={leftPress}>
+            <Image
+              style={{...styles.image, ...leftIconImageStyle}}
+              source={leftIconImage}></Image>
+          </TouchableOpacity>
+        </View>
       ) : (
         <TouchableOpacity
           onPress={leftPress}
@@ -69,7 +84,7 @@ const Header = ({
           {leftIcon ? (
             <Image
               style={styles.image}
-              source={require('../../../assets/images/backArrow.png')}></Image>
+              source={require('../../../assets/images/whiteBack.png')}></Image>
           ) : (
             <Image
               style={{...styles.image, ...leftImageStyle}}
@@ -121,13 +136,19 @@ const Header = ({
           }}>
           <Image
             style={{...styles.image, ...notificationImageStyle}}
-            source={require('../../../assets/images/greyNotifications.png')}></Image>
+            source={require('../../../assets/images/notifications.png')}></Image>
 
           {notificationsCount > 0 ? (
             <View style={styles.countView}>
               <Text style={styles.countText}>{notificationsCount}</Text>
             </View>
-          ) : null}
+          ) : notificationsCount == 0 ? null : (
+            <ActivityIndicator
+              color={COLORS.orange}
+              size={12}
+              style={{left: 10, bottom: 5}}
+            />
+          )}
         </TouchableOpacity>
       ) : null}
 
@@ -160,7 +181,7 @@ const Header = ({
             alignItems: 'flex-end',
             ...rightViewStyle,
           }}
-          color="#26C281"
+          color={COLORS.purple}
         />
       )}
     </View>

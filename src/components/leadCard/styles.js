@@ -5,16 +5,16 @@ const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   rowItemView: {
     flexDirection: 'row',
-    alignItems: 'center',
-    width: '48%',
+    width: '50%',
   },
 
-  rowItemImage: {width: 10, height: 10, marginRight: 5},
+  rowItemImage: {width: 10, height: 10, marginRight: 5, marginTop: 3},
 
   rowItemText: {
     fontSize: 12,
     fontWeight: '400',
     color: COLORS.black,
+    width: '85%',
   },
 
   rowView: {
@@ -23,21 +23,55 @@ const styles = StyleSheet.create({
     width: '100%',
   },
 
+  shadow: {
+    shadowColor: COLORS.darkBlack,
+    shadowOffset: {width: 1, height: 2},
+    shadowOpacity: 0.15,
+    shadowRadius: 3,
+  },
+
+  newReplyOpacity: {
+    backgroundColor: COLORS.blue,
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 8,
+    borderRadius: 5,
+    marginTop: 5,
+  },
+
+  assignOpacity: {
+    backgroundColor: COLORS.blue,
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 8,
+    borderRadius: 5,
+    width: width / 4,
+    height: height / 22,
+  },
+
+  newReplyText: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+
   mainView: {
-    backgroundColor: 'rgba(38, 194, 129, 0.03)',
-    borderColor: 'rgba(38, 194, 129, 0.2)',
-    borderWidth: 1,
-    borderRadius: 3,
+    backgroundColor: COLORS.white,
+    alignItems: 'center',
     width: width * 0.9,
     alignSelf: 'center',
-    marginTop: 10,
+    borderRadius: 5,
+    paddingVertical: 15,
     padding: 10,
   },
 
   header: {
     fontSize: 12,
     fontWeight: '400',
-    color: COLORS.green,
+    color: COLORS.purple,
     marginBottom: 5,
   },
 });
