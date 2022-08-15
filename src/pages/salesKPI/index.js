@@ -33,12 +33,21 @@ const salesKPI = props => {
       props.systemUser?.id,
       props.systemUser?.AccessPermissions['Manage All Companies']._update,
       props.systemUser?.AccessPermissions['Sales Manager Reports']._read,
+<<<<<<< HEAD
       props.company.id,
       moment(props.startDate).format('YYYY-MM-DD'),
       moment(props.endDate).format('YYYY-MM-DD'),
       props.departments.id,
       props.filterStaff.id,
       props.currency.id,
+=======
+      props.company,
+      moment(props.startDate).format('YYYY-MM-DD'),
+      moment(props.endDate).format('YYYY-MM-DD'),
+      props.departments,
+      props.filterStaff,
+      props.currency,
+>>>>>>> master
       props.systemUser?.token,
     )
       .then(response => {
@@ -47,15 +56,25 @@ const salesKPI = props => {
         props.setting(
           'company',
           response?.companies?.filter(
+<<<<<<< HEAD
             item => item.id == props.systemUser.company_id,
           )[0],
+=======
+            item => item == props.systemUser.company_id,
+          )[0]?.id ?? 0,
+>>>>>>> master
         );
         props.setting(
           'currency',
           response?.currencies?.filter(item => item.name == response.abbrev)[0],
+<<<<<<< HEAD
         );
         setLoading(false);
         console.log(response.info.summary.creplies[0]['0'].average);
+=======
+        )?.id ?? 0;
+        setLoading(false);
+>>>>>>> master
       })
       .catch(error => console.error('GetSalesKPI Call', error));
   }, [props.filter]);
@@ -66,8 +85,11 @@ const salesKPI = props => {
     setViewHeight(Math.max(...heights));
   };
 
+<<<<<<< HEAD
   console.log(viewHeight, heights);
 
+=======
+>>>>>>> master
   return (
     <SafeAreaView style={styles.mainView}>
       {loading ? (

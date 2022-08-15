@@ -7,11 +7,22 @@ const GetConfirmationRate = async (
   company,
   startDate,
   endDate,
-  departmentID,
+  departmentIDs,
   token,
 ) => {
-  const URL = `${stagingUrl}/request/confirmation_rate_report/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:${departmentID}/Company:${company}`;
+  let URL = `${stagingUrl}/request/confirmation_rate_report/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
 
+  if (departmentIDs.length == 0) {
+    URL += `0/Company:${company}`;
+  } else {
+    departmentIDs.map((item, index) => {
+      if (departmentIDs.length - 1 != index) {
+        URL += item;
+        URL += ',';
+      } else URL += item;
+    });
+    URL += `/Company:${company}`;
+  }
   console.log('GetConfirmationRate', URL);
 
   try {

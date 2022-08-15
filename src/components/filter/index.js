@@ -17,7 +17,7 @@ import GetOverdueTypes from '../../apis/data/getOverdueTypes';
 import GetStatuses from '../../apis/data/getStatuses';
 import GetLeadTypes from '../../apis/data/getLeadType';
 import {COLORS} from '../../res/colors';
-import Dropdown from '../dropDown';
+import Dropdown from '../dropdown';
 import styles from './styles';
 
 const Filter = props => {
@@ -33,41 +33,35 @@ const Filter = props => {
     clearRequests,
     onApply,
   } = props;
-  const initialStates = {
-    submitDay,
-    submitMonth,
-    submitYear,
-    startDay,
-    startMonth,
-    startYear,
-    department,
-    source,
-    staff,
-    selectedStatus,
-    subSource,
-    nationality,
-    type,
-    overdue,
-  };
-  const [
-    {
-      submitDay,
-      submitMonth,
-      submitYear,
-      startDay,
-      startMonth,
-      startYear,
-      department,
-      source,
-      staff,
-      selectedStatus,
-      subSource,
-      nationality,
-      type,
-      overdue,
-    },
-    setState,
-  ] = useState(initialStates);
+  const [submitDay, setSubmitDay] = useState();
+  const [submitDayOpen, setSubmitDayOpen] = useState(false);
+  const [submitMonth, setSubmitMonth] = useState();
+  const [submitMonthOpen, setSubmitMonthOpen] = useState(false);
+  const [submitYear, setSubmitYear] = useState();
+  const [submitYearOpen, setSubmitYearOpen] = useState(false);
+  const [startDay, setStartDay] = useState();
+  const [startDayOpen, setStartDayOpen] = useState(false);
+  const [startMonth, setStartMonth] = useState();
+  const [startMonthOpen, setStartMonthOpen] = useState(false);
+  const [startYear, setStartYear] = useState();
+  const [startYearOpen, setStartYearOpen] = useState(false);
+  const [department, setDepartment] = useState();
+  const [departmentOpen, setDepartmentOpen] = useState(false);
+  const [source, setSource] = useState();
+  const [sourceOpen, setSourceOpen] = useState(false);
+  const [staff, setStaff] = useState();
+  const [staffOpen, setStaffOpen] = useState(false);
+  const [selectedStatus, setSelectedStatus] = useState();
+  const [selectedStatusOpen, setSelectedStatusOpen] = useState(false);
+  const [subSource, setSubSource] = useState();
+  const [subSourceOpen, setSubSourceOpen] = useState(false);
+  const [nationality, setNationality] = useState();
+  const [nationalityOpen, setNationalityOpen] = useState(false);
+  const [type, setType] = useState();
+  const [typeOpen, setTypeOpen] = useState(false);
+  const [overdue, setOverdue] = useState();
+  const [overdueOpen, setOverdueOpen] = useState(false);
+
   const [data, setData] = useState({
     departments: null,
     sources: null,
@@ -78,24 +72,42 @@ const Filter = props => {
     leadTypes: null,
     overdue: null,
   });
+
+  console.log(overdue);
+
   const months = [
-    {key: '0', value: 'Month'},
-    {key: '01', value: 'January'},
-    {key: '02', value: 'February'},
-    {key: '03', value: 'March'},
-    {key: '04', value: 'April'},
-    {key: '05', value: 'May'},
-    {key: '06', value: 'June'},
-    {key: '07', value: 'July'},
-    {key: '08', value: 'August'},
-    {key: '09', value: 'September'},
-    {key: '10', value: 'October'},
-    {key: '11', value: 'November'},
-    {key: '12', value: 'December'},
+    {value: '0', label: 'Month'},
+    {value: '01', label: 'January'},
+    {value: '02', label: 'February'},
+    {value: '03', label: 'March'},
+    {value: '04', label: 'April'},
+    {value: '05', label: 'May'},
+    {value: '06', label: 'June'},
+    {value: '07', label: 'July'},
+    {value: '08', label: 'August'},
+    {value: '09', label: 'September'},
+    {value: '10', label: 'October'},
+    {value: '11', label: 'November'},
+    {value: '12', label: 'December'},
   ];
 
   useEffect(() => {
-    filter == false ? setState({...initialStates}) : null;
+    if (filter == false) {
+      setSubmitDay(0);
+      setSubmitMonth(0);
+      setSubmitYear(0);
+      setStartDay(0);
+      setStartMonth(0);
+      setStartYear(0);
+      setDepartment(0);
+      setSource(0);
+      setStaff(0);
+      setSelectedStatus(0);
+      setSubSource(0);
+      setNationality(0);
+      setType(0);
+      setOverdue(0);
+    }
   }, [filter]);
 
   useEffect(() => {
@@ -126,19 +138,62 @@ const Filter = props => {
       let formatNationality = [];
       for (const property in values[3].countries) {
         formatNationality.push({
-          id: property,
-          name: values[3].countries[property],
+          value: property,
+          label: values[3].countries[property],
         });
       }
       setData({
-        departments: [{name: 'All Departments', id: 0}, ...values[0]],
-        sources: [{source: 'All Sources', id: 0}, ...values[1]],
-        subSources: [{source: 'All Sub Sources', id: 0}, ...values[2]],
-        nationalities: [{name: 'All Countries', id: 0}, ...formatNationality],
-        leadTypes: [{title: 'All Types', id: 0}, ...values[4]],
-        overdue: [{title: 'Overdue Status', id: 0}, ...values[5]],
-        staff: status ? null : [{name: 'All Staff', id: 0}, ...values[6]],
-        statuses: status ? null : [{name: 'All Statuses', id: 0}, ...values[7]],
+        departments:
+          [
+            {label: 'All Departments'},
+            ...values[0].map(item => {
+              return {label: item.name, value: item.id};
+            }),
+          ] ?? [],
+        sources:
+          [
+            {label: 'All Sources'},
+            ...values[1].map(item => {
+              return {label: item.source, value: item.id};
+            }),
+          ] ?? [],
+        subSources:
+          [
+            {label: 'All Sub Sources'},
+            ...values[2].map(item => {
+              return {label: item.source, value: item.id};
+            }),
+          ] ?? [],
+        nationalities: [{label: 'All Countries'}, ...(formatNationality ?? [])],
+        leadTypes: [
+          {label: 'All Types'},
+          ...values[4].map(item => {
+            return {label: item.title, value: item.id};
+          }),
+        ],
+        overdue:
+          [
+            {label: 'Overdue Status'},
+            ...values[5].map(item => {
+              return {label: item.title, value: item.key};
+            }),
+          ] ?? [],
+        staff: status
+          ? null
+          : [
+              {label: 'All Staff'},
+              ...values[6].map(item => {
+                return {label: item.name, value: item.id};
+              }),
+            ] ?? [],
+        statuses: status
+          ? null
+          : [
+              {label: 'All Statuses'},
+              ...values[7].map(item => {
+                return {label: item.name, value: item.id};
+              }),
+            ] ?? [],
       });
     });
   }, []);
@@ -149,10 +204,12 @@ const Filter = props => {
     var years = [];
 
     for (var i = max; i >= min; i--) {
-      years.push(i);
+      years.push({value: i, label: i});
     }
-    return ['Year', ...years];
+    return years;
   };
+
+  console.log(submitDay);
 
   return (
     <RBSheet
@@ -176,6 +233,7 @@ const Filter = props => {
           {monthly == 0 ? (
             <>
               <Text style={styles.text}>Leads Submitted in</Text>
+
               <View
                 style={{
                   flexDirection: 'row',
@@ -183,48 +241,53 @@ const Filter = props => {
                   marginBottom: 10,
                 }}>
                 <Dropdown
-                  placeholder={'Day'}
-                  data={['Day', ...Array.from({length: 31}, (_, i) => i + 1)]}
-                  viewStyle={{width: width / 5}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      submitDay: selectedItem,
-                    }));
+                  placeholder="Day"
+                  open={submitDayOpen}
+                  value={submitDay}
+                  items={[
+                    {label: 'Day'},
+                    ...Array.from({length: 31}, (_, i) => {
+                      return {label: i + 1, value: i + 1};
+                    }),
+                  ]}
+                  setOpen={setSubmitDayOpen}
+                  setValue={setSubmitDay}
+                  multiple={false}
+                  style={{
+                    width: width / 4,
                   }}
-                  selectedValue={submitDay}
+                  zIndex={6000}
+                  zIndexInverse={1000}
                 />
 
                 <Dropdown
-                  placeholder={'Month'}
-                  data={months}
-                  viewStyle={{width: width / 3}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.value}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      submitMonth: selectedItem,
-                    }));
+                  placeholder="Month"
+                  open={submitMonthOpen}
+                  value={submitMonth}
+                  items={months}
+                  setOpen={setSubmitMonthOpen}
+                  setValue={setSubmitMonth}
+                  multiple={false}
+                  style={{
+                    width: width / 4,
                   }}
-                  selectedValue={submitMonth?.value}
+                  zIndex={6000}
+                  zIndexInverse={1000}
                 />
 
                 <Dropdown
-                  placeholder={'Year'}
-                  data={['Year', ...generateArrayOfYears()]}
-                  viewStyle={{width: width / 4}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      submitYear: selectedItem,
-                    }));
+                  placeholder="Year"
+                  open={submitYearOpen}
+                  value={submitYear}
+                  items={[{label: 'Year'}, ...generateArrayOfYears()]}
+                  setOpen={setSubmitYearOpen}
+                  setValue={setSubmitYear}
+                  multiple={false}
+                  style={{
+                    width: width / 4,
                   }}
-                  selectedValue={submitYear}
+                  zIndex={6000}
+                  zIndexInverse={1000}
                 />
               </View>
             </>
@@ -239,48 +302,53 @@ const Filter = props => {
               marginBottom: 10,
             }}>
             <Dropdown
-              placeholder={'Day'}
-              data={['Day', ...Array.from({length: 31}, (_, i) => i + 1)]}
-              viewStyle={{width: width / 5}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  startDay: selectedItem,
-                }));
+              placeholder="Day"
+              open={startDayOpen}
+              value={startDay}
+              items={[
+                {label: 'Day'},
+                ...Array.from({length: 31}, (_, i) => {
+                  return {label: i + 1, value: i + 1};
+                }),
+              ]}
+              setOpen={setStartDayOpen}
+              setValue={setStartDay}
+              multiple={false}
+              style={{
+                width: width / 4,
               }}
-              selectedValue={startDay}
+              zIndex={5000}
+              zIndexInverse={2000}
             />
 
             <Dropdown
-              placeholder={'Month'}
-              data={months}
-              viewStyle={{width: width / 3}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item.value}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  startMonth: selectedItem,
-                }));
+              placeholder="Month"
+              open={startMonthOpen}
+              value={startMonth}
+              items={months}
+              setOpen={setStartMonthOpen}
+              setValue={setStartMonth}
+              multiple={false}
+              style={{
+                width: width / 4,
               }}
-              selectedValue={startMonth?.value}
+              zIndex={5000}
+              zIndexInverse={2000}
             />
 
             <Dropdown
-              placeholder={'Year'}
-              data={['Year', ...generateArrayOfYears()]}
-              viewStyle={{width: width / 4}}
-              buttonStyle={{width: '100%'}}
-              rowTextForSelection={item => item}
-              onSelect={selectedItem => {
-                setState(prevState => ({
-                  ...prevState,
-                  startYear: selectedItem,
-                }));
+              placeholder="Year"
+              open={startYearOpen}
+              value={startYear}
+              items={[{label: 'Year'}, ...generateArrayOfYears()]}
+              setOpen={setStartYearOpen}
+              setValue={setStartYear}
+              multiple={false}
+              style={{
+                width: width / 4,
               }}
-              selectedValue={startYear}
+              zIndex={5000}
+              zIndexInverse={2000}
             />
           </View>
 
@@ -294,40 +362,41 @@ const Filter = props => {
             <View>
               <Text style={styles.text}>Source</Text>
               <Dropdown
-                placeholder={'All Sources'}
-                data={data.sources}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.source}
-                onSelect={selectedItem => {
-                  setState(prevState => ({
-                    ...prevState,
-                    source: selectedItem,
-                  }));
+                placeholder="All Sources"
+                open={sourceOpen}
+                value={source}
+                items={data.sources}
+                setOpen={setSourceOpen}
+                setValue={setSource}
+                multiple={false}
+                style={{
+                  width: width * 0.42,
                 }}
-                selectedValue={source?.source}
+                zIndex={4000}
+                zIndexInverse={3000}
               />
             </View>
 
             <View>
               <Text style={styles.text}>Sub Source</Text>
+
               <Dropdown
-                placeholder={'All Sub Sources'}
-                data={data.subSources}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.source}
-                onSelect={selectedItem => {
-                  setState(prevState => ({
-                    ...prevState,
-                    subSource: selectedItem,
-                  }));
+                placeholder="All Sub Sources"
+                open={subSourceOpen}
+                value={subSource}
+                items={data.subSources}
+                setOpen={setSubSourceOpen}
+                setValue={setSubSource}
+                multiple={false}
+                style={{
+                  width: width * 0.42,
                 }}
-                selectedValue={subSource?.source}
-                style={{height: height / 3}}
+                zIndex={4000}
+                zIndexInverse={3000}
               />
             </View>
           </View>
+
           <View
             style={{
               flexDirection: 'row',
@@ -338,39 +407,38 @@ const Filter = props => {
             {!status ? (
               <View>
                 <Text style={styles.text}>Staff</Text>
+
                 <Dropdown
-                  placeholder={'All Staff'}
-                  data={data.staff}
-                  viewStyle={{width: width * 0.42}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.name}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      staff: selectedItem,
-                    }));
+                  placeholder="All Staff"
+                  open={staffOpen}
+                  value={staff}
+                  items={data.staff}
+                  setOpen={setStaffOpen}
+                  setValue={setStaff}
+                  multiple={false}
+                  style={{
+                    width: width * 0.42,
                   }}
-                  selectedValue={staff?.name}
-                  style={{height: height / 3}}
+                  zIndex={3000}
+                  zIndexInverse={4000}
                 />
               </View>
             ) : (
               <View>
                 <Text style={styles.text}>Overdue Status</Text>
                 <Dropdown
-                  placeholder={'Overdue Status'}
-                  data={data.overdue}
-                  viewStyle={{width: width * 0.42}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.title}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      overdue: selectedItem,
-                    }));
+                  placeholder="Overdue Status"
+                  open={overdueOpen}
+                  value={overdue}
+                  items={data.overdue}
+                  setOpen={setOverdueOpen}
+                  setValue={setOverdue}
+                  multiple={false}
+                  style={{
+                    width: width * 0.42,
                   }}
-                  selectedValue={overdue?.title}
-                  style={{height: height / 6}}
+                  zIndex={3000}
+                  zIndexInverse={4000}
                 />
               </View>
             )}
@@ -378,18 +446,18 @@ const Filter = props => {
             <View>
               <Text style={styles.text}>Department</Text>
               <Dropdown
-                placeholder={'All Departments'}
-                data={data.departments}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.name}
-                onSelect={selectedItem => {
-                  setState(prevState => ({
-                    ...prevState,
-                    department: selectedItem,
-                  }));
+                placeholder="All Departments"
+                open={departmentOpen}
+                value={department}
+                items={data.departments}
+                setOpen={setDepartmentOpen}
+                setValue={setDepartment}
+                multiple={false}
+                style={{
+                  width: width * 0.42,
                 }}
-                selectedValue={department?.name}
+                zIndex={3000}
+                zIndexInverse={4000}
               />
             </View>
           </View>
@@ -403,39 +471,39 @@ const Filter = props => {
             }}>
             <View>
               <Text style={styles.text}>Client Nationality</Text>
+
               <Dropdown
-                placeholder={'All Countries'}
-                data={data.nationalities}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.name}
-                onSelect={selectedItem => {
-                  setState(prevState => ({
-                    ...prevState,
-                    nationality: selectedItem,
-                  }));
+                placeholder="All Countries"
+                open={nationalityOpen}
+                value={nationality}
+                items={data.nationalities}
+                setOpen={setNationalityOpen}
+                setValue={setNationality}
+                multiple={false}
+                style={{
+                  width: width * 0.42,
                 }}
-                selectedValue={nationality?.name}
-                style={{height: height / 3.8}}
+                zIndex={2000}
+                zIndexInverse={5000}
               />
             </View>
 
             <View>
               <Text style={styles.text}>Lead Type</Text>
+
               <Dropdown
-                placeholder={'All Types'}
-                data={data.leadTypes}
-                viewStyle={{width: width * 0.42}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.title}
-                onSelect={selectedItem => {
-                  setState(prevState => ({
-                    ...prevState,
-                    type: selectedItem,
-                  }));
+                placeholder="All Types"
+                open={typeOpen}
+                value={type}
+                items={data.leadTypes}
+                setOpen={setTypeOpen}
+                setValue={setType}
+                multiple={false}
+                style={{
+                  width: width * 0.42,
                 }}
-                selectedValue={type?.title}
-                style={{height: height / 3.8}}
+                zIndex={2000}
+                zIndexInverse={5000}
               />
             </View>
           </View>
@@ -452,20 +520,20 @@ const Filter = props => {
                 <>
                   <View>
                     <Text style={styles.text}>Status</Text>
+
                     <Dropdown
-                      placeholder={'Status'}
-                      data={data.statuses}
-                      viewStyle={{width: width * 0.42}}
-                      buttonStyle={{width: '100%'}}
-                      rowTextForSelection={item => item.name}
-                      onSelect={selectedItem => {
-                        setState(prevState => ({
-                          ...prevState,
-                          selectedStatus: selectedItem,
-                        }));
+                      placeholder="Status"
+                      open={selectedStatusOpen}
+                      value={selectedStatus}
+                      items={data.statuses}
+                      setOpen={setSelectedStatusOpen}
+                      setValue={setSelectedStatus}
+                      multiple={false}
+                      style={{
+                        width: width * 0.42,
                       }}
-                      selectedValue={selectedStatus?.name}
-                      style={{height: height / 6}}
+                      zIndex={1000}
+                      zIndexInverse={6000}
                     />
                   </View>
                 </>
@@ -473,20 +541,20 @@ const Filter = props => {
 
               <View>
                 <Text style={styles.text}>Overdue Status</Text>
+
                 <Dropdown
-                  placeholder={'Overdue Status'}
-                  data={data.overdue}
-                  viewStyle={{width: width * 0.42}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.title}
-                  onSelect={selectedItem => {
-                    setState(prevState => ({
-                      ...prevState,
-                      overdue: selectedItem,
-                    }));
+                  placeholder="Overdue Status"
+                  open={overdueOpen}
+                  value={overdue}
+                  items={data.overdue}
+                  setOpen={setOverdueOpen}
+                  setValue={setOverdue}
+                  multiple={false}
+                  style={{
+                    width: width * 0.42,
                   }}
-                  selectedValue={overdue?.title}
-                  style={{height: height / 6}}
+                  zIndex={1000}
+                  zIndexInverse={6000}
                 />
               </View>
             </View>
@@ -495,23 +563,23 @@ const Filter = props => {
           <TouchableOpacity
             onPress={() => {
               onApply([
-                staff ? staff.id : props.systemUser.id,
-                status ?? selectedStatus.id ?? 0,
+                staff && staff != 0 ? staff : props.systemUser.id,
+                status ?? selectedStatus ?? 0,
                 monthly,
                 page,
                 count,
-                submitDay == 'Day' || !submitDay ? 0 : submitDay,
-                submitMonth ? submitMonth.key : 0,
-                submitYear == 'Year' || !submitYear ? 0 : submitYear,
-                department ? department.id : 0,
-                nationality ? nationality.id : 0,
-                startDay == 'Day' || !startDay ? 0 : startDay,
-                startMonth ? startMonth.key : 0,
-                startYear == 'Year' || !startYear ? 0 : startYear,
-                source ? source.id : 0,
-                subSource ? subSource.id : 0,
-                type ? type.id : 0,
-                overdue ? overdue.id : 0,
+                submitDay ?? 0,
+                submitMonth ?? submitMonth,
+                submitYear ?? submitYear,
+                department ?? 0,
+                nationality ?? 0,
+                startDay ?? startDay,
+                startMonth ?? 0,
+                startYear ?? startYear,
+                source ?? 0,
+                subSource ?? 0,
+                type ?? 0,
+                overdue ?? 0,
               ]);
               RBSheetRef.close();
               clearRequests();

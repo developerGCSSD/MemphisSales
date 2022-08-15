@@ -3,9 +3,9 @@ import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import Notifications from '../pages/notifications';
 import LeadDetails from '../pages/leadDetails';
 import Dashboard from '../pages/dashboard';
-import Message from '../pages/Message';
+import Message from '../pages/message';
 import Reports from '../pages/reports';
-import WhatsAppMessage from '../pages/Message/whatsapp';
+import WhatsAppMessage from '../pages/message/whatsapp';
 import Assignments from '../pages/assignments';
 import LeadsByType from '../pages/leadsByType';
 import Search from '../pages/search';
@@ -13,6 +13,7 @@ import Menu from '../pages/menu';
 import DepartmentRequests from '../pages/departmentRequests';
 import Profile from '../pages/profile';
 import Call from '../pages/Call';
+import SMS from '../pages/sms';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -99,6 +100,12 @@ export default function DashboardStack({route}) {
       <Stack.Screen
         name="Call"
         component={Call}
+        options={{headerShown: false, animation: 'none'}}
+      />
+
+      <Stack.Screen
+        name="SMS"
+        component={SMS}
         options={{headerShown: false, animation: 'none'}}
       />
     </Stack.Navigator>

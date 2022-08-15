@@ -14,14 +14,15 @@ import {
 import {useIsFocused} from '@react-navigation/native';
 import {connect} from 'react-redux';
 import Toast from 'react-native-toast-message';
-import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
+import Modal from 'react-native-modal';
+import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
-import {getWhatsAppMessages} from '../../apis/Dashboard/WhatsApp';
+import {getWhatsAppMessages} from '../../apis/dashboard/WhatsApp';
 import {
   startZoomMeeting,
   sendZoomMeetingInvitation,
 } from '../../apis/Zoom/ZoomAPIs';
-import MessageCard from '../../components/MessageCard';
+import MessageCard from '../../components/messageCard';
 import {stagingUrl} from '../../apis/baseUrl';
 import Header from '../../components/header';
 import Card from '../../components/card';
@@ -36,13 +37,22 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 import ListFooterComponent from '../../components/ListFooterComponent';
 import initializeTwilio from '../Call/twilioHelper';
+import Dropdown from '../../components/dropdown';
+import AwesomeAlert from 'react-native-awesome-alerts';
+
 const LeadDetails = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
-  const statuses = route.params?.statuses;
   const lead = route.params.lead;
-  const staffID = lead.Request.staff_id;
+  const statuses = route.params?.statuses;
+  const smsMaxCount = route.params.smsMaxCount;
+  const templateDisable = route.params.templateDisable;
+  const staffID = lead?.Request?.staff_id;
   const [messages, setMessages] = useState([]);
+  const [smsModal, setSmsModal] = useState(false);
+  const [smsType, setSmsType] = useState('');
+  const [smsOpen, setSmsOpen] = useState(false);
+  const [customLimitAlert, setCustomLimitAlert] = useState(false);
   const [whatsappMessages, setWhatsappMessages] = useState({all: []});
   const [pageNumber, setPageNumber] = useState(1);
   const [onScrollEnd, setOnScrollEnd] = useState(false);
@@ -60,7 +70,7 @@ const LeadDetails = props => {
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']._update;
   for (const key in statuses) {
-    if (key == lead.Request.request_status_id)
+    if (key == lead?.Request?.request_status_id)
       leadStatus = {name: statuses[key], key: key};
   }
   const notificationsCount =
@@ -80,15 +90,15 @@ const LeadDetails = props => {
   const getEmailMessages = ({getLatestMessage}) =>
     new Promise((resolve, reject) => {
       setEmailsLoading(true);
-      GetRequestMessages(lead.Request.id, props.systemUser.token)
+      GetRequestMessages(lead?.Request?.id, props.systemUser.token)
         .then(response => {
           const replies = response?.RequestReply;
-          console.log('Email Messages: ', replies);
+          //console.log('Email Messages: ', replies);
           setMessages(replies);
 
           if (getLatestMessage) {
-            const fromMobile = replies.all?.filter(reply => reply.from_mobile);
-            const fromEmail = replies.all?.filter(reply => !reply.from_mobile);
+            const fromMobile = replies?.all?.filter(reply => reply.from_mobile);
+            const fromEmail = replies?.all?.filter(reply => !reply.from_mobile);
             const latestEmail =
               fromEmail?.length > 0
                 ? {date: fromEmail[0]?.created, type: 'Email'}
@@ -116,7 +126,7 @@ const LeadDetails = props => {
       getWhatsAppMessages(
         pageNumber,
         clientPhoneNumber,
-        lead.Request.id,
+        lead?.Request?.id,
         props.systemUser.token,
       )
         .then(response => {
@@ -124,7 +134,7 @@ const LeadDetails = props => {
             response.msg == 'client not found'
               ? []
               : pageNumber > 1
-              ? [...whatsappMessages.all, ...response.msg]
+              ? [...whatsappMessages?.all, ...response.msg]
               : response.msg;
           const clientReplies = allMessages.filter(
             item => item.WaMes.dir == true,
@@ -138,11 +148,11 @@ const LeadDetails = props => {
             client_replies: clientReplies,
             sales_replies: salesReplies,
           });
-          console.log('WhatsApp Messages: ', {
-            all: allMessages,
-            client_replies: clientReplies,
-            sales_replies: salesReplies,
-          });
+          // console.log('WhatsApp Messages: ', {
+          //   all: allMessages,
+          //   client_replies: clientReplies,
+          //   sales_replies: salesReplies,
+          // });
 
           if (getLatestMessage) {
             const latestMessage =
@@ -171,13 +181,12 @@ const LeadDetails = props => {
     startZoomMeeting(lead.Staff.name, lead.Staff.work_mail)
       .then(joinUrl => {
         sendZoomMeetingInvitation(
-          lead.Request.id,
+          lead?.Request?.id,
           joinUrl,
           props.systemUser.token,
         );
       })
       .catch(error => {
-        console.log('handleZoomMeetingError: ',error)
         Toast.show({
           position: 'bottom',
           type: 'error',
@@ -236,10 +245,12 @@ const LeadDetails = props => {
     setPageNumber(newPageNumber);
     getWhatsAppConversation(newPageNumber, {getLatestMessage: false});
   };
+
   useEffect(() => {
     if (!isFocused) return;
 
     getMessagesWithLatestIndication();
+    setSmsType(null);
   }, [isFocused]);
 
   const HeaderComponent = () => {
@@ -257,7 +268,7 @@ const LeadDetails = props => {
               ...styles.headerText,
               width: '50%',
             }}>
-            Lead {lead.Request.id}
+            Lead {lead?.Request?.id}
           </Text>
 
           {assignPermission == 1 ? (
@@ -290,13 +301,13 @@ const LeadDetails = props => {
           }
           overdue={
             overdue_status_key.filter(
-              item => item.return == lead.Request.overdue_status_key,
+              item => item.return == lead?.Request?.overdue_status_key,
             )[0]?.display ?? 'Missing Date'
           }
           overdueColor={
-            lead.Request.overdue_status_key
+            lead?.Request?.overdue_status_key
               ? overdueColors.filter(
-                  item => item.name == lead.Request.overdue_status_key,
+                  item => item.name == lead?.Request?.overdue_status_key,
                 )[0].color
               : COLORS.orange
           }
@@ -315,6 +326,14 @@ const LeadDetails = props => {
                       navigation.navigate(getScreenName(), {lead: lead});
                     }}>
                     <Text style={styles.newReplyText}>New Reply</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.newReplyOpacity}
+                    onPress={() => {
+                      setSmsModal(true);
+                    }}>
+                    <Text style={styles.newReplyText}>SMS</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -369,6 +388,8 @@ const LeadDetails = props => {
     );
   };
 
+  console.log(type, messages);
+
   const EmptyLoadingComponent = (messages, loading) => {
     return (
       <>
@@ -387,6 +408,78 @@ const LeadDetails = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
+      <AwesomeAlert
+        show={customLimitAlert}
+        showProgress={false}
+        title="This request has reached the max limit for custom SMS"
+        closeOnTouchOutside={true}
+        closeOnHardwareBackPress={true}
+        showConfirmButton={true}
+        confirmText="Ok"
+        confirmButtonColor={COLORS.purple}
+        onConfirmPressed={() => {
+          setCustomLimitAlert(false);
+        }}
+        contentStyle={styles.alertContent}
+        confirmButtonStyle={styles.alertConfirmButton}
+        confirmButtonTextStyle={styles.alertConfirmButtonText}
+        onDismiss={() => setCustomLimitAlert(false)}
+      />
+
+      <Modal isVisible={smsModal} onBackdropPress={() => setSmsModal(false)}>
+        <View
+          style={{
+            backgroundColor: COLORS.white,
+            padding: 20,
+            borderRadius: 10,
+          }}>
+          <Dropdown
+            placeholder="Choose SMS Type"
+            open={smsOpen}
+            value={smsType}
+            items={[
+              {label: 'Custom', value: 0},
+              {label: 'Template', value: 1},
+            ]}
+            setOpen={setSmsOpen}
+            setValue={setSmsType}
+            multiple={false}
+            style={{width: '100%'}}
+          />
+
+          <TouchableOpacity
+            style={{
+              backgroundColor: COLORS.blue,
+              borderRadius: 10,
+              paddingHorizontal: 10,
+              paddingVertical: 7,
+              alignSelf: 'center',
+              marginTop: height / 25,
+            }}
+            onPress={() => {
+              console.log(lead?.Request?.custom_sms_count, smsMaxCount);
+              if (
+                smsType == 0 &&
+                lead?.Request?.custom_sms_count >= smsMaxCount
+              )
+                setCustomLimitAlert(true);
+              else {
+                navigation.navigate('SMS', {
+                  lead: lead,
+                  isCustom: smsType == 0,
+                  templateDisable: templateDisable,
+                });
+              }
+              setSmsModal(false);
+            }}>
+            <Text
+              style={{color: COLORS.white, fontSize: 12, fontWeight: '400'}}>
+              Choose
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </Modal>
+
       <ImageBackground
         style={{
           marginBottom: height / 30,
@@ -440,7 +533,7 @@ const LeadDetails = props => {
           ListHeaderComponent={HeaderComponent()}
           ListEmptyComponent={EmptyLoadingComponent(messages, emailsLoading)}
           showsVerticalScrollIndicator={false}
-          data={filterRepliesByMobile(messages[type])}
+          data={filterRepliesByMobile(messages[type] ?? [])}
           style={styles.flatList}
           keyboardShouldPersistTaps="handled"
           renderItem={({item, index}) => (
@@ -488,7 +581,7 @@ const LeadDetails = props => {
               fullMessage={
                 item.WaMes.type == 'text'
                   ? item.WaMes.text
-                  : `${stagingUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead.Request.id}`
+                  : `${stagingUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`
               }
               date={item.WaMes.created.split(' ')[0]}
               messageType={item.WaMes.type}

@@ -26,16 +26,16 @@ const Reports = props => {
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filter, setFilter] = useState(false);
   const [data, setData] = useState(null);
-  const [company, setCompany] = useState({id: props.systemUser.company_id});
+  const [departments, setDepartments] = useState([]);
+  const [company, setCompany] = useState(props.systemUser.company_id);
   const [startDate, setStartDate] = useState(
     new Date(new Date().getFullYear(), new Date().getMonth(), 1),
   );
   const [endDate, setEndDate] = useState(
     new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
   );
-  const [departments, setDepartments] = useState({id: 0});
-  const [filterStaff, setFilterStaff] = useState({id: 0});
-  const [currency, setCurrency] = useState({id: 0});
+  const [filterStaff, setFilterStaff] = useState(0);
+  const [currency, setCurrency] = useState(0);
   const salesManagerReports =
     props.systemUser?.AccessPermissions['Sales Manager Reports']._read;
   const leadsManger =
@@ -91,14 +91,14 @@ const Reports = props => {
   };
 
   const clearData = () => {
-    setCompany({id: props.systemUser.company_id});
+    setCompany(0);
     setStartDate(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
     setEndDate(
       new Date(new Date().getFullYear(), new Date().getMonth() + 1, 0),
     );
-    setDepartments({id: 0});
-    setFilterStaff({id: 0});
-    setCurrency({id: 0});
+    setDepartments([]);
+    setFilterStaff(0);
+    setCurrency(0);
     setData(null);
   };
   return (
@@ -109,12 +109,8 @@ const Reports = props => {
         response={data}
         Setting={Setting}
         data={{
-          company: company,
           startDate: startDate,
           endDate: endDate,
-          departments: departments,
-          filterStaff: filterStaff,
-          currency: currency,
           filter: filter,
         }}
         type={type}
@@ -151,6 +147,7 @@ const Reports = props => {
           width: width * 0.95,
           justifyContent: 'space-between',
           paddingHorizontal: 2,
+          marginBottom: 10,
         }}
         renderItem={({item}) => {
           return (

@@ -13,9 +13,19 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: COLORS.purple,
     marginLeft: width * 0.05,
-    marginBottom: width * 0.02
-
+    marginBottom: width * 0.02,
   },
+
+  alertContent: {width: width * 0.75, height: 100},
+
+  alertConfirmButton: {
+    minWidth: 70,
+    height: 35,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
 
   topTabList: {
     // flexGrow: 1,
@@ -24,16 +34,15 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  topTabText: { fontSize: 12, fontWeight: '400' },
+  topTabText: {fontSize: 12, fontWeight: '400'},
 
   newReplyOpacity: {
-    padding: 8,
+    padding: 7,
     backgroundColor: COLORS.blue,
     alignItems: 'center',
     alignSelf: 'flex-start',
     borderRadius: 5,
-    marginLeft: width / 20,
-    minWidth: width * 0.213
+    width: width * 0.2,
   },
 
   assignOpacity: {
@@ -42,7 +51,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 8,
+    padding: 7,
     borderRadius: 5,
   },
 
@@ -52,7 +61,7 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
 
-  loadingView: { paddingVertical: height / 10, justifyContent: 'center' },
+  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
 
   flatList: {
     width: '95%',
@@ -73,7 +82,8 @@ const styles = StyleSheet.create({
   actionButtonsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 5
+    justifyContent: 'space-evenly',
+    marginVertical: 5,
   },
 
   cardsView: {
@@ -88,7 +98,7 @@ const styles = StyleSheet.create({
   card: {
     height: height * 0.1,
     width: width * 0.28,
-    marginTop: height / 40
+    marginTop: height / 40,
   },
 
   cardLatestMessageHint: {
@@ -102,8 +112,7 @@ const styles = StyleSheet.create({
     minWidth: 'auto',
     minHeight: 'auto',
     paddingHorizontal: 1,
-
-  }
+  },
 });
 
 export default styles;

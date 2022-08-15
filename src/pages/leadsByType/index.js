@@ -13,9 +13,9 @@ import {
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import GetUnassignedRequests from '../../apis/Dashboard/getUnassignedRequests';
-import FilterRequests from '../../apis/Dashboard/filterRequests';
-import GetRequests from '../../apis/Dashboard/getRequests';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
+import FilterRequests from '../../apis/dashboard/filterRequests';
+import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
@@ -53,15 +53,13 @@ const LeadsByType = props => {
     currentPage <= totalPages ? getRequests() : setLoadingMore(false);
   }, [currentPage]);
 
-  console.log(currentPage, totalPages, 'lead');
-
   useEffect(() => {
     let unRead = [];
     if (props.notifications) {
       unRead = props.notifications?.requestNotifications?.filter(
         notify => notify?.StaffNotification.read == false,
       );
-      setUnReadNotifications(unRead.length);
+      setUnReadNotifications(unRead?.length);
       console.log('finish');
     }
   }, [props.notifications]);
@@ -218,7 +216,7 @@ const LeadsByType = props => {
         />
       </ImageBackground>
 
-      {checkValue?.length > 0 && header == 'Monthly' ? (
+      {checkValue != {} && checkValue?.length > 0 && header == 'Monthly' ? (
         <Text
           style={{
             marginHorizontal: width / 15,
@@ -239,7 +237,7 @@ const LeadsByType = props => {
             color={COLORS.purple}
           />
         </View>
-      ) : checkValue?.length > 0 ? (
+      ) : checkValue != {} && checkValue?.length > 0 ? (
         <FlatList
           showsVerticalScrollIndicator={false}
           data={checkValue}
@@ -289,6 +287,8 @@ const LeadsByType = props => {
                 navigation.navigate('leadDetails', {
                   lead: item,
                   statuses: requests.statuses,
+                  smsMaxCount: requests.max_sms_count,
+                  templateDisable: requests.sms_disabled_template,
                 })
               }
               onAssignmentPress={() => {

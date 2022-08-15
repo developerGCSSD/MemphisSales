@@ -10,7 +10,7 @@ import {
   FlatList,
 } from 'react-native';
 import {connect} from 'react-redux';
-import GetSearchData from '../../apis/Dashboard/search';
+import GetSearchData from '../../apis/dashboard/search';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
@@ -149,6 +149,8 @@ const Search = props => {
                   navigation.navigate('leadDetails', {
                     lead: item,
                     statuses: requests.statuses ?? [],
+                    smsMaxCount: requests.max_sms_count,
+                    templateDisable: requests.sms_disabled_template,
                   })
                 }
                 type={item.Request.request_status_id}

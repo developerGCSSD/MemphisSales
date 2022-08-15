@@ -10,11 +10,10 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
-import {decode} from 'html-entities';
 import {connect} from 'react-redux';
 import GetAssignmentsData from '../../apis/assignments/getAssignmentsData';
 import Assign from '../../apis/assignments/assign';
-import DropDown from '../../components/dropDown';
+import Dropdown from '../../components/dropdown';
 import Header from '../../components/header';
 import Input from '../../components/input';
 import {COLORS} from '../../res/colors';
@@ -24,38 +23,49 @@ const Assignments = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const lead = route.params.lead;
-  const staffID = lead.Request.staff_id;
+  const staffID = lead?.Request?.staff_id;
   const [assignmentData, setAssignmentData] = useState({});
   const [assignLoading, setAssignLoading] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [assign, setAssign] = useState({
-    id: lead.Staff.id,
-    title: lead.Staff.name,
-  });
-  const [delegate, setDelegate] = useState('');
-  const [branch, setBranch] = useState('');
-  const [department, setDepartment] = useState({
-    id: lead.Department.id,
-    title: lead.Department.name,
-  });
+  const [assign, setAssign] = useState(lead.Staff.id);
+  const [assignOpen, setAssignOpen] = useState(false);
+  const [assignError, setAssignError] = useState(false);
+  const [delegate, setDelegate] = useState(
+    lead?.Request?.delegated_to
+      ? parseInt(lead?.Request?.delegated_to)
+      : lead?.Request?.delegated_to ?? 0,
+  );
+  const [delegateOpen, setDelegateOpen] = useState(false);
+  const [branch, setBranch] = useState(
+    lead?.Request?.branch_id
+      ? parseInt(lead?.Request?.branch_id)
+      : lead?.Request?.branch_id ?? 0,
+  );
+  const [branchOpen, setBranchOpen] = useState(false);
+  const [department, setDepartment] = useState(lead.Department.id);
+  const [departmentOpen, setDepartmentOpen] = useState(false);
 
   useEffect(() => {
     !loading ? setLoading(true) : null;
-    GetAssignmentsData(department?.id, props.systemUser.token)
+
+    GetAssignmentsData(department, props.systemUser.token)
       .then(data => {
         let operatorsData = [];
         for (const property in data.operators) {
-          operatorsData.push({id: property, title: data.operators[property]});
+          operatorsData.push({
+            value: property,
+            label: data.operators[property],
+          });
         }
         let branchesData = [];
         for (const property in data.branches) {
-          branchesData.push({id: property, title: data.branches[property]});
+          branchesData.push({value: property, label: data.branches[property]});
         }
         let departmentsData = [];
         for (const property in data.departments) {
           departmentsData.push({
-            id: property,
-            title: data.departments[property],
+            value: property,
+            label: data.departments[property],
           });
         }
 
@@ -65,32 +75,6 @@ const Assignments = props => {
           departments: departmentsData,
         });
 
-        const delegateName = lead.Request.delegated_to
-          ? operatorsData.filter(
-              item => item.id == parseInt(lead.Request.delegated_to),
-            )[0]?.title
-          : null;
-
-        setDelegate({
-          title: delegateName,
-          id: lead.Request.delegated_to
-            ? parseInt(lead.Request.delegated_to)
-            : lead.Request.delegated_to,
-        });
-
-        const branchName = lead.Request.branch_id
-          ? branchesData.filter(
-              item => item.id == parseInt(lead.Request.branch_id),
-            )[0]?.title
-          : null;
-
-        setBranch({
-          title: branchName,
-          id: lead.Request.branch_id
-            ? parseInt(lead.Request.branch_id)
-            : lead.Request.branch_id,
-        });
-
         setLoading(false);
       })
       .catch(error =>
@@ -98,44 +82,49 @@ const Assignments = props => {
       );
   }, [department]);
 
+  // console.log(assignmentData.departments, department);
+  // console.log(assignmentData.branches, branch);
+
   const assignRequest = () => {
-    setAssignLoading(true);
-    Assign(
-      props.systemUser.id,
-      assign.id,
-      delegate.id,
-      department.id,
-      branch.id,
-      lead.Request.id,
-      props.systemUser.token,
-    )
-      .then(() => {
-        Toast.show({
-          position: 'bottom',
-          bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
-          type: 'success',
-          text1: staffID == null ? 'Assignment' : 'Delegation',
-          text2:
-            staffID == null
-              ? `Request have been assigned successfully ${decode('&#10004;')}`
-              : `Request have been delegated successfully ${decode(
-                  '&#10004;',
-                )}`,
+    if (assign) {
+      setAssignLoading(true);
+      Assign(
+        props.systemUser.id,
+        assign,
+        delegate,
+        department,
+        branch,
+        lead?.Request?.id,
+        props.systemUser.token,
+      )
+        .then(() => {
+          Toast.show({
+            position: 'bottom',
+            bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+            type: 'success',
+            text1: staffID == null ? 'Assignment' : 'Delegation',
+            text2:
+              staffID == null
+                ? `Request have been assigned successfully`
+                : `Request have been delegated successfully`,
+          });
+          staffID == null
+            ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
+            : navigation.goBack();
+          setAssignLoading(false);
+        })
+        .catch(error => {
+          console.error(
+            'ASSIGN REQUEST',
+            error,
+            error?.response,
+            error.response?.data,
+          );
+          setAssignLoading(false);
         });
-        staffID == null
-          ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
-          : navigation.goBack();
-        setAssignLoading(false);
-      })
-      .catch(error => {
-        console.error(
-          'ASSIGN REQUEST',
-          error,
-          error?.response,
-          error.response?.data,
-        );
-        setAssignLoading(false);
-      });
+    } else {
+      setAssignError(true);
+    }
   };
 
   return (
@@ -180,27 +169,39 @@ const Assignments = props => {
                 }}>
                 Assigned to
               </Text>
-              {assign.id ? (
+              {lead?.Staff?.id ? (
                 <Input
                   viewStyle={{paddingBottom: 10, width: '75%'}}
                   inputStyle={{width: '100%'}}
-                  value={assign.title}
+                  value={
+                    assignmentData?.operator?.filter(
+                      item => item.value == assign,
+                    )[0]?.label
+                  }
                   nonEditable={true}
                 />
               ) : (
-                <DropDown
-                  data={assignmentData.operator}
+                <Dropdown
                   placeholder="Assigned to"
-                  viewStyle={{paddingBottom: 10, width: '75%'}}
-                  buttonStyle={{width: '100%'}}
-                  rowTextForSelection={item => item.title}
-                  onSelect={selectedItem => {
-                    setAssign(selectedItem);
+                  open={assignOpen}
+                  value={assign}
+                  items={assignmentData.operator}
+                  setOpen={setAssignOpen}
+                  setValue={setAssign}
+                  multiple={false}
+                  style={{
+                    width: '75%',
                   }}
-                  selectedValue={assign.title}
+                  zIndex={4000}
+                  zIndexInverse={1000}
+                  onSelectItem={() => setAssignError(false)}
                 />
               )}
             </View>
+
+            {assignError ? (
+              <Text style={styles.errorText}>Assigned to is Required</Text>
+            ) : null}
 
             <View
               style={{
@@ -219,16 +220,19 @@ const Assignments = props => {
                 Delegated to
               </Text>
 
-              <DropDown
-                data={assignmentData.operator}
+              <Dropdown
                 placeholder="Delegated to"
-                viewStyle={{paddingBottom: 10, width: '75%'}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.title}
-                onSelect={selectedItem => {
-                  setDelegate(selectedItem);
+                open={delegateOpen}
+                value={delegate}
+                items={assignmentData.operator}
+                setOpen={setDelegateOpen}
+                setValue={setDelegate}
+                multiple={false}
+                style={{
+                  width: '75%',
                 }}
-                selectedValue={delegate.title}
+                zIndex={3000}
+                zIndexInverse={2000}
               />
             </View>
 
@@ -249,16 +253,19 @@ const Assignments = props => {
                 Department
               </Text>
 
-              <DropDown
-                data={assignmentData.departments}
+              <Dropdown
                 placeholder="Department"
-                viewStyle={{paddingBottom: 10, width: '75%'}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.title}
-                onSelect={selectedItem => {
-                  setDepartment(selectedItem);
+                open={departmentOpen}
+                value={department}
+                items={assignmentData.departments}
+                setOpen={setDepartmentOpen}
+                setValue={setDepartment}
+                multiple={false}
+                style={{
+                  width: '75%',
                 }}
-                selectedValue={department.title}
+                zIndex={2000}
+                zIndexInverse={3000}
               />
             </View>
             <View
@@ -278,16 +285,19 @@ const Assignments = props => {
                 Branch
               </Text>
 
-              <DropDown
-                data={assignmentData.branches}
+              <Dropdown
                 placeholder="Branch"
-                viewStyle={{paddingBottom: 10, width: '75%'}}
-                buttonStyle={{width: '100%'}}
-                rowTextForSelection={item => item.title}
-                onSelect={selectedItem => {
-                  setBranch(selectedItem);
+                open={branchOpen}
+                value={branch}
+                items={assignmentData.branches}
+                setOpen={setBranchOpen}
+                setValue={setBranch}
+                multiple={false}
+                style={{
+                  width: '75%',
                 }}
-                selectedValue={branch.title}
+                zIndex={1000}
+                zIndexInverse={4000}
               />
             </View>
           </View>

@@ -27,7 +27,7 @@ const incomePerOperator = props => {
       props.systemUser?.AccessPermissions['Manage All Companies']._update,
       moment(props.startDate).format('YYYY-MM-DD'),
       moment(props.endDate).format('YYYY-MM-DD'),
-      props.departments.id,
+      props.departments,
       props.systemUser?.token,
     )
       .then(response => {

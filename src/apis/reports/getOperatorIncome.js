@@ -6,10 +6,21 @@ const GetOperatorIncome = async (
   manageAllCompaniesPermission,
   startDate,
   endDate,
-  departmentID,
+  departmentIDs,
   token,
 ) => {
-  const URL = `${stagingUrl}/request/operator_income/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:${departmentID}`;
+  let URL = `${stagingUrl}/request/operator_income/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
+
+  if (departmentIDs.length == 0) {
+    URL += '0';
+  } else {
+    departmentIDs.map((item, index) => {
+      if (departmentIDs.length - 1 != index) {
+        URL += item;
+        URL += ',';
+      } else URL += item;
+    });
+  }
 
   console.log('GetOperatorIncome', URL);
 
