@@ -113,10 +113,10 @@ steps:
       removeProfile: true
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
+  - script: pod update ZoomSDK
     inputs:
       workingDirectory: 'ios'
       forceRepoUpdate: false
-  - script: pod install --repo-update
   - task: Xcode@5
     displayName: 'Build IPA'
     inputs:
