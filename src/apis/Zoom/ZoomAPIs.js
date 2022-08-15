@@ -45,7 +45,7 @@ async function generateOAuthToken() {
     });
 
     const authResponse = await getClientCredentials();
-
+    console.log('authResponse.access_token',authResponse.access_token)
     return authResponse.access_token
 
 }

@@ -18,8 +18,8 @@ import Header from '../../components/header';
 import Input from '../../components/input';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
-import { SendWhatsAppMessage } from '../../apis/dashboard/WhatsApp';
-import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
+import { SendWhatsAppMessage } from '../../apis/Dashboard/WhatsApp';
+import GeneratePaymentLink from '../../apis/Dashboard/generatePaymentLink';
 import Autolink from 'react-native-autolink';
 import LoadingModal from '../../components/LoadingModal'
 import AuthButton from '../../components/authButton'

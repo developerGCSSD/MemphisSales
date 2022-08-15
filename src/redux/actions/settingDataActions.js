@@ -1,4 +1,4 @@
-import GetStatusCount from '../../apis/dashboard/getStatusCounts';
+import GetStatusCount from '../../apis/Dashboard/getStatusCounts';
 import GetUserNotifications from '../../apis/notification/getUserNotifications';
 
 export function getNotifications(userId, state, token) {
