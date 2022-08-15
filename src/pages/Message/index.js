@@ -18,7 +18,7 @@ import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
 import { connect } from 'react-redux';
 import { decode } from 'html-entities';
-import SendMessage from '../../apis/dashboard/sendMessage';
+import SendMessage from '../../apis/Dashboard/sendMessage';
 import AddLinkModal from '../../components/addLinkModal';
 import StyleModal from '../../components/styleModal';
 import Header from '../../components/header';
@@ -32,7 +32,7 @@ import {
 } from '../../res/constants';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
-import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
+import GeneratePaymentLink from '../../apis/Dashboard/generatePaymentLink';
 import LoadingModal from '../../components/LoadingModal'
 import AuthButton from '../../components/authButton';
 
