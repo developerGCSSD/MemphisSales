@@ -79,7 +79,8 @@ steps:
     inputs:
       serverEndpoint: 'Memphis Sales AppCenter'
       appSlug: 'GCSSD/Memphis-Sales-Android'
-      appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
+      appFile: '**/*.apk'
+      # appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
       # releaseNotesOption: 'file'
       releaseNotesOption: 'input'
       releaseNotesInput: 'Memphis-Sales Test android'
