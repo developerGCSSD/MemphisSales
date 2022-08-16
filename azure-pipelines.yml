@@ -116,7 +116,7 @@ steps:
     displayName: 'Install CocoaPods'
     inputs:
       workingDirectory: 'ios'
-      forceRepoUpdate: false
+      forceRepoUpdate: true
   - script: rm -rf ~/Library/Developer/Xcode/DerivedData
 
   - task: Xcode@5
