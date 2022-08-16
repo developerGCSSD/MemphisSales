@@ -111,15 +111,13 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
-  - script: cd ios && rm Podfile.lock
-
-
+  - script: cd ios && rm Podfile.lock 
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
     inputs:
       workingDirectory: 'ios'
-      forceRepoUpdate: false
-  # - script: pod update ZoomSDK
+      forceRepoUpdate: true
+  - script: rm -rf ~/Library/Developer/Xcode/DerivedData
 
   - task: Xcode@5
     displayName: 'Build IPA'

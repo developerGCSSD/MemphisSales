@@ -1177,6 +1177,11 @@
   dependencies:
     "merge-options" "^3.0.4"
 
+"@react-native-clipboard/clipboard@^1.10.0":
+  "integrity" "sha512-1L+I0vmeUJgMi8MnNsqI00391/RFLkmmxj9qAuOS2madpvce/oNqJb8Pwk2Fc/uxIJSxOckTpq+dQwyPU6s+7w=="
+  "resolved" "https://registry.npmjs.org/@react-native-clipboard/clipboard/-/clipboard-1.10.0.tgz"
+  "version" "1.10.0"
+
 "@react-native-community/async-storage@^1.6.3":
   "integrity" "sha512-70WGaH3PKYASi4BThuEEKMkyAgE9k7VytBqmgPRx3MzJx9/MkspwqJGmn3QLCgHLIFUgF1pit2mWICbRJ3T3lg=="
   "resolved" "https://registry.npmjs.org/@react-native-community/async-storage/-/async-storage-1.12.1.tgz"
@@ -6357,6 +6362,11 @@
   dependencies:
     "logkitty" "^0.7.1"
 
+"react-native-dropdown-picker@^5.4.2":
+  "integrity" "sha512-cZBPyN+k52jA9XguFnKoF5tLf31z6gjZ8GijO/pfVNSSEtPwZ14UTUrr87JiiOnMh5K/O2kRzZ/jZN8D0MmUMA=="
+  "resolved" "https://registry.npmjs.org/react-native-dropdown-picker/-/react-native-dropdown-picker-5.4.2.tgz"
+  "version" "5.4.2"
+
 "react-native-encrypted-storage@^4.0.2":
   "integrity" "sha512-vneDkHGDuTvLQjUBztqb2YI8QoH1zxdJonPGTS+g57lfJZff9fAjoLSSb6NgMBebpXFcK3I3sEresGyL+3AArw=="
   "resolved" "https://registry.npmjs.org/react-native-encrypted-storage/-/react-native-encrypted-storage-4.0.2.tgz"
@@ -6504,10 +6514,10 @@
     "escape-string-regexp" "2.0.0"
     "invariant" "2.2.4"
 
-"react-native-zoom-us@^6.13.0":
-  "integrity" "sha512-piQJkSAEQ8v0wqFqG56fgk73eZBn8ZUH8EDKK/H1UKkD2SD6SRBLiiYXjDDC6BUFv5sqmdEvCKs+qgPnXcoDhw=="
-  "resolved" "https://registry.npmjs.org/react-native-zoom-us/-/react-native-zoom-us-6.13.0.tgz"
-  "version" "6.13.0"
+"react-native-zoom-us@^6.14.1":
+  "integrity" "sha512-azChnauYJjXj7Xhx9e5ORJMJLJkTCclQPLUs0zK13bVchlmIGZFWow2oOJrecY4YeWVtWSyiVayQySxNZvQ28w=="
+  "resolved" "https://registry.npmjs.org/react-native-zoom-us/-/react-native-zoom-us-6.14.1.tgz"
+  "version" "6.14.1"
   dependencies:
     "color" "^3.2.1"
     "invariant" "^2.2.4"

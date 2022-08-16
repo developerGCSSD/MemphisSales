@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Dimensions,
   ImageBackground,
@@ -10,18 +10,18 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import GetAssignmentsData from '../../apis/assignments/getAssignmentsData';
 import Assign from '../../apis/assignments/assign';
 import Dropdown from '../../components/dropdown';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Assignments = props => {
-  const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { width, height } = Dimensions.get('window');
   const lead = route.params.lead;
   const staffID = lead?.Request?.staff_id;
   const [id, setID] = useState(0);
@@ -60,7 +60,7 @@ const Assignments = props => {
         }
         let branchesData = [];
         for (const property in data.branches) {
-          branchesData.push({value: property, label: data.branches[property]});
+          branchesData.push({ value: property, label: data.branches[property] });
         }
         let departmentsData = [];
         for (const property in data.departments) {
@@ -110,7 +110,7 @@ const Assignments = props => {
                 : `Request have been delegated successfully`,
           });
           staffID == null
-            ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
+            ? navigation.navigate('DashboardStack', { screen: 'Dashboard' })
             : navigation.goBack();
           setAssignLoading(false);
         })
@@ -140,26 +140,27 @@ const Assignments = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={staffID == null ? 'Assignment' : 'Delegation'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
         />
       </ImageBackground>
 
       {loading ? (
-        <View style={{justifyContent: 'center'}}>
+        <View style={{ justifyContent: 'center' }}>
           <ActivityIndicator
-            style={{marginTop: height / 3.5}}
+            style={{ marginTop: height / 3.5 }}
             color={COLORS.purple}
           />
         </View>
       ) : (
         <>
-          <View style={{width: width * 0.9}}>
+          <View style={{ width: width * 0.9 }}>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 marginBottom: 10,
+                zIndex: 4000,
               }}>
               <Text
                 style={{
@@ -172,8 +173,8 @@ const Assignments = props => {
               </Text>
               {lead?.Staff?.id ? (
                 <Input
-                  viewStyle={{paddingBottom: 10, width: '75%'}}
-                  inputStyle={{width: '100%'}}
+                  viewStyle={{ paddingBottom: 10, width: '75%' }}
+                  inputStyle={{ width: '100%' }}
                   value={
                     assignmentData?.operator?.filter(
                       item => item.value == assign,
@@ -210,6 +211,7 @@ const Assignments = props => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 marginBottom: 10,
+                zIndex: 3000,
               }}>
               <Text
                 style={{
@@ -243,6 +245,7 @@ const Assignments = props => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 marginBottom: 10,
+                zIndex: 2000,
               }}>
               <Text
                 style={{
@@ -275,6 +278,7 @@ const Assignments = props => {
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 marginBottom: 10,
+                zIndex: 1000,
               }}>
               <Text
                 style={{
@@ -311,11 +315,12 @@ const Assignments = props => {
               paddingHorizontal: 20,
               borderRadius: 20,
               marginTop: height / 20,
+              zIndex: -1
             }}>
             {assignLoading ? (
               <ActivityIndicator color={COLORS.purple} />
             ) : (
-              <Text style={{color: 'white', fontSize: 12, fontWeight: '400'}}>
+              <Text style={{ color: 'white', fontSize: 12, fontWeight: '400' }}>
                 Apply
               </Text>
             )}
