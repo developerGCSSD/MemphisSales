@@ -2,13 +2,9 @@ import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
 const SendSMS = async (request_id, data, token) => {
+  console.log('SendSMS', `${stagingUrl}/request/send_sms/${request_id}`, data);
+  
   try {
-    console.log(
-      'SendSMS',
-      `${stagingUrl}/request/send_sms/${request_id}`,
-      data,
-    );
-
     const response = await axios.post(
       `${stagingUrl}/request/send_sms/${request_id}`,
       data,

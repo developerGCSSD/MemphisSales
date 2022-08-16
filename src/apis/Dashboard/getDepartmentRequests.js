@@ -8,6 +8,11 @@ const GetDepartmentRequests = async (
   count,
   token,
 ) => {
+  console.log(
+    'GetDepartmentRequests',
+    `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
+  );
+
   try {
     const response = await axios.get(
       `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
@@ -18,10 +23,7 @@ const GetDepartmentRequests = async (
         },
       },
     );
-    console.log(
-      'GetDepartmentRequests',
-      `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
-    );
+
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetDepartmentRequests', error, error.response);

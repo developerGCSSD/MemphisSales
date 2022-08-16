@@ -5,26 +5,26 @@ const Assign = async (
   manager_id,
   staff_id,
   delegated_to,
-  departemt_id,
+  department_id,
   branch_id,
   request_id,
   token,
 ) => {
+  const data = {
+    manager_id: manager_id,
+    staff_id: staff_id,
+    delegated_to: delegated_to,
+    department_id: department_id,
+    branch_id: branch_id,
+    request_id: request_id,
+  };
+
+  console.log('Assign', `${stagingUrl}/request/assign_request`, data);
+
   try {
-    console.log(
-      'Assign',
-      `${stagingUrl}/request/assign_request/${manager_id}/${staff_id}/${delegated_to}/${departemt_id}/${branch_id}/${request_id}`,
-    );
     const response = await axios.post(
       `${stagingUrl}/request/assign_request`,
-      {
-        manager_id: manager_id,
-        staff_id: staff_id,
-        delegated_to: delegated_to,
-        department_id: departemt_id,
-        branch_id: branch_id,
-        request_id: request_id,
-      },
+      data,
       {
         headers: {
           'Content-Type': 'application/json',

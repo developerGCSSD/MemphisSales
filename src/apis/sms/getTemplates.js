@@ -2,6 +2,8 @@ import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetTemplates = async token => {
+  console.log('GetTemplates', `${stagingUrl}/request/sms_templates`);
+
   try {
     const response = await axios.get(`${stagingUrl}/request/sms_templates`, {
       headers: {
@@ -9,7 +11,7 @@ const GetTemplates = async token => {
         JWToken: token,
       },
     });
-    console.log('GetTemplates', `${stagingUrl}/request/sms_templates`);
+
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetTemplates', error, error.response);

@@ -23,6 +23,7 @@ const GetConfirmationRate = async (
     });
     URL += `/Company:${company}`;
   }
+  
   console.log('GetConfirmationRate', URL);
 
   try {

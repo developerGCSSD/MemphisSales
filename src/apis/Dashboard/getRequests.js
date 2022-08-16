@@ -10,15 +10,16 @@ const GetRequests = async (
   confirmed,
   token,
 ) => {
+  const url = confirmed
+    ? `${stagingUrl}/request/get_sales_requests/${salesID}/${
+        monthly == 1 ? 0 : type
+      }/${monthly == 1 ? 1 : 0}/${page}/${count}/${confirmed}`
+    : `${stagingUrl}/request/get_sales_requests/${salesID}/${
+        monthly == 1 ? 0 : type
+      }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
+  console.log('GetRequests', url);
+
   try {
-    const url = confirmed
-      ? `${stagingUrl}/request/get_sales_requests/${salesID}/${
-          monthly == 1 ? 0 : type
-        }/${monthly == 1 ? 1 : 0}/${page}/${count}/${confirmed}`
-      : `${stagingUrl}/request/get_sales_requests/${salesID}/${
-          monthly == 1 ? 0 : type
-        }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
-    console.log('GetRequests', url);
     const response = await axios.get(url, {
       headers: {
         type: 'api',

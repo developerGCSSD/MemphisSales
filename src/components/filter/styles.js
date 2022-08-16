@@ -3,8 +3,6 @@ import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
-  rbView: {flex: 1, alignItems: 'center', paddingHorizontal: 15},
-
   line: {
     backgroundColor: COLORS.blue,
     width: width / 2.7,
@@ -12,6 +10,8 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     marginTop: 5,
   },
+
+  rbView: {flex: 1, alignItems: 'center', paddingHorizontal: 15},
 
   header: {
     fontSize: 14,
@@ -29,46 +29,26 @@ const styles = StyleSheet.create({
     color: COLORS.purple,
   },
 
-  dropDownView: {
+  view: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%',
-    marginBottom: 25,
+    marginTop: 5,
+    marginBottom: 10,
   },
 
-  dropDown: {paddingBottom: 10, width: '48%'},
-
-  dropDownButton: {width: '100%'},
-
-  multisliderContainer: {alignItems: 'center', height: 15},
-
-  multisliderSelected: {backgroundColor: COLORS.orange, opacity: 0.5},
-
-  multisliderUnselected: {backgroundColor: COLORS.lightGrey1},
-
-  multisliderMarker: {
-    backgroundColor: COLORS.orange,
-    width: 20,
-    height: 20,
-  },
-
-  multisliderTrack: {height: 6, borderRadius: 5},
-
-  multisliderTextView: {
-    flexDirection: 'row',
+  opacity: {
+    width: width * 0.9,
+    height: 40,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'center',
-    width: width * 0.88,
-    justifyContent: 'space-between',
-    marginBottom: 25,
+    backgroundColor: COLORS.blue,
+    position: 'absolute',
+    bottom: height / 25,
   },
 
-  multisliderText: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: COLORS.grey1,
-  },
-
-  button: {marginVertical: height / 15},
+  opacityText: {color: COLORS.white, fontSize: 14, fontWeight: '500'},
 });
 
 export default styles;
