@@ -2,6 +2,11 @@ import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetAssignmentsData = async (requestID, token) => {
+  console.log(
+    'GetAssignmentsData',
+    `${stagingUrl}/request/list_assignment_data/${requestID}`,
+  );
+
   try {
     const response = await axios.get(
       `${stagingUrl}/request/list_assignment_data/${requestID}`,
@@ -11,10 +16,6 @@ const GetAssignmentsData = async (requestID, token) => {
           JWToken: token,
         },
       },
-    );
-    console.log(
-      'GetAssignmentsData',
-      `${stagingUrl}/request/list_assignment_data/${requestID}`,
     );
 
     return response.data;

@@ -6,6 +6,7 @@ const GetUserNotifications = (client_id, all, token) => {
     'GetUserNotifications',
     `${stagingUrl}/request/get_staff_notifications/${client_id}/${all}`,
   );
+
   return axios.get(
     `${stagingUrl}/request/get_staff_notifications/${client_id}/${all}`,
     {

@@ -2,6 +2,11 @@ import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetStaff = async (staffID, companyID, token) => {
+  console.log(
+    'GetStaff',
+    `${stagingUrl}/request/list_staff/${staffID}/${companyID}`,
+  );
+
   try {
     const response = await axios.get(
       `${stagingUrl}/request/list_staff/${staffID}/${companyID}`,
@@ -12,10 +17,7 @@ const GetStaff = async (staffID, companyID, token) => {
         },
       },
     );
-    console.log(
-      'GetStaff',
-      `${stagingUrl}/request/list_staff/${staffID}/${companyID}`,
-    );
+
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetStaff', error, error.response);

@@ -1,7 +1,12 @@
 import {stagingUrl} from '../baseUrl';
 import axios from 'axios';
 
-const GetNationalities = async (token) => {
+const GetNationalities = async token => {
+  console.log(
+    'GetNationalities',
+    `${stagingUrl}/api/clients_apis/get_counries_list`,
+  );
+
   try {
     const response = await axios.get(
       `${stagingUrl}/api/clients_apis/get_counries_list`,
@@ -12,10 +17,7 @@ const GetNationalities = async (token) => {
         },
       },
     );
-    console.log(
-      'GetNationalities',
-      `${stagingUrl}/api/clients_apis/get_counries_list`,
-    );
+
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetNationalities', error, error.response);

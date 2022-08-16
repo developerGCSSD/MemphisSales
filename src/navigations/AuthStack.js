@@ -3,6 +3,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import Splash from '../pages/splash';
 import Login from '../pages/login';
 import DashboardStack from './DashboardStack';
+
 export default function AuthStack({ navigation }) {
   const Stack = createNativeStackNavigator();
 
@@ -21,7 +22,6 @@ export default function AuthStack({ navigation }) {
         component={Login}
         options={{ headerShown: false }}
       />
-
 
       <Stack.Screen
         name="DashboardStack"

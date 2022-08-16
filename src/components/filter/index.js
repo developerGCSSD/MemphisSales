@@ -16,8 +16,8 @@ import GetNationalities from '../../apis/data/getNationalities';
 import GetOverdueTypes from '../../apis/data/getOverdueTypes';
 import GetStatuses from '../../apis/data/getStatuses';
 import GetLeadTypes from '../../apis/data/getLeadType';
-import {COLORS} from '../../res/colors';
 import Dropdown from '../dropdown';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Filter = props => {
@@ -217,12 +217,7 @@ const Filter = props => {
             <>
               <Text style={styles.text}>Leads Submitted in</Text>
 
-              <View
-                style={{
-                  flexDirection: 'row',
-                  justifyContent: 'space-between',
-                  marginBottom: 10,
-                }}>
+              <View style={{...styles.view, marginTop: 0}}>
                 <Dropdown
                   placeholder="Day"
                   open={id == 1}
@@ -278,12 +273,7 @@ const Filter = props => {
 
           <Text style={styles.text}>Leads Starting on</Text>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginBottom: 10,
-            }}>
+          <View style={{...styles.view, marginTop: 0}}>
             <Dropdown
               placeholder="Day"
               open={id == 4}
@@ -335,15 +325,10 @@ const Filter = props => {
             />
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 5,
-              marginBottom: 10,
-            }}>
+          <View style={styles.view}>
             <View>
               <Text style={styles.text}>Source</Text>
+
               <Dropdown
                 placeholder="All Sources"
                 open={id == 7}
@@ -380,13 +365,7 @@ const Filter = props => {
             </View>
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 5,
-              marginBottom: 10,
-            }}>
+          <View style={styles.view}>
             {!status ? (
               <View>
                 <Text style={styles.text}>Staff</Text>
@@ -409,6 +388,7 @@ const Filter = props => {
             ) : (
               <View>
                 <Text style={styles.text}>Overdue Status</Text>
+
                 <Dropdown
                   placeholder="Overdue Status"
                   open={id == 10}
@@ -428,6 +408,7 @@ const Filter = props => {
 
             <View>
               <Text style={styles.text}>Department</Text>
+
               <Dropdown
                 placeholder="All Departments"
                 open={id == 11}
@@ -445,13 +426,7 @@ const Filter = props => {
             </View>
           </View>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: 5,
-              marginBottom: 10,
-            }}>
+          <View style={styles.view}>
             <View>
               <Text style={styles.text}>Client Nationality</Text>
 
@@ -492,13 +467,7 @@ const Filter = props => {
           </View>
 
           {!status ? (
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                marginTop: 5,
-                marginBottom: 10,
-              }}>
+            <View style={styles.view}>
               {status ? null : (
                 <>
                   <View>
@@ -567,21 +536,8 @@ const Filter = props => {
               RBSheetRef.close();
               clearRequests();
             }}
-            style={{
-              width: width * 0.9,
-              height: 40,
-              borderRadius: 10,
-              alignItems: 'center',
-              justifyContent: 'center',
-              alignSelf: 'center',
-              backgroundColor: COLORS.blue,
-              position: 'absolute',
-              bottom: height / 25,
-            }}>
-            <Text
-              style={{color: COLORS.white, fontSize: 14, fontWeight: '500'}}>
-              Apply
-            </Text>
+            style={styles.opacity}>
+            <Text style={styles.opacityText}>Apply</Text>
           </TouchableOpacity>
         </ScrollView>
       </View>

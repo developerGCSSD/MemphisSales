@@ -2,6 +2,8 @@ import React from 'react';
 import {Dimensions, View} from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {COLORS} from '../../res/colors';
+import styles from './styles';
+
 const Dropdown = ({
   placeholder,
   open,
@@ -16,16 +18,12 @@ const Dropdown = ({
   zIndexInverse,
   style,
 }) => {
-  const {width, height} = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   return (
     <View style={{width: width * 0.9, ...style}}>
       <DropDownPicker
         placeholder={placeholder}
-        placeholderStyle={{
-          fontSize: 14,
-          fontWeight: '400',
-          color: COLORS.lightGrey2,
-        }}
+        placeholderStyle={styles.placeholderText}
         open={open}
         value={value}
         items={items}
@@ -36,7 +34,6 @@ const Dropdown = ({
           if (onSelectItem) onSelectItem(item);
           if (onPress && multiple == false) onPress();
           if (multiple == true) {
-            console.log(item);
             item.map(one => {
               if (one.value == 0) {
                 setValue([]);
@@ -53,20 +50,10 @@ const Dropdown = ({
         textStyle={{color: COLORS.black}}
         zIndex={zIndex}
         zIndexInverse={zIndexInverse}
-        style={{
-          borderWidth: 0,
-          width: '100%',
-          borderRadius: 0,
-          borderBottomColor: COLORS.lightGrey3,
-          borderBottomWidth: 1,
-          paddingHorizontal: 5,
-          paddingVertical: 6,
-          minHeight: 30,
-          backgroundColor: 'transparent',
-        }}
-        dropDownContainerStyle={{borderColor: COLORS.lightGrey3}}
+        style={styles.dropdown}
+        dropDownContainerStyle={styles.dropdownContainer}
         itemSeparator={true}
-        itemSeparatorStyle={{backgroundColor: COLORS.lightGrey3, height: 1}}
+        itemSeparatorStyle={styles.itemSeparator}
       />
     </View>
   );
