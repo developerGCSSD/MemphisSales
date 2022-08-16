@@ -118,7 +118,7 @@ steps:
     displayName: 'Install CocoaPods'
     inputs:
       workingDirectory: 'ios'
-      forceRepoUpdate: true
+      forceRepoUpdate: false
   # - script: pod update ZoomSDK
 
   - task: Xcode@5
