@@ -119,7 +119,7 @@ steps:
     inputs:
       workingDirectory: 'ios'
       forceRepoUpdate: true
-  - script: pod update ZoomSDK
+  # - script: pod update ZoomSDK
 
   - task: Xcode@5
     displayName: 'Build IPA'
