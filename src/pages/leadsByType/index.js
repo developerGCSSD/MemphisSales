@@ -13,9 +13,9 @@ import {
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
-import FilterRequests from '../../apis/dashboard/filterRequests';
-import GetRequests from '../../apis/dashboard/getRequests';
+import GetUnassignedRequests from '../../apis/Dashboard/getUnassignedRequests';
+import FilterRequests from '../../apis/Dashboard/filterRequests';
+import GetRequests from '../../apis/Dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';

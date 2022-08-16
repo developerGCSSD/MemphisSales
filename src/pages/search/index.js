@@ -10,7 +10,7 @@ import {
   FlatList,
 } from 'react-native';
 import {connect} from 'react-redux';
-import GetSearchData from '../../apis/dashboard/search';
+import GetSearchData from '../../apis/Dashboard/search';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';

@@ -41,7 +41,7 @@ const Reports = props => {
   const leadsManger =
     props.systemUser?.AccessPermissions['Leads Manager']._read;
   const leadsInbox = props.systemUser?.AccessPermissions['Leads Inbox']._create;
-
+  
   const renderData = [
     {
       type: 1,

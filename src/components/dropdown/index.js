@@ -1,60 +1,76 @@
 import React from 'react';
-import {View, Text, Image} from 'react-native';
-import SelectDropdown from 'react-native-select-dropdown';
-import styles from './styles';
+import {Dimensions, View} from 'react-native';
+import DropDownPicker from 'react-native-dropdown-picker';
+import {COLORS} from '../../res/colors';
 
 const Dropdown = ({
-  data,
   placeholder,
-  selectedValue,
-  viewStyle,
-  onSelect,
-  buttonStyle,
+  open,
+  value,
+  multiple,
+  onPress,
+  onSelectItem,
+  setOpen,
+  setValue,
+  items,
+  zIndex,
+  zIndexInverse,
   style,
-  rowTextForSelection,
-  disabled,
 }) => {
+  const {width, height} = Dimensions.get('window');
+
   return (
-    <View
-      style={{
-        ...styles.mainView,
-        ...viewStyle,
-      }}>
-      <SelectDropdown
-        disabled={disabled ?? false}
-        data={data}
-        onSelect={onSelect}
-        renderCustomizedButtonChild={() => {
-          return (
-            <>
-              {selectedValue ? (
-                <Text style={styles.selectedText}>{selectedValue}</Text>
-              ) : (
-                <Text style={styles.placeholderText}>{placeholder}</Text>
-              )}
-            </>
-          );
+    <View style={{width: width * 0.9, ...style}}>
+      <DropDownPicker
+        placeholder={placeholder}
+        placeholderStyle={{
+          fontSize: 14,
+          fontWeight: '400',
+          color: COLORS.lightGrey2,
         }}
-        renderDropdownIcon={() => {
-          return selectedValue ? (
-            <Image
-              style={styles.arrowImage}
-              source={require('../../../assets/images/bottomArrow2.png')}
-            />
-          ) : (
-            <Image source={require('../../../assets/images/bottomArrow.png')} />
-          );
+        open={open}
+        value={value}
+        items={items}
+        setOpen={setOpen}
+        setValue={setValue}
+        onPress={onPress}
+        onSelectItem={item => {
+          if (onSelectItem) onSelectItem(item);
+          if (onPress && multiple == false) onPress();
+
+          if (multiple == true) {
+            console.log(item);
+
+            item.map(one => {
+              if (one.value == 0) {
+                setValue([]);
+              }
+            });
+          }
         }}
-        rowTextForSelection={
-          rowTextForSelection ? rowTextForSelection : item => item
-        }
-        dropdownIconPosition={'right'}
-        buttonStyle={{
-          ...styles.button,
-          ...buttonStyle,
+        multiple={multiple}
+        mode="BADGE"
+        badgeColors={[COLORS.blue]}
+        badgeTextStyle={{color: COLORS.white}}
+        showBadgeDot={false}
+        disableBorderRadius={true}
+        textStyle={{color: COLORS.black}}
+        zIndex={zIndex}
+        zIndexInverse={zIndexInverse}
+        style={{
+          borderWidth: 0,
+          width: '100%',
+          borderRadius: 0,
+          borderBottomColor: COLORS.lightGrey3,
+          borderBottomWidth: 1,
+          paddingHorizontal: 5,
+          paddingVertical: 6,
+          minHeight: 30,
+          backgroundColor: 'transparent',
         }}
-        rowTextStyle={styles.rowText}
-        dropdownStyle={{...style}}
+        dropDownContainerStyle={{borderColor: COLORS.lightGrey3}}
+        itemSeparator={true}
+        itemSeparatorStyle={{backgroundColor: COLORS.lightGrey3, height: 1}}
       />
     </View>
   );

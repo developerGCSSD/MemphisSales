@@ -15,14 +15,14 @@ import {useIsFocused} from '@react-navigation/native';
 import {connect} from 'react-redux';
 import Toast from 'react-native-toast-message';
 import Modal from 'react-native-modal';
-import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
+import GetRequestMessages from '../../apis/Dashboard/getRequestMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
-import {getWhatsAppMessages} from '../../apis/dashboard/WhatsApp';
+import {getWhatsAppMessages} from '../../apis/Dashboard/WhatsApp';
 import {
   startZoomMeeting,
   sendZoomMeetingInvitation,
 } from '../../apis/Zoom/ZoomAPIs';
-import MessageCard from '../../components/messageCard';
+import MessageCard from '../../components/MessageCard';
 import {stagingUrl} from '../../apis/baseUrl';
 import Header from '../../components/header';
 import Card from '../../components/card';
@@ -445,6 +445,7 @@ const LeadDetails = props => {
             setValue={setSmsType}
             multiple={false}
             style={{width: '100%'}}
+            zIndex={1000}
           />
 
           <TouchableOpacity
