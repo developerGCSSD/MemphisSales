@@ -13,12 +13,13 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Toast from 'react-native-toast-message';
 import { connect } from 'react-redux';
+import { decode } from 'html-entities';
 import Header from '../../components/header';
 import Input from '../../components/input';
 import { COLORS } from '../../res/colors';
 import styles from './styles';
-import { SendWhatsAppMessage } from '../../apis/dashboard/WhatsApp';
-import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
+import { SendWhatsAppMessage } from '../../apis/Dashboard/WhatsApp';
+import GeneratePaymentLink from '../../apis/Dashboard/generatePaymentLink';
 import Autolink from 'react-native-autolink';
 import LoadingModal from '../../components/LoadingModal'
 import AuthButton from '../../components/authButton'
@@ -65,7 +66,7 @@ const WhatsAppMessage = props => {
                     bottomOffset: styles.toastOffset,
                     type: 'success',
                     text1: 'WhatsApp',
-                    text2: `WhatsApp Message sent successfully`,
+                    text2: `WhatsApp Message sent successfully ${decode('&#10004;')}`,
                 });
                 navigation.goBack();
                 setLoading(false);

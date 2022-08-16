@@ -33,34 +33,21 @@ const Filter = props => {
     clearRequests,
     onApply,
   } = props;
+  const [id, setID] = useState(0);
   const [submitDay, setSubmitDay] = useState();
-  const [submitDayOpen, setSubmitDayOpen] = useState(false);
   const [submitMonth, setSubmitMonth] = useState();
-  const [submitMonthOpen, setSubmitMonthOpen] = useState(false);
   const [submitYear, setSubmitYear] = useState();
-  const [submitYearOpen, setSubmitYearOpen] = useState(false);
   const [startDay, setStartDay] = useState();
-  const [startDayOpen, setStartDayOpen] = useState(false);
   const [startMonth, setStartMonth] = useState();
-  const [startMonthOpen, setStartMonthOpen] = useState(false);
   const [startYear, setStartYear] = useState();
-  const [startYearOpen, setStartYearOpen] = useState(false);
   const [department, setDepartment] = useState();
-  const [departmentOpen, setDepartmentOpen] = useState(false);
   const [source, setSource] = useState();
-  const [sourceOpen, setSourceOpen] = useState(false);
   const [staff, setStaff] = useState();
-  const [staffOpen, setStaffOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState();
-  const [selectedStatusOpen, setSelectedStatusOpen] = useState(false);
   const [subSource, setSubSource] = useState();
-  const [subSourceOpen, setSubSourceOpen] = useState(false);
   const [nationality, setNationality] = useState();
-  const [nationalityOpen, setNationalityOpen] = useState(false);
   const [type, setType] = useState();
-  const [typeOpen, setTypeOpen] = useState(false);
   const [overdue, setOverdue] = useState();
-  const [overdueOpen, setOverdueOpen] = useState(false);
 
   const [data, setData] = useState({
     departments: null,
@@ -72,8 +59,6 @@ const Filter = props => {
     leadTypes: null,
     overdue: null,
   });
-
-  console.log(overdue);
 
   const months = [
     {value: '0', label: 'Month'},
@@ -209,8 +194,6 @@ const Filter = props => {
     return years;
   };
 
-  console.log(submitDay);
-
   return (
     <RBSheet
       ref={ref => {
@@ -242,7 +225,7 @@ const Filter = props => {
                 }}>
                 <Dropdown
                   placeholder="Day"
-                  open={submitDayOpen}
+                  open={id == 1}
                   value={submitDay}
                   items={[
                     {label: 'Day'},
@@ -250,7 +233,7 @@ const Filter = props => {
                       return {label: i + 1, value: i + 1};
                     }),
                   ]}
-                  setOpen={setSubmitDayOpen}
+                  onPress={() => (id == 1 ? setID(0) : setID(1))}
                   setValue={setSubmitDay}
                   multiple={false}
                   style={{
@@ -262,10 +245,10 @@ const Filter = props => {
 
                 <Dropdown
                   placeholder="Month"
-                  open={submitMonthOpen}
+                  open={id == 2}
                   value={submitMonth}
                   items={months}
-                  setOpen={setSubmitMonthOpen}
+                  onPress={() => (id == 2 ? setID(0) : setID(2))}
                   setValue={setSubmitMonth}
                   multiple={false}
                   style={{
@@ -277,10 +260,10 @@ const Filter = props => {
 
                 <Dropdown
                   placeholder="Year"
-                  open={submitYearOpen}
+                  open={id == 3}
                   value={submitYear}
                   items={[{label: 'Year'}, ...generateArrayOfYears()]}
-                  setOpen={setSubmitYearOpen}
+                  onPress={() => (id == 3 ? setID(0) : setID(3))}
                   setValue={setSubmitYear}
                   multiple={false}
                   style={{
@@ -303,7 +286,7 @@ const Filter = props => {
             }}>
             <Dropdown
               placeholder="Day"
-              open={startDayOpen}
+              open={id == 4}
               value={startDay}
               items={[
                 {label: 'Day'},
@@ -311,7 +294,7 @@ const Filter = props => {
                   return {label: i + 1, value: i + 1};
                 }),
               ]}
-              setOpen={setStartDayOpen}
+              onPress={() => (id == 4 ? setID(0) : setID(4))}
               setValue={setStartDay}
               multiple={false}
               style={{
@@ -323,10 +306,10 @@ const Filter = props => {
 
             <Dropdown
               placeholder="Month"
-              open={startMonthOpen}
+              open={id == 5}
               value={startMonth}
               items={months}
-              setOpen={setStartMonthOpen}
+              onPress={() => (id == 5 ? setID(0) : setID(5))}
               setValue={setStartMonth}
               multiple={false}
               style={{
@@ -338,10 +321,10 @@ const Filter = props => {
 
             <Dropdown
               placeholder="Year"
-              open={startYearOpen}
+              open={id == 6}
               value={startYear}
               items={[{label: 'Year'}, ...generateArrayOfYears()]}
-              setOpen={setStartYearOpen}
+              onPress={() => (id == 6 ? setID(0) : setID(6))}
               setValue={setStartYear}
               multiple={false}
               style={{
@@ -363,10 +346,10 @@ const Filter = props => {
               <Text style={styles.text}>Source</Text>
               <Dropdown
                 placeholder="All Sources"
-                open={sourceOpen}
+                open={id == 7}
                 value={source}
-                items={data.sources}
-                setOpen={setSourceOpen}
+                items={data.sources ?? []}
+                onPress={() => (id == 7 ? setID(0) : setID(7))}
                 setValue={setSource}
                 multiple={false}
                 style={{
@@ -382,10 +365,10 @@ const Filter = props => {
 
               <Dropdown
                 placeholder="All Sub Sources"
-                open={subSourceOpen}
+                open={id == 8}
                 value={subSource}
-                items={data.subSources}
-                setOpen={setSubSourceOpen}
+                items={data.subSources ?? []}
+                onPress={() => (id == 8 ? setID(0) : setID(8))}
                 setValue={setSubSource}
                 multiple={false}
                 style={{
@@ -410,10 +393,10 @@ const Filter = props => {
 
                 <Dropdown
                   placeholder="All Staff"
-                  open={staffOpen}
+                  open={id == 9}
                   value={staff}
-                  items={data.staff}
-                  setOpen={setStaffOpen}
+                  items={data.staff ?? []}
+                  onPress={() => (id == 9 ? setID(0) : setID(9))}
                   setValue={setStaff}
                   multiple={false}
                   style={{
@@ -428,10 +411,10 @@ const Filter = props => {
                 <Text style={styles.text}>Overdue Status</Text>
                 <Dropdown
                   placeholder="Overdue Status"
-                  open={overdueOpen}
+                  open={id == 10}
                   value={overdue}
-                  items={data.overdue}
-                  setOpen={setOverdueOpen}
+                  items={data.overdue ?? []}
+                  onPress={() => (id == 10 ? setID(0) : setID(10))}
                   setValue={setOverdue}
                   multiple={false}
                   style={{
@@ -447,10 +430,10 @@ const Filter = props => {
               <Text style={styles.text}>Department</Text>
               <Dropdown
                 placeholder="All Departments"
-                open={departmentOpen}
+                open={id == 11}
                 value={department}
-                items={data.departments}
-                setOpen={setDepartmentOpen}
+                items={data.departments ?? []}
+                onPress={() => (id == 11 ? setID(0) : setID(11))}
                 setValue={setDepartment}
                 multiple={false}
                 style={{
@@ -474,10 +457,10 @@ const Filter = props => {
 
               <Dropdown
                 placeholder="All Countries"
-                open={nationalityOpen}
+                open={id == 12}
                 value={nationality}
-                items={data.nationalities}
-                setOpen={setNationalityOpen}
+                items={data.nationalities ?? []}
+                onPress={() => (id == 12 ? setID(0) : setID(12))}
                 setValue={setNationality}
                 multiple={false}
                 style={{
@@ -493,10 +476,10 @@ const Filter = props => {
 
               <Dropdown
                 placeholder="All Types"
-                open={typeOpen}
+                open={id == 13}
                 value={type}
-                items={data.leadTypes}
-                setOpen={setTypeOpen}
+                items={data.leadTypes ?? []}
+                onPress={() => (id == 13 ? setID(0) : setID(13))}
                 setValue={setType}
                 multiple={false}
                 style={{
@@ -523,10 +506,10 @@ const Filter = props => {
 
                     <Dropdown
                       placeholder="Status"
-                      open={selectedStatusOpen}
+                      open={id == 14}
                       value={selectedStatus}
-                      items={data.statuses}
-                      setOpen={setSelectedStatusOpen}
+                      items={data.statuses ?? []}
+                      onPress={() => (id == 14 ? setID(0) : setID(14))}
                       setValue={setSelectedStatus}
                       multiple={false}
                       style={{
@@ -544,10 +527,10 @@ const Filter = props => {
 
                 <Dropdown
                   placeholder="Overdue Status"
-                  open={overdueOpen}
+                  open={id == 15}
                   value={overdue}
-                  items={data.overdue}
-                  setOpen={setOverdueOpen}
+                  items={data.overdue ?? []}
+                  onPress={() => (id == 15 ? setID(0) : setID(15))}
                   setValue={setOverdue}
                   multiple={false}
                   style={{

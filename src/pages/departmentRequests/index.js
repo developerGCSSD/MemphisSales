@@ -12,9 +12,9 @@ import {
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import GetDepartmentRequests from '../../apis/dashboard/getDepartmentRequests';
+import GetDepartmentRequests from '../../apis/Dashboard/getDepartmentRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import FilterRequests from '../../apis/dashboard/filterRequests';
+import FilterRequests from '../../apis/Dashboard/filterRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';

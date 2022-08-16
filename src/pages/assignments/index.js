@@ -24,6 +24,7 @@ const Assignments = props => {
   const {width, height} = Dimensions.get('window');
   const lead = route.params.lead;
   const staffID = lead?.Request?.staff_id;
+  const [id, setID] = useState(0);
   const [assignmentData, setAssignmentData] = useState({});
   const [assignLoading, setAssignLoading] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -183,10 +184,10 @@ const Assignments = props => {
               ) : (
                 <Dropdown
                   placeholder="Assigned to"
-                  open={assignOpen}
+                  open={id == 1}
                   value={assign}
                   items={assignmentData.operator}
-                  setOpen={setAssignOpen}
+                  onPress={() => (id == 1 ? setID(0) : setID(1))}
                   setValue={setAssign}
                   multiple={false}
                   style={{
@@ -222,10 +223,10 @@ const Assignments = props => {
 
               <Dropdown
                 placeholder="Delegated to"
-                open={delegateOpen}
+                open={id == 2}
                 value={delegate}
                 items={assignmentData.operator}
-                setOpen={setDelegateOpen}
+                onPress={() => (id == 2 ? setID(0) : setID(2))}
                 setValue={setDelegate}
                 multiple={false}
                 style={{
@@ -255,10 +256,10 @@ const Assignments = props => {
 
               <Dropdown
                 placeholder="Department"
-                open={departmentOpen}
+                open={id == 3}
                 value={department}
                 items={assignmentData.departments}
-                setOpen={setDepartmentOpen}
+                onPress={() => (id == 3 ? setID(0) : setID(3))}
                 setValue={setDepartment}
                 multiple={false}
                 style={{
@@ -287,10 +288,10 @@ const Assignments = props => {
 
               <Dropdown
                 placeholder="Branch"
-                open={branchOpen}
+                open={id == 4}
                 value={branch}
                 items={assignmentData.branches}
-                setOpen={setBranchOpen}
+                onPress={() => (id == 4 ? setID(0) : setID(4))}
                 setValue={setBranch}
                 multiple={false}
                 style={{

@@ -21,10 +21,7 @@ const ReportFilter = props => {
   const companyPermission =
     props.systemUser?.AccessPermissions['Manage All Companies']._update;
   const {RBSheetRef, setRef, response, data, Setting, type} = props;
-  const [companyOpen, setCompanyOpen] = useState(false);
-  const [departmentOpen, setDepartmentOpen] = useState(false);
-  const [staffOpen, setStaffOpen] = useState(false);
-  const [currencyOpen, setCurrencyOpen] = useState(false);
+  const [id, setID] = useState(0);
   const [startDatePickerVisible, setStartDatePickerVisibility] =
     useState(false);
   const [endDatePickerVisible, setEndDatePickerVisibility] = useState(false);
@@ -69,15 +66,19 @@ const ReportFilter = props => {
 
               <Dropdown
                 placeholder="All Companies"
-                open={companyOpen}
+                open={id == 1}
                 value={company}
-                items={[
-                  {label: 'All Companies'},
-                  ...response?.companies.map(item => {
-                    return {label: item.name, value: item.id};
-                  }),
-                ]}
-                setOpen={setCompanyOpen}
+                items={
+                  response
+                    ? [
+                        {label: 'All Companies'},
+                        ...response?.companies.map(item => {
+                          return {label: item.name, value: item.id};
+                        }),
+                      ]
+                    : []
+                }
+                onPress={() => (id == 1 ? setID(0) : setID(1))}
                 setValue={setCompany}
                 multiple={true}
                 zIndex={4000}
@@ -161,12 +162,12 @@ const ReportFilter = props => {
 
             <Dropdown
               placeholder="All Departments"
-              open={departmentOpen}
+              open={id == 2}
               value={departments}
               items={response?.departments.map(item => {
                 return {label: item.name, value: item.id};
               })}
-              setOpen={setDepartmentOpen}
+              onPress={() => (id == 2 ? setID(0) : setID(2))}
               setValue={setDepartments}
               multiple={true}
               zIndex={3000}
@@ -181,15 +182,19 @@ const ReportFilter = props => {
 
                 <Dropdown
                   placeholder="All Staff"
-                  open={staffOpen}
+                  open={id == 3}
                   value={staff}
-                  items={[
-                    {label: 'All Staff'},
-                    ...response?.staffArray.map(item => {
-                      return {label: item.name, value: item.id};
-                    }),
-                  ]}
-                  setOpen={setStaffOpen}
+                  items={
+                    response
+                      ? [
+                          {label: 'All Staff'},
+                          ...response?.staffArray.map(item => {
+                            return {label: item.name, value: item.id};
+                          }),
+                        ]
+                      : []
+                  }
+                  onPress={() => (id == 3 ? setID(0) : setID(3))}
                   setValue={setStaff}
                   multiple={false}
                   zIndex={2000}
@@ -202,15 +207,19 @@ const ReportFilter = props => {
 
                 <Dropdown
                   placeholder="All Currencies"
-                  open={currencyOpen}
+                  open={id == 4}
                   value={currency}
-                  items={[
-                    {label: 'All Currencies'},
-                    ...response?.currencies.map(item => {
-                      return {label: item.name, value: item.id};
-                    }),
-                  ]}
-                  setOpen={setCurrencyOpen}
+                  items={
+                    response
+                      ? [
+                          {label: 'All Currencies'},
+                          ...response?.currencies.map(item => {
+                            return {label: item.name, value: item.id};
+                          }),
+                        ]
+                      : []
+                  }
+                  onPress={() => (id == 4 ? setID(0) : setID(4))}
                   setValue={setCurrency}
                   multiple={false}
                   zIndex={1000}
