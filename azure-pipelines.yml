@@ -111,7 +111,7 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
-  - script: cd ios && rm Podfile.lock && rm -rf ~/Library/Developer/Xcode/DerivedData
+  - script: cd ios && rm Podfile.lock 
 
 
 
