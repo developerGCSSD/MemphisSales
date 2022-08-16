@@ -112,9 +112,6 @@ steps:
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
   - script: cd ios && rm Podfile.lock 
-
-
-
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
     inputs:
