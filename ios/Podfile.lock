@@ -441,6 +441,8 @@ PODS:
     - React
   - RNCAsyncStorage (1.17.5):
     - React-Core
+  - RNCClipboard (1.10.0):
+    - React-Core
   - RNDateTimePicker (6.3.1):
     - React-Core
   - RNFBApp (14.9.3):
@@ -470,15 +472,15 @@ PODS:
     - React-Core
   - RNVoipPushNotification (3.3.0):
     - React-Core
-  - RNZoomUs (6.13.0):
+  - RNZoomUs (6.14.1):
     - React
-    - ZoomSDK (= 5.11.0.3907)
+    - ZoomSDK (= 5.11.3.4099.1)
   - SocketRocket (0.6.0)
   - TwilioVoice (6.4.3)
   - Yoga (1.14.0)
   - YogaKit (1.18.1):
     - Yoga (~> 1.14)
-  - ZoomSDK (5.11.0.3907)
+  - ZoomSDK (5.11.3.4099.1)
 
 DEPENDENCIES:
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
@@ -547,6 +549,7 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - RNCallKeep (from `../node_modules/react-native-callkeep`)
   - "RNCAsyncStorage (from `../node_modules/@react-native-async-storage/async-storage`)"
+  - "RNCClipboard (from `../node_modules/@react-native-clipboard/clipboard`)"
   - "RNDateTimePicker (from `../node_modules/@react-native-community/datetimepicker`)"
   - "RNFBApp (from `../node_modules/@react-native-firebase/app`)"
   - "RNFBCrashlytics (from `../node_modules/@react-native-firebase/crashlytics`)"
@@ -675,6 +678,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-callkeep"
   RNCAsyncStorage:
     :path: "../node_modules/@react-native-async-storage/async-storage"
+  RNCClipboard:
+    :path: "../node_modules/@react-native-clipboard/clipboard"
   RNDateTimePicker:
     :path: "../node_modules/@react-native-community/datetimepicker"
   RNFBApp:
@@ -766,6 +771,7 @@ SPEC CHECKSUMS:
   ReactCommon: bf2888a826ceedf54b99ad1b6182d1bc4a8a3984
   RNCallKeep: 0654c8913d1bd24a3441c588b22503828793ad63
   RNCAsyncStorage: 81187912cc9a5c2591ddb161e03e587688afb764
+  RNCClipboard: f1736c75ab85b627a4d57587edb4b60999c4dd80
   RNDateTimePicker: 95e0cb71cba4c2f08c62444029f834e6168a2b96
   RNFBApp: b6276fc67748c7174275cace56776f0228ae58b2
   RNFBCrashlytics: 060164c05ace3cce7dde2a4ae28eb0ee626ac11e
@@ -776,12 +782,12 @@ SPEC CHECKSUMS:
   RNScreens: 40a2cb40a02a609938137a1e0acfbf8fc9eebf19
   RNVectorIcons: 7923e585eaeb139b9f4531d25a125a1500162a0b
   RNVoipPushNotification: 14bb5a389588ea1cbee4706a55df99950687fd6d
-  RNZoomUs: de93794c97bfe1a32ffc2f73529a3f755f2cb182
+  RNZoomUs: 89ea5081c709114c3db8a7cfbf8fa37014499bf5
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
   TwilioVoice: 577a3c58f77032a141a56c4050a8fb802618835c
   Yoga: 17cd9a50243093b547c1e539c749928dd68152da
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
-  ZoomSDK: b9de22f6df2b7d727ec58b1d54aebbb13c96ab11
+  ZoomSDK: ec21cf6a159bc0586de3fcad60e1594a25dd5ed8
 
 PODFILE CHECKSUM: 726135beafb77557d760bc3f41e4eadf3770fabe
 
