@@ -1,7 +1,7 @@
 import React from 'react';
-import {Dimensions, View} from 'react-native';
+import { Dimensions, View } from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 const Dropdown = ({
   placeholder,
   open,
@@ -16,9 +16,9 @@ const Dropdown = ({
   zIndexInverse,
   style,
 }) => {
-  const {width, height} = Dimensions.get('window');
+  const { width, height } = Dimensions.get('window');
   return (
-    <View style={{width: width * 0.9, ...style}}>
+    <View style={{ width: width * 0.9, zIndex: zIndex, ...style }}>
       <DropDownPicker
         placeholder={placeholder}
         placeholderStyle={{
@@ -47,10 +47,10 @@ const Dropdown = ({
         multiple={multiple}
         mode="BADGE"
         badgeColors={[COLORS.blue]}
-        badgeTextStyle={{color: COLORS.white}}
+        badgeTextStyle={{ color: COLORS.white }}
         showBadgeDot={false}
         disableBorderRadius={true}
-        textStyle={{color: COLORS.black}}
+        textStyle={{ color: COLORS.black }}
         zIndex={zIndex}
         zIndexInverse={zIndexInverse}
         style={{
@@ -64,9 +64,9 @@ const Dropdown = ({
           minHeight: 30,
           backgroundColor: 'transparent',
         }}
-        dropDownContainerStyle={{borderColor: COLORS.lightGrey3}}
+        dropDownContainerStyle={{ borderColor: COLORS.lightGrey3 }}
         itemSeparator={true}
-        itemSeparatorStyle={{backgroundColor: COLORS.lightGrey3, height: 1}}
+        itemSeparatorStyle={{ backgroundColor: COLORS.lightGrey3, height: 1 }}
       />
     </View>
   );

@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Toast from 'react-native-toast-message';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import GetTemplateMessage from '../../apis/sms/getTemplateMessage';
 import LoadingModal from '../../components/LoadingModal';
 import GetTemplates from '../../apis/sms/getTemplates';
@@ -20,15 +20,15 @@ import Dropdown from '../../components/dropdown';
 import SendSMS from '../../apis/sms/sendSMS';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const SMS = props => {
-  const {navigation, route} = props;
+  const { navigation, route } = props;
   const lead = route.params?.lead;
   const isCustom = route.params?.isCustom;
   const templateDisable = route.params?.templateDisable;
-  const {width, height} = Dimensions.get('window');
+  const { width, height } = Dimensions.get('window');
   const [templates, setTemplates] = useState(null);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [loadingModal, setLoadingModal] = useState(false);
@@ -45,11 +45,11 @@ const SMS = props => {
       GetTemplates(props.systemUser.token)
         .then(response => {
           console.log(response.events);
-          setTemplates([{value: 0, label: ''}, ...response.events]);
+          setTemplates([{ value: 0, label: '' }, ...response.events]);
           console.log(
             'TEMLATEEEEEEEES',
             templates?.map(item => {
-              return {label: item.name, value: item.id};
+              return { label: item.name, value: item.id };
             }),
           );
         })
@@ -89,13 +89,13 @@ const SMS = props => {
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="SMS"
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
         />
       </ImageBackground>
 
       <ScrollView
-        style={{alignSelf: 'center', width: width * 0.9}}
-        contentContainerStyle={{paddingBottom: height / 12}}>
+        style={{ alignSelf: 'center', width: width * 0.9 }}
+        contentContainerStyle={{ paddingBottom: height / 12 }}>
         {isCustom == false ? (
           <>
             <Text
@@ -108,12 +108,13 @@ const SMS = props => {
             </Text>
 
             <Dropdown
+              zIndex={1000}
               placeholder="Choose Template"
               open={templateOpen}
               value={selectedTemplate}
               items={
                 templates?.map(item => {
-                  return {label: item.name, value: item.id};
+                  return { label: item.name, value: item.id };
                 }) ?? []
               }
               onSelectItem={selectedItem => {
