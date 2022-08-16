@@ -111,7 +111,7 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
-  - script: cd ios && pod update ZoomSDK
+  - script: cd ios && rm Podfile.lock
 
 
   - task: CocoaPods@0
