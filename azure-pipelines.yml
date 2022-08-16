@@ -111,6 +111,8 @@ steps:
       provisioningProfileLocation: 'secureFiles'
       provProfileSecureFile: 'MemphisSales.mobileprovision'
       removeProfile: true
+  - script: cd ios && pod update ZoomSDK
+
 
   - task: CocoaPods@0
     displayName: 'Install CocoaPods'
