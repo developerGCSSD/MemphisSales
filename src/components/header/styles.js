@@ -1,7 +1,8 @@
 import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const {width} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     flexDirection: 'row',
@@ -11,11 +12,10 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  leftView:{flexDirection: 'row'},
+  leftView: {flexDirection: 'row'},
 
+  menuOpacity: {width: width / 7.2, top: 2},
 
-  menuOpacity:{width: width / 7.2, top: 2},
-  
   leftOpacity: {
     width: width / 3,
     flexDirection: 'row',
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
   countView: {
     bottom: 5,
     left: 12,
-    backgroundColor:'#D23A3A',
+    backgroundColor: '#D23A3A',
     minHeight: 20,
     minWidth: 20,
     borderRadius: 10,

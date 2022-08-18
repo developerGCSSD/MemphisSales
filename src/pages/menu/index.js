@@ -2,7 +2,6 @@ import React from 'react';
 import {
   View,
   ImageBackground,
-  Dimensions,
   TouchableOpacity,
   Text,
   Image,
@@ -16,7 +15,6 @@ import styles from './styles';
 
 const Menu = props => {
   const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']?._read;
   const assignPermission =

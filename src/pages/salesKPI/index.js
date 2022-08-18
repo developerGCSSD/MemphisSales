@@ -1,12 +1,6 @@
 import moment from 'moment';
 import React, {useEffect, useState} from 'react';
-import {
-  Dimensions,
-  SafeAreaView,
-  Text,
-  View,
-  ActivityIndicator,
-} from 'react-native';
+import {SafeAreaView, Text, View, ActivityIndicator} from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
 import GetSalesKPI from '../../apis/reports/getSalesKPI';
@@ -16,7 +10,6 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const salesKPI = props => {
-  const {width, height} = Dimensions.get('window');
   const [loading, setLoading] = useState(true);
   const [viewHeight, setViewHeight] = useState();
   const [data, setData] = useState(null);

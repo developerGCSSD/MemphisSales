@@ -2,18 +2,19 @@ import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
     flex: 1,
   },
 
-  imageBackground:{
+  imageBackground: {
     marginBottom: height / 30,
     height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 
-  header:{
+  header: {
     marginHorizontal: width / 15,
     color: COLORS.purple,
     marginTop: 5,
@@ -22,16 +23,16 @@ const styles = StyleSheet.create({
     bottom: 10,
   },
 
-  text:{color: COLORS.black, fontSize: 12},
+  text: {color: COLORS.black, fontSize: 12},
 
   loadView: {height: height / 2, justifyContent: 'center'},
 
-  footerView:{
+  footerView: {
     marginTop: 10,
     marginBottom: height / 7,
   },
 
-  loadingText:{
+  loadingText: {
     color: COLORS.purple,
     fontSize: 14,
     fontWeight: 'bold',
@@ -39,11 +40,11 @@ const styles = StyleSheet.create({
     padding: 5,
   },
 
-  loadingView:{
+  loadingView: {
     marginTop: 10,
     marginBottom: height / 7,
   },
-  
+
   emptyView: {
     alignItems: 'center',
     justifyContent: 'center',

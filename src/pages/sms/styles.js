@@ -2,6 +2,7 @@ import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
@@ -17,18 +18,18 @@ const styles = StyleSheet.create({
 
   contentContainer: {paddingBottom: height / 12},
 
-  text1:{
+  text1: {
     fontSize: 12,
     fontWeight: '500',
     color: COLORS.purple,
   },
 
-  text2:{
+  text2: {
     fontSize: 12,
     fontWeight: '400',
     color: COLORS.black,
   },
-  
+
   inputView: {
     width: '100%',
     borderColor: COLORS.lightGrey3,

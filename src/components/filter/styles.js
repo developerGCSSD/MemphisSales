@@ -2,6 +2,7 @@ import {Dimensions, StyleSheet} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   line: {
     backgroundColor: COLORS.blue,

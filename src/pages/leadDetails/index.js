@@ -487,6 +487,7 @@ const LeadDetails = props => {
                 }}
                 image={item.image}
                 cardStyles={styles.card}
+                details={true}
               />
             );
           })}

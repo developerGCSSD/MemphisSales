@@ -20,7 +20,7 @@ import styles from './styles';
 
 const Dashboard = props => {
   const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [searchText, setSearchText] = useState(null);

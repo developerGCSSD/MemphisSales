@@ -13,6 +13,7 @@ const Card = ({
   disabled,
   cardStyles,
   countStyles,
+  details,
 }) => {
   return (
     <DropShadow
@@ -38,7 +39,12 @@ const Card = ({
         <View
           style={{
             ...styles.mainView,
-            bottom: count && disabled != true ? 10 : 0,
+            bottom:
+              count && disabled != true && !details
+                ? 10
+                : details && count
+                ? 5
+                : 0,
           }}>
           <View style={styles.imageView}>
             <Image style={styles.image} source={image}></Image>

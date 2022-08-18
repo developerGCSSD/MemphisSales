@@ -2,25 +2,25 @@ import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
     flex: 1,
   },
 
-  imageBackground:{
+  imageBackground: {
     marginBottom: height / 30,
     height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
-  
 
-  searchModal:{
+  searchModal: {
     margin: 0,
     alignItems: 'center',
     justifyContent: 'flex-start',
     paddingTop: 10,
   },
-  
+
   cardsMainView: {alignItems: 'center'},
 
   cardsView: {

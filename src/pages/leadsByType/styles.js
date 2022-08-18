@@ -2,18 +2,19 @@ import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.grey,
     flex: 1,
   },
 
-  imageBackground:{
+  imageBackground: {
     marginBottom: height / 30,
     height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 
-  monthlyTotal:{
+  monthlyTotal: {
     marginHorizontal: width / 15,
     color: COLORS.purple,
     marginTop: 5,
@@ -22,15 +23,14 @@ const styles = StyleSheet.create({
     bottom: 10,
   },
 
-  activityIndicator:{marginTop: height / 10},
+  activityIndicator: {marginTop: height / 10},
 
-
-  flatListFooterView:{
+  flatListFooterView: {
     marginTop: 10,
     marginBottom: height / 7,
   },
 
-  flatListFooterText:{
+  flatListFooterText: {
     color: COLORS.purple,
     fontSize: 14,
     fontWeight: 'bold',
@@ -38,11 +38,11 @@ const styles = StyleSheet.create({
     padding: 5,
   },
 
-  flatListFooterBottomView:{
+  flatListFooterBottomView: {
     marginTop: 10,
     marginBottom: height / 15,
   },
-  
+
   loadView: {height: height / 2, justifyContent: 'center'},
 
   emptyView: {
