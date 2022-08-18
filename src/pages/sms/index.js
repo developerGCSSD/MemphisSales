@@ -41,7 +41,7 @@ const SMS = props => {
     if (isCustom == false) {
       GetTemplates(props.systemUser.token)
         .then(response => {
-          setTemplates([{value: 0, label: ''}, ...response.events]);
+          setTemplates([{value: 0, label: ''}, ...response?.events]);
         })
         .catch(error => console.error('GetTemplates Call', error));
     }
