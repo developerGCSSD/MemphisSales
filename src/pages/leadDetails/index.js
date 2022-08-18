@@ -8,7 +8,6 @@ import {
   FlatList,
   Image,
   SafeAreaView,
-  Platform,
   ImageBackground,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
@@ -42,7 +41,7 @@ import styles from './styles';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   const templateDisable = route.params.templateDisable;
   const smsMaxCount = route.params.smsMaxCount;
   const statuses = route.params?.statuses;
