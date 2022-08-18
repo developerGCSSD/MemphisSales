@@ -7,10 +7,10 @@ const ReportItem = ({header, CA, arrived, confirmed}) => (
     <View style={styles.view2}>
       <Text style={styles.boldText}>{header}</Text>
 
-      <View style={{...styles.rowView, width: '50%'}}>
-        <Text style={{...styles.text1, width: '30%'}}>C/A</Text>
+      <View style={styles.rowView}>
+        <Text style={{...styles.text1}}>C/A</Text>
 
-        <Text style={{...styles.text2, width: '70%'}}>{CA}%</Text>
+        <Text style={{...styles.text2}}>{CA}%</Text>
       </View>
     </View>
 

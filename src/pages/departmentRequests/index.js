@@ -150,7 +150,7 @@ const DepartmentRequests = props => {
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
-          leftViewStyle={{bottom: 7}}
+          leftViewStyle={{bottom: unReadNotifications ? 7 : 0}}
           leftPress={() => navigation.goBack()}
           rightImage={require('../../../assets/images/filter.png')}
           rightViewStyle={{

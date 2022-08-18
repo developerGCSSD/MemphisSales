@@ -176,6 +176,7 @@ const SMS = props => {
                 {
                   is_custom: isCustom,
                   message: sms,
+                  staff_id: props.systemUser.id,
                 },
                 props.systemUser.token,
               )

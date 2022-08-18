@@ -181,7 +181,7 @@ const LeadsByType = props => {
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
-          leftViewStyle={{bottom: 7}}
+          leftViewStyle={{bottom: unReadNotifications ? 7 : 0}}
           leftPress={() => navigation.goBack()}
           rightImage={
             type == 40 ? null : require('../../../assets/images/filter.png')

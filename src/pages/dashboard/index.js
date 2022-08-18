@@ -80,7 +80,7 @@ const Dashboard = props => {
           }}
           mainViewStyle={{top: 15}}
           leftIconImage={require('../../../assets/images/search.png')}
-          leftViewStyle={{bottom: 8}}
+          leftViewStyle={{bottom: unReadNotifications ? 8 : 0}}
           leftPress={() => setModalVisible(true)}
           menu
           menuPress={() => navigation.navigate('Menu')}

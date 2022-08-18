@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const Assign = async (
@@ -19,11 +19,11 @@ const Assign = async (
     request_id: request_id,
   };
 
-  console.log('Assign', `${stagingUrl}/request/assign_request`, data);
+  console.log('Assign', `${baseUrl}/request/assign_request`, data);
 
   try {
     const response = await axios.post(
-      `${stagingUrl}/request/assign_request`,
+      `${baseUrl}/request/assign_request`,
       data,
       {
         headers: {

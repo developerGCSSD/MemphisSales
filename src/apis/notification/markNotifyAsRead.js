@@ -1,16 +1,16 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const MarkNotifyAsRead = async (data, token) => {
   console.log(
     'MarkNotifyAsRead',
-    `${stagingUrl}/request/mark_staff_notif_as_readed`,
+    `${baseUrl}/request/mark_staff_notif_as_readed`,
     data,
   );
 
   try {
     const response = await axios.post(
-      `${stagingUrl}/request/mark_staff_notif_as_readed`,
+      `${baseUrl}/request/mark_staff_notif_as_readed`,
       data,
       {
         headers: {

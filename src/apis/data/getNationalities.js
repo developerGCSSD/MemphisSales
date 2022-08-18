@@ -1,15 +1,15 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetNationalities = async token => {
   console.log(
     'GetNationalities',
-    `${stagingUrl}/api/clients_apis/get_counries_list`,
+    `${baseUrl}/api/clients_apis/get_counries_list`,
   );
 
   try {
     const response = await axios.get(
-      `${stagingUrl}/api/clients_apis/get_counries_list`,
+      `${baseUrl}/api/clients_apis/get_counries_list`,
       {
         headers: {
           type: 'api',

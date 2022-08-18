@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetRequests = async (
@@ -11,10 +11,10 @@ const GetRequests = async (
   token,
 ) => {
   const url = confirmed
-    ? `${stagingUrl}/request/get_sales_requests/${salesID}/${
+    ? `${baseUrl}/request/get_sales_requests/${salesID}/${
         monthly == 1 ? 0 : type
       }/${monthly == 1 ? 1 : 0}/${page}/${count}/${confirmed}`
-    : `${stagingUrl}/request/get_sales_requests/${salesID}/${
+    : `${baseUrl}/request/get_sales_requests/${salesID}/${
         monthly == 1 ? 0 : type
       }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
   console.log('GetRequests', url);

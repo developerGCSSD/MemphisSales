@@ -1,15 +1,15 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetAssignmentsData = async (requestID, token) => {
   console.log(
     'GetAssignmentsData',
-    `${stagingUrl}/request/list_assignment_data/${requestID}`,
+    `${baseUrl}/request/list_assignment_data/${requestID}`,
   );
 
   try {
     const response = await axios.get(
-      `${stagingUrl}/request/list_assignment_data/${requestID}`,
+      `${baseUrl}/request/list_assignment_data/${requestID}`,
       {
         headers: {
           type: 'api',

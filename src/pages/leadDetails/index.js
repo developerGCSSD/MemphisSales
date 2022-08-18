@@ -28,7 +28,7 @@ import {
   startZoomMeeting,
   sendZoomMeetingInvitation,
 } from '../../apis/zoom/ZoomAPIs';
-import {stagingUrl} from '../../apis/baseUrl';
+import {baseUrl} from '../../apis/baseUrl';
 import {
   overdueColors,
   overdue_status_key,
@@ -191,7 +191,7 @@ const LeadDetails = props => {
           position: 'bottom',
           type: 'error',
           text1: 'Zoom Meeting Error',
-          text2: error.response.data.message,
+          text2: error?.response?.data?.message,
         });
       });
   };
@@ -422,7 +422,7 @@ const LeadDetails = props => {
             setOpen={setSmsOpen}
             setValue={setSmsType}
             multiple={false}
-            style={{width: '100%'}}
+            style={{width: '100%', marginBottom: 5}}
             zIndex={1000}
           />
 
@@ -547,7 +547,7 @@ const LeadDetails = props => {
               fullMessage={
                 item.WaMes.type == 'text'
                   ? item.WaMes.text
-                  : `${stagingUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`
+                  : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`
               }
               date={item.WaMes.created.split(' ')[0]}
               messageType={item.WaMes.type}

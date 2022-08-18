@@ -1,6 +1,5 @@
 import React, {useEffect, useState} from 'react';
 import {
-  Dimensions,
   SafeAreaView,
   Text,
   View,
@@ -34,12 +33,10 @@ const confirmationRate = props => {
       .then(response => {
         setData(response);
         props.setting('data', response);
-        props.setting(
-          'company',
-          response?.companies?.filter(
-            item => item.id == props.systemUser.company_id,
-          )[0]?.id ?? 0,
-        );
+        const responseCompanies = response?.companies?.filter(
+          item => item.id == props.systemUser.company_id,
+        )[0];
+        props.setting('company', responseCompanies?.id ?? 0);
         setLoading(false);
       })
       .catch(error => console.error('GetConfirmationRate Call', error));
@@ -79,6 +76,10 @@ const confirmationRate = props => {
                   const iConfirmed = item?.iconfirmed ?? 0;
                   const eRequests = item?.erequests ?? 0;
                   const eConfirmed = item?.econfirmed ?? 0;
+                  const iCA =
+                    iConfirmed / iRequests ? iConfirmed / iRequests : 0.0;
+                  const eCA =
+                    eConfirmed / eRequests ? eConfirmed / eRequests : 0.0;
                   return (
                     <View style={styles.flatListView}>
                       <Text style={styles.staffName}>{item.name}</Text>
@@ -102,11 +103,7 @@ const confirmationRate = props => {
                           <View style={styles.view1}>
                             <ReportItem
                               header="Internal"
-                              CA={
-                                (iConfirmed / iRequests
-                                  ? iConfirmed / iRequests
-                                  : 0.0) * (100).toFixed(2)
-                              }
+                              CA={(iCA * 100).toFixed(2)}
                               arrived={iRequests}
                               confirmed={iConfirmed}
                             />
@@ -123,11 +120,7 @@ const confirmationRate = props => {
                           <View style={styles.view1}>
                             <ReportItem
                               header="External"
-                              CA={
-                                (eConfirmed / eRequests
-                                  ? eConfirmed / eRequests
-                                  : 0.0) * (100).toFixed(2)
-                              }
+                              CA={(eCA * 100).toFixed(2)}
                               arrived={eRequests}
                               confirmed={eConfirmed}
                             />

@@ -1,15 +1,15 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GeneratePaymentLink = async (requestID, token) => {
   console.log(
     'GeneratePaymentLink',
-    `${stagingUrl}/request/get_payment_link/${requestID}`,
+    `${baseUrl}/request/get_payment_link/${requestID}`,
   );
 
   try {
     const response = await axios.get(
-      `${stagingUrl}/request/get_payment_link/${requestID}`,
+      `${baseUrl}/request/get_payment_link/${requestID}`,
       {
         headers: {
           type: 'api',
