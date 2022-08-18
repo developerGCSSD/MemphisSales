@@ -60,7 +60,6 @@ const styles = StyleSheet.create({
 
   mainView: {
     backgroundColor: COLORS.white,
-    alignItems: 'center',
     width: width * 0.9,
     alignSelf: 'center',
     borderRadius: 5,
@@ -68,6 +67,12 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
+  buttonsView:{flexDirection: 'row', alignSelf: 'flex-end'},
+
+  replyImage:{width: 15, height: 15, marginRight: 10},
+
+  assignImage:{width: 18, height: 18, marginRight: 10},
+  
   header: {
     fontSize: 12,
     fontWeight: '400',

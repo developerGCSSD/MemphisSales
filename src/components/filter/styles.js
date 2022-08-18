@@ -23,17 +23,17 @@ const styles = StyleSheet.create({
 
   scrollView: {width: '100%'},
 
-  text: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: COLORS.purple,
-  },
-
-  view: {
+  dropdownView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 5,
     marginBottom: 10,
+  },
+
+  text: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: COLORS.purple,
   },
 
   opacity: {

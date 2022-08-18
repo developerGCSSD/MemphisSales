@@ -1,28 +1,29 @@
-import 'react-native-gesture-handler';
-import React, { useEffect } from 'react';
-import { Dimensions, LogBox, Text, View } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { useNetInfo } from '@react-native-community/netinfo';
+import React, {useEffect} from 'react';
+import {Dimensions, LogBox, Text, View} from 'react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import {useNetInfo} from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
 import SyncStorage from 'sync-storage';
-import { Provider } from 'react-redux';
-import { requestPermission } from './src/notifications/FCMService';
-import AuthStack from './src/navigations/AuthStack';
+import 'react-native-gesture-handler';
+import {Provider} from 'react-redux';
+import {requestPermission} from './src/notifications/FCMService';
+import {initializeZoom} from './src/apis/zoom/ZoomAPIs';
+import AuthStack from './src/navigation/AuthStack';
 import storeConfig from './src/redux/store';
-import { COLORS } from './src/res/colors';
-import { initializeZoom } from './src/apis/Zoom/ZoomAPIs'
+import {COLORS} from './src/res/colors';
+
 const App = () => {
-  const { width, height } = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   const internetConnection = useNetInfo();
 
   useEffect(() => {
     const onRegister = token => {
-      console.log('APP ONREGISTER NOTIFICATIONS', token);
+      console.log('APP ON REGISTER NOTIFICATIONS', token);
       SyncStorage.set('FCMToken', token);
     };
     requestPermission(onRegister);
 
-    initializeZoom()
+    initializeZoom();
   }, []);
 
   LogBox.ignoreAllLogs(true);
@@ -30,7 +31,6 @@ const App = () => {
   return (
     <Provider store={storeConfig}>
       <NavigationContainer>
-
         <AuthStack />
         <Toast />
         {internetConnection.isConnected == false ? (
@@ -43,7 +43,7 @@ const App = () => {
               alignItems: 'center',
               paddingVertical: 10,
             }}>
-            <Text style={{ color: 'white', fontSize: 16 }}>
+            <Text style={{color: 'white', fontSize: 16}}>
               No Internet Connection
             </Text>
           </View>

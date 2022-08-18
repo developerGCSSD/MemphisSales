@@ -66,10 +66,7 @@ const Dashboard = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftText={''}
@@ -92,17 +89,10 @@ const Dashboard = props => {
 
       <Modal
         onBackdropPress={() => {
-          // setSearchText(null);
-          // setText(null);
           setModalVisible(!modalVisible);
         }}
         isVisible={modalVisible}
-        style={{
-          margin: 0,
-          alignItems: 'center',
-          justifyContent: 'flex-start',
-          paddingTop: 10,
-        }}
+        style={styles.searchModal}
         backdropOpacity={0.2}>
         <Search
           placeholder="Search"
@@ -185,7 +175,7 @@ const Dashboard = props => {
             });
           }}
           image={require('../../../assets/images/postponed.png')}
-          count={props.statusCount ? props.statusCount['F_4']?.Count : null} //backend
+          count={props.statusCount ? props.statusCount['F_4']?.Count : null}
         />
 
         <Card
@@ -198,7 +188,7 @@ const Dashboard = props => {
             });
           }}
           image={require('../../../assets/images/canceled.png')}
-          count={props.statusCount ? props.statusCount['F_5']?.Count : null} //backend
+          count={props.statusCount ? props.statusCount['F_5']?.Count : null}
         />
       </View>
 
@@ -242,7 +232,6 @@ const Dashboard = props => {
               navigation.navigate('Reports');
             }}
             image={require('../../../assets/images/reports.png')}
-            //count={props.statusCount ? props.statusCount['monthly']?.Count : null}
           />
         ) : null}
       </View>

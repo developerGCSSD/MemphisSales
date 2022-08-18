@@ -1,11 +1,16 @@
-import { StyleSheet, Dimensions, Platform } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
     flex: 1,
+  },
+
+  imageBackground: {
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 
   alertContentContainer: {
@@ -21,7 +26,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: { fontSize: 12 },
+  alertConfirmButtonText: {fontSize: 12},
 
   textInputView: {
     flexDirection: 'row',
@@ -50,7 +55,7 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
 
-  addEmailOpacity: { width: '10%', alignItems: 'center' },
+  addEmailOpacity: {width: '10%', alignItems: 'center'},
 
   messageView: {
     minHeight: height / 2,
@@ -68,7 +73,7 @@ const styles = StyleSheet.create({
     height: height * 0.5,
     alignSelf: 'center',
     margin: 15,
-    resizeMode: 'contain'
+    resizeMode: 'contain',
   },
 
   editorView: {
@@ -129,13 +134,13 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  linkStyle: { color: '#0000EE' },
+  linkStyle: {color: '#0000EE'},
 
   whatsAppEditorContainer: {
     minHeight: height / 2.4,
     paddingTop: 10,
     paddingHorizontal: 10,
-    fontSize: 16
+    fontSize: 16,
   },
 
   sendMessageOptions: {
@@ -143,8 +148,8 @@ const styles = StyleSheet.create({
     minHeight: '8%',
     alignItems: 'flex-start',
     justifyContent: 'center',
-    paddingHorizontal: 10
-  }
+    paddingHorizontal: 10,
+  },
 });
 
 export default styles;

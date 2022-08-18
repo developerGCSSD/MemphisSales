@@ -23,8 +23,8 @@ const LeadCard = ({
     </View>
   );
 
-  const Row = (image1, text1, image2, text2) => (
-    <View style={styles.rowView}>
+  const Row = (image1, text1, image2, text2, viewStyle) => (
+    <View style={{...styles.rowView, ...viewStyle}}>
       {rowItem(image1, text1)}
       {rowItem(image2, text2)}
     </View>
@@ -35,68 +35,65 @@ const LeadCard = ({
       <TouchableOpacity
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
-        <View style={{marginBottom: 10}}>
-          <View style={{flexDirection: 'row', alignSelf: 'flex-end'}}>
-            {type == 2 || type == 6 ? (
-              <TouchableOpacity
-                style={{...styles.assignOpacity, marginRight: 5}}
-                onPress={onReplyPress}>
-                <Image
-                  style={{width: 15, height: 15, marginRight: 10}}
-                  source={require('../../../assets/images/whiteReply.png')}></Image>
-                <Text style={styles.newReplyText}>Reply</Text>
-              </TouchableOpacity>
-            ) : null}
+        <View style={styles.buttonsView}>
+          {type == 2 || type == 6 ? (
+            <TouchableOpacity
+              style={{...styles.assignOpacity, marginRight: 5}}
+              onPress={onReplyPress}>
+              <Image
+                style={styles.replyImage}
+                source={require('../../../assets/images/whiteReply.png')}></Image>
+                
+              <Text style={styles.newReplyText}>Reply</Text>
+            </TouchableOpacity>
+          ) : null}
 
-            {assignPermission == 1 ? (
-              <TouchableOpacity
-                style={styles.assignOpacity}
-                onPress={onAssignmentPress}>
-                <Image
-                  style={{width: 18, height: 18, marginRight: 10}}
-                  source={
-                    type == 40 || lead?.Request?.staff_id == null
-                      ? require('../../../assets/images/assign.png')
-                      : require('../../../assets/images/whiteDelegate.png')
-                  }></Image>
-                <Text style={styles.newReplyText}>
-                  {type == 40 || lead?.Request?.staff_id == null
-                    ? 'Assign'
-                    : 'Delegate'}
-                </Text>
-              </TouchableOpacity>
-            ) : null}
-          </View>
+          {assignPermission == 1 ? (
+            <TouchableOpacity
+              style={styles.assignOpacity}
+              onPress={onAssignmentPress}>
+              <Image
+                style={styles.assignImage}
+                source={
+                  type == 40 || lead?.Request?.staff_id == null
+                    ? require('../../../assets/images/assign.png')
+                    : require('../../../assets/images/whiteDelegate.png')
+                }></Image>
 
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-            <Text style={styles.header}>Client Details</Text>
-          </View>
-
-          {Row(
-            require('../../../assets/images/user.png'),
-            lead.Client?.email,
-            require('../../../assets/images/calendar.png'),
-            moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
-          )}
+              <Text style={styles.newReplyText}>
+                {type == 40 || lead?.Request?.staff_id == null
+                  ? 'Assign'
+                  : 'Delegate'}
+              </Text>
+            </TouchableOpacity>
+          ) : null}
         </View>
 
-        <View style={{marginBottom: 10}}>
-          <Text style={styles.header}>Lead Details</Text>
+        <Text style={styles.header}>Client Details</Text>
 
-          {Row(
-            require('../../../assets/images/tag.png'),
-            lead.Department.name,
-            require('../../../assets/images/world.png'),
-            lead.Source.source,
-          )}
+        {Row(
+          require('../../../assets/images/user.png'),
+          lead.Client?.email,
+          require('../../../assets/images/calendar.png'),
+          moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
+          {marginBottom: 10},
+        )}
 
-          {Row(
-            require('../../../assets/images/report.png'),
-            lead?.Client?.Country?.nationality,
-            require('../../../assets/images/info.png'),
-            lead?.Request?.id,
-          )}
-        </View>
+        <Text style={styles.header}>Lead Details</Text>
+
+        {Row(
+          require('../../../assets/images/tag.png'),
+          lead.Department.name,
+          require('../../../assets/images/world.png'),
+          lead.Source.source,
+        )}
+
+        {Row(
+          require('../../../assets/images/report.png'),
+          lead?.Client?.Country?.nationality,
+          require('../../../assets/images/info.png'),
+          lead?.Request?.id,
+        )}
       </TouchableOpacity>
     </DropShadow>
   );

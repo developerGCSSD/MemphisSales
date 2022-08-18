@@ -35,8 +35,6 @@ const Splash = props => {
       }
     });
 
-    //removeUserSession('userToken');
-
     retrieveUserSession('userToken')
       .then(userData => {
         if (userData) {
@@ -64,7 +62,7 @@ const Splash = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'LOGIN');
+  //console.log(state, 'SPLASH');
   return {
     systemData: state.authReducer.systemUser,
   };

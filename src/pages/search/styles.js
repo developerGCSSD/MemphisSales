@@ -8,17 +8,42 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  cardsMainView: {alignItems: 'center'},
-
-  cardsView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: width * 0.95,
-    alignSelf: 'center',
+  imageBackground:{
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
+
+  header:{
+    marginHorizontal: width / 15,
+    color: COLORS.purple,
+    marginTop: 5,
+    fontSize: 14,
+    fontWeight: 'bold',
+    bottom: 10,
+  },
+
+  text:{color: COLORS.black, fontSize: 12},
 
   loadView: {height: height / 2, justifyContent: 'center'},
 
+  footerView:{
+    marginTop: 10,
+    marginBottom: height / 7,
+  },
+
+  loadingText:{
+    color: COLORS.purple,
+    fontSize: 14,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    padding: 5,
+  },
+
+  loadingView:{
+    marginTop: 10,
+    marginBottom: height / 7,
+  },
+  
   emptyView: {
     alignItems: 'center',
     justifyContent: 'center',

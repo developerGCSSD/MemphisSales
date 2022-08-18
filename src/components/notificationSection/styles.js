@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     color: COLORS.black,
     textAlign: 'justify',
     marginLeft: 15,
-    width:'90%'
+    width: '90%',
   },
 
   text2: {
@@ -32,6 +32,25 @@ const styles = StyleSheet.create({
     marginTop: 5,
     borderBottomWidth: 0,
   },
+
+  rowView: {flexDirection: 'row'},
+
+  allOpacity:{
+    marginHorizontal: 10,
+    alignSelf: 'flex-end',
+    paddingVertical: 10,
+  },
+  
+  opacity: {
+    marginLeft: width / 8,
+    paddingVertical: 5,
+  },
+
+  opacityText:{
+    color: COLORS.purple,
+    fontSize: 12,
+    fontWeight: '400',
+  }
 });
 
 export default styles;

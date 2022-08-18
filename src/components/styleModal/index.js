@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, Text, FlatList, TouchableOpacity, Dimensions} from 'react-native';
+import {View, Text, FlatList, TouchableOpacity} from 'react-native';
 import Modal from 'react-native-modal';
 import {COLORS} from '../../res/colors';
 import styles from './styles';

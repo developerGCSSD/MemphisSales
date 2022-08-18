@@ -35,14 +35,16 @@ const Card = ({
           </View>
         ) : null}
 
-        <View style={{alignItems: 'center', top: count || !disabled ? 0 : 10}}>
-          <View style={{height: '60%', justifyContent: 'center'}}>
-            <Image
-              style={{width: 30, height: 30, resizeMode: 'contain'}}
-              source={image}></Image>
+        <View
+          style={{
+            ...styles.mainView,
+            bottom: count && disabled != true ? 10 : 0,
+          }}>
+          <View style={styles.imageView}>
+            <Image style={styles.image} source={image}></Image>
           </View>
 
-          <View style={{height: '40%'}}>
+          <View style={styles.textView}>
             <Text
               style={{
                 ...styles.text,

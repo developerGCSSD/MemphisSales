@@ -1,8 +1,6 @@
-import moment from 'moment';
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   Dimensions,
-  Image,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -10,17 +8,17 @@ import {
 } from 'react-native';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import RBSheet from 'react-native-raw-bottom-sheet';
-import { connect } from 'react-redux';
-import { COLORS } from '../../res/colors';
+import {connect} from 'react-redux';
+import moment from 'moment';
 import Dropdown from '../dropdown';
 import Input from '../input';
 import styles from './styles';
 
 const ReportFilter = props => {
-  const { width, height } = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
   const companyPermission =
     props.systemUser?.AccessPermissions['Manage All Companies']._update;
-  const { RBSheetRef, setRef, response, data, Setting, type } = props;
+  const {RBSheetRef, setRef, response, data, Setting, type} = props;
   const [id, setID] = useState(0);
   const [startDatePickerVisible, setStartDatePickerVisibility] =
     useState(false);
@@ -72,11 +70,11 @@ const ReportFilter = props => {
                 items={
                   response
                     ? [
-                      { label: 'All Companies' },
-                      ...response?.companies.map(item => {
-                        return { label: item.name, value: item.id };
-                      }),
-                    ]
+                        {label: 'All Companies'},
+                        ...response?.companies.map(item => {
+                          return {label: item.name, value: item.id};
+                        }),
+                      ]
                     : []
                 }
                 onPress={() => (id == 1 ? setID(0) : setID(1))}
@@ -88,7 +86,7 @@ const ReportFilter = props => {
             </View>
           ) : null}
 
-          <View style={{ marginTop: type == 3 ? 0 : 10 }}>
+          <View style={{marginTop: type == 3 ? 0 : 10}}>
             <Text style={styles.text}>Start Date</Text>
 
             <Input
@@ -123,7 +121,7 @@ const ReportFilter = props => {
             />
           </View>
 
-          <View style={{ marginTop: 10 }}>
+          <View style={{marginTop: 10}}>
             <Text style={styles.text}>End Date</Text>
 
             <Input
@@ -165,8 +163,8 @@ const ReportFilter = props => {
             placeholder="All Departments"
             open={id == 2}
             value={departments}
-            items={response?.departments.map(item => {
-              return { label: item.name, value: item.id };
+            items={response?.departments?.map(item => {
+              return {label: item.name, value: item.id};
             })}
             onPress={() => (id == 2 ? setID(0) : setID(2))}
             setValue={setDepartments}
@@ -187,11 +185,11 @@ const ReportFilter = props => {
                 items={
                   response
                     ? [
-                      { label: 'All Staff' },
-                      ...response?.staffArray.map(item => {
-                        return { label: item.name, value: item.id };
-                      }),
-                    ]
+                        {label: 'All Staff'},
+                        ...response?.staffArray?.map(item => {
+                          return {label: item.name, value: item.id};
+                        }),
+                      ]
                     : []
                 }
                 onPress={() => (id == 3 ? setID(0) : setID(3))}
@@ -211,11 +209,11 @@ const ReportFilter = props => {
                 items={
                   response
                     ? [
-                      { label: 'All Currencies' },
-                      ...response?.currencies.map(item => {
-                        return { label: item.name, value: item.id };
-                      }),
-                    ]
+                        {label: 'All Currencies'},
+                        ...response?.currencies?.map(item => {
+                          return {label: item.name, value: item.id};
+                        }),
+                      ]
                     : []
                 }
                 onPress={() => (id == 4 ? setID(0) : setID(4))}
@@ -236,21 +234,8 @@ const ReportFilter = props => {
               Setting('currency', currency ?? 0);
               RBSheetRef.close();
             }}
-            style={{
-              width: width * 0.9,
-              height: 40,
-              borderRadius: 10,
-              alignItems: 'center',
-              justifyContent: 'center',
-              alignSelf: 'center',
-              backgroundColor: COLORS.blue,
-              position: 'absolute',
-              bottom: height / 25,
-            }}>
-            <Text
-              style={{ color: COLORS.white, fontSize: 14, fontWeight: '500' }}>
-              Apply
-            </Text>
+            style={styles.applyOpacity}>
+            <Text style={styles.applyOpacityText}>Apply</Text>
           </TouchableOpacity>
         </ScrollView>
       </View>

@@ -1,11 +1,13 @@
-import { StyleSheet, Dimensions } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {StyleSheet, Dimensions} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
-  mainView: {
-    backgroundColor: COLORS.grey,
-    flex: 1,
+  headerView: {
+    flexDirection: 'row',
+    width: width * 0.9,
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 
   headerText: {
@@ -14,6 +16,69 @@ const styles = StyleSheet.create({
     color: COLORS.purple,
     marginLeft: width * 0.05,
     marginBottom: width * 0.02,
+  },
+
+  assignOpacity: {
+    backgroundColor: COLORS.blue,
+    flexDirection: 'row',
+    alignSelf: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 7,
+    borderRadius: 5,
+  },
+
+  assignImage: {width: 18, height: 18, marginRight: 10},
+
+  text: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '400',
+  },
+
+  actionButtonsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-evenly',
+    marginVertical: 5,
+  },
+
+  newReplyOpacity: {
+    padding: 7,
+    backgroundColor: COLORS.blue,
+    alignItems: 'center',
+    alignSelf: 'flex-start',
+    borderRadius: 5,
+    width: width * 0.2,
+  },
+
+  topTabList: {
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    padding: 10,
+  },
+
+  topTabText: {fontSize: 12, fontWeight: '400'},
+
+  footerView: {marginBottom: height * 0.05},
+
+  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
+
+  noContentView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: height / 8,
+  },
+
+  noContentText: {
+    color: COLORS.purple,
+    fontWeight: '500',
+    fontSize: 12,
+  },
+
+  mainView: {
+    backgroundColor: COLORS.grey,
+    flex: 1,
   },
 
   alertContent: {width: width * 0.75, height: 100},
@@ -27,65 +92,6 @@ const styles = StyleSheet.create({
 
   alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
 
-  topTabList: {
-    // flexGrow: 1,
-    justifyContent: 'space-between',
-    paddingHorizontal: 20,
-    padding: 10,
-  },
-
-  topTabText: {fontSize: 12, fontWeight: '400'},
-
-  newReplyOpacity: {
-    padding: 7,
-    backgroundColor: COLORS.blue,
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    borderRadius: 5,
-    width: width * 0.2,
-  },
-
-  assignOpacity: {
-    backgroundColor: COLORS.blue,
-    flexDirection: 'row',
-    alignSelf: 'flex-start',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 7,
-    borderRadius: 5,
-  },
-
-  newReplyText: {
-    color: COLORS.white,
-    fontSize: 12,
-    fontWeight: '400',
-  },
-
-  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
-
-  flatList: {
-    width: '95%',
-    alignSelf: 'center',
-  },
-  noContentView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: height / 8,
-  },
-
-  noContentText: {
-    color: COLORS.purple,
-    fontWeight: '500',
-    fontSize: 12,
-  },
-
-  actionButtonsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
-    marginVertical: 5,
-  },
-
   cardsView: {
     flexGrow: 1,
     marginBottom: 20,
@@ -93,12 +99,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     width: width * 0.95,
     alignSelf: 'center',
-  },
-
-  card: {
-    height: height * 0.1,
-    width: width * 0.28,
-    marginTop: height / 40,
   },
 
   cardLatestMessageHint: {
@@ -112,6 +112,39 @@ const styles = StyleSheet.create({
     minWidth: 'auto',
     minHeight: 'auto',
     paddingHorizontal: 1,
+  },
+
+  card: {
+    height: height * 0.1,
+    width: width * 0.28,
+    marginTop: height / 40,
+  },
+
+  flatList: {
+    width: '95%',
+    alignSelf: 'center',
+  },
+
+  modalView: {
+    backgroundColor: COLORS.white,
+    padding: 20,
+    borderRadius: 10,
+  },
+
+  chooseOpacity: {
+    backgroundColor: COLORS.blue,
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    alignSelf: 'center',
+    marginTop: height / 25,
+  },
+
+  chooseText: {color: COLORS.white, fontSize: 12, fontWeight: '400'},
+
+  imageBackground: {
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 });
 

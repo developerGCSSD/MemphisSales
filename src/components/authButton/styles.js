@@ -1,7 +1,6 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import {StyleSheet} from 'react-native';
 import {COLORS} from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
 const styles = StyleSheet.create({
   opacity: {
     width: '90%',

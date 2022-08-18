@@ -10,7 +10,7 @@ import {
   FlatList,
 } from 'react-native';
 import {connect} from 'react-redux';
-import GetSearchData from '../../apis/Dashboard/search';
+import GetSearchData from '../../apis/dashboard/search';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import {COLORS} from '../../res/colors';
@@ -63,10 +63,7 @@ const Search = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
@@ -78,19 +75,8 @@ const Search = props => {
       </ImageBackground>
 
       <>
-        <Text
-          style={{
-            marginHorizontal: width / 15,
-            color: COLORS.purple,
-            marginTop: 5,
-            fontSize: 14,
-            fontWeight: 'bold',
-            bottom: 10,
-          }}>
-          Search result for{' '}
-          <Text style={{color: COLORS.black, fontSize: 12}}>
-            "{searchText}"
-          </Text>
+        <Text style={styles.header}>
+          Search result for <Text style={styles.text}>"{searchText}"</Text>
         </Text>
 
         {loading ? (
@@ -112,29 +98,13 @@ const Search = props => {
             onEndReachedThreshold={0.1}
             ListFooterComponent={() => {
               return loadingMore ? (
-                <View
-                  style={{
-                    marginTop: 10,
-                    marginBottom: height / 7,
-                  }}>
+                <View style={styles.footerView}>
                   <ActivityIndicator color={COLORS.purple} size={'large'} />
-                  <Text
-                    style={{
-                      color: COLORS.purple,
-                      fontSize: 14,
-                      fontWeight: 'bold',
-                      textAlign: 'center',
-                      padding: 5,
-                    }}>
-                    Loading...
-                  </Text>
+
+                  <Text style={styles.loadingText}>Loading...</Text>
                 </View>
               ) : (
-                <View
-                  style={{
-                    marginTop: 10,
-                    marginBottom: height / 7,
-                  }}></View>
+                <View style={styles.loadingView}></View>
               );
             }}
             renderItem={({item, index}) => (
@@ -175,7 +145,7 @@ const Search = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'DASHBOARD');
+  //console.log(state, 'SEARCH');
   return {
     systemUser: state.authReducer?.systemUser?.data,
   };

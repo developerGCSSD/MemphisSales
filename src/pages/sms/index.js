@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   View,
   Text,
@@ -11,47 +11,38 @@ import {
 } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Toast from 'react-native-toast-message';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import GetTemplateMessage from '../../apis/sms/getTemplateMessage';
-import LoadingModal from '../../components/LoadingModal';
+import LoadingModal from '../../components/loadingModal';
 import GetTemplates from '../../apis/sms/getTemplates';
 import AuthButton from '../../components/authButton';
 import Dropdown from '../../components/dropdown';
 import SendSMS from '../../apis/sms/sendSMS';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const SMS = props => {
-  const { navigation, route } = props;
+  const {navigation, route} = props;
   const lead = route.params?.lead;
   const isCustom = route.params?.isCustom;
   const templateDisable = route.params?.templateDisable;
-  const { width, height } = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
   const [templates, setTemplates] = useState(null);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [loadingModal, setLoadingModal] = useState(false);
   const [buttonLoading, setButtonLoading] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
-  const [sms, setSms] = useState('');
-  const [smsError, setSmsError] = useState('');
   const [templateError, setTemplateError] = useState('');
-
-  console.log(selectedTemplate);
+  const [smsError, setSmsError] = useState('');
+  const [sms, setSms] = useState('');
 
   useEffect(() => {
     if (isCustom == false) {
       GetTemplates(props.systemUser.token)
         .then(response => {
-          console.log(response.events);
-          setTemplates([{ value: 0, label: '' }, ...response.events]);
-          console.log(
-            'TEMLATEEEEEEEES',
-            templates?.map(item => {
-              return { label: item.name, value: item.id };
-            }),
-          );
+          setTemplates([{value: 0, label: ''}, ...response.events]);
         })
         .catch(error => console.error('GetTemplates Call', error));
     }
@@ -65,7 +56,6 @@ const SMS = props => {
     )
       .then(response => {
         setLoadingModal(false);
-        console.log(response);
         setSms(response.message);
       })
       .catch(error => {
@@ -79,33 +69,23 @@ const SMS = props => {
       <LoadingModal isVisible={loadingModal} />
 
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="SMS"
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
       <ScrollView
-        style={{ alignSelf: 'center', width: width * 0.9 }}
-        contentContainerStyle={{ paddingBottom: height / 12 }}>
+        style={styles.scrollView}
+        contentContainerStyle={styles.contentContainer}>
         {isCustom == false ? (
           <>
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '500',
-                color: COLORS.purple,
-              }}>
-              SMS Template*
-            </Text>
+            <Text style={styles.text1}>SMS Template*</Text>
 
             <Dropdown
               zIndex={1000}
@@ -114,7 +94,7 @@ const SMS = props => {
               value={selectedTemplate}
               items={
                 templates?.map(item => {
-                  return { label: item.name, value: item.id };
+                  return {label: item.name, value: item.id};
                 }) ?? []
               }
               onSelectItem={selectedItem => {
@@ -133,12 +113,7 @@ const SMS = props => {
             />
           </>
         ) : (
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: '400',
-              color: COLORS.black,
-            }}>
+          <Text style={styles.text2}>
             You can attach the following link to your sms text for further
             communication{'\n'}
             <TouchableOpacity
@@ -153,13 +128,7 @@ const SMS = props => {
                   text2: 'Communication link have been copied successfully',
                 });
               }}>
-              <Text
-                selectable={true}
-                style={{
-                  fontSize: 12,
-                  fontWeight: '400',
-                  color: COLORS.black,
-                }}>
+              <Text selectable={true} style={styles.text2}>
                 {lead?.Request?.sms_commnuication_link}
               </Text>
             </TouchableOpacity>
@@ -172,9 +141,7 @@ const SMS = props => {
 
         <Text
           style={{
-            fontSize: 12,
-            fontWeight: '500',
-            color: COLORS.purple,
+            ...styles.text1,
             marginTop: 15,
           }}>
           SMS*
@@ -204,16 +171,6 @@ const SMS = props => {
             if (selectedTemplate == null && isCustom == false)
               setTemplateError(true);
             else {
-              // Toast.show({
-              //   position: 'bottom',
-              //   bottomOffset:
-              //     Platform.OS == 'android' ? height / 15 : height / 11.5,
-              //   type: 'success',
-              //   text1: 'Send SMS',
-              //   text2: `SMS have been sent successfully`,
-              // });
-              // navigation.goBack();
-
               setButtonLoading(true);
               SendSMS(
                 lead?.Request?.id,
@@ -223,8 +180,7 @@ const SMS = props => {
                 },
                 props.systemUser.token,
               )
-                .then(response => {
-                  console.log(response);
+                .then(() => {
                   setButtonLoading(false);
                   Toast.show({
                     position: 'bottom',

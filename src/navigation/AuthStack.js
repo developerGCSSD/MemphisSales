@@ -1,8 +1,8 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import DashboardStack from './DashboardStack';
 import Splash from '../pages/splash';
 import Login from '../pages/login';
-import DashboardStack from './DashboardStack';
 
 export default function AuthStack({ navigation }) {
   const Stack = createNativeStackNavigator();

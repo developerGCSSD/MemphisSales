@@ -1,7 +1,8 @@
 import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const {width} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   rowItemView: {
     flexDirection: 'row',
@@ -37,6 +38,8 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     padding: 10,
   },
+
+  view: {marginBottom: 10},
 
   header: {
     fontSize: 12,

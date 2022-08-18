@@ -32,7 +32,6 @@ const styles = StyleSheet.create({
   view3: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    //backgroundColor: 'red',
     width: width * 0.9,
     alignItems: 'center',
   },
@@ -42,13 +41,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '500',
     color: COLORS.purple,
-    //backgroundColor: 'green',
   },
 
   inputView: {
     width: '72%',
     marginTop: 5,
-    //backgroundColor: 'yellow',
   },
 
   input: {width: '100%'},

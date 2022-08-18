@@ -1,7 +1,7 @@
-import { Dimensions, StyleSheet } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {Dimensions, StyleSheet} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 const styles = StyleSheet.create({
   mainView: {
     flexDirection: 'row',
@@ -21,11 +21,11 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  view: { width: '10%', justifyContent: 'center', alignItems: 'center' },
+  view: {width: '10%', justifyContent: 'center', alignItems: 'center'},
 
-  image: { width: 20, height: 20, right: 5 },
+  image: {width: 20, height: 20, right: 5},
 
-  opacity: { width: '10%', justifyContent: 'center', alignItems: 'center' },
+  opacity: {width: '10%', justifyContent: 'center', alignItems: 'center'},
 });
 
 export default styles;

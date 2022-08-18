@@ -1,9 +1,11 @@
 import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const {width} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
+  mainView: {width: width * 0.9},
+
   placeholderText: {
     fontSize: 14,
     fontWeight: '400',

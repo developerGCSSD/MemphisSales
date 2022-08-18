@@ -16,7 +16,7 @@ import styles from './styles';
 
 const Profile = props => {
   const {navigation} = props;
-  const {width, height} = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
 
   return (
     <SafeAreaView style={styles.mainView}>

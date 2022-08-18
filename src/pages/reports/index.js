@@ -3,25 +3,23 @@ import {
   Dimensions,
   ImageBackground,
   SafeAreaView,
-  Platform,
   Text,
   TouchableOpacity,
   FlatList,
-  View,
 } from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
-import Header from '../../components/header';
 import ReportFilter from '../../components/reportFilter';
-import {COLORS} from '../../res/colors';
-import ConfirmationRate from '../confirmationRate';
 import IncomePerOperator from '../incomePerOperator';
+import ConfirmationRate from '../confirmationRate';
+import Header from '../../components/header';
 import SalesKPI from '../salesKPI';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const Reports = props => {
-  const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const {navigation} = props;
+  const {width} = Dimensions.get('window');
   const [type, setType] = useState(1);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filter, setFilter] = useState(false);
@@ -41,7 +39,7 @@ const Reports = props => {
   const leadsManger =
     props.systemUser?.AccessPermissions['Leads Manager']._read;
   const leadsInbox = props.systemUser?.AccessPermissions['Leads Inbox']._create;
-  
+
   const renderData = [
     {
       type: 1,
@@ -101,6 +99,7 @@ const Reports = props => {
     setCurrency(0);
     setData(null);
   };
+
   return (
     <SafeAreaView style={styles.mainView}>
       <ReportFilter
@@ -117,10 +116,7 @@ const Reports = props => {
       />
 
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
@@ -142,13 +138,8 @@ const Reports = props => {
       <FlatList
         data={renderData}
         horizontal
-        style={{alignSelf: 'center', flexGrow: 0}}
-        contentContainerStyle={{
-          width: width * 0.95,
-          justifyContent: 'space-between',
-          paddingHorizontal: 2,
-          marginBottom: 10,
-        }}
+        style={styles.flatList}
+        contentContainerStyle={styles.flatListContentContainer}
         renderItem={({item}) => {
           return (
             <DropShadow
@@ -166,20 +157,12 @@ const Reports = props => {
                 }}
                 disabled={item.permissions == false}
                 style={{
-                  height: height / 15,
-                  width: '100%',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: 5,
-                  borderRadius: 3,
-                  marginBottom: 15,
+                  ...styles.opacity,
                   backgroundColor: type == item.type ? COLORS.white : '#F5F5F5',
                 }}>
                 <Text
                   style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    textAlign: 'center',
+                    ...styles.opacityText,
                     color:
                       item.permissions == false
                         ? 'rgba(0,0,0,0.2)'
@@ -229,7 +212,7 @@ const Reports = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'ASSIGNMENTS');
+  //console.log(state, 'REPORTS');
   return {
     systemUser: state.authReducer?.systemUser?.data,
   };
