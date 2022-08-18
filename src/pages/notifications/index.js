@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect} from 'react';
 import {
   Dimensions,
   FlatList,
@@ -13,13 +13,11 @@ import {connect} from 'react-redux';
 import NotificationSection from '../../components/notificationSection';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import MarkNotifyAsRead from '../../apis/notification/markNotifyAsRead';
-import LoadingModal from '../../components/loadingModal';
 import Header from '../../components/header';
 import styles from './styles';
 
 const Notifications = props => {
   const {navigation, notifications} = props;
-  const [loadingModal, setLoadingModal] = useState(false);
   const {height} = Dimensions.get('window');
 
   useEffect(() => {
@@ -30,8 +28,6 @@ const Notifications = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <LoadingModal isVisible={loadingModal} />
-
       <ImageBackground
         style={{height: Platform.OS == 'android' ? height / 10 : height / 11.5}}
         source={require('../../../assets/images/rectangle.png')}>

@@ -5,7 +5,6 @@ import {
   Dimensions,
   SafeAreaView,
   ImageBackground,
-  Platform,
   ActivityIndicator,
   FlatList,
 } from 'react-native';
@@ -18,7 +17,7 @@ import styles from './styles';
 
 const Search = props => {
   const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
   const searchText = route.params.searchText;
   const [requests, setRequests] = useState({});
   const [loading, setLoading] = useState(true);

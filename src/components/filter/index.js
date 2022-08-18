@@ -16,7 +16,6 @@ import GetLeadTypes from '../../apis/data/getLeadType';
 import GetStatuses from '../../apis/data/getStatuses';
 import GetSources from '../../apis/data/getSources';
 import GetStaff from '../../apis/data/getStaff';
-import {COLORS} from '../../res/colors';
 import Dropdown from '../dropdown';
 import styles from './styles';
 

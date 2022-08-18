@@ -16,7 +16,7 @@ import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const incomePerOperator = props => {
-  const {width, height} = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState(null);
 

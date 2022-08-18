@@ -1,7 +1,8 @@
 import {Dimensions, StyleSheet} from 'react-native';
 import {COLORS} from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const {width} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   mainView: {
     paddingVertical: 15,
@@ -35,22 +36,22 @@ const styles = StyleSheet.create({
 
   rowView: {flexDirection: 'row'},
 
-  allOpacity:{
+  allOpacity: {
     marginHorizontal: 10,
     alignSelf: 'flex-end',
     paddingVertical: 10,
   },
-  
+
   opacity: {
     marginLeft: width / 8,
     paddingVertical: 5,
   },
 
-  opacityText:{
+  opacityText: {
     color: COLORS.purple,
     fontSize: 12,
     fontWeight: '400',
-  }
+  },
 });
 
 export default styles;

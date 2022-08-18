@@ -2,6 +2,7 @@ import {StyleSheet, Dimensions} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
   rowItemView: {
     flexDirection: 'row',
@@ -67,12 +68,12 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  buttonsView:{flexDirection: 'row', alignSelf: 'flex-end'},
+  buttonsView: {flexDirection: 'row', alignSelf: 'flex-end'},
 
-  replyImage:{width: 15, height: 15, marginRight: 10},
+  replyImage: {width: 15, height: 15, marginRight: 10},
 
-  assignImage:{width: 18, height: 18, marginRight: 10},
-  
+  assignImage: {width: 18, height: 18, marginRight: 10},
+
   header: {
     fontSize: 12,
     fontWeight: '400',

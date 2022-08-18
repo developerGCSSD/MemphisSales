@@ -23,7 +23,7 @@ import styles from './styles';
 
 const LeadsByType = props => {
   const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
   const type = route.params?.type;
   const header = route.params?.header;
   const [unReadNotifications, setUnReadNotifications] = useState(null);
