@@ -52,9 +52,9 @@ const Assignments = props => {
           });
         }
 
-        console.log(operatorsData);
-        console.log(assign);
-        console.log(branch,data.branches);
+        // console.log(operatorsData);
+        // console.log(assign);
+        // console.log(branch,data.branches);
 
         let branchesData = [];
         for (const property in data.branches) {
