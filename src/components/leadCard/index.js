@@ -7,6 +7,7 @@ import styles from './styles';
 const LeadCard = ({
   lead,
   type,
+  department,
   assignPermission,
   onPress,
   onAssignmentPress,
@@ -36,14 +37,14 @@ const LeadCard = ({
         style={{...styles.mainView, ...viewStyle}}
         onPress={onPress}>
         <View style={styles.buttonsView}>
-          {type == 2 || type == 6 ? (
+          {(type == 2 || type == 6) && !department ? (
             <TouchableOpacity
               style={{...styles.assignOpacity, marginRight: 5}}
               onPress={onReplyPress}>
               <Image
                 style={styles.replyImage}
                 source={require('../../../assets/images/whiteReply.png')}></Image>
-                
+
               <Text style={styles.newReplyText}>Reply</Text>
             </TouchableOpacity>
           ) : null}
