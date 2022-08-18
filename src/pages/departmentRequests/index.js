@@ -230,6 +230,7 @@ const DepartmentRequests = props => {
                 navigation.navigate('Message', {lead: item});
               }}
               type={item.Request.request_status_id}
+              department={true}
             />
           )}></FlatList>
       ) : (
