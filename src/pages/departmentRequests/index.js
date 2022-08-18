@@ -53,7 +53,6 @@ const DepartmentRequests = props => {
         notify => notify?.StaffNotification.read == false,
       );
       setUnReadNotifications(unRead?.length);
-      console.log('finish');
     }
   }, [props.notifications]);
 
