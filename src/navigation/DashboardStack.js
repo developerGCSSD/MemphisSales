@@ -12,7 +12,7 @@ import Message from '../pages/message';
 import Reports from '../pages/reports';
 import Search from '../pages/search';
 import Menu from '../pages/menu';
-import Call from '../pages/Call';
+import Call from '../pages/call';
 import SMS from '../pages/sms';
 
 export default function DashboardStack({ route }) {

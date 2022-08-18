@@ -12,6 +12,16 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
   },
 
+  opacity: {
+    height: height / 8,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 5,
+    borderRadius: 3,
+    marginBottom: 15,
+  },
+
   countView: {
     bottom: 5,
     zIndex: 1,
@@ -31,15 +41,13 @@ const styles = StyleSheet.create({
     color: COLORS.white,
   },
 
-  opacity: {
-    height: height / 8,
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 5,
-    borderRadius: 3,
-    marginBottom: 15,
-  },
+  mainView: {alignItems: 'center'},
+
+  imageView: {height: '60%', justifyContent: 'center'},
+
+  image: {width: 30, height: 30, resizeMode: 'contain'},
+
+  textView: {height: '40%'},
 
   text: {
     fontSize: 12,

@@ -1,9 +1,10 @@
-import { Dimensions, StyleSheet } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {Dimensions, StyleSheet} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
-  rbView: { flex: 1, alignItems: 'center', paddingHorizontal: 15 },
+  rbView: {flex: 1, alignItems: 'center', paddingHorizontal: 15},
 
   line: {
     backgroundColor: COLORS.blue,
@@ -21,10 +22,9 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
-  scrollView: { width: '100%' },
+  scrollView: {width: '100%'},
 
-
-  inputView: { width: width * 0.9 },
+  inputView: {width: width * 0.9},
 
   input: {
     right: Platform.OS == 'android' ? 3 : -1,
@@ -34,49 +34,22 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '500',
     color: COLORS.purple,
-    marginTop: 10
+    marginTop: 10,
   },
 
-  dropDownView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
-    marginBottom: 25,
-  },
-
-  dropDown: { paddingBottom: 10, width: '48%' },
-
-  dropDownButton: { width: '100%' },
-
-  multisliderContainer: { alignItems: 'center', height: 15 },
-
-  multisliderSelected: { backgroundColor: COLORS.orange, opacity: 0.5 },
-
-  multisliderUnselected: { backgroundColor: COLORS.lightGrey1 },
-
-  multisliderMarker: {
-    backgroundColor: COLORS.orange,
-    width: 20,
-    height: 20,
-  },
-
-  multisliderTrack: { height: 6, borderRadius: 5 },
-
-  multisliderTextView: {
-    flexDirection: 'row',
+  applyOpacity: {
+    width: width * 0.9,
+    height: 40,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
     alignSelf: 'center',
-    width: width * 0.88,
-    justifyContent: 'space-between',
-    marginBottom: 25,
+    backgroundColor: COLORS.blue,
+    position: 'absolute',
+    bottom: height / 25,
   },
 
-  multisliderText: {
-    fontSize: 12,
-    fontWeight: '400',
-    color: COLORS.grey1,
-  },
-
-  button: { marginVertical: height / 15 },
+  applyOpacityText: {color: COLORS.white, fontSize: 14, fontWeight: '500'},
 });
 
 export default styles;

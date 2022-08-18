@@ -7,22 +7,20 @@ import {
   Text,
   ImageBackground,
   Platform,
-  TouchableOpacity,
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import NotificationSection from '../../components/notificationSection';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import MarkNotifyAsRead from '../../apis/notification/markNotifyAsRead';
+import LoadingModal from '../../components/loadingModal';
 import Header from '../../components/header';
-import {COLORS} from '../../res/colors';
 import styles from './styles';
-import LoadingModal from '../../components/LoadingModal';
 
 const Notifications = props => {
   const {navigation, notifications} = props;
   const [loadingModal, setLoadingModal] = useState(false);
-  const {width, height} = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
 
   useEffect(() => {
     notifications == undefined
@@ -48,15 +46,8 @@ const Notifications = props => {
       </ImageBackground>
 
       {notifications?.requestNotifications?.length == 0 ? (
-        <View
-          style={{
-            height: height / 1.5,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
-          <Text style={{fontSize: 12, color: COLORS.purple, fontWeight: '500'}}>
-            No content found
-          </Text>
+        <View style={styles.noContentView}>
+          <Text style={styles.noContentText}>No content found</Text>
         </View>
       ) : (
         <FlatList
@@ -82,7 +73,6 @@ const Notifications = props => {
                   props.systemData?.token,
                 )
                   .then(() => {
-                    console.log('DONNNE');
                     navigation.navigate('Dashboard');
                   })
                   .catch(error => console.error(error, 'MarkNotifyAsRead'));

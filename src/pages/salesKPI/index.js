@@ -10,6 +10,8 @@ import {
 import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
 import GetSalesKPI from '../../apis/reports/getSalesKPI';
+import AverageReportItem from '../../components/averageReportItem';
+import ReportItem from '../../components/reportItem';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -70,63 +72,30 @@ const salesKPI = props => {
       {loading ? (
         <View>
           <ActivityIndicator
-            style={{marginTop: height / 3.5}}
+            style={styles.activityIndicator}
             color={COLORS.purple}
           />
         </View>
       ) : (
-        <View style={{width: width * 0.9, alignSelf: 'center'}}>
-          <View style={{flexDirection: 'row', marginBottom: 5}}>
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '400',
-                color: COLORS.black,
-                marginBottom: 10,
-              }}>
-              Period From:{' '}
-            </Text>
+        <View style={styles.contentView}>
+          <View style={styles.dateView}>
+            <Text style={styles.dateText}>Period From: </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '500',
-                color: COLORS.purple,
-                marginBottom: 10,
-              }}>
-              {data.startDate}{' '}
-            </Text>
+            <Text style={styles.dateBoldText}>{data?.startDate} </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '400',
-                color: COLORS.black,
-                marginBottom: 10,
-              }}>
-              To:{' '}
-            </Text>
+            <Text style={styles.dateText}>To: </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '500',
-                color: COLORS.purple,
-                marginBottom: 10,
-              }}>
-              {data.endDate}
-            </Text>
+            <Text style={styles.dateBoldText}>{data?.endDate}</Text>
           </View>
 
-          <Text style={{fontSize: 12, fontWeight: '500', color: COLORS.purple}}>
+          <Text style={{...styles.dateBoldText, marginBottom: 0}}>
             Requests KPI
           </Text>
 
           <Text
             style={{
-              fontSize: 12,
-              fontWeight: '400',
-              color: COLORS.black,
+              ...styles.dateText,
+              marginBottom: 0,
               marginTop: 5,
             }}>
             {`Total Period Requests' Income ${totalIncome.toLocaleString(
@@ -134,15 +103,10 @@ const salesKPI = props => {
               {
                 maximumFractionDigits: 2,
               },
-            )} ${data.abbrev}`}
+            )} ${data?.abbrev}`}
           </Text>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
+          <View style={styles.itemsView}>
             <DropShadow
               style={{
                 shadowColor: COLORS.darkBlack,
@@ -152,109 +116,21 @@ const salesKPI = props => {
               }}>
               <View
                 style={{
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 10,
+                  ...styles.dropShadowView,
                   height: viewHeight,
                 }}
                 onLayout={event => {
                   find_dimensions(event.nativeEvent.layout);
                 }}>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '500',
-                      color: COLORS.blue,
-                    }}>
-                    Internal
-                  </Text>
-
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                    }}>
-                    <Text
-                      style={{
-                        fontSize: 12,
-                        fontWeight: '400',
-                        color: COLORS.black,
-                      }}>
-                      C/A
-                    </Text>
-
-                    <Text
-                      style={{
-                        fontSize: 12,
-                        fontWeight: '400',
-                        color: COLORS.blue,
-                        marginLeft: 5,
-                      }}>
-                      {(
-                        (iConfirmed / iRequests
-                          ? iConfirmed / iRequests
-                          : 0.0) * 100
-                      ).toFixed(2)}
-                      %
-                    </Text>
-                  </View>
-                </View>
-
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: 5,
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.black,
-                    }}>
-                    Arrived
-                  </Text>
-
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.blue,
-                      marginLeft: 5,
-                    }}>
-                    {iRequests}
-                  </Text>
-                </View>
-
-                <View
-                  style={{
-                    marginTop: 5,
-                    flexDirection: 'row',
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.black,
-                    }}>
-                    Confirmed
-                  </Text>
-
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.blue,
-                      marginLeft: 5,
-                    }}>
-                    {iConfirmed}
-                  </Text>
-                </View>
+                <ReportItem
+                  header="Internal"
+                  CA={
+                    (iConfirmed / iRequests ? iConfirmed / iRequests : 0.0) *
+                    (100).toFixed(2)
+                  }
+                  arrived={iRequests}
+                  confirmed={iConfirmed}
+                />
               </View>
             </DropShadow>
 
@@ -267,315 +143,85 @@ const salesKPI = props => {
               }}>
               <View
                 style={{
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 10,
+                  ...styles.dropShadowView,
                   height: viewHeight,
                 }}
                 onLayout={event => {
                   find_dimensions(event.nativeEvent.layout);
                 }}>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '500',
-                      color: COLORS.green,
-                    }}>
-                    External
-                  </Text>
-
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                    }}>
-                    <Text
-                      style={{
-                        fontSize: 12,
-                        fontWeight: '400',
-                        color: COLORS.black,
-                      }}>
-                      C/A
-                    </Text>
-
-                    <Text
-                      style={{
-                        fontSize: 12,
-                        fontWeight: '400',
-                        color: COLORS.green,
-                        marginLeft: 5,
-                      }}>
-                      {(
-                        (eConfirmed / eRequests
-                          ? eConfirmed / eRequests
-                          : 0.0) * 100
-                      ).toFixed(2)}
-                      %
-                    </Text>
-                  </View>
-                </View>
-
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: 5,
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.black,
-                      width: '50%',
-                    }}>
-                    Arrived
-                  </Text>
-
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.green,
-                      marginLeft: 5,
-                      width: '50%',
-                    }}>
-                    {eRequests}
-                  </Text>
-                </View>
-
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginTop: 5,
-                  }}>
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.black,
-                      width: '50%',
-                    }}>
-                    Confirmed
-                  </Text>
-
-                  <Text
-                    style={{
-                      fontSize: 12,
-                      fontWeight: '400',
-                      color: COLORS.green,
-                      marginLeft: 5,
-                      width: '50%',
-                    }}>
-                    {eConfirmed}
-                  </Text>
-                </View>
+                <ReportItem
+                  header="External"
+                  CA={
+                    (eConfirmed / eRequests ? eConfirmed / eRequests : 0.0) *
+                    (100).toFixed(2)
+                  }
+                  arrived={eRequests}
+                  confirmed={eConfirmed}
+                />
               </View>
             </DropShadow>
           </View>
 
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: '500',
-              color: COLORS.purple,
-              marginTop: 20,
-            }}>
-            Average Values​
-          </Text>
+          <Text style={styles.averageHeader}>Average Values​</Text>
 
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-            }}>
-            <DropShadow
-              style={{
-                shadowColor: COLORS.darkBlack,
-                shadowOffset: {width: 1, height: 1},
-                shadowOpacity: 0.2,
-                shadowRadius: 2,
-              }}>
-              <View
-                style={{
-                  justifyContent: 'space-between',
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 10,
-                  height: viewHeight,
-                }}
-                onLayout={event => {
-                  find_dimensions(event.nativeEvent.layout);
-                }}>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.black,
-                  }}>
-                  Avg reply​
-                </Text>
+          <View style={styles.averageView}>
+            <AverageReportItem
+              viewHeight={viewHeight}
+              onLayout={event => {
+                find_dimensions(event.nativeEvent.layout);
+              }}
+              header="Avg reply​"
+              value={parseInt(
+                data?.info?.summary?.creplies[0]['0']?.average ?? 0,
+              ).toFixed(1)}
+              color={COLORS.blue}
+            />
 
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.blue,
-                    textAlign: 'right',
-                  }}>
-                  {parseInt(
-                    data?.info?.summary?.creplies[0]['0']?.average ?? 0,
-                  ).toFixed(1)}{' '}
-                  Replies
-                </Text>
-              </View>
-            </DropShadow>
-
-            <DropShadow
-              style={{
-                shadowColor: COLORS.darkBlack,
-                shadowOffset: {width: 1, height: 1},
-                shadowOpacity: 0.2,
-                shadowRadius: 2,
-              }}>
-              <View
-                style={{
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 10,
-                  height: viewHeight,
-                  justifyContent: 'space-between',
-                }}
-                onLayout={event => {
-                  find_dimensions(event.nativeEvent.layout);
-                }}>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.black,
-                  }}>
-                  Avg response time​
-                </Text>
-
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.orange,
-                    textAlign: 'right',
-                  }}>
-                  {responseTime.toFixed(1)}
-                </Text>
-              </View>
-            </DropShadow>
+            <AverageReportItem
+              viewHeight={viewHeight}
+              onLayout={event => {
+                find_dimensions(event.nativeEvent.layout);
+              }}
+              header="Avg response time​​"
+              value={responseTime.toFixed(1)}
+              color={COLORS.orange}
+            />
           </View>
 
           <View
             style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
+              ...styles.averageView,
               marginTop: 5,
             }}>
-            <DropShadow
-              style={{
-                shadowColor: COLORS.darkBlack,
-                shadowOffset: {width: 1, height: 1},
-                shadowOpacity: 0.2,
-                shadowRadius: 2,
-              }}>
-              <View
-                style={{
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 5,
-                  height: viewHeight,
-                  justifyContent: 'space-between',
-                }}
-                onLayout={event => {
-                  find_dimensions(event.nativeEvent.layout);
-                }}>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.black,
-                  }}>
-                  Avg confirmation rate
-                </Text>
+            <AverageReportItem
+              viewHeight={viewHeight}
+              onLayout={event => {
+                find_dimensions(event.nativeEvent.layout);
+              }}
+              header="Avg confirmation rate​"
+              value={((iConfirmed + eConfirmed) / (iRequests + eRequests)
+                ? (iConfirmed + eConfirmed) / (iRequests + eRequests)
+                : 0.0 * 100
+              )?.toFixed(2)}
+              color={COLORS.purple}
+              confirmed={true}
+            />
 
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.purple,
-                    textAlign: 'right',
-                  }}>
-                  {((iConfirmed + eConfirmed) / (iRequests + eRequests)
-                    ? (iConfirmed + eConfirmed) / (iRequests + eRequests)
-                    : 0.0 * 100
-                  )?.toFixed(2)}
-                  %
-                </Text>
-              </View>
-            </DropShadow>
-
-            <DropShadow
-              style={{
-                shadowColor: COLORS.darkBlack,
-                shadowOffset: {width: 1, height: 1},
-                shadowOpacity: 0.2,
-                shadowRadius: 2,
-              }}>
-              <View
-                style={{
-                  borderRadius: 5,
-                  backgroundColor: COLORS.white,
-                  width: width / 2.3,
-                  padding: 10,
-                  marginTop: 5,
-                  height: viewHeight,
-                  justifyContent: 'space-between',
-                }}
-                onLayout={event => {
-                  find_dimensions(event.nativeEvent.layout);
-                }}>
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.black,
-                  }}>
-                  Avg Income per request​
-                </Text>
-
-                <Text
-                  style={{
-                    fontSize: 12,
-                    fontWeight: '400',
-                    color: COLORS.green,
-                    textAlign: 'right',
-                  }}>
-                  {(totalIncome / (iConfirmed + eConfirmed)
-                    ? totalIncome / (iConfirmed + eConfirmed)
-                    : 0.0 * 100
-                  ).toLocaleString('en-US', {
-                    maximumFractionDigits: 2,
-                  })}{' '}
-                  {data.abbrev}
-                </Text>
-              </View>
-            </DropShadow>
+            <AverageReportItem
+              viewHeight={viewHeight}
+              onLayout={event => {
+                find_dimensions(event.nativeEvent.layout);
+              }}
+              header="Avg Income per request​"
+              value={(totalIncome / (iConfirmed + eConfirmed)
+                ? totalIncome / (iConfirmed + eConfirmed)
+                : 0.0 * 100
+              ).toLocaleString('en-US', {
+                maximumFractionDigits: 2,
+              })}
+              color={COLORS.green}
+              income={data?.abbrev}
+            />
           </View>
         </View>
       )}

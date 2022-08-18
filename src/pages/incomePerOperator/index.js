@@ -10,6 +10,7 @@ import {
 import DropShadow from 'react-native-drop-shadow';
 import {connect} from 'react-redux';
 import moment from 'moment';
+import OperatorIncomeItem from '../../components/operatorIncomeItem.js';
 import GetOperatorIncome from '../../apis/reports/getOperatorIncome';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
@@ -43,58 +44,20 @@ const incomePerOperator = props => {
       {loading ? (
         <View>
           <ActivityIndicator
-            style={{marginTop: height / 3.5}}
+            style={styles.activityIndicator}
             color={COLORS.purple}
           />
         </View>
       ) : (
         <>
-          <View
-            style={{
-              flexDirection: 'row',
-              marginBottom: 5,
-              width: width * 0.9,
-              alignSelf: 'center',
-            }}>
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '400',
-                color: COLORS.black,
-                marginBottom: 10,
-              }}>
-              Period From:{' '}
-            </Text>
+          <View style={styles.dateView}>
+            <Text style={styles.dateText}>Period From: </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '500',
-                color: COLORS.purple,
-                marginBottom: 10,
-              }}>
-              {data.start_date}{' '}
-            </Text>
+            <Text style={styles.dateBoldText}>{data.start_date} </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '400',
-                color: COLORS.black,
-                marginBottom: 10,
-              }}>
-              To:{' '}
-            </Text>
+            <Text style={styles.dateText}>To: </Text>
 
-            <Text
-              style={{
-                fontSize: 12,
-                fontWeight: '500',
-                color: COLORS.purple,
-                marginBottom: 10,
-              }}>
-              {data.end_date}
-            </Text>
+            <Text style={styles.dateBoldText}>{data.end_date}</Text>
           </View>
 
           {data?.results.length > 0 ? (
@@ -111,12 +74,7 @@ const incomePerOperator = props => {
                 const total = item?.total_default ?? 0.0;
 
                 return (
-                  <View
-                    style={{
-                      width: width * 0.9,
-                      alignSelf: 'center',
-                      marginBottom: 5,
-                    }}>
+                  <View style={styles.flatListView}>
                     <DropShadow
                       style={{
                         shadowColor: COLORS.darkBlack,
@@ -124,232 +82,60 @@ const incomePerOperator = props => {
                         shadowOpacity: 0.2,
                         shadowRadius: 2,
                       }}>
-                      <View
-                        style={{
-                          borderRadius: 10,
-                          backgroundColor: COLORS.white,
-                          width: width * 0.9,
-                          paddingVertical: 10,
-                          paddingHorizontal: 10,
-                          marginTop: 10,
-                        }}>
-                        <Text
-                          style={{
-                            fontSize: 12,
-                            fontWeight: '500',
-                            color: COLORS.purple,
-                          }}>
-                          {item.name}
-                        </Text>
+                      <View style={styles.dropShadowView}>
+                        <Text style={styles.staffName}>{item.name}</Text>
 
-                        <Text
-                          style={{
-                            fontSize: 12,
-                            fontWeight: '400',
-                            color: COLORS.black,
-                          }}>
+                        <Text style={styles.confirmedFiles}>
                           {`Confirmed Files ${item.files}`}
                         </Text>
 
-                        <View
-                          style={{
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                          }}>
-                          <DropShadow
-                            style={{
-                              shadowColor: COLORS.darkBlack,
-                              shadowOffset: {width: 1, height: 1},
-                              shadowOpacity: 0.2,
-                              shadowRadius: 2,
-                            }}>
-                            <View
-                              style={{
-                                borderRadius: 5,
-                                backgroundColor: COLORS.white,
-                                width: width * 0.4,
-                                padding: 10,
-                                marginTop: 10,
-                              }}>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.black,
-                                  }}>
-                                  EUR
-                                </Text>
+                        <View style={styles.itemsView}>
+                          <OperatorIncomeItem
+                            color={COLORS.blue}
+                            currencyName="EUR"
+                            currencyValue={
+                              EUR.toLocaleString('en-US', {
+                                maximumFractionDigits: 2,
+                              }) ?? 0.0
+                            }
+                          />
 
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.blue,
-                                  }}>
-                                  {EUR.toLocaleString('en-US', {
-                                    maximumFractionDigits: 2,
-                                  }) ?? 0.0}
-                                </Text>
-                              </View>
-                            </View>
-                          </DropShadow>
-
-                          <DropShadow
-                            style={{
-                              shadowColor: COLORS.darkBlack,
-                              shadowOffset: {width: 1, height: 1},
-                              shadowOpacity: 0.2,
-                              shadowRadius: 2,
-                            }}>
-                            <View
-                              style={{
-                                borderRadius: 5,
-                                backgroundColor: COLORS.white,
-                                width: width * 0.4,
-                                padding: 10,
-                                marginTop: 10,
-                              }}>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.black,
-                                  }}>
-                                  USD
-                                </Text>
-
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.green,
-                                  }}>
-                                  {USD.toLocaleString('en-US', {
-                                    maximumFractionDigits: 2,
-                                  }) ?? 0.0}
-                                </Text>
-                              </View>
-                            </View>
-                          </DropShadow>
+                          <OperatorIncomeItem
+                            color={COLORS.green}
+                            currencyName="USD"
+                            currencyValue={
+                              USD.toLocaleString('en-US', {
+                                maximumFractionDigits: 2,
+                              }) ?? 0.0
+                            }
+                          />
                         </View>
 
-                        <View
-                          style={{
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                          }}>
-                          <DropShadow
-                            style={{
-                              shadowColor: COLORS.darkBlack,
-                              shadowOffset: {width: 1, height: 1},
-                              shadowOpacity: 0.2,
-                              shadowRadius: 2,
-                            }}>
-                            <View
-                              style={{
-                                borderRadius: 5,
-                                backgroundColor: COLORS.white,
-                                width: width * 0.4,
-                                padding: 10,
-                                marginTop: 10,
-                              }}>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.black,
-                                  }}>
-                                  EGP
-                                </Text>
+                        <View style={styles.itemsView}>
+                          <OperatorIncomeItem
+                            color={COLORS.purple}
+                            currencyName="EGP"
+                            currencyValue={
+                              EGP.toLocaleString('en-US', {
+                                maximumFractionDigits: 2,
+                              }) ?? 0.0
+                            }
+                          />
 
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.purple,
-                                  }}>
-                                  {EGP.toLocaleString('en-US', {
-                                    maximumFractionDigits: 2,
-                                  }) ?? 0.0}
-                                </Text>
-                              </View>
-                            </View>
-                          </DropShadow>
-
-                          <DropShadow
-                            style={{
-                              shadowColor: COLORS.darkBlack,
-                              shadowOffset: {width: 1, height: 1},
-                              shadowOpacity: 0.2,
-                              shadowRadius: 2,
-                            }}>
-                            <View
-                              style={{
-                                borderRadius: 5,
-                                backgroundColor: COLORS.white,
-                                width: width * 0.4,
-                                padding: 10,
-                                marginTop: 10,
-                              }}>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.black,
-                                  }}>
-                                  GBP
-                                </Text>
-
-                                <Text
-                                  style={{
-                                    fontSize: 12,
-                                    fontWeight: '500',
-                                    color: COLORS.orange,
-                                  }}>
-                                  {GBP.toLocaleString('en-US', {
-                                    maximumFractionDigits: 2,
-                                  }) ?? 0.0}
-                                </Text>
-                              </View>
-                            </View>
-                          </DropShadow>
+                          <OperatorIncomeItem
+                            color={COLORS.orange}
+                            currencyName="GBP"
+                            currencyValue={
+                              GBP.toLocaleString('en-US', {
+                                maximumFractionDigits: 2,
+                              }) ?? 0.0
+                            }
+                          />
                         </View>
 
-                        <Text
-                          style={{
-                            alignSelf: 'flex-end',
-                            marginTop: 15,
-                            fontSize: 12,
-                            fontWeight: '500',
-                            color: COLORS.black,
-                          }}>
+                        <Text style={styles.totalView}>
                           Total{' '}
-                          <Text
-                            style={{
-                              fontSize: 12,
-                              fontWeight: '400',
-                              color: COLORS.red,
-                            }}>
+                          <Text style={styles.totalText}>
                             {total.toLocaleString('en-US', {
                               maximumFractionDigits: 2,
                             }) ?? 0.0}{' '}
@@ -362,16 +148,8 @@ const incomePerOperator = props => {
                 );
               }}></FlatList>
           ) : (
-            <View
-              style={{
-                height: height / 2,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-              <Text
-                style={{fontSize: 12, color: COLORS.purple, fontWeight: '500'}}>
-                No content found
-              </Text>
+            <View style={styles.noContentView}>
+              <Text style={styles.noContentText}>No content found</Text>
             </View>
           )}
         </>

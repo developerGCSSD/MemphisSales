@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dimensions, View } from 'react-native';
+import {View} from 'react-native';
 import DropDownPicker from 'react-native-dropdown-picker';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
@@ -18,9 +18,8 @@ const Dropdown = ({
   zIndexInverse,
   style,
 }) => {
-  const {width} = Dimensions.get('window');
   return (
-    <View style={{ width: width * 0.9, zIndex: zIndex, ...style }}>
+    <View style={{...styles.mainView, zIndex: zIndex, ...style}}>
       <DropDownPicker
         placeholder={placeholder}
         placeholderStyle={styles.placeholderText}
@@ -44,10 +43,10 @@ const Dropdown = ({
         multiple={multiple}
         mode="BADGE"
         badgeColors={[COLORS.blue]}
-        badgeTextStyle={{ color: COLORS.white }}
+        badgeTextStyle={{color: COLORS.white}}
         showBadgeDot={false}
         disableBorderRadius={true}
-        textStyle={{ color: COLORS.black }}
+        textStyle={{color: COLORS.black}}
         zIndex={zIndex}
         zIndexInverse={zIndexInverse}
         style={styles.dropdown}

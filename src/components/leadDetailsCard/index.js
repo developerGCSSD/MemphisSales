@@ -66,7 +66,7 @@ const LeadDetailsCard = ({
 
   return (
     <View style={styles.mainView}>
-      <View style={{marginBottom: 10}}>
+      <View style={styles.view}>
         <Text style={styles.header}>Client Details</Text>
 
         {Row(
@@ -78,7 +78,7 @@ const LeadDetailsCard = ({
         )}
       </View>
 
-      <View style={{marginBottom: 10}}>
+      <View style={styles.view}>
         <Text style={styles.header}>Lead Details</Text>
 
         {Row(
@@ -96,7 +96,7 @@ const LeadDetailsCard = ({
         )}
       </View>
 
-      <View style={{marginBottom: 10}}>
+      <View style={styles.view}>
         <Text style={styles.header}>Activity</Text>
 
         {Row(
@@ -120,7 +120,7 @@ const LeadDetailsCard = ({
         )}
       </View>
 
-      <View style={{marginBottom: 10}}>
+      <View style={styles.view}>
         <Text style={styles.header}>Status</Text>
 
         {Row(6, 'Status', status, 'Overdue', overdue)}

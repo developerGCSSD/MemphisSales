@@ -1,4 +1,4 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
@@ -8,24 +8,41 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  cardsMainView: {alignItems: 'center'},
-
-  cardsView: {
-    flexDirection: 'row',
-    width: width * 0.95,
-    justifyContent: 'space-between',
+  imageBackground:{
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 
-  headerView: {
-    flexDirection: 'row',
-    width: width * 0.9,
-    alignSelf: 'center',
-    justifyContent: 'space-between',
-    marginTop: 20,
+  monthlyTotal:{
+    marginHorizontal: width / 15,
+    color: COLORS.purple,
+    marginTop: 5,
+    fontSize: 14,
+    fontWeight: '500',
+    bottom: 10,
   },
 
-  header: {fontSize: 14, fontWeight: '700', color: COLORS.purple},
+  activityIndicator:{marginTop: height / 10},
 
+
+  flatListFooterView:{
+    marginTop: 10,
+    marginBottom: height / 7,
+  },
+
+  flatListFooterText:{
+    color: COLORS.purple,
+    fontSize: 14,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    padding: 5,
+  },
+
+  flatListFooterBottomView:{
+    marginTop: 10,
+    marginBottom: height / 15,
+  },
+  
   loadView: {height: height / 2, justifyContent: 'center'},
 
   emptyView: {

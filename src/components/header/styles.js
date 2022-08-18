@@ -11,6 +11,11 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
 
+  leftView:{flexDirection: 'row'},
+
+
+  menuOpacity:{width: width / 7.2, top: 2},
+  
   leftOpacity: {
     width: width / 3,
     flexDirection: 'row',

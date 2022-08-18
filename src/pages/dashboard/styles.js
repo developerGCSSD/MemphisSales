@@ -8,6 +8,19 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
+  imageBackground:{
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+  },
+  
+
+  searchModal:{
+    margin: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingTop: 10,
+  },
+  
   cardsMainView: {alignItems: 'center'},
 
   cardsView: {

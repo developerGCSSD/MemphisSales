@@ -1,4 +1,3 @@
-import {useIsFocused} from '@react-navigation/native';
 import React, {useState, useEffect, createRef} from 'react';
 import {
   View,
@@ -7,14 +6,14 @@ import {
   ImageBackground,
   ActivityIndicator,
   SafeAreaView,
-  Platform,
   FlatList,
 } from 'react-native';
+import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
-import GetDepartmentRequests from '../../apis/Dashboard/getDepartmentRequests';
+import GetDepartmentRequests from '../../apis/dashboard/getDepartmentRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import FilterRequests from '../../apis/Dashboard/filterRequests';
+import FilterRequests from '../../apis/dashboard/filterRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
@@ -148,10 +147,7 @@ const DepartmentRequests = props => {
       />
 
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
@@ -207,23 +203,10 @@ const DepartmentRequests = props => {
                   marginBottom: height / 7,
                 }}>
                 <ActivityIndicator color={COLORS.purple} size={'large'} />
-                <Text
-                  style={{
-                    color: COLORS.purple,
-                    fontSize: 14,
-                    fontWeight: 'bold',
-                    textAlign: 'center',
-                    padding: 5,
-                  }}>
-                  Loading...
-                </Text>
+                <Text style={styles.loadingText}>Loading...</Text>
               </View>
             ) : (
-              <View
-                style={{
-                  marginTop: 10,
-                  marginBottom: height / 15,
-                }}></View>
+              <View style={styles.loadingBottomView}></View>
             );
           }}
           renderItem={({item, index}) => (

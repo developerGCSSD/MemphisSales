@@ -7,21 +7,19 @@ import {
   ImageBackground,
   ActivityIndicator,
   SafeAreaView,
-  Platform,
   FlatList,
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
-import GetUnassignedRequests from '../../apis/Dashboard/getUnassignedRequests';
-import FilterRequests from '../../apis/Dashboard/filterRequests';
-import GetRequests from '../../apis/Dashboard/getRequests';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
+import FilterRequests from '../../apis/dashboard/filterRequests';
+import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import Card from '../../components/card';
 
 const LeadsByType = props => {
   const {navigation, route} = props;
@@ -180,10 +178,7 @@ const LeadsByType = props => {
       />
 
       <ImageBackground
-        style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
-        }}
+        style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
@@ -209,7 +204,6 @@ const LeadsByType = props => {
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
             left: unReadNotifications > 0 ? -10 : 10,
-            //backgroundColor: 'green',
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
@@ -217,15 +211,7 @@ const LeadsByType = props => {
       </ImageBackground>
 
       {checkValue != {} && checkValue?.length > 0 && header == 'Monthly' ? (
-        <Text
-          style={{
-            marginHorizontal: width / 15,
-            color: COLORS.purple,
-            marginTop: 5,
-            fontSize: 14,
-            fontWeight: '500',
-            bottom: 10,
-          }}>
+        <Text style={styles.monthlyTotal}>
           Total Monthly Leads ({requests.monthlyCount})
         </Text>
       ) : null}
@@ -233,7 +219,7 @@ const LeadsByType = props => {
       {loading ? (
         <View style={styles.loadView}>
           <ActivityIndicator
-            style={{marginTop: height / 10}}
+            style={styles.activityIndicator}
             color={COLORS.purple}
           />
         </View>
@@ -251,32 +237,16 @@ const LeadsByType = props => {
           onEndReachedThreshold={0.1}
           ListFooterComponent={() => {
             return loadingMore ? (
-              <View
-                style={{
-                  marginTop: 10,
-                  marginBottom: height / 7,
-                }}>
+              <View style={styles.flatListFooterView}>
                 <ActivityIndicator color={COLORS.purple} size={'large'} />
-                <Text
-                  style={{
-                    color: COLORS.purple,
-                    fontSize: 14,
-                    fontWeight: 'bold',
-                    textAlign: 'center',
-                    padding: 5,
-                  }}>
-                  Loading...
-                </Text>
+
+                <Text style={styles.flatListFooterText}>Loading...</Text>
               </View>
             ) : (
-              <View
-                style={{
-                  marginTop: 10,
-                  marginBottom: height / 15,
-                }}></View>
+              <View style={styles.flatListFooterBottomView}></View>
             );
           }}
-          renderItem={({item, index}) => (
+          renderItem={({item}) => (
             <LeadCard
               viewStyle={{
                 marginBottom: 15,

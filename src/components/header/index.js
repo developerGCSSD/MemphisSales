@@ -43,7 +43,8 @@ const Header = ({
   menu,
   menuPress,
 }) => {
-  const {width, height} = Dimensions.get('window');
+  const {width} = Dimensions.get('window');
+
   return (
     <View
       style={{
@@ -51,11 +52,9 @@ const Header = ({
         ...mainViewStyle,
       }}>
       {leftIconImage ? (
-        <View style={{flexDirection: 'row'}}>
+        <View style={styles.leftView}>
           {menu ? (
-            <TouchableOpacity
-              style={{width: width / 7.2, top: 2}}
-              onPress={menuPress}>
+            <TouchableOpacity style={styles.menuOpacity} onPress={menuPress}>
               <Image
                 style={{...styles.image, left: width / 15}}
                 source={require('../../../assets/images/whiteMenu.png')}></Image>

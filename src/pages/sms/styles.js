@@ -8,6 +8,27 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
+  imageBackground: {
+    marginBottom: height / 30,
+    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+  },
+
+  scrollView: {alignSelf: 'center', width: width * 0.9},
+
+  contentContainer: {paddingBottom: height / 12},
+
+  text1:{
+    fontSize: 12,
+    fontWeight: '500',
+    color: COLORS.purple,
+  },
+
+  text2:{
+    fontSize: 12,
+    fontWeight: '400',
+    color: COLORS.black,
+  },
+  
   inputView: {
     width: '100%',
     borderColor: COLORS.lightGrey3,

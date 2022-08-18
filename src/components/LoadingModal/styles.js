@@ -1,8 +1,9 @@
-import { StyleSheet, Dimensions } from 'react-native';
+import {StyleSheet, Dimensions} from 'react-native';
 
-const { width, height } = Dimensions.get('window');
+const {height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
-  activityIndicator: { bottom: height / 15 }
+  activityIndicator: {bottom: height / 15},
 });
 
 export default styles;
