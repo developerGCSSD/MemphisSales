@@ -1,11 +1,11 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetDepartments = async token => {
-  console.log('GetDepartments', `${stagingUrl}/request/list_departments`);
+  console.log('GetDepartments', `${baseUrl}/request/list_departments`);
 
   try {
-    const response = await axios.get(`${stagingUrl}/request/list_departments`, {
+    const response = await axios.get(`${baseUrl}/request/list_departments`, {
       headers: {
         type: 'api',
         JWToken: token,

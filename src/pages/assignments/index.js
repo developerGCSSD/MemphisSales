@@ -35,11 +35,8 @@ const Assignments = props => {
       ? parseInt(lead?.Request?.delegated_to)
       : lead?.Request?.delegated_to ?? 0,
   );
-  const [branch, setBranch] = useState(
-    lead?.Request?.branch_id
-      ? parseInt(lead?.Request?.branch_id)
-      : lead?.Request?.branch_id ?? 0,
-  );
+  const branchId = lead?.Request?.branch_id;
+  const [branch, setBranch] = useState(branchId ? parseInt(branchId) : 0);
   const [department, setDepartment] = useState(lead.Department.id);
 
   useEffect(() => {
@@ -54,6 +51,10 @@ const Assignments = props => {
             label: data.operators[property],
           });
         }
+
+        console.log(operatorsData);
+        console.log(assign);
+        console.log(branch,data.branches);
 
         let branchesData = [];
         for (const property in data.branches) {
@@ -226,7 +227,7 @@ const Assignments = props => {
                 zIndexInverse={3000}
               />
             </View>
-            
+
             <View
               style={{
                 ...styles.view,

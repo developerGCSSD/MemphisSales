@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetOperatorIncome = async (
@@ -9,7 +9,7 @@ const GetOperatorIncome = async (
   departmentIDs,
   token,
 ) => {
-  let URL = `${stagingUrl}/request/operator_income/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
+  let URL = `${baseUrl}/request/operator_income/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
 
   if (departmentIDs.length == 0) {
     URL += '0';

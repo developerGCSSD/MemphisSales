@@ -1,5 +1,5 @@
 import axios from "axios";
-import { stagingUrl } from "../baseUrl";
+import { baseUrl } from "../baseUrl";
 
 const getWhatsAppMessages = async (
   pageNumber,
@@ -15,7 +15,7 @@ const getWhatsAppMessages = async (
   data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
   const response = await axios.post(
-    `${stagingUrl}/travel/whatsapp/get_messages`,
+    `${baseUrl}/travel/whatsapp/get_messages`,
     data.toString(),
     {
       headers: {

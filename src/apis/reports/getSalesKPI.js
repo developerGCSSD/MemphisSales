@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetSalesKPI = async (
@@ -13,7 +13,7 @@ const GetSalesKPI = async (
   currency_id,
   token,
 ) => {
-  let URL = `${stagingUrl}/request/kpis_report/${staff_id}/${manageAllCompaniesPermission}/${salesManagerReportsPermission}/Company:${company}/date_range:${startDate} - ${endDate}/department_id:`;
+  let URL = `${baseUrl}/request/kpis_report/${staff_id}/${manageAllCompaniesPermission}/${salesManagerReportsPermission}/Company:${company}/date_range:${startDate} - ${endDate}/department_id:`;
 
   if (departmentIDs.length == 0) {
     URL += `0/staff_id:${filterStaffID}/currency_id:${currency_id}`;

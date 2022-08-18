@@ -1,15 +1,15 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetTemplateMessage = async (event_id, request_id, token) => {
   console.log(
     'GetTemplateMessage',
-    `${stagingUrl}/request/sms_template_message/${event_id}/${request_id}`,
+    `${baseUrl}/request/sms_template_message/${event_id}/${request_id}`,
   );
 
   try {
     const response = await axios.get(
-      `${stagingUrl}/request/sms_template_message/${event_id}/${request_id}`,
+      `${baseUrl}/request/sms_template_message/${event_id}/${request_id}`,
       {
         headers: {
           type: 'api',

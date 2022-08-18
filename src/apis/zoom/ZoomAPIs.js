@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import {
   ZOOM_SDK_KEY,
   ZOOM_SDK_SECRET,
@@ -179,7 +179,7 @@ export async function sendZoomMeetingInvitation(requestId, joinUrl, token) {
     link: joinUrl,
   };
   const response = await axios.post(
-    `${stagingUrl}/travel_api/save_request_zoom_link`,
+    `${baseUrl}/travel_api/save_request_zoom_link`,
     data,
     {
       headers: {

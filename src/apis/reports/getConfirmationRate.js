@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetConfirmationRate = async (
@@ -10,7 +10,7 @@ const GetConfirmationRate = async (
   departmentIDs,
   token,
 ) => {
-  let URL = `${stagingUrl}/request/confirmation_rate_report/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
+  let URL = `${baseUrl}/request/confirmation_rate_report/${staff_id}/${manageAllCompaniesPermission}/date_range:${startDate} - ${endDate}/department_id:`;
 
   if (departmentIDs.length == 0) {
     URL += `0/Company:${company}`;

@@ -19,8 +19,11 @@ const salesKPI = props => {
   const iConfirmed = data?.info?.summary?.iconfirmed ?? 0;
   const eRequests = data?.info?.summary?.erequests ?? 0;
   const eConfirmed = data?.info?.summary?.econfirmed ?? 0;
+  const iCA = iConfirmed / iRequests ? iConfirmed / iRequests : 0.0;
+  const eCA = eConfirmed / eRequests ? eConfirmed / eRequests : 0.0;
   const responseTime = data?.timeRes?.time ?? 0.0;
 
+  console.log(iCA, iConfirmed, iRequests);
   useEffect(() => {
     loading == false ? setLoading(true) : null;
 
@@ -39,16 +42,15 @@ const salesKPI = props => {
       .then(response => {
         setData(response);
         props.setting('data', response);
-        props.setting(
-          'company',
-          response?.companies?.filter(
-            item => item == props.systemUser.company_id,
-          )[0]?.id ?? 0,
-        );
-        props.setting(
-          'currency',
-          response?.currencies?.filter(item => item.name == response.abbrev)[0],
-        )?.id ?? 0;
+        const responseCompany = response?.companies?.filter(
+          item => item == props.systemUser.company_id,
+        )[0];
+        props.setting('company', responseCompany?.id ?? 0);
+        const responseCurrency = response?.currencies?.filter(
+          item => item.name == response.abbrev,
+        )[0];
+        props.setting(responseCurrency?.id ?? 0);
+
         setLoading(false);
       })
       .catch(error => console.error('GetSalesKPI Call', error));
@@ -117,10 +119,7 @@ const salesKPI = props => {
                 }}>
                 <ReportItem
                   header="Internal"
-                  CA={
-                    (iConfirmed / iRequests ? iConfirmed / iRequests : 0.0) *
-                    (100).toFixed(2)
-                  }
+                  CA={(iCA * 100).toFixed(2)}
                   arrived={iRequests}
                   confirmed={iConfirmed}
                 />
@@ -144,10 +143,7 @@ const salesKPI = props => {
                 }}>
                 <ReportItem
                   header="External"
-                  CA={
-                    (eConfirmed / eRequests ? eConfirmed / eRequests : 0.0) *
-                    (100).toFixed(2)
-                  }
+                  CA={(eCA * 100).toFixed(2)}
                   arrived={eRequests}
                   confirmed={eConfirmed}
                 />

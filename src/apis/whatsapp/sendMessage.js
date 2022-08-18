@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 
 export const SendWhatsAppMessage = async (
   recipientPhoneNumber,
@@ -14,7 +14,7 @@ export const SendWhatsAppMessage = async (
   data.append('request_id', requestId);
 
   const response = await axios.post(
-    `${stagingUrl}/travel/whatsapp/send_message`,
+    `${baseUrl}/travel/whatsapp/send_message`,
     data.toString(),
     {
       headers: {

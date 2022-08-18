@@ -1,4 +1,4 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const GetDepartmentRequests = async (
@@ -10,12 +10,12 @@ const GetDepartmentRequests = async (
 ) => {
   console.log(
     'GetDepartmentRequests',
-    `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
+    `${baseUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
   );
 
   try {
     const response = await axios.get(
-      `${stagingUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
+      `${baseUrl}/request/get_manager_requests/${manager_id}/${status}/${page_no}/${count}`,
       {
         headers: {
           type: 'api',

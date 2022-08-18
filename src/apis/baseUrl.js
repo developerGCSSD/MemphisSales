@@ -1,1 +1,3 @@
-export const stagingUrl = 'https://testdb.tangramerp.com';
+export const testUrl = 'https://testdb.tangramerp.com';
+export const productionUrl = 'https://memphistours.info';
+export const baseUrl = productionUrl;

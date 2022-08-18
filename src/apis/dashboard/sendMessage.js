@@ -1,16 +1,16 @@
-import {stagingUrl} from '../baseUrl';
+import {baseUrl} from '../baseUrl';
 import axios from 'axios';
 
 const SendMessage = async (request_id, staff_id, data, token) => {
   console.log(
     'SendMessage',
-    `${stagingUrl}/request/mails/sendFromSales/${request_id}/${staff_id}`,
+    `${baseUrl}/request/mails/sendFromSales/${request_id}/${staff_id}`,
     data,
   );
 
   try {
     const response = await axios.post(
-      `${stagingUrl}/request/mails/sendFromSales/${request_id}/${staff_id}`,
+      `${baseUrl}/request/mails/sendFromSales/${request_id}/${staff_id}`,
       data,
       {
         headers: {

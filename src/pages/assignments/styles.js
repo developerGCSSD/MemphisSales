@@ -35,10 +35,10 @@ const styles = StyleSheet.create({
     top: 2,
   },
 
-  inputView:{paddingBottom: 10, width: '75%'},
+  inputView: {width: '75%'},
 
-  input:{width: '100%'},
-  
+  input: {width: '100%'},
+
   dropdown: {
     width: '75%',
   },
