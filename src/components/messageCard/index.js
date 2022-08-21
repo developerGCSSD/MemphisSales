@@ -7,7 +7,7 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import styles from './styles';
 
 const MessageCard = ({
@@ -22,7 +22,7 @@ const MessageCard = ({
   getScreenName,
   lead,
 }) => {
-  const {height} = Dimensions.get('window');
+  const { height } = Dimensions.get('window');
   const navigation = useNavigation();
 
   return (
@@ -35,7 +35,7 @@ const MessageCard = ({
       {isSalesMessage ? null : (
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate(getScreenName(), {lead: lead});
+            navigation.navigate(getScreenName(), { lead: lead });
           }}
           style={styles.replyOpacity}>
           <Image
@@ -69,8 +69,8 @@ const MessageCard = ({
                   ? '75%'
                   : '70%'
                 : Platform.OS == 'android'
-                ? '68%'
-                : '63%',
+                  ? '68%'
+                  : '63%',
             }}>
             <Text style={styles.salesName}>{sender}</Text>
 
@@ -86,8 +86,8 @@ const MessageCard = ({
                   ? '20%'
                   : '25%'
                 : Platform.OS == 'android'
-                ? '26.5%'
-                : '32.2%',
+                  ? '26.5%'
+                  : '32.2%',
             }}>
             <Text style={styles.msgDate}>{date}</Text>
           </View>

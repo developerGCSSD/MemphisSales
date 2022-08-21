@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -8,23 +8,23 @@ import {
   Platform,
   TextInput,
 } from 'react-native';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Toast from 'react-native-toast-message';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 import Autolink from 'react-native-autolink';
 import LoadingModal from '../../components/loadingModal';
 import AuthButton from '../../components/authButton';
 import LoadableImage from '../../components/loadableImage';
-import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
+import { SendWhatsAppMessage } from '../../apis/whatsapp/sendMessage';
 const WhatsAppMessage = props => {
-  const {navigation, route} = props;
-  const {width, height} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { width, height } = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
   const [message, setMessage] = useState('');
@@ -38,7 +38,7 @@ const WhatsAppMessage = props => {
 
   const checkWhatsAppValidation = () => {
     if (message?.trim().length == 0) {
-      setErrorsScheme({...errorsScheme, message: ['Message is required']});
+      setErrorsScheme({ ...errorsScheme, message: ['Message is required'] });
       return false;
     } else {
       setErrorsScheme(initialErrors);
@@ -47,8 +47,7 @@ const WhatsAppMessage = props => {
   };
 
   const callSendWhatsAppMessage = () => {
-    const {phone_code, phone} = request.Client;
-    const clientPhoneNumber = `${phone_code}${phone}`;
+    const clientPhoneNumber = request.Client.phone;
     SendWhatsAppMessage(
       clientPhoneNumber,
       message,
@@ -113,7 +112,7 @@ const WhatsAppMessage = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
           rightImage={
             messageDetails
               ? messageDetails.isSalesMessage
@@ -121,9 +120,9 @@ const WhatsAppMessage = props => {
                 : require('../../../assets/images/whiteReply.png')
               : null
           }
-          rightImageStyle={{left: width / 13}}
+          rightImageStyle={{ left: width / 13 }}
           rightPress={() => {
-            navigation.navigate('WhatsAppMessage', {lead: request});
+            navigation.navigate('WhatsAppMessage', { lead: request });
           }}
         />
       </ImageBackground>
@@ -144,11 +143,11 @@ const WhatsAppMessage = props => {
               messageDetails
                 ? messageDetails.isSalesMessage
                   ? request.Staff.name
-                  : `${request.Client.phone_code}${request.Client.phone}`
+                  : request.Client.phone
                 : request.Staff.name
             }
             nonEditable={true}
-            selection={{start: 0}}
+            selection={{ start: 0 }}
           />
         </View>
 
@@ -166,9 +165,9 @@ const WhatsAppMessage = props => {
             value={
               messageDetails
                 ? messageDetails.isSalesMessage
-                  ? `${request.Client.phone_code}${request.Client.phone}`
+                  ? request.Client.phone
                   : request.Staff.name
-                : `${request.Client.phone_code}${request.Client.phone}`
+                : request.Client.phone
             }
             nonEditable={true}
           />
@@ -202,7 +201,7 @@ const WhatsAppMessage = props => {
               }}
               onChangeText={async text => {
                 setMessage(text);
-                setErrorsScheme({...errorsScheme, message: ''});
+                setErrorsScheme({ ...errorsScheme, message: '' });
               }}
             />
 
@@ -216,7 +215,7 @@ const WhatsAppMessage = props => {
             </View>
 
             {errorsScheme.message ? (
-              <Text style={{...styles.errorText, alignSelf: 'flex-start'}}>
+              <Text style={{ ...styles.errorText, alignSelf: 'flex-start' }}>
                 {errorsScheme.message}
               </Text>
             ) : null}

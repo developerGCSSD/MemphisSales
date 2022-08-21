@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Dimensions,
   ImageBackground,
@@ -10,18 +10,18 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import GetAssignmentsData from '../../apis/assignments/getAssignmentsData';
 import Assign from '../../apis/assignments/assign';
 import Dropdown from '../../components/dropdown';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
-
+import { dropDownZIndex } from '../../components/dropdown/styles'
 const Assignments = props => {
-  const {navigation, route} = props;
-  const {height} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { height } = Dimensions.get('window');
   const lead = route.params.lead;
   const staffID = lead?.Request?.staff_id;
   const [id, setID] = useState(0);
@@ -36,7 +36,7 @@ const Assignments = props => {
       : lead?.Request?.delegated_to ?? 0,
   );
   const branchId = lead?.Request?.branch_id;
-  const [branch, setBranch] = useState(branchId ? parseInt(branchId) : 0);
+  const [branch, setBranch] = useState(branchId ?? 0);
   const [department, setDepartment] = useState(lead.Department.id);
 
   useEffect(() => {
@@ -58,7 +58,7 @@ const Assignments = props => {
 
         let branchesData = [];
         for (const property in data.branches) {
-          branchesData.push({value: property, label: data.branches[property]});
+          branchesData.push({ value: property, label: data.branches[property] });
         }
 
         let departmentsData = [];
@@ -97,7 +97,7 @@ const Assignments = props => {
         .then(() => {
           Toast.show({
             position: 'bottom',
-            bottomOffset: Platform.OS == 'android' ? height / 9 : height / 6.5,
+            bottomOffset: height / 9,
             type: 'success',
             text1: staffID == null ? 'Assignment' : 'Delegation',
             text2:
@@ -106,7 +106,7 @@ const Assignments = props => {
                 : `Request have been delegated successfully`,
           });
           staffID == null
-            ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
+            ? navigation.navigate('DashboardStack', { screen: 'Dashboard' })
             : navigation.goBack();
           setAssignLoading(false);
         })
@@ -133,7 +133,7 @@ const Assignments = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={staffID == null ? 'Assignment' : 'Delegation'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
         />
       </ImageBackground>
 
@@ -150,7 +150,7 @@ const Assignments = props => {
             <View
               style={{
                 ...styles.view,
-                zIndex: 4000,
+                ...dropDownZIndex(4000),
               }}>
               <Text style={styles.text}>Assigned to</Text>
 
@@ -189,7 +189,7 @@ const Assignments = props => {
             <View
               style={{
                 ...styles.view,
-                zIndex: 3000,
+                ...dropDownZIndex(3000),
               }}>
               <Text style={styles.text}>Delegated to</Text>
 
@@ -210,7 +210,7 @@ const Assignments = props => {
             <View
               style={{
                 ...styles.view,
-                zIndex: 2000,
+                ...dropDownZIndex(2000),
               }}>
               <Text style={styles.text}>Department</Text>
 
@@ -231,7 +231,7 @@ const Assignments = props => {
             <View
               style={{
                 ...styles.view,
-                zIndex: 1000,
+                ...dropDownZIndex(1000),
               }}>
               <Text style={styles.text}>Branch</Text>
 
