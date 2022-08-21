@@ -147,19 +147,15 @@ android {
 
     defaultConfig {
 
-    // remove the whole ndk object in case of any problems uploading to play store
-        ndk {
-            //  abiFilters "armeabi-v7a", "x86"
-             
-            abiFilters "armeabi-v7a"
 
-        }
         applicationId "com.memphissales"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         resConfigs "en"
-        versionCode rootProject.ext.versionCode
-        versionName rootProject.ext.versionName
+        versionCode 1
+        versionName "1.0"
+        // versionCode rootProject.ext.versionCode
+        // versionName rootProject.ext.versionName
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
         if (isNewArchitectureEnabled()) {
