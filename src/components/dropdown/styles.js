@@ -1,10 +1,10 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions, Platform } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
-  mainView: {width: width * 0.9},
+  mainView: { width: width * 0.9 },
 
   placeholderText: {
     fontSize: 14,
@@ -24,9 +24,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
 
-  dropdownContainer: {borderColor: COLORS.lightGrey3},
+  dropdownContainer: { borderColor: COLORS.lightGrey3 },
 
-  itemSeparator: {backgroundColor: COLORS.lightGrey3, height: 1},
+  itemSeparator: { backgroundColor: COLORS.lightGrey3, height: 1 },
 });
 
+export const dropDownZIndex = (zIndex) => Platform.OS == 'ios' && { zIndex: zIndex }
 export default styles;
