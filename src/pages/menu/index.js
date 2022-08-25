@@ -251,7 +251,14 @@ const Menu = props => {
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {
-              navigation.navigate('Login');
+              navigation.reset({
+                index: 0,
+                routes: [
+                  {
+                    name: 'Login',
+                  },
+                ],
+              })
             });
           }}
         />
