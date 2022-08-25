@@ -7,14 +7,15 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
+  Alert
 } from 'react-native';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import {removeUserSession} from '../../res/Methods';
+import { removeUserSession } from '../../res/Methods';
 import styles from './styles';
 
 const Menu = props => {
-  const {navigation} = props;
+  const { navigation } = props;
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']?._read;
   const assignPermission =
@@ -246,12 +247,34 @@ const Menu = props => {
 
         <MenuItem
           title="Logout"
-          opacityStyle={{borderBottomWidth: 0}}
+          opacityStyle={{ borderBottomWidth: 0 }}
           removeArrow
           onPress={() => {
             removeUserSession('userToken').then(() => {
               navigation.navigate('Login');
             });
+          }}
+        />
+
+        <MenuItem
+          title="Delete Account"
+          opacityStyle={{ borderBottomWidth: 0 }}
+          removeArrow
+          onPress={() => {
+
+            Alert.alert('Delete Account', 'Are you sure you want to delete this account?', [
+              {
+                text: 'Cancel',
+                onPress: () => { },
+                style: 'cancel',
+              },
+              {
+                text: 'Confirm',
+                onPress: () => {
+                  Alert.alert('Confirmation', 'Your account will be deleted within 30 days');
+                },
+              },
+            ]);
           }}
         />
       </ScrollView>

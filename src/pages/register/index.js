@@ -235,6 +235,7 @@ const Register = props => {
 
           </KeyboardAwareScrollView>
           <AuthButton
+            buttonStyle={styles.buttonStyle}
             title="Register"
             onPress={formikProps.handleSubmit}
             loading={loading}
