@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   mainView: {
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  alertContent: {width: width * 0.65, height: 80},
+  alertContent: { width: width * 0.65, height: 80 },
 
   alertConfirmButton: {
     minWidth: 70,
@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
+  alertConfirmButtonText: { alignSelf: 'center', fontSize: 12 },
 
   layer1: {
     backgroundColor: 'rgba(255,255,255,0.5)',
@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
     width: '90%',
   },
 
-  inputView: {marginTop: 7},
+  inputView: { marginTop: 7 },
 
   forgetOpacity: {
     width: '40%',
@@ -92,6 +92,16 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '400',
     alignSelf: 'flex-end',
+  },
+  registerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    top: height * 0.02,
+  },
+  registerText: {
+    color: COLORS.lightPurple,
+    fontSize: width * 0.038,
   },
 });
 

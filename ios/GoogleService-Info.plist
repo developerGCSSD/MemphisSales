@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>955467528121-i0jtc9cilcrrp97h45uteq6l7teq3hb9.apps.googleusercontent.com</string>
+	<string>955467528121-3corfslg55nsi9o0698kuh0tml6tl8gu.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.955467528121-i0jtc9cilcrrp97h45uteq6l7teq3hb9</string>
+	<string>com.googleusercontent.apps.955467528121-3corfslg55nsi9o0698kuh0tml6tl8gu</string>
 	<key>ANDROID_CLIENT_ID</key>
 	<string>955467528121-3l88et4vg6p14l70b9vud0arigokrrjb.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
@@ -15,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.MemphisSales.gcssd</string>
+	<string>com.MemphisSales.app</string>
 	<key>PROJECT_ID</key>
 	<string>memphis-sales</string>
 	<key>STORAGE_BUCKET</key>
@@ -31,6 +31,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:955467528121:ios:a1ead20275f38dcd64a868</string>
+	<string>1:955467528121:ios:8b7ab0df4de95b9164a868</string>
 </dict>
 </plist>
