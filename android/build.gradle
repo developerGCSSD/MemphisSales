@@ -21,8 +21,10 @@ buildscript {
         compileSdkVersion = 31
         targetSdkVersion = 31
         androidXCore = "1.7.0"
-        versionName = getMyVersionName()
-        versionCode = getMyVersionCode()
+        versionName = "1.0"
+        versionCode = 1
+        // versionName = getMyVersionName()
+        // versionCode = getMyVersionCode()
         
         if (System.properties['os.arch'] == "aarch64") {
             // For M1 Users we need to use the NDK 24 which added support for aarch64
