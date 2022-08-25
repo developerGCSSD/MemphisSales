@@ -10,8 +10,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     backgroundColor: COLORS.white,
-    paddingBottom: height * 0.02
-
+  },
+  buttonStyle: {
+    bottom: height * 0.02
   },
 
   scrollView: {
