@@ -152,12 +152,12 @@ steps:
   - task: AppCenterDistribute@3
     displayName: 'Upload IPA to AppCenter'
     inputs:
-      serverEndpoint: 'Memphis Sales AppCenter'
-      appSlug: 'GCSSD/Memphis-Sales'
-      appFile: '**/Memphis-Sales.ipa' 
+      serverEndpoint: 'Memphis Sales AppCenter IOS'
+      appSlug: 'GCSSD/Memphis-Sales-iOS'
+      appFile: '**/*.ipa' 
       releaseNotesOption: 'input'
       releaseNotesInput: 'Memphis-Sales Test IOS Version'
       isMandatory: true
       destinationType: 'groups'
-      distributionGroupId: '3abb2834-950c-4107-b3f2-d992485a2238'
+      distributionGroupId: '6f719b89-af73-4762-999b-4dd9761caaaf'
       isSilent: true
