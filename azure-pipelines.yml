@@ -41,7 +41,7 @@ steps:
       sourcePath: 'ios/MemphisSales/Info.plist'
       versionCodeOption: 'buildid'
       versionCode: '$(Build.BuildId)'
-      versionName: '$(NEW_VERSION)'
+      versionName: '1.0.1'
       printFile: false
 
   # - task: Gradle@2
