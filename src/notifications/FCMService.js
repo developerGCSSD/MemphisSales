@@ -1,6 +1,6 @@
 import messaging from '@react-native-firebase/messaging';
-import notifee, { AndroidStyle } from '@notifee/react-native';
-import { Platform } from 'react-native';
+import notifee, {AndroidStyle} from '@notifee/react-native';
+import {Platform} from 'react-native';
 
 export const notificationRegister = (onRegister, onOpenNotification) => {
   createNotificationsListners(onRegister, onOpenNotification);
@@ -39,6 +39,11 @@ export const requestPermission = onRegister => {
 export const createNotificationsListners = (onRegister, onOpenNotification) => {
   //when the application is running, but in the background
   messaging().onNotificationOpenedApp(remoteMessage => {
+    notifee
+      .incrementBadgeCount()
+      .then(() => console.log('BADGE COUNT INCREMENT'))
+      .catch(error => console.log('BADGE COUNT INCREMENT', error));
+
     if (remoteMessage) {
       console.log(
         'FCM Service when the application is running, but in the background',
@@ -50,6 +55,11 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
 
   //when the application is oppened from a quite state
   messaging().getInitialNotification(remoteMessage => {
+    notifee
+      .incrementBadgeCount()
+      .then(() => console.log('BADGE COUNT INCREMENT'))
+      .catch(error => console.log('BADGE COUNT INCREMENT', error));
+
     console.log(
       'FCM Service when the application is oppened from a quite state',
       remoteMessage,
@@ -61,6 +71,11 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
 
   //foreground state messages
   messaging().onMessage(async remoteMessage => {
+    notifee
+      .incrementBadgeCount()
+      .then(() => console.log('BADGE COUNT INCREMENT'))
+      .catch(error => console.log('BADGE COUNT INCREMENT', error));
+
     console.log('FCM Service foreground state messages', remoteMessage);
     if (remoteMessage) {
       let notification = null;
@@ -73,39 +88,44 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
         name: 'Default Channel',
       });
 
-      Platform.OS == 'ios' ? notifee.requestPermission().then((res) => console.log('Permission granted for', res)).catch((err) => console.log('Permission denied', err)) : null;
+      Platform.OS == 'ios'
+        ? notifee
+            .requestPermission()
+            .then(res => console.log('Permission granted for', res))
+            .catch(err => console.log('Permission denied', err))
+        : null;
 
       // Display a notification
-      notifee.displayNotification({
-        title: notification.title,
-        body: notification.body,
-        android: {
-          channelId,
-          pressAction: {
-            id: 'nav',
-          },
-          largeIcon: notification.android.imageUrl,
-          circularLargeIcon: true,
-          style: {
-            type: AndroidStyle.BIGPICTURE,
-            picture: remoteMessage.data.imageUrl,
-          },
-        },
-        ios: {
-          attachments: [
-            {
-              url: remoteMessage.data.imageUrl,
+      notifee
+        .displayNotification({
+          title: notification.title,
+          body: notification.body,
+          android: {
+            channelId,
+            pressAction: {
+              id: 'nav',
             },
-          ],
-        },
-      }).then((res) => {
-        console.log('FOREGROUND RES', res);
-
-
-      }).catch((err) => {
-        console.log('FOREGROUND ERR', err);
-
-      });
+            largeIcon: notification.android.imageUrl,
+            circularLargeIcon: true,
+            style: {
+              type: AndroidStyle.BIGPICTURE,
+              picture: remoteMessage.data.imageUrl,
+            },
+          },
+          ios: {
+            attachments: [
+              {
+                url: remoteMessage.data.imageUrl,
+              },
+            ],
+          },
+        })
+        .then(res => {
+          console.log('FOREGROUND RES', res);
+        })
+        .catch(err => {
+          console.log('FOREGROUND ERR', err);
+        });
     }
   });
 

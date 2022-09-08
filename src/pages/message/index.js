@@ -18,6 +18,7 @@ import Toast from 'react-native-toast-message';
 import {connect} from 'react-redux';
 import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 import SendMessage from '../../apis/dashboard/sendMessage';
+import AddImageModal from '../../components/addImageModal';
 import AddLinkModal from '../../components/addLinkModal';
 import LoadingModal from '../../components/loadingModal';
 import AuthButton from '../../components/authButton';
@@ -39,13 +40,24 @@ const Message = props => {
   const {width} = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
-  const [toEmails, setToEmails] = useState([request.Client.email]);
-  const [subject, setSubject] = useState(request.Request.subject ?? '');
+  const replySubject = route.params.subject;
+  const isSalesMessage = route.params.isSalesMessage;
+  const [toEmails, setToEmails] = useState([
+    messageDetails
+      ? isSalesMessage
+        ? request.Client.email
+        : request.Staff.work_mail
+      : request.Client.email,
+  ]);
+  const [subject, setSubject] = useState(
+    replySubject ?? request.RequestReply[0].subject ?? '',
+  );
   const [subjectAlert, setSubjectAlert] = useState(false);
   const [message, setMessage] = useState('');
   const [toCount, setToCount] = useState(1);
   const [loading, setLoading] = useState(false);
   const [linkModal, setLinkModal] = useState(false);
+  const [imageModal, setImageModal] = useState(false);
   const [linkText, setLinkText] = useState('');
   const [link, setLink] = useState('');
   const [loadingModal, setLoadingModal] = useState(false);
@@ -55,6 +67,7 @@ const Message = props => {
   const [foreColor, setForeColor] = useState('#000000');
   const [backColor, setBackColor] = useState('#ffffff');
   const [colorType, setColorType] = useState('');
+  const [imageData, setImageData] = useState({});
 
   const initialErrors = {
     toMails: [''],
@@ -146,15 +159,16 @@ const Message = props => {
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
           mainViewStyle={{top: 15}}
           rightImage={
-            messageDetails
-              ? messageDetails.isSalesMessage
-                ? null
-                : require('../../../assets/images/whiteReply.png')
+            messageDetails && !isSalesMessage
+              ? require('../../../assets/images/whiteReply.png')
               : null
           }
           rightImageStyle={{left: width / 13}}
           rightPress={() => {
-            navigation.navigate('Message', {lead: request});
+            navigation.replace('Message', {
+              lead: request,
+              subject: subject,
+            });
           }}
         />
       </ImageBackground>
@@ -243,6 +257,38 @@ const Message = props => {
           }}
         />
 
+        <AddImageModal
+          modalVisible={imageModal}
+          closeModal={() => setImageModal(false)}
+          imageData={imageData}
+          setting={(header, value) => {
+            const obj = JSON.parse(JSON.stringify(imageData));
+            obj[header] = value;
+            setImageData(obj);
+          }}
+          onClear={() => setImageData({})}
+          insertImage={() => {
+            let imageStyle = '';
+            if (imageData['Width'])
+              imageStyle += `width:${imageData['Width']}px;`;
+            if (imageData['Height'])
+              imageStyle += `height:${imageData['Height']}px;`;
+            if (imageData['Border'])
+              imageStyle += `border: ${imageData['Border']}px solid #000000;`;
+            if (imageData['HSpace']) {
+              imageStyle += `margin-left:${imageData['HSpace']}px;`;
+              imageStyle += `margin-right:${imageData['HSpace']}px;`;
+            }
+            if (imageData['VSpace']) {
+              imageStyle += `margin-bottom:${imageData['VSpace']}px;`;
+              imageStyle += `margin-top:${imageData['VSpace']}px;`;
+            }
+            if (imageData['Align'] && imageData['Align']?.value)
+              imageStyle += `float:${imageData['Align'].value};`;
+            editor.current.insertImage(imageData['URL*'], imageStyle);
+          }}
+        />
+
         <AddLinkModal
           modalVisible={linkModal}
           closeModal={() => setLinkModal(false)}
@@ -259,7 +305,11 @@ const Message = props => {
             viewStyle={styles.inputView}
             inputStyle={styles.input}
             value={
-              messageDetails ? messageDetails.sender : request.Staff.work_mail
+              messageDetails
+                ? isSalesMessage
+                  ? request.Staff.work_mail
+                  : request.Client.email
+                : request.Staff.work_mail
             }
             nonEditable={true}
             selection={{start: 0}}
@@ -361,7 +411,7 @@ const Message = props => {
             placeholder="Subject"
             viewStyle={styles.inputView}
             inputStyle={styles.input}
-            value={messageDetails ? messageDetails.subject : subject}
+            value={subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
             selection={messageDetails ? {start: 0} : null}
@@ -476,6 +526,7 @@ const Message = props => {
               disabledIconTint={COLORS.lightGrey1}
               selectedIconTint={COLORS.purple}
               onInsertLink={() => setLinkModal(true)}
+              onPressAddImage={() => setImageModal(true)}
             />
 
             {errorsScheme.message ? (

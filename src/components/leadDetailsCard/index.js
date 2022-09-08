@@ -24,6 +24,8 @@ const LeadDetailsCard = ({
     61: 1,
     62: 1,
   });
+  const name = lead.Client.first_name || lead.Client.last_name;
+
   const rowItem = (image, text, itemNum) => {
     return (
       <View style={styles.rowItemView}>
@@ -72,7 +74,11 @@ const LeadDetailsCard = ({
         {Row(
           1,
           require('../../../assets/images/user.png'),
-          lead.Client.email,
+          lead.Client.name
+            ? lead.Client.name
+            : name
+            ? `${lead.Client.first_name ?? ''} ${lead.Client.last_name ?? ''}`
+            : lead.Client?.email,
           require('../../../assets/images/calendar.png'),
           moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
         )}
@@ -89,11 +95,19 @@ const LeadDetailsCard = ({
           lead.Source.source,
         )}
 
-        {Row(
-          3,
-          require('../../../assets/images/report.png'),
-          lead.Client?.Country?.nationality,
-        )}
+        {lead?.OperationFile?.file_no
+          ? Row(
+              3,
+              require('../../../assets/images/report.png'),
+              lead.Client?.Country?.nationality,
+              require('../../../assets/images/check.png'),
+              lead.OperationFile.file_no,
+            )
+          : Row(
+              3,
+              require('../../../assets/images/report.png'),
+              lead.Client?.Country?.nationality,
+            )}
       </View>
 
       <View style={styles.view}>

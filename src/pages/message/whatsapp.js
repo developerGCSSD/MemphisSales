@@ -54,8 +54,7 @@ const WhatsAppMessage = props => {
       request.Request.id,
       props.systemUser.token,
     )
-      .then(res => {
-        console.log('WHATSAPP Res: ', res);
+      .then(() => {
         Toast.show({
           position: 'bottom',
           bottomOffset: styles.toastOffset,
@@ -143,7 +142,7 @@ const WhatsAppMessage = props => {
               messageDetails
                 ? messageDetails.isSalesMessage
                   ? request.Staff.name
-                  : request.Client.phone
+                  : request.Client.name
                 : request.Staff.name
             }
             nonEditable={true}
@@ -165,9 +164,9 @@ const WhatsAppMessage = props => {
             value={
               messageDetails
                 ? messageDetails.isSalesMessage
-                  ? request.Client.phone
+                  ? request.Client.name
                   : request.Staff.name
-                : request.Client.phone
+                : request.Client.name
             }
             nonEditable={true}
           />

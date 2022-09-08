@@ -1,18 +1,10 @@
 import React from 'react';
-import {
-  View,
-  TouchableOpacity,
-  Image,
-  Text,
-  Dimensions,
-  Platform,
-} from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import {View, TouchableOpacity, Image, Text, Platform} from 'react-native';
+import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
 
 const MessageCard = ({
-  sender,
-  cardMessage,
+  subject,
   fullMessage,
   date,
   isSalesMessage,
@@ -22,20 +14,22 @@ const MessageCard = ({
   getScreenName,
   lead,
 }) => {
-  const { height } = Dimensions.get('window');
   const navigation = useNavigation();
 
   return (
     <View
       style={{
         ...styles.flatListView,
-        marginBottom: messages?.length - 1 == index ? height / 15 : 0,
         borderBottomWidth: messages?.length - 1 == index ? 0 : 1,
       }}>
       {isSalesMessage ? null : (
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate(getScreenName(), { lead: lead });
+            navigation.navigate(getScreenName(), {
+              lead: lead,
+              subject: subject,
+              isSalesMessage: isSalesMessage,
+            });
           }}
           style={styles.replyOpacity}>
           <Image
@@ -49,12 +43,11 @@ const MessageCard = ({
           navigation.navigate(getScreenName(), {
             lead: lead,
             message: {
-              isSalesMessage,
-              sender,
-              subject: cardMessage,
               message: fullMessage,
               messageType,
             },
+            subject: subject,
+            isSalesMessage: isSalesMessage,
           });
         }}
         style={{
@@ -69,14 +62,18 @@ const MessageCard = ({
                   ? '75%'
                   : '70%'
                 : Platform.OS == 'android'
-                  ? '68%'
-                  : '63%',
+                ? '68%'
+                : '63%',
             }}>
-            <Text style={styles.salesName}>{sender}</Text>
-
-            <Text numberOfLines={1} style={styles.msgName}>
-              {cardMessage}
+            <Text style={styles.salesName}>
+              {isSalesMessage ? lead.Staff.name : lead.Client.name}
             </Text>
+
+            {index == messages.length - 1 ? null : (
+              <Text numberOfLines={1} style={styles.msgName}>
+                {subject}
+              </Text>
+            )}
           </View>
 
           <View
@@ -86,8 +83,8 @@ const MessageCard = ({
                   ? '20%'
                   : '25%'
                 : Platform.OS == 'android'
-                  ? '26.5%'
-                  : '32.2%',
+                ? '26.5%'
+                : '32.2%',
             }}>
             <Text style={styles.msgDate}>{date}</Text>
           </View>

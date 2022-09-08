@@ -31,6 +31,8 @@ const LeadCard = ({
     </View>
   );
 
+  const name = lead.Client.first_name || lead.Client.last_name;
+
   return (
     <DropShadow style={styles.shadow}>
       <TouchableOpacity
@@ -74,7 +76,11 @@ const LeadCard = ({
 
         {Row(
           require('../../../assets/images/user.png'),
-          lead.Client?.email,
+          lead.Client.name
+            ? lead.Client.name
+            : name
+            ? `${lead.Client.first_name ?? ''} ${lead.Client.last_name ?? ''}`
+            : lead.Client?.email,
           require('../../../assets/images/calendar.png'),
           moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
           {marginBottom: 10},

@@ -17,7 +17,12 @@ const styles = StyleSheet.create({
     top: 3,
   },
 
-  rowItemImage: {width: 10, height: 10, marginRight: 5, top: 3},
+  rowItemImage: {
+    width: 10,
+    height: 10,
+    marginRight: 5,
+    top: 3
+  },
 
   rowItemText: {
     fontSize: 12,

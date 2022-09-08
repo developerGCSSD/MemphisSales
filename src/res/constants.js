@@ -247,6 +247,8 @@ export const RichToolbarActions = [
   actions.alignFull,
   actions.insertBulletsList,
   actions.insertOrderedList,
+  actions.insertImage,
+  actions.insertVideo,
   actions.insertLink,
   'payment',
   'foreColor',

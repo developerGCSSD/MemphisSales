@@ -19,7 +19,12 @@ const Splash = props => {
     };
 
     const onOpenNotification = notification => {
-      navigation.navigate('DashboardStack', {screen: 'Dashboard', type: 2});
+      notifee
+        .decrementBadgeCount()
+        .then(() => console.log('BADGE COUNT DECREMENT'))
+        .catch(error => console.error('BADGE COUNT DECREMENT', error));
+
+      navigation.navigate('DashboardStack');
     };
 
     notificationRegister(onRegister, onOpenNotification);
@@ -30,7 +35,13 @@ const Splash = props => {
           console.log('User dismissed notification', detail.notification);
           break;
         case EventType.PRESS:
-          navigation.navigate('DashboardStack', {screen: 'Dashboard', type: 2});
+          {
+            notifee
+              .decrementBadgeCount()
+              .then(() => console.log('BADGE COUNT DECREMENT'))
+              .catch(error => console.error('BADGE COUNT DECREMENT', error));
+            navigation.navigate('DashboardStack');
+          }
           break;
       }
     });

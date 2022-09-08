@@ -26,7 +26,7 @@ const Search = props => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const assignPermission =
-    props.systemUser?.AccessPermissions['Assign Sales Leads']._update;
+    props.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
   let flatListRef = useRef();
 
   useEffect(() => {

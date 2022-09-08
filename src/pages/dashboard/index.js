@@ -27,11 +27,11 @@ const Dashboard = props => {
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   const assignPermission =
-    props.systemUser?.AccessPermissions['Assign Sales Leads']._update;
+    props.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
   const salesManagerReports =
-    props.systemUser?.AccessPermissions['Sales Manager Reports']._read;
+    props.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
   const salesReports =
-    props.systemUser?.AccessPermissions['Sales Reports']._read;
+    props.systemUser?.AccessPermissions['Sales Reports']?._read;
 
   useEffect(() => {
     if (!isFocused) return;

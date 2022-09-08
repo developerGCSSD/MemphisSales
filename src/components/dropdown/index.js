@@ -17,6 +17,7 @@ const Dropdown = ({
   zIndex,
   zIndexInverse,
   style,
+  dropdownStyle
 }) => {
   return (
     <View style={{ ...styles.mainView, ...Platform.OS == 'ios' && { zIndex: zIndex }, ...style }}>
@@ -49,7 +50,7 @@ const Dropdown = ({
         textStyle={{ color: COLORS.black }}
         zIndex={zIndex}
         zIndexInverse={zIndexInverse}
-        style={styles.dropdown}
+        style={{...styles.dropdown,...dropdownStyle}}
         dropDownContainerStyle={styles.dropdownContainer}
         itemSeparator={true}
         itemSeparatorStyle={styles.itemSeparator}
