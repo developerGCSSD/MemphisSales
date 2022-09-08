@@ -7,16 +7,16 @@ import {
   Image,
   SafeAreaView,
   ScrollView,
-  Alert
+  Alert,
 } from 'react-native';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
-import { removeUserSession } from '../../res/Methods';
+import {removeUserSession} from '../../res/Methods';
 import styles from './styles';
 import deleteAccount from '../../apis/auth/deleteAccount';
 
 const Menu = props => {
-  const { navigation } = props;
+  const {navigation} = props;
   const mangerPermission =
     props.systemData?.AccessPermissions['Leads Manager']?._read;
   const assignPermission =
@@ -27,7 +27,6 @@ const Menu = props => {
     props.systemData?.AccessPermissions['Sales Reports']?._read;
 
   const clearSessionAndNavigate = () => {
-
     removeUserSession('userToken').then(() => {
       navigation.reset({
         index: 0,
@@ -36,10 +35,9 @@ const Menu = props => {
             name: 'Login',
           },
         ],
-      })
+      });
     });
-
-  }
+  };
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -262,17 +260,17 @@ const Menu = props => {
         ) : null}
 
         <MenuItem
+          title="Delete Account"
+          removeArrow
+          onPress={() =>
+            deleteAccount(props.systemData?.id, clearSessionAndNavigate)
+          }
+        />
+        <MenuItem
           title="Logout"
-          opacityStyle={{ borderBottomWidth: 0 }}
+          opacityStyle={{borderBottomWidth: 0}}
           removeArrow
           onPress={clearSessionAndNavigate}
-        />
-
-        <MenuItem
-          title="Delete Account"
-          opacityStyle={{ borderBottomWidth: 0 }}
-          removeArrow
-          onPress={() => deleteAccount(props.systemData?.id, clearSessionAndNavigate)}
         />
       </ScrollView>
     </SafeAreaView>
