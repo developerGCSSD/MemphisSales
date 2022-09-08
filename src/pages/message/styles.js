@@ -1,12 +1,13 @@
-import { StyleSheet, Dimensions, Platform } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
     flex: 1,
+    
   },
 
   imageBackground: {
@@ -27,7 +28,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: { fontSize: 12 },
+  alertConfirmButtonText: {fontSize: 12},
 
   textInputView: {
     flexDirection: 'row',
@@ -56,7 +57,7 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
   },
 
-  addEmailOpacity: { width: '10%', alignItems: 'center' },
+  addEmailOpacity: {width: '10%', alignItems: 'center'},
 
   messageView: {
     minHeight: height / 2,
@@ -128,14 +129,14 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
 
-  toastOffset: height / 9,
+  toastOffset: 20,
 
   sendMessageContainer: {
     marginTop: 15,
     alignSelf: 'center',
   },
 
-  linkStyle: { color: '#0000EE' },
+  linkStyle: {color: '#0000EE'},
 
   whatsAppEditorContainer: {
     minHeight: height / 2.4,

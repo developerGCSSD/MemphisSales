@@ -17,7 +17,7 @@ import styles from './styles';
 const ReportFilter = props => {
   const {height} = Dimensions.get('window');
   const companyPermission =
-    props.systemUser?.AccessPermissions['Manage All Companies']._update;
+    props.systemUser?.AccessPermissions['Manage All Companies']?._update;
   const {RBSheetRef, setRef, response, data, Setting, type} = props;
   const [id, setID] = useState(0);
   const [startDatePickerVisible, setStartDatePickerVisibility] =

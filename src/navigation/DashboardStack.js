@@ -18,7 +18,6 @@ import SMS from '../pages/sms';
 export default function DashboardStack({ route }) {
   const Stack = createNativeStackNavigator();
   const screen = route.params?.screen;
-  const type = route.params?.type;
 
   return (
     <Stack.Navigator
@@ -27,7 +26,6 @@ export default function DashboardStack({ route }) {
       <Stack.Screen
         name="Dashboard"
         component={Dashboard}
-        initialParams={{ type: type }}
         options={{ headerShown: false, animation: 'none' }}
       />
 

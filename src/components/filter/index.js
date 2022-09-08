@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
   ScrollView,
@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import GetNationalities from '../../apis/data/getNationalities';
 import GetOverdueTypes from '../../apis/data/getOverdueTypes';
 import GetDepartments from '../../apis/data/getDepartments';
@@ -18,10 +18,10 @@ import GetSources from '../../apis/data/getSources';
 import GetStaff from '../../apis/data/getStaff';
 import Dropdown from '../dropdown';
 import styles from './styles';
-import { dropDownZIndex } from '../dropdown/styles';
+import {dropDownZIndex} from '../dropdown/styles';
 
 const Filter = props => {
-  const { width, height } = Dimensions.get('window');
+  const {width, height} = Dimensions.get('window');
   const {
     RBSheetRef,
     setRef,
@@ -61,19 +61,19 @@ const Filter = props => {
   });
 
   const months = [
-    { value: '0', label: 'Month' },
-    { value: '01', label: 'January' },
-    { value: '02', label: 'February' },
-    { value: '03', label: 'March' },
-    { value: '04', label: 'April' },
-    { value: '05', label: 'May' },
-    { value: '06', label: 'June' },
-    { value: '07', label: 'July' },
-    { value: '08', label: 'August' },
-    { value: '09', label: 'September' },
-    { value: '10', label: 'October' },
-    { value: '11', label: 'November' },
-    { value: '12', label: 'December' },
+    {value: '0', label: 'Month'},
+    {value: '01', label: 'January'},
+    {value: '02', label: 'February'},
+    {value: '03', label: 'March'},
+    {value: '04', label: 'April'},
+    {value: '05', label: 'May'},
+    {value: '06', label: 'June'},
+    {value: '07', label: 'July'},
+    {value: '08', label: 'August'},
+    {value: '09', label: 'September'},
+    {value: '10', label: 'October'},
+    {value: '11', label: 'November'},
+    {value: '12', label: 'December'},
   ];
 
   useEffect(() => {
@@ -98,27 +98,27 @@ const Filter = props => {
   useEffect(() => {
     const promise = status
       ? Promise.all([
-        GetDepartments(props.systemUser.token),
-        GetSources(props.systemUser.token),
-        GetSubSources(props.systemUser.token),
-        GetNationalities(props.systemUser.token),
-        GetLeadTypes(props.systemUser.token),
-        GetOverdueTypes(props.systemUser.token),
-      ])
+          GetDepartments(props.systemUser.id, props.systemUser.token),
+          GetSources(props.systemUser.token),
+          GetSubSources(props.systemUser.token),
+          GetNationalities(props.systemUser.token),
+          GetLeadTypes(props.systemUser.token),
+          GetOverdueTypes(props.systemUser.token),
+        ])
       : Promise.all([
-        GetDepartments(props.systemUser.token),
-        GetSources(props.systemUser.token),
-        GetSubSources(props.systemUser.token),
-        GetNationalities(props.systemUser.token),
-        GetLeadTypes(props.systemUser.token),
-        GetOverdueTypes(props.systemUser.token),
-        GetStaff(
-          props.systemUser.id,
-          props.systemUser.company_id,
-          props.systemUser.token,
-        ),
-        GetStatuses(props.systemUser.token),
-      ]);
+          GetDepartments(props.systemUser.id, props.systemUser.token),
+          GetSources(props.systemUser.token),
+          GetSubSources(props.systemUser.token),
+          GetNationalities(props.systemUser.token),
+          GetLeadTypes(props.systemUser.token),
+          GetOverdueTypes(props.systemUser.token),
+          GetStaff(
+            props.systemUser.id,
+            props.systemUser.company_id,
+            props.systemUser.token,
+          ),
+          GetStatuses(props.systemUser.token),
+        ]);
     promise.then(values => {
       let formatNationality = [];
       for (const property in values[3].countries) {
@@ -130,55 +130,55 @@ const Filter = props => {
       setData({
         departments:
           [
-            { label: 'All Departments' },
-            ...values[0].map(item => {
-              return { label: item.name, value: item.id };
+            {label: 'All Departments'},
+            ...values[0]?.map(item => {
+              return {label: item.name, value: item.id};
             }),
           ] ?? [],
         sources:
           [
-            { label: 'All Sources' },
-            ...values[1].map(item => {
-              return { label: item.source, value: item.id };
+            {label: 'All Sources'},
+            ...values[1]?.map(item => {
+              return {label: item.source, value: item.id};
             }),
           ] ?? [],
         subSources:
           [
-            { label: 'All Sub Sources' },
-            ...values[2].map(item => {
-              return { label: item.source, value: item.id };
+            {label: 'All Sub Sources'},
+            ...values[2]?.map(item => {
+              return {label: item.source, value: item.id};
             }),
           ] ?? [],
-        nationalities: [{ label: 'All Countries' }, ...(formatNationality ?? [])],
+        nationalities: [{label: 'All Countries'}, ...(formatNationality ?? [])],
         leadTypes: [
-          { label: 'All Types' },
-          ...values[4].map(item => {
-            return { label: item.title, value: item.id };
+          {label: 'All Types'},
+          ...values[4]?.map(item => {
+            return {label: item.title, value: item.id};
           }),
         ],
         overdue:
           [
-            { label: 'Overdue Status' },
-            ...values[5].map(item => {
-              return { label: item.title, value: item.key };
+            {label: 'Overdue Status'},
+            ...values[5]?.map(item => {
+              return {label: item.title, value: item.key};
             }),
           ] ?? [],
         staff: status
           ? null
           : [
-            { label: 'All Staff' },
-            ...values[6].map(item => {
-              return { label: item.name, value: item.id };
-            }),
-          ] ?? [],
+              {label: 'All Staff'},
+              ...values[6].map(item => {
+                return {label: item.name, value: item.id};
+              }),
+            ] ?? [],
         statuses: status
           ? null
           : [
-            { label: 'All Statuses' },
-            ...values[7].map(item => {
-              return { label: item.name, value: item.id };
-            }),
-          ] ?? [],
+              {label: 'All Statuses'},
+              ...values[7]?.map(item => {
+                return {label: item.name, value: item.id};
+              }),
+            ] ?? [],
       });
     });
   }, []);
@@ -189,7 +189,7 @@ const Filter = props => {
     var years = [];
 
     for (var i = max; i >= min; i--) {
-      years.push({ value: i, label: i });
+      years.push({value: i, label: i});
     }
     return years;
   };
@@ -228,9 +228,9 @@ const Filter = props => {
                   open={id == 1}
                   value={submitDay}
                   items={[
-                    { label: 'Day' },
-                    ...Array.from({ length: 31 }, (_, i) => {
-                      return { label: i + 1, value: i + 1 };
+                    {label: 'Day'},
+                    ...Array.from({length: 31}, (_, i) => {
+                      return {label: i + 1, value: i + 1};
                     }),
                   ]}
                   onPress={() => (id == 1 ? setID(0) : setID(1))}
@@ -262,7 +262,7 @@ const Filter = props => {
                   placeholder="Year"
                   open={id == 3}
                   value={submitYear}
-                  items={[{ label: 'Year' }, ...generateArrayOfYears()]}
+                  items={[{label: 'Year'}, ...generateArrayOfYears()]}
                   onPress={() => (id == 3 ? setID(0) : setID(3))}
                   setValue={setSubmitYear}
                   multiple={false}
@@ -289,9 +289,9 @@ const Filter = props => {
               open={id == 4}
               value={startDay}
               items={[
-                { label: 'Day' },
-                ...Array.from({ length: 31 }, (_, i) => {
-                  return { label: i + 1, value: i + 1 };
+                {label: 'Day'},
+                ...Array.from({length: 31}, (_, i) => {
+                  return {label: i + 1, value: i + 1};
                 }),
               ]}
               onPress={() => (id == 4 ? setID(0) : setID(4))}
@@ -323,7 +323,7 @@ const Filter = props => {
               placeholder="Year"
               open={id == 6}
               value={startYear}
-              items={[{ label: 'Year' }, ...generateArrayOfYears()]}
+              items={[{label: 'Year'}, ...generateArrayOfYears()]}
               onPress={() => (id == 6 ? setID(0) : setID(6))}
               setValue={setStartYear}
               multiple={false}

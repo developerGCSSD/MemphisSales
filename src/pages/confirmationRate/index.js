@@ -23,7 +23,7 @@ const confirmationRate = props => {
 
     GetConfirmationRate(
       props.systemUser?.id,
-      props.systemUser?.AccessPermissions['Manage All Companies']._update,
+      props.systemUser?.AccessPermissions['Manage All Companies']?._update,
       props.company,
       moment(props.startDate).format('YYYY-MM-DD'),
       moment(props.endDate).format('YYYY-MM-DD'),

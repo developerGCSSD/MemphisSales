@@ -23,14 +23,13 @@ const salesKPI = props => {
   const eCA = eConfirmed / eRequests ? eConfirmed / eRequests : 0.0;
   const responseTime = data?.timeRes?.time ?? 0.0;
 
-  console.log(iCA, iConfirmed, iRequests);
   useEffect(() => {
     loading == false ? setLoading(true) : null;
 
     GetSalesKPI(
       props.systemUser?.id,
-      props.systemUser?.AccessPermissions['Manage All Companies']._update,
-      props.systemUser?.AccessPermissions['Sales Manager Reports']._read,
+      props.systemUser?.AccessPermissions['Manage All Companies']?._update,
+      props.systemUser?.AccessPermissions['Sales Manager Reports']?._read,
       props.company,
       moment(props.startDate).format('YYYY-MM-DD'),
       moment(props.endDate).format('YYYY-MM-DD'),

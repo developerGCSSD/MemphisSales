@@ -3,6 +3,7 @@ import {Dimensions, LogBox, Text, View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {useNetInfo} from '@react-native-community/netinfo';
 import Toast from 'react-native-toast-message';
+import notifee from '@notifee/react-native';
 import SyncStorage from 'sync-storage';
 import 'react-native-gesture-handler';
 import {Provider} from 'react-redux';
@@ -22,6 +23,8 @@ const App = () => {
       SyncStorage.set('FCMToken', token);
     };
     requestPermission(onRegister);
+
+    notifee.setBadgeCount(0).then(() => console.log('BADGE COUNT REMOVED'));
 
     initializeZoom();
   }, []);
