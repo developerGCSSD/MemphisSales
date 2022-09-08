@@ -13,6 +13,7 @@ import { connect } from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
 import { removeUserSession } from '../../res/Methods';
 import styles from './styles';
+import deleteAccount from '../../apis/auth/deleteAccount';
 
 const Menu = props => {
   const { navigation } = props;
@@ -24,6 +25,21 @@ const Menu = props => {
     props.systemData?.AccessPermissions['Sales Manager Reports']?._read;
   const salesReports =
     props.systemData?.AccessPermissions['Sales Reports']?._read;
+
+  const clearSessionAndNavigate = () => {
+
+    removeUserSession('userToken').then(() => {
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'Login',
+          },
+        ],
+      })
+    });
+
+  }
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -249,40 +265,14 @@ const Menu = props => {
           title="Logout"
           opacityStyle={{ borderBottomWidth: 0 }}
           removeArrow
-          onPress={() => {
-            removeUserSession('userToken').then(() => {
-              navigation.reset({
-                index: 0,
-                routes: [
-                  {
-                    name: 'Login',
-                  },
-                ],
-              })
-            });
-          }}
+          onPress={clearSessionAndNavigate}
         />
 
         <MenuItem
           title="Delete Account"
           opacityStyle={{ borderBottomWidth: 0 }}
           removeArrow
-          onPress={() => {
-
-            Alert.alert('Delete Account', 'Are you sure you want to delete this account?', [
-              {
-                text: 'Cancel',
-                onPress: () => { },
-                style: 'cancel',
-              },
-              {
-                text: 'Confirm',
-                onPress: () => {
-                  Alert.alert('Confirmation', 'Your account will be deleted within 30 days');
-                },
-              },
-            ]);
-          }}
+          onPress={() => deleteAccount(props.systemData?.id, clearSessionAndNavigate)}
         />
       </ScrollView>
     </SafeAreaView>
@@ -290,7 +280,6 @@ const Menu = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'LOGIN');
   return {
     systemData: state.authReducer.systemUser?.data,
   };

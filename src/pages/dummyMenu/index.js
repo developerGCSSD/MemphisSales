@@ -6,15 +6,29 @@ import {
   Text,
   Image,
   SafeAreaView,
-  Alert
 } from 'react-native';
 import MenuItem from '../../components/menuItem/menuItem';
 import { removeUserSession } from '../../res/Methods';
 import styles from './styles';
 import { connect } from 'react-redux';
-
+import deleteAccount from '../../apis/auth/deleteAccount';
 const DummyMenu = props => {
   const { navigation } = props;
+  const clearSessionAndNavigate = () => {
+
+    removeUserSession('userToken').then(() => {
+      navigation.reset({
+        index: 0,
+        routes: [
+          {
+            name: 'Login',
+          },
+        ],
+      })
+    });
+
+  }
+
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -43,40 +57,15 @@ const DummyMenu = props => {
         title="Logout"
         opacityStyle={{ borderBottomWidth: 0 }}
         removeArrow
-        onPress={() => {
-          removeUserSession('userToken').then(() => {
-            navigation.reset({
-              index: 0,
-              routes: [
-                {
-                  name: 'Login',
-                },
-              ],
-            })
-          });
-        }}
+        onPress={clearSessionAndNavigate}
+
       />
 
       <MenuItem
         title="Delete Account"
         opacityStyle={{ borderBottomWidth: 0 }}
         removeArrow
-        onPress={() => {
-
-          Alert.alert('Delete Account', 'Are you sure you want to delete this account?', [
-            {
-              text: 'Cancel',
-              onPress: () => { },
-              style: 'cancel',
-            },
-            {
-              text: 'Confirm',
-              onPress: () => {
-                Alert.alert('Confirmation', 'Your account will be deleted within 30 days');
-              },
-            },
-          ]);
-        }}
+        onPress={() => deleteAccount(props.systemData?.id, clearSessionAndNavigate)}
       />
     </SafeAreaView>
   );

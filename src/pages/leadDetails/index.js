@@ -128,7 +128,7 @@ const LeadDetails = props => {
   const getWhatsAppConversation = (pageNumber, {getLatestMessage}) =>
     new Promise((resolve, reject) => {
       setWhatsAppLoading(true);
-      const clientPhoneNumber = lead.Client.phone;
+      const clientPhoneNumber = lead.Client.phone ?? '';
       getWhatsAppMessages(
         pageNumber,
         clientPhoneNumber,
@@ -137,7 +137,7 @@ const LeadDetails = props => {
       )
         .then(response => {
           const allMessages =
-            response.msg == 'client not found'
+            response.msg == 'client not found' || response.msg == 'no conversations for this client'
               ? []
               : pageNumber > 1
               ? [...whatsappMessages?.all, ...response.msg]
@@ -316,11 +316,12 @@ const LeadDetails = props => {
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={styles.newReplyOpacity}
+                    disabled={lead.Client.phone == null}
+                    style={{ ...styles.newReplyOpacity, backgroundColor: lead.Client.phone == null ? '#F5F5F5' : COLORS.blue }}
                     onPress={() => {
                       setSmsModal(true);
                     }}>
-                    <Text style={styles.text}>SMS</Text>
+                    <Text style={{ ...styles.text, color: lead.Client.phone == null ? 'rgba(0,0,0,0.2)' : COLORS.white }}>SMS</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -330,9 +331,10 @@ const LeadDetails = props => {
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    style={styles.newReplyOpacity}
+                    disabled={lead.Client.phone == null}
+                    style={{ ...styles.newReplyOpacity, backgroundColor: lead.Client.phone == null ? '#F5F5F5' : COLORS.blue }}
                     onPress={handleTwilioCall}>
-                    <Text style={styles.text}>Call</Text>
+                    <Text style={{ ...styles.text, color: lead.Client.phone == null ? 'rgba(0,0,0,0.2)' : COLORS.white }}>Call</Text>
                   </TouchableOpacity>
                 </View>
               ) : null}
