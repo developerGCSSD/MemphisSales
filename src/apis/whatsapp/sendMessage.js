@@ -1,5 +1,5 @@
 import axios from 'axios';
-import {baseUrl} from '../baseUrl';
+import { baseUrl } from '../baseUrl';
 
 export const SendWhatsAppMessage = async (
   recipientPhoneNumber,
@@ -10,7 +10,7 @@ export const SendWhatsAppMessage = async (
   var data = new URLSearchParams();
   data.append('text', message);
   data.append('type', 'text');
-  data.append('client_phone', recipientPhoneNumber.replace('+', ''));
+  data.append('client_phone', recipientPhoneNumber);
   data.append('request_id', requestId);
 
   console.log('SendWhatsAppMessage', `${baseUrl}/travel/whatsapp/send_message`);
