@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Dimensions,
@@ -8,21 +8,21 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import AwesomeAlert from 'react-native-awesome-alerts';
-import {connect, useDispatch} from 'react-redux';
-import {bindActionCreators} from 'redux';
+import { connect, useDispatch } from 'react-redux';
+import { bindActionCreators } from 'redux';
 import SyncStorage from 'sync-storage';
-import {Formik} from 'formik';
+import { Formik } from 'formik';
 import * as yup from 'yup';
-import {systemLogin} from '../../redux/actions/authActions';
+import { systemLogin } from '../../redux/actions/authActions';
 import AuthButton from '../../components/authButton';
 import Input from '../../components/input';
-import {storeUserSession} from '../../res/Methods';
-import {COLORS} from '../../res/colors';
+import { storeUserSession } from '../../res/Methods';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Login = props => {
-  const {navigation} = props;
-  const {height} = Dimensions.get('window');
+  const { navigation } = props;
+  const { height } = Dimensions.get('window');
   const [viewHeight, setViewHeight] = useState(height / 2.1);
   const [errorAlert, setErrorAlert] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -38,18 +38,18 @@ const Login = props => {
   });
 
   useEffect(() => {
-    dispatch({type: 'CLEAR'});
+    dispatch({ type: 'CLEAR' });
   }, []);
 
   const find_dimesions = layout => {
-    const {height} = layout;
+    const { height } = layout;
     setViewHeight(height);
   };
 
   return (
     <Formik
       initialValues={initialValues}
-      onSubmit={(values, {resetForm}) => {
+      onSubmit={(values, { resetForm }) => {
         setLoading(true);
         const systemLoginData = {
           Staff: {
@@ -63,8 +63,15 @@ const Login = props => {
           response => {
             setLoading(false);
             storeUserSession('userToken', response);
-            resetForm({values: initialValues, errors: {}, touched: {}});
-            navigation.replace('DashboardStack');
+            resetForm({ values: initialValues, errors: {}, touched: {} });
+            if (response.data.register_from_mobile_app)
+              navigation.replace('Dummy');
+
+
+            else
+              navigation.replace('DashboardStack');
+
+
           },
           error => {
             setLoading(false);
@@ -128,7 +135,7 @@ const Login = props => {
                     />
 
                     {formikProps.errors.username &&
-                    formikProps.touched.username ? (
+                      formikProps.touched.username ? (
                       <Text style={styles.errorText}>
                         {formikProps.errors.username}
                       </Text>
@@ -144,7 +151,7 @@ const Login = props => {
                     />
 
                     {formikProps.errors.password &&
-                    formikProps.touched.password ? (
+                      formikProps.touched.password ? (
                       <Text style={styles.errorText}>
                         {formikProps.errors.password}
                       </Text>
@@ -159,6 +166,13 @@ const Login = props => {
                       onPress={formikProps.handleSubmit}
                       loading={loading}
                     />
+
+                    <TouchableOpacity
+                      style={styles.registerContainer}
+                      onPress={() => navigation.navigate('Register')}>
+                      <Text style={styles.registerText}>Don't have an Account? Sign Up</Text>
+                    </TouchableOpacity>
+
                   </View>
                 </View>
               </View>
@@ -178,6 +192,6 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch =>
-  bindActionCreators({systemLogin}, dispatch);
+  bindActionCreators({ systemLogin }, dispatch);
 
 export default connect(mapStateToProps, mapDispatchToProps)(Login);

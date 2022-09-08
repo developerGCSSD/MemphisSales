@@ -548,7 +548,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MemphisSales.app/MemphisSales";
 			};
@@ -572,7 +572,7 @@
 					"-lc++",
 					"$(inherited)",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.app;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MemphisSales.app/MemphisSales";
 			};
@@ -585,7 +585,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = MemphisSales/MemphisSales.entitlements;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 758D42HVXV;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -666,13 +666,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.app;
 				PRODUCT_NAME = MemphisSales;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -687,7 +687,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = MemphisSales/MemphisSalesRelease.entitlements;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 758D42HVXV;
 				ENABLE_BITCODE = NO;
 				HEADER_SEARCH_PATHS = (
@@ -768,13 +768,13 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.2;
+				MARKETING_VERSION = 1.0;
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.gcssd;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MemphisSales.app;
 				PRODUCT_NAME = MemphisSales;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
