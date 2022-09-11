@@ -1,4 +1,4 @@
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,15 +7,15 @@ import {
   SafeAreaView,
   ImageBackground,
 } from 'react-native';
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
-import {RichEditor, RichToolbar} from 'react-native-pell-rich-editor';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import { RichEditor, RichToolbar } from 'react-native-pell-rich-editor';
 import FontAwesome from 'react-native-vector-icons/FontAwesome';
 import Foundation from 'react-native-vector-icons/Foundation';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import RenderHTML from 'react-native-render-html';
 import Toast from 'react-native-toast-message';
-import {connect} from 'react-redux';
+import { connect } from 'react-redux';
 import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 import SendMessage from '../../apis/dashboard/sendMessage';
 import AddImageModal from '../../components/addImageModal';
@@ -32,14 +32,16 @@ import {
   RichToolbarActions,
   textColors,
 } from '../../res/constants';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
-
+import { hideEmail, hideUserData } from '../../res/Methods'
 const Message = props => {
-  const {navigation, route} = props;
-  const {width} = Dimensions.get('window');
+  const { navigation, route } = props;
+  const { width } = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
+  console.log('messageDetails', messageDetails)
+
   const replySubject = route.params.subject;
   const isSalesMessage = route.params.isSalesMessage;
   const [toEmails, setToEmails] = useState([
@@ -79,12 +81,12 @@ const Message = props => {
 
   const checkEmailValidation = () => {
     if (toCount == 1 && toEmails[0]?.trim() == '') {
-      setErrorsScheme({...errorsScheme, toMails: ['To email is required']});
+      setErrorsScheme({ ...errorsScheme, toMails: ['To email is required'] });
       return false;
     }
 
     if (message?.trim().length == 0) {
-      setErrorsScheme({...errorsScheme, message: ['Message is required']});
+      setErrorsScheme({ ...errorsScheme, message: ['Message is required'] });
       return false;
     } else {
       let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
@@ -100,7 +102,7 @@ const Message = props => {
             emailsErrors[index] = 'Invalid email';
           else emailsErrors[index] = '';
         }
-        setErrorsScheme({...errorsScheme, toMails: emailsErrors});
+        setErrorsScheme({ ...errorsScheme, toMails: emailsErrors });
         return false;
       } else {
         setErrorsScheme(initialErrors);
@@ -138,8 +140,23 @@ const Message = props => {
       });
   };
 
+  const checkSensitiveData = () => {
+    let sensitiveData = hideUserData(message);
+    if (sensitiveData !== message) {
+      Toast.show({
+        position: 'bottom',
+        bottomOffset: styles.toastOffset,
+        type: 'error',
+        text1: 'Sensitive Data',
+        text2: 'Please remove any phone or email from message',
+      });
+      return false;
+    } else {
+      return true;
+    }
+  }
   const handleSendMessage = () => {
-    if (checkEmailValidation()) {
+    if (checkEmailValidation() && checkSensitiveData()) {
       if (subject?.trim().length == 0) setSubjectAlert(true);
       else {
         setLoading(true);
@@ -157,13 +174,13 @@ const Message = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{ top: 15 }}
           rightImage={
             messageDetails && !isSalesMessage
               ? require('../../../assets/images/whiteReply.png')
               : null
           }
-          rightImageStyle={{left: width / 13}}
+          rightImageStyle={{ left: width / 13 }}
           rightPress={() => {
             navigation.replace('Message', {
               lead: request,
@@ -251,8 +268,8 @@ const Message = props => {
             colorType == 'fore'
               ? editor.current.setForeColor(foreColor)
               : colorType == 'back'
-              ? editor.current.setHiliteColor(backColor)
-              : null;
+                ? editor.current.setHiliteColor(backColor)
+                : null;
             editor.current?.focusContentEditor();
           }}
         />
@@ -307,12 +324,12 @@ const Message = props => {
             value={
               messageDetails
                 ? isSalesMessage
-                  ? request.Staff.work_mail
-                  : request.Client.email
-                : request.Staff.work_mail
+                  ? request.Staff.name
+                  : request.Client.name
+                : request.Staff.name
             }
             nonEditable={true}
-            selection={{start: 0}}
+            selection={{ start: 0 }}
           />
         </View>
 
@@ -344,18 +361,18 @@ const Message = props => {
                       ...styles.input,
                       paddingBottom: 0,
                     }}
-                    value={toEmails[index]}
+                    value={index == 0 ? request.Client.name : hideEmail(toEmails[index])}
                     onChangeText={text => {
                       let emails = [...toEmails];
                       emails[index] = text;
                       setToEmails(emails);
                       let errors = errorsScheme.toMails;
                       errors[index] = '';
-                      setErrorsScheme({...errorsScheme, toMails: errors});
+                      setErrorsScheme({ ...errorsScheme, toMails: errors });
                     }}
                     nonEditable={messageDetails}
                     keyboardType={'email-address'}
-                    selection={messageDetails ? {start: 0} : null}
+                    selection={messageDetails ? { start: 0 } : null}
                   />
 
                   {messageDetails ? null : (
@@ -390,7 +407,7 @@ const Message = props => {
                 </View>
 
                 {errorsScheme.toMails[index] ? (
-                  <Text style={{right: 10, ...styles.errorText}}>
+                  <Text style={{ right: 10, ...styles.errorText }}>
                     {errorsScheme.toMails[index]}
                   </Text>
                 ) : null}
@@ -414,7 +431,7 @@ const Message = props => {
             value={subject}
             onChangeText={val => setSubject(val)}
             nonEditable={messageDetails}
-            selection={messageDetails ? {start: 0} : null}
+            selection={messageDetails ? { start: 0 } : null}
           />
         </View>
 
@@ -422,17 +439,17 @@ const Message = props => {
           <View style={styles.messageView}>
             <RenderHTML
               source={{
-                html: messageDetails?.message?.replace(
+                html: hideUserData(messageDetails?.message?.replace(
                   /\bwidth="(\d+)"/g,
                   'width=' + width * 0.87,
-                ),
+                )),
               }}
               contentWidth={width * 0.8}
               {...htmlConfig}
               renderersProps={{
                 ...htmlConfig.renderersProps,
               }}
-              customHTMLElementModels={{font: fontElementModel}}
+              customHTMLElementModels={{ font: fontElementModel }}
               debug={false}
             />
           </View>
@@ -442,12 +459,12 @@ const Message = props => {
               ref={editor}
               placeholder={'Enter your message'}
               useContainer={true}
-              style={{flex: 1}}
+              style={{ flex: 1 }}
               editorStyle={styles.editor}
               containerStyle={styles.editorContainer}
               onChange={async text => {
                 setMessage(text);
-                setErrorsScheme({...errorsScheme, message: ''});
+                setErrorsScheme({ ...errorsScheme, message: '' });
               }}
             />
 
@@ -476,7 +493,7 @@ const Message = props => {
               }}
               actions={RichToolbarActions}
               iconMap={{
-                foreColor: ({tintColor}) => (
+                foreColor: ({ tintColor }) => (
                   <>
                     <Foundation
                       name="text-color"
@@ -491,7 +508,7 @@ const Message = props => {
                       }}></View>
                   </>
                 ),
-                backColor: ({tintColor}) => (
+                backColor: ({ tintColor }) => (
                   <>
                     <Foundation
                       name="background-color"
@@ -506,14 +523,14 @@ const Message = props => {
                       }}></View>
                   </>
                 ),
-                fontSize: ({tintColor}) => (
+                fontSize: ({ tintColor }) => (
                   <FontAwesome
                     name="text-height"
                     size={iconSize - 2}
                     color={tintColor}
                   />
                 ),
-                payment: ({tintColor}) => (
+                payment: ({ tintColor }) => (
                   <Ionicons
                     name="cash-outline"
                     size={iconSize}

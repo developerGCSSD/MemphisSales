@@ -22,6 +22,8 @@ import LoadingModal from '../../components/loadingModal';
 import AuthButton from '../../components/authButton';
 import LoadableImage from '../../components/loadableImage';
 import { SendWhatsAppMessage } from '../../apis/whatsapp/sendMessage';
+import { hidePhoneNumber, hideUserData } from '../../res/Methods'
+
 const WhatsAppMessage = props => {
   const { navigation, route } = props;
   const { width, height } = Dimensions.get('window');
@@ -79,8 +81,24 @@ const WhatsAppMessage = props => {
       });
   };
 
+  const checkSensitiveData = () => {
+    let sensitiveData = hideUserData(message);
+    if (sensitiveData !== message) {
+      Toast.show({
+        position: 'bottom',
+        bottomOffset: styles.toastOffset,
+        type: 'error',
+        text1: 'Sensitive Data',
+        text2: 'Please remove any phone or email from message',
+      });
+      return false;
+    } else {
+      return true;
+    }
+  }
+
   const handleSendMessage = () => {
-    if (checkWhatsAppValidation()) {
+    if (checkWhatsAppValidation() && checkSensitiveData()) {
       setLoading(true);
       callSendWhatsAppMessage();
     }
@@ -175,7 +193,7 @@ const WhatsAppMessage = props => {
         {messageDetails ? (
           messageDetails.messageType == 'text' ? (
             <View style={styles.messageView}>
-              <Text>{messageDetails.message}</Text>
+              <Text>{hideUserData(messageDetails.message)}</Text>
             </View>
           ) : messageDetails.messageType == 'image' ? (
             <LoadableImage
