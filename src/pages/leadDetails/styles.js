@@ -1,7 +1,7 @@
-import {StyleSheet, Dimensions} from 'react-native';
-import {COLORS} from '../../res/colors';
+import { StyleSheet, Dimensions } from 'react-native';
+import { COLORS } from '../../res/colors';
 
-const {width, height} = Dimensions.get('window');
+const { width, height } = Dimensions.get('window');
 const styles = StyleSheet.create({
   headerView: {
     flexDirection: 'row',
@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
 
-  assignImage: {width: 18, height: 18, marginRight: 10},
+  assignImage: { width: 18, height: 18, marginRight: 10 },
 
   text: {
     color: COLORS.white,
@@ -58,11 +58,11 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  topTabText: {fontSize: 12, fontWeight: '400'},
+  topTabText: { fontSize: 12, fontWeight: '400' },
 
-  footerView: {marginBottom: height * 0.05},
+  footerView: { marginBottom: height * 0.05 },
 
-  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
+  loadingView: { paddingVertical: height / 10, justifyContent: 'center' },
 
   noContentView: {
     alignItems: 'center',
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  alertContent: {width: width * 0.75, height: 100},
+  alertContent: { width: width * 0.75, height: 100 },
 
   alertConfirmButton: {
     minWidth: 70,
@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
+  alertConfirmButtonText: { alignSelf: 'center', fontSize: 12 },
 
   cardsView: {
     flexGrow: 1,
@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     marginTop: height / 25,
   },
 
-  chooseText: {color: COLORS.white, fontSize: 12, fontWeight: '400'},
+  chooseText: { color: COLORS.white, fontSize: 12, fontWeight: '400' },
 
   imageBackground: {
     marginBottom: height / 30,

@@ -1,7 +1,7 @@
 import React from 'react';
-import {View, TouchableOpacity, Text, Image} from 'react-native';
+import { View, TouchableOpacity, Text, Image } from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import styles from './styles';
 
 const Card = ({
@@ -13,6 +13,7 @@ const Card = ({
   disabled,
   cardStyles,
   countStyles,
+  mainViewStyles,
   details,
 }) => {
   return (
@@ -31,7 +32,7 @@ const Card = ({
           ...cardStyles,
         }}>
         {count && disabled != true ? (
-          <View style={{...styles.countView, ...countStyles}}>
+          <View style={{ ...styles.countView, ...countStyles }}>
             <Text style={styles.countText}>{count}</Text>
           </View>
         ) : null}
@@ -43,8 +44,9 @@ const Card = ({
               count && disabled != true && !details
                 ? 10
                 : details && count
-                ? 5
-                : 0,
+                  ? 5
+                  : 0,
+            ...mainViewStyles
           }}>
           <View style={styles.imageView}>
             <Image style={styles.image} source={image}></Image>
@@ -57,8 +59,8 @@ const Card = ({
                 color: disabled
                   ? 'rgba(0,0,0,0.2)'
                   : color
-                  ? color
-                  : COLORS.black,
+                    ? color
+                    : COLORS.black,
               }}>
               {text}
             </Text>
