@@ -51,7 +51,9 @@ const Message = props => {
       : request.Client.email,
   ]);
   const [subject, setSubject] = useState(
-    replySubject ?? request?.RequestReply
+    replySubject
+      ? replySubject
+      : request?.RequestReply
       ? request?.RequestReply[0]?.subject
       : '',
   );
@@ -71,6 +73,8 @@ const Message = props => {
   const [backColor, setBackColor] = useState('#ffffff');
   const [colorType, setColorType] = useState('');
   const [imageData, setImageData] = useState({});
+
+  console.log(replySubject, subject);
 
   const initialErrors = {
     toMails: [''],
@@ -118,7 +122,7 @@ const Message = props => {
       props.systemUser.id,
       {
         to_re_mail: toEmails.join(),
-        from_mail: request.Staff.work_mail,
+        from_mail: request.Staff.system_mail,
         reply: message,
         subject: subject,
         submitted_by: 1,
@@ -166,7 +170,6 @@ const Message = props => {
     }
   };
 
-  console.log(request.Staff.work_mail,'EMAIL',request.Client)
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
@@ -328,7 +331,7 @@ const Message = props => {
                 ? isSalesMessage
                   ? request.Staff.name
                   : request.Client.name
-                : hideEmail(request.Staff.work_mail)
+                : hideEmail(request.Staff.system_mail)
             }
             nonEditable={true}
             selection={{start: 0}}
