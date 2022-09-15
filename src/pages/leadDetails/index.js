@@ -182,7 +182,7 @@ const LeadDetails = props => {
       : topTabData;
 
   const handleZoomMeeting = () => {
-    startZoomMeeting(lead.Staff.name, lead.Staff.work_mail)
+    startZoomMeeting(lead.Staff.name, lead.Staff.system_mail)
       .then(joinUrl => {
         sendZoomMeetingInvitation(
           lead?.Request?.id,
