@@ -43,7 +43,6 @@ const Message = props => {
   const messageDetails = route.params.message;
   const replySubject = route.params.subject;
   const isSalesMessage = route.params.isSalesMessage;
-  console.log(messageDetails, isSalesMessage);
   const [toEmails, setToEmails] = useState([
     messageDetails
       ? isSalesMessage
@@ -51,7 +50,6 @@ const Message = props => {
         : request.Staff.name
       : request.Client.email,
   ]);
-  console.log(toEmails);
   const [subject, setSubject] = useState(
     replySubject ?? request?.RequestReply
       ? request?.RequestReply[0]?.subject
@@ -120,7 +118,7 @@ const Message = props => {
       props.systemUser.id,
       {
         to_re_mail: toEmails.join(),
-        from_mail: request.Staff.system_mail,
+        from_mail: request.Staff.work_mail,
         reply: message,
         subject: subject,
         submitted_by: 1,
@@ -168,6 +166,7 @@ const Message = props => {
     }
   };
 
+  console.log(request.Staff.work_mail,'EMAIL',request.Client)
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
