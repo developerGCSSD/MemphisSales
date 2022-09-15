@@ -59,7 +59,7 @@ const Header = ({
           {menu ? (
             <TouchableOpacity style={styles.leftOpacity} onPress={menuPress}>
               <Image
-                style={{...styles.image, left: width / 15}}
+                style={{...styles.image, left: width / 25, bottom: 5}}
                 source={require('../../../assets/images/whiteMenu.png')}></Image>
             </TouchableOpacity>
           ) : null}
