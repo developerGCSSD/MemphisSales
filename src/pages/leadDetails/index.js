@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -10,8 +10,8 @@ import {
   SafeAreaView,
   ImageBackground,
 } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
-import { connect } from 'react-redux';
+import {useIsFocused} from '@react-navigation/native';
+import {connect} from 'react-redux';
 import Toast from 'react-native-toast-message';
 import Modal from 'react-native-modal';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
@@ -28,7 +28,7 @@ import {
   startZoomMeeting,
   sendZoomMeetingInvitation,
 } from '../../apis/zoom/ZoomAPIs';
-import { baseUrl } from '../../apis/baseUrl';
+import {baseUrl} from '../../apis/baseUrl';
 import {
   overdueColors,
   overdue_status_key,
@@ -36,15 +36,16 @@ import {
   topTabData,
   communicationTypeData,
 } from '../../res/constants';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const LeadDetails = props => {
-  const { navigation, route } = props;
-  const { width, height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width, height} = Dimensions.get('window');
   const templateDisable = route.params.templateDisable;
   const smsMaxCount = route.params.smsMaxCount;
   const statuses = route.params?.statuses;
+  const statusType = route.params?.type;
   const lead = route.params.lead;
   const staffID = lead?.Request?.staff_id;
   const [messages, setMessages] = useState([]);
@@ -53,7 +54,7 @@ const LeadDetails = props => {
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
   const [customLimitAlert, setCustomLimitAlert] = useState(false);
-  const [whatsappMessages, setWhatsappMessages] = useState({ all: [] });
+  const [whatsappMessages, setWhatsappMessages] = useState({all: []});
   const [pageNumber, setPageNumber] = useState(1);
   const [onScrollEnd, setOnScrollEnd] = useState(false);
   const [emailsLoading, setEmailsLoading] = useState(true);
@@ -62,7 +63,6 @@ const LeadDetails = props => {
   const [communicationType, setCommunicationType] = useState('Email');
   const [latestMessage, setLatestMessage] = useState('');
   const isFocused = useIsFocused();
-  console.log(lead, 'lead');
   const viewMessagesPermission =
     props.systemUser?.AccessPermissions['Lead Communications']?._read;
   const replyPermission =
@@ -70,15 +70,16 @@ const LeadDetails = props => {
   let leadStatus = '';
   const assignPermission =
     props.systemUser.AccessPermissions['Assign Sales Leads']?._update;
-  for (const key in statuses) {
-    if (key == lead?.Request?.request_status_id)
-      leadStatus = { name: statuses[key], key: key };
-  }
+  if (statuses)
+    for (const key in statuses) {
+      if (key == lead?.Request?.request_status_id)
+        leadStatus = {name: statuses[key], key: key};
+    }
   const notificationsCount =
     props.notifications?.requestNotifications?.length > 0
       ? props.notifications.requestNotifications?.filter(
-        notify => notify?.StaffNotification.read == false,
-      ).length
+          notify => notify?.StaffNotification.read == false,
+        ).length
       : 0;
 
   useEffect(() => {
@@ -95,7 +96,7 @@ const LeadDetails = props => {
         : item.from_mobile == true || item.from_mobile == null,
     );
 
-  const getEmailMessages = ({ getLatestMessage }) =>
+  const getEmailMessages = ({getLatestMessage}) =>
     new Promise((resolve, reject) => {
       setEmailsLoading(true);
       GetRequestMessages(lead?.Request?.id, props.systemUser.token)
@@ -109,11 +110,11 @@ const LeadDetails = props => {
             const fromEmail = replies?.all?.filter(reply => !reply.from_mobile);
             const latestEmail =
               fromEmail?.length > 0
-                ? { date: fromEmail[0]?.created, type: 'Email' }
+                ? {date: fromEmail[0]?.created, type: 'Email'}
                 : [];
             const latestMobile =
               fromMobile?.length > 0
-                ? { date: fromMobile[0]?.created, type: 'Other' }
+                ? {date: fromMobile[0]?.created, type: 'Other'}
                 : [];
 
             resolve([latestEmail, latestMobile]);
@@ -126,7 +127,7 @@ const LeadDetails = props => {
         .finally(() => setEmailsLoading(false));
     });
 
-  const getWhatsAppConversation = (pageNumber, { getLatestMessage }) =>
+  const getWhatsAppConversation = (pageNumber, {getLatestMessage}) =>
     new Promise((resolve, reject) => {
       setWhatsAppLoading(true);
       const clientPhoneNumber = lead.Client.phone ?? '';
@@ -138,11 +139,12 @@ const LeadDetails = props => {
       )
         .then(response => {
           const allMessages =
-            response.msg == 'client not found' || response.msg == 'no conversations for this client'
+            response.msg == 'client not found' ||
+            response.msg == 'no conversations for this client'
               ? []
               : pageNumber > 1
-                ? [...whatsappMessages?.all, ...response.msg]
-                : response.msg;
+              ? [...whatsappMessages?.all, ...response.msg]
+              : response.msg;
           const clientReplies = allMessages.filter(
             item => item.WaMes.dir == true,
           );
@@ -159,7 +161,7 @@ const LeadDetails = props => {
           if (getLatestMessage) {
             const latestMessage =
               allMessages.length > 0 && pageNumber == 1
-                ? { date: allMessages[0]?.WaMes?.created, type: 'WhatsApp' }
+                ? {date: allMessages[0]?.WaMes?.created, type: 'WhatsApp'}
                 : [];
             resolve(latestMessage);
           } else resolve(true);
@@ -202,7 +204,7 @@ const LeadDetails = props => {
     try {
       const identity = lead.Staff.name;
       const clientPhoneNumber = lead.Client.phone;
-      const { first_name, last_name } = lead.Client;
+      const {first_name, last_name} = lead.Client;
       const clientName = lead.Client.name ?? `${first_name} ${last_name}`;
       await initializeTwilio(identity);
       navigation.navigate('Call', {
@@ -223,14 +225,14 @@ const LeadDetails = props => {
   const getMessagesWithLatestIndication = () => {
     if (pageNumber > 1) {
       setPageNumber(1);
-      setWhatsappMessages({ all: [] });
+      setWhatsappMessages({all: []});
     }
     setMessages([]);
     setLatestMessage('');
 
     Promise.all([
-      getWhatsAppConversation(1, { getLatestMessage: true }),
-      getEmailMessages({ getLatestMessage: true }),
+      getWhatsAppConversation(1, {getLatestMessage: true}),
+      getEmailMessages({getLatestMessage: true}),
     ])
       .then(values => {
         const [whatsApp, [email, other]] = values;
@@ -243,7 +245,7 @@ const LeadDetails = props => {
   const handleLoadMore = () => {
     const newPageNumber = pageNumber + 1;
     setPageNumber(newPageNumber);
-    getWhatsAppConversation(newPageNumber, { getLatestMessage: false });
+    getWhatsAppConversation(newPageNumber, {getLatestMessage: false});
   };
 
   const HeaderComponent = () => {
@@ -262,7 +264,7 @@ const LeadDetails = props => {
             <TouchableOpacity
               style={styles.assignOpacity}
               onPress={() => {
-                navigation.navigate('Assignments', { lead: lead });
+                navigation.navigate('Assignments', {lead: lead});
               }}>
               <Image
                 style={styles.assignImage}
@@ -280,11 +282,15 @@ const LeadDetails = props => {
 
         <LeadDetailsCard
           lead={lead}
-          status={leadStatus.name}
+          status={leadStatus ? leadStatus.name : lead?.RequestStatus?.title}
           statusColor={
-            statusColor.filter(item =>
-              item.id.includes(parseInt(leadStatus.key)),
-            )[0]?.color
+            leadStatus
+              ? statusColor.filter(item =>
+                  item.id.includes(parseInt(leadStatus.key)),
+                )[0]?.color
+              : statusColor.filter(item =>
+                  item.id.includes(parseInt(lead?.RequestStatus?.id)),
+                )[0]?.color
           }
           overdue={
             overdue_status_key.filter(
@@ -294,10 +300,11 @@ const LeadDetails = props => {
           overdueColor={
             lead?.Request?.overdue_status_key
               ? overdueColors.filter(
-                item => item.name == lead?.Request?.overdue_status_key,
-              )[0].color
+                  item => item.name == lead?.Request?.overdue_status_key,
+                )[0].color
               : COLORS.orange
           }
+          type={statusType}
         />
 
         {viewMessagesPermission == 1 ? (
@@ -310,18 +317,31 @@ const LeadDetails = props => {
                   <TouchableOpacity
                     style={styles.newReplyOpacity}
                     onPress={() => {
-                      navigation.navigate(getScreenName(), { lead: lead });
+                      navigation.navigate(getScreenName(), {lead: lead});
                     }}>
                     <Text style={styles.text}>New Reply</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
                     disabled={lead.Client.phone == null}
-                    style={{ ...styles.newReplyOpacity, backgroundColor: lead.Client.phone == null ? '#F5F5F5' : COLORS.blue }}
+                    style={{
+                      ...styles.newReplyOpacity,
+                      backgroundColor:
+                        lead.Client.phone == null ? '#F5F5F5' : COLORS.blue,
+                    }}
                     onPress={() => {
                       setSmsModal(true);
                     }}>
-                    <Text style={{ ...styles.text, color: lead.Client.phone == null ? 'rgba(0,0,0,0.2)' : COLORS.white }}>SMS</Text>
+                    <Text
+                      style={{
+                        ...styles.text,
+                        color:
+                          lead.Client.phone == null
+                            ? 'rgba(0,0,0,0.2)'
+                            : COLORS.white,
+                      }}>
+                      SMS
+                    </Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -332,9 +352,22 @@ const LeadDetails = props => {
 
                   <TouchableOpacity
                     disabled={lead.Client.phone == null}
-                    style={{ ...styles.newReplyOpacity, backgroundColor: lead.Client.phone == null ? '#F5F5F5' : COLORS.blue }}
+                    style={{
+                      ...styles.newReplyOpacity,
+                      backgroundColor:
+                        lead.Client.phone == null ? '#F5F5F5' : COLORS.blue,
+                    }}
                     onPress={handleTwilioCall}>
-                    <Text style={{ ...styles.text, color: lead.Client.phone == null ? 'rgba(0,0,0,0.2)' : COLORS.white }}>Call</Text>
+                    <Text
+                      style={{
+                        ...styles.text,
+                        color:
+                          lead.Client.phone == null
+                            ? 'rgba(0,0,0,0.2)'
+                            : COLORS.white,
+                      }}>
+                      Call
+                    </Text>
                   </TouchableOpacity>
                 </View>
               ) : null}
@@ -345,10 +378,11 @@ const LeadDetails = props => {
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{
                 ...styles.topTabList,
-                width: communicationType == 'WhatsApp' ? width * 0.75 : width,
+                width: communicationType == 'WhatsApp' ? width * 0.75 : '100%',
               }}
+              scrollEnabled={false}
               data={getTopTabData()}
-              renderItem={({ item }) => (
+              renderItem={({item}) => (
                 <TouchableOpacity onPress={() => setType(item.type)}>
                   <Text
                     style={{
@@ -418,13 +452,13 @@ const LeadDetails = props => {
             open={smsOpen}
             value={smsType}
             items={[
-              { label: 'Custom', value: 0 },
-              { label: 'Template', value: 1 },
+              {label: 'Custom', value: 0},
+              {label: 'Template', value: 1},
             ]}
             setOpen={setSmsOpen}
             setValue={setSmsType}
             multiple={false}
-            style={{ width: '100%', marginBottom: 5 }}
+            style={{width: '100%', marginBottom: 5}}
             zIndex={1000}
           />
 
@@ -458,9 +492,9 @@ const LeadDetails = props => {
           leftPress={() => {
             navigation.goBack();
           }}
-          leftViewStyle={{ bottom: 7 }}
+          leftViewStyle={{bottom: 7}}
           centerText="Lead Details"
-          centerViewStyle={{ right: 10 }}
+          centerViewStyle={{right: 10}}
           notifications
           notificationsCount={notificationsCount}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -468,7 +502,7 @@ const LeadDetails = props => {
             left: notificationsCount > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
@@ -479,7 +513,7 @@ const LeadDetails = props => {
               <Card
                 count={item.type == latestMessage}
                 disabled={item.type == 'WhatsApp' ? true : false}
-                mainViewStyles={{ bottom: 0 }}
+                mainViewStyles={{bottom: 0}}
                 countStyles={styles.cardLatestMessageHint}
                 color={
                   communicationType == item.type ? COLORS.blue : COLORS.black
@@ -506,23 +540,25 @@ const LeadDetails = props => {
             messages[type]
               ? type == 'all' || type == 'client_replies'
                 ? [
-                  ...messages[type],
-                  {
-                    from_mobile: null,
-                    subject: lead.RequestReply[0].subject,
-                    request_id: lead.Request.id,
-                    message: mainMessage,
-                    created: lead.Request.created,
-                    real_sender: lead.Client.email,
-                  },
-                ]
+                    ...messages[type],
+                    {
+                      from_mobile: null,
+                      subject: lead.RequestReply
+                        ? lead.RequestReply[0]?.subject
+                        : lead.Request.subject,
+                      request_id: lead.Request.id,
+                      message: mainMessage,
+                      created: lead.Request.created,
+                      real_sender: lead.Client.email,
+                    },
+                  ]
                 : messages[type]
               : [],
           )}
           style={styles.flatList}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: height / 10 }}
-          renderItem={({ item, index }) => {
+          contentContainerStyle={{paddingBottom: height / 10}}
+          renderItem={({item, index}) => {
             return (
               <MessageCard
                 index={index}
@@ -530,16 +566,18 @@ const LeadDetails = props => {
                   messages[type]
                     ? type == 'all' || type == 'client_replies'
                       ? [
-                        ...messages[type],
-                        {
-                          from_mobile: null,
-                          subject: lead.RequestReply[0].subject,
-                          request_id: lead.Request.id,
-                          message: mainMessage,
-                          created: lead.Request.created,
-                          real_sender: lead.Client.email,
-                        },
-                      ]
+                          ...messages[type],
+                          {
+                            from_mobile: null,
+                            subject: lead.RequestReply
+                              ? lead.RequestReply[0]?.subject
+                              : lead.Request.subject,
+                            request_id: lead.Request.id,
+                            message: mainMessage,
+                            created: lead.Request.created,
+                            real_sender: lead.Client.email,
+                          },
+                        ]
                       : messages[type]
                     : [],
                 )}
@@ -568,7 +606,7 @@ const LeadDetails = props => {
           data={whatsappMessages[type]}
           style={styles.flatList}
           keyboardShouldPersistTaps="handled"
-          renderItem={({ item, index }) => (
+          renderItem={({item, index}) => (
             <MessageCard
               index={index}
               messages={whatsappMessages[type]}

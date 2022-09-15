@@ -79,17 +79,18 @@ const Dashboard = props => {
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
-          leftIconImage={require('../../../assets/images/search.png')}
-          leftViewStyle={{bottom: unReadNotifications ? 8 : 0}}
-          leftPress={() => setModalVisible(true)}
+          rightImage={require('../../../assets/images/search.png')}
+          rightPress={() => setModalVisible(true)}
+          rightViewStyle={{right: width / 10}}
           menu
           menuPress={() => navigation.navigate('Menu')}
+          leftIconImage
         />
       </ImageBackground>
 
       <Modal
         onBackdropPress={() => {
-          setModalVisible(!modalVisible);
+          setModalVisible(false);
         }}
         isVisible={modalVisible}
         style={styles.searchModal}

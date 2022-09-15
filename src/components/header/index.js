@@ -42,6 +42,9 @@ const Header = ({
   notificationsPress,
   menu,
   menuPress,
+  search,
+  searchPress,
+  searchStyle,
 }) => {
   const {width} = Dimensions.get('window');
 
@@ -54,24 +57,26 @@ const Header = ({
       {leftIconImage ? (
         <View style={styles.leftView}>
           {menu ? (
-            <TouchableOpacity style={styles.menuOpacity} onPress={menuPress}>
+            <TouchableOpacity style={styles.leftOpacity} onPress={menuPress}>
               <Image
                 style={{...styles.image, left: width / 15}}
                 source={require('../../../assets/images/whiteMenu.png')}></Image>
             </TouchableOpacity>
           ) : null}
 
-          <TouchableOpacity
-            style={{
-              ...styles.leftOpacity,
-              width: menu ? width / 6 : width / 3,
-              ...leftViewStyle,
-            }}
-            onPress={leftPress}>
-            <Image
-              style={{...styles.image, ...leftIconImageStyle}}
-              source={leftIconImage}></Image>
-          </TouchableOpacity>
+          {menu ? null : (
+            <TouchableOpacity
+              style={{
+                ...styles.leftOpacity,
+                width: menu ? width / 6 : width / 3,
+                ...leftViewStyle,
+              }}
+              onPress={leftPress}>
+              <Image
+                style={{...styles.image, ...leftIconImageStyle}}
+                source={leftIconImage}></Image>
+            </TouchableOpacity>
+          )}
         </View>
       ) : (
         <TouchableOpacity
@@ -123,6 +128,21 @@ const Header = ({
           <Image
             style={{...styles.image, ...filterImageStyle}}
             source={require('../../../assets/images/filter.png')}></Image>
+        </TouchableOpacity>
+      ) : null}
+
+      {search ? (
+        <TouchableOpacity
+          onPress={searchPress}
+          style={{
+            width: width / 10,
+            alignItems: 'flex-end',
+            right: width / 4.8,
+            ...searchStyle,
+          }}>
+          <Image
+            style={{...styles.image}}
+            source={require('../../../assets/images/search.png')}></Image>
         </TouchableOpacity>
       ) : null}
 

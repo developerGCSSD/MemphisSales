@@ -10,12 +10,14 @@ import {
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
+import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import GetDepartmentRequests from '../../apis/dashboard/getDepartmentRequests';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import FilterRequests from '../../apis/dashboard/filterRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
+import Search from '../../components/search';
 import Filter from '../../components/filter';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
@@ -25,6 +27,8 @@ const DepartmentRequests = props => {
   const {width, height} = Dimensions.get('window');
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
+  const [modalVisible, setModalVisible] = useState(false);
+  const [searchText, setSearchText] = useState(null);
   const [filterData, setFilterData] = useState([]);
   const [filter, setFilter] = useState(false);
   const [requests, setRequests] = useState({});
@@ -83,6 +87,7 @@ const DepartmentRequests = props => {
           filterData[15],
           filterData[16],
           null,
+          1,
           props.systemUser?.token,
         )
           .then(response => {
@@ -125,6 +130,15 @@ const DepartmentRequests = props => {
     setLoadingMore(true);
   };
 
+  const search = () => {
+    setModalVisible(!modalVisible);
+    if (searchText?.length > 0) {
+      navigation.navigate('Search', {
+        searchText: searchText,
+      });
+    }
+  };
+
   const clearRequests = () => {
     setRequests({});
   };
@@ -145,6 +159,29 @@ const DepartmentRequests = props => {
         }}
       />
 
+      <Modal
+        onBackdropPress={() => {
+          setModalVisible(!modalVisible);
+        }}
+        isVisible={modalVisible}
+        style={styles.searchModal}
+        backdropOpacity={0.2}>
+        <Search
+          placeholder="Search"
+          value={searchText}
+          onChange={txt => setSearchText(txt)}
+          onClear={() => {
+            setSearchText(null);
+          }}
+          onSubmit={search}
+          mainViewStyle={{
+            backgroundColor: COLORS.white,
+            width: width * 0.95,
+            top: Platform.OS == 'ios' ? 10 : 0,
+          }}
+        />
+      </Modal>
+
       <ImageBackground
         style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
@@ -154,13 +191,14 @@ const DepartmentRequests = props => {
           leftPress={() => navigation.goBack()}
           rightImage={require('../../../assets/images/filter.png')}
           rightViewStyle={{
-            right: unReadNotifications > 0 ? width / 3.5 : width / 4.3,
+            right: unReadNotifications > 0 ? width / 2.8 : width / 3,
+            width: width / 10,
           }}
           rightPress={() => {
             setCurrentPage(1);
             RBSheetRef.open();
           }}
-          centerText={'My Department Requests'}
+          centerText={'My Department'}
           centerViewStyle={{
             width: '55%',
             right: width / 8,
@@ -169,10 +207,15 @@ const DepartmentRequests = props => {
           notificationsCount={unReadNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadNotifications > 0 ? -10 : 10,
+            left: unReadNotifications > 0 ? -width / 7.5 : -width / 10,
             width: width / 8,
           }}
           mainViewStyle={{top: 15}}
+          search={true}
+          searchPress={() => setModalVisible(true)}
+          searchStyle={{
+            right: unReadNotifications > 0 ? width / 4.3 : width / 4.8,
+          }}
         />
       </ImageBackground>
 

@@ -26,18 +26,20 @@ export const removeUserSession = async key => {
 };
 
 export const hideEmail = target => {
-  const email = target
-  return email.replace(/(\w{2})[\w.-]+@([\w.]+\w)/, "$1***@$2")
+  const email = target;
+  return email?.replace(/(\w{2})[\w.-]+@([\w.]+\w)/, '$1***@$2');
 };
 
 export const hidePhoneNumber = target => {
-  const phone = target
+  const phone = target;
   return phone.slice(0, 3) + phone.slice(3).replace(/.(?=...)/g, '*');
 };
 
 export const hideUserData = text => {
-  const emailRegex = /([a-zA-Z0-9._-]+@[a-zA-Z0-9._-]+\.[a-zA-Z0-9._-]+)/gi;
-  let message = text
+  const emailRegex =
+    /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/g;
+
+  let message = text;
   if (message.match(emailRegex) != null) {
     message.match(emailRegex).forEach(function (txt) {
       message = message.replace(txt, hideEmail(txt));
@@ -48,10 +50,8 @@ export const hideUserData = text => {
 
   if (message.match(phoneRegex) != null) {
     message.match(phoneRegex).forEach(function (txt) {
-      if (message.match(/\d{4}-\d{2}-\d{2}/) === null) {
-        message = message.replace(txt, hidePhoneNumber(txt));
-      }
+      message = message.replace(txt, hidePhoneNumber(txt));
     });
   }
-  return message
+  return message;
 };

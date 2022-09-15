@@ -14,6 +14,13 @@ const styles = StyleSheet.create({
     height: Platform.OS == 'android' ? height / 10 : height / 11.5,
   },
 
+  searchModal: {
+    margin: 0,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    paddingTop: 10,
+  },
+
   monthlyTotal: {
     marginHorizontal: width / 15,
     color: COLORS.purple,
