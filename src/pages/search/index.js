@@ -38,7 +38,12 @@ const Search = props => {
   }, [currentPage]);
 
   const getSearch = () => {
-    GetSearchData(searchText, currentPage, 10, props.systemUser.token)
+    GetSearchData(
+      searchText.replace('/', '|'),
+      currentPage,
+      10,
+      props.systemUser.token,
+    )
       .then(searchData => {
         setLoading(false);
         const obj = JSON.parse(JSON.stringify(searchData));

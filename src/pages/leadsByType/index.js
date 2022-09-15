@@ -1,5 +1,5 @@
-import { useIsFocused } from '@react-navigation/native';
-import React, { useState, useEffect, createRef } from 'react';
+import {useIsFocused} from '@react-navigation/native';
+import React, {useState, useEffect, createRef} from 'react';
 import {
   View,
   Text,
@@ -9,25 +9,29 @@ import {
   SafeAreaView,
   FlatList,
 } from 'react-native';
-import { bindActionCreators } from 'redux';
-import { connect } from 'react-redux';
-import { getNotifications } from '../../redux/actions/settingDataActions';
+import {bindActionCreators} from 'redux';
+import Modal from 'react-native-modal';
+import {connect} from 'react-redux';
+import {getNotifications} from '../../redux/actions/settingDataActions';
 import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests';
 import FilterRequests from '../../apis/dashboard/filterRequests';
 import GetRequests from '../../apis/dashboard/getRequests';
 import LeadCard from '../../components/leadCard';
 import Header from '../../components/header';
 import Filter from '../../components/filter';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
+import Search from '../../components/search';
 
 const LeadsByType = props => {
-  const { navigation, route } = props;
-  const { width } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {width} = Dimensions.get('window');
   const type = route.params?.type;
   const header = route.params?.header;
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
+  const [modalVisible, setModalVisible] = useState(false);
+  const [searchText, setSearchText] = useState(null);
   const [filterData, setFilterData] = useState([]);
   const [filter, setFilter] = useState(false);
   const [requests, setRequests] = useState({});
@@ -70,29 +74,29 @@ const LeadsByType = props => {
   const getRequests = () => {
     type == 40 && filter == false
       ? GetUnassignedRequests(
-        props.systemUser.id,
-        currentPage,
-        10,
-        props.systemUser.token,
-      )
-        .then(response => {
-          setLoading(false);
-          const obj = JSON.parse(JSON.stringify(response));
-          obj.unassigned_requests = requests?.unassigned_requests
-            ? [
-              ...requests.unassigned_requests,
-              ...response.unassigned_requests,
-            ]
-            : response.unassigned_requests;
-          setRequests(obj);
-          setTotalPages(response.numberOfPages);
-        })
-        .catch(error => {
-          setLoading(false);
-          console.error('GetUnassignedRequests', error);
-        })
+          props.systemUser.id,
+          currentPage,
+          10,
+          props.systemUser.token,
+        )
+          .then(response => {
+            setLoading(false);
+            const obj = JSON.parse(JSON.stringify(response));
+            obj.unassigned_requests = requests?.unassigned_requests
+              ? [
+                  ...requests.unassigned_requests,
+                  ...response.unassigned_requests,
+                ]
+              : response.unassigned_requests;
+            setRequests(obj);
+            setTotalPages(response.numberOfPages);
+          })
+          .catch(error => {
+            setLoading(false);
+            console.error('GetUnassignedRequests', error);
+          })
       : filter
-        ? FilterRequests(
+      ? FilterRequests(
           filterData[0],
           filterData[1],
           filterData[2],
@@ -111,6 +115,7 @@ const LeadsByType = props => {
           filterData[15],
           filterData[16],
           type == 1 ? 1 : type == 400 ? 4 : type == 500 ? 5 : null,
+          0,
           props.systemUser?.token,
         )
           .then(response => {
@@ -126,7 +131,7 @@ const LeadsByType = props => {
             setLoading(false);
             console.error('filter Call', error);
           })
-        : GetRequests(
+      : GetRequests(
           props.systemUser.id,
           type ? (type == 400 || type == 500 ? 1 : type) : 0,
           type == 30 ? 1 : 0,
@@ -155,6 +160,15 @@ const LeadsByType = props => {
     setLoadingMore(true);
   };
 
+  const search = () => {
+    setModalVisible(!modalVisible);
+    if (searchText?.length > 0) {
+      navigation.navigate('Search', {
+        searchText: searchText,
+      });
+    }
+  };
+
   const clearRequests = () => {
     setRequests({});
   };
@@ -176,18 +190,42 @@ const LeadsByType = props => {
         }}
       />
 
+      <Modal
+        onBackdropPress={() => {
+          setModalVisible(!modalVisible);
+        }}
+        isVisible={modalVisible}
+        style={styles.searchModal}
+        backdropOpacity={0.2}>
+        <Search
+          placeholder="Search"
+          value={searchText}
+          onChange={txt => setSearchText(txt)}
+          onClear={() => {
+            setSearchText(null);
+          }}
+          onSubmit={search}
+          mainViewStyle={{
+            backgroundColor: COLORS.white,
+            width: width * 0.95,
+            top: Platform.OS == 'ios' ? 10 : 0,
+          }}
+        />
+      </Modal>
+
       <ImageBackground
         style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <Header
           leftIcon
-          leftViewStyle={{ bottom: unReadNotifications ? 7 : 0 }}
+          leftViewStyle={{bottom: unReadNotifications ? 7 : 0}}
           leftPress={() => navigation.goBack()}
           rightImage={
             type == 40 ? null : require('../../../assets/images/filter.png')
           }
           rightViewStyle={{
-            right: unReadNotifications > 0 ? width / 3.5 : width / 4.3,
+            right: unReadNotifications > 0 ? width / 3 : width / 3.3,
+            width: width / 10,
           }}
           rightPress={() => {
             setCurrentPage(1);
@@ -202,10 +240,15 @@ const LeadsByType = props => {
           notificationsCount={unReadNotifications}
           notificationsPress={() => navigation.navigate('Notifications')}
           notificationsViewStyle={{
-            left: unReadNotifications > 0 ? -10 : 10,
-            width: width / 8,
+            left: unReadNotifications > 0 ? -width / 7.5 : -width / 10,
+            width: width / 10,
           }}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
+          search={true}
+          searchPress={() => setModalVisible(true)}
+          searchStyle={{
+            right: unReadNotifications > 0 ? width / 4.3 : width / 4.8,
+          }}
         />
       </ImageBackground>
 
@@ -226,7 +269,7 @@ const LeadsByType = props => {
         <FlatList
           showsVerticalScrollIndicator={false}
           data={checkValue}
-          contentContainerStyle={{ paddingVertical: 2 }}
+          contentContainerStyle={{paddingVertical: 2}}
           extraData={checkValue}
           onEndReached={() => setScrollEnd(true)}
           onMomentumScrollEnd={() => {
@@ -245,7 +288,7 @@ const LeadsByType = props => {
               <View style={styles.flatListFooterBottomView}></View>
             );
           }}
-          renderItem={({ item }) => (
+          renderItem={({item}) => (
             <LeadCard
               viewStyle={{
                 marginBottom: 15,
@@ -256,18 +299,18 @@ const LeadsByType = props => {
                 navigation.navigate('leadDetails', {
                   lead: item,
                   statuses: requests.statuses,
+                  type: type,
                   smsMaxCount: requests.max_sms_count,
                   templateDisable: requests.sms_disabled_template,
-                })
-                clearRequests()
-              }
-              }
+                });
+                clearRequests();
+              }}
               onAssignmentPress={() => {
-                navigation.navigate('Assignments', { lead: item });
-                clearRequests()
+                navigation.navigate('Assignments', {lead: item});
+                clearRequests();
               }}
               onReplyPress={() => {
-                navigation.navigate('Message', { lead: item });
+                navigation.navigate('Message', {lead: item});
               }}
               type={type}
             />
@@ -290,7 +333,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => {
-  return bindActionCreators({ getNotifications }, dispatch);
+  return bindActionCreators({getNotifications}, dispatch);
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(LeadsByType);

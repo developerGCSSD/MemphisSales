@@ -2,6 +2,7 @@ import React from 'react';
 import {View, Text, Image, TouchableOpacity} from 'react-native';
 import DropShadow from 'react-native-drop-shadow';
 import moment from 'moment';
+import {hideEmail} from '../../res/Methods';
 import styles from './styles';
 
 const LeadCard = ({
@@ -80,7 +81,7 @@ const LeadCard = ({
             ? lead.Client.name
             : name
             ? `${lead.Client.first_name ?? ''} ${lead.Client.last_name ?? ''}`
-            : lead.Client?.email,
+            : hideEmail(lead.Client?.email),
           require('../../../assets/images/calendar.png'),
           moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
           {marginBottom: 10},
@@ -95,12 +96,19 @@ const LeadCard = ({
           lead.Source.source,
         )}
 
-        {Row(
-          require('../../../assets/images/report.png'),
-          lead?.Client?.Country?.nationality,
-          require('../../../assets/images/info.png'),
-          lead?.Request?.id,
-        )}
+        {type == 1 || type == 400 || type == 500
+          ? Row(
+              require('../../../assets/images/report.png'),
+              lead?.Client?.Country?.nationality,
+              require('../../../assets/images/check.png'),
+              lead?.OperationFile?.file_no,
+            )
+          : Row(
+              require('../../../assets/images/report.png'),
+              lead?.Client?.Country?.nationality,
+              require('../../../assets/images/info.png'),
+              lead?.Request?.id,
+            )}
       </TouchableOpacity>
     </DropShadow>
   );

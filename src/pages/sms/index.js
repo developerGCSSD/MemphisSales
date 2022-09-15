@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, {useState, useEffect} from 'react';
 import {
   Text,
   Dimensions,
@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
 import Toast from 'react-native-toast-message';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import GetTemplateMessage from '../../apis/sms/getTemplateMessage';
 import LoadingModal from '../../components/loadingModal';
 import GetTemplates from '../../apis/sms/getTemplates';
@@ -19,15 +19,15 @@ import Dropdown from '../../components/dropdown';
 import SendSMS from '../../apis/sms/sendSMS';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
 
 const SMS = props => {
-  const { navigation, route } = props;
+  const {navigation, route} = props;
   const lead = route.params?.lead;
   const isCustom = route.params?.isCustom;
   const templateDisable = route.params?.templateDisable;
-  const { height } = Dimensions.get('window');
+  const {height} = Dimensions.get('window');
   const [templates, setTemplates] = useState(null);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [loadingModal, setLoadingModal] = useState(false);
@@ -41,7 +41,10 @@ const SMS = props => {
     if (isCustom == false) {
       GetTemplates(props.systemUser.token)
         .then(response => {
-          setTemplates([{ value: 0, label: '' }, ...response?.events]);
+          setTemplates([
+            {value: 0, label: 'Choose Template'},
+            ...response?.events,
+          ]);
         })
         .catch(error => console.error('GetTemplates Call', error));
     }
@@ -75,7 +78,7 @@ const SMS = props => {
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="SMS"
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
@@ -93,7 +96,7 @@ const SMS = props => {
               value={selectedTemplate}
               items={
                 templates?.map(item => {
-                  return { label: item.name, value: item.id };
+                  return {label: item.name, value: item.id};
                 }) ?? []
               }
               onSelectItem={selectedItem => {
@@ -183,8 +186,7 @@ const SMS = props => {
                   setButtonLoading(false);
                   Toast.show({
                     position: 'bottom',
-                    bottomOffset:
-                      height / 15,
+                    bottomOffset: height / 15,
                     type: 'success',
                     text1: 'Send SMS',
                     text2: `SMS have been sent successfully `,

@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, Image} from 'react-native';
 import moment from 'moment';
 import styles from './styles';
+import {hideEmail} from '../../res/Methods';
 
 const LeadDetailsCard = ({
   lead,
@@ -9,6 +10,7 @@ const LeadDetailsCard = ({
   statusColor,
   overdue,
   overdueColor,
+  type,
 }) => {
   const [number, setNumber] = useState({
     11: 1,
@@ -78,7 +80,7 @@ const LeadDetailsCard = ({
             ? lead.Client.name
             : name
             ? `${lead.Client.first_name ?? ''} ${lead.Client.last_name ?? ''}`
-            : lead.Client?.email,
+            : hideEmail(lead.Client?.email),
           require('../../../assets/images/calendar.png'),
           moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
         )}
@@ -95,7 +97,8 @@ const LeadDetailsCard = ({
           lead.Source.source,
         )}
 
-        {lead?.OperationFile?.file_no
+        {lead?.OperationFile?.file_no &&
+        (type == 1 || type == 400 || type == 500)
           ? Row(
               3,
               require('../../../assets/images/report.png'),

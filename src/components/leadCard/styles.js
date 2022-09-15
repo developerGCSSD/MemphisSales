@@ -9,7 +9,13 @@ const styles = StyleSheet.create({
     width: '50%',
   },
 
-  rowItemImage: {width: 10, height: 10, marginRight: 5, marginTop: 3},
+  rowItemImage: {
+    width: 10,
+    height: 10,
+    marginRight: 5,
+    marginTop: 3,
+    resizeMode: 'contain',
+  },
 
   rowItemText: {
     fontSize: 12,

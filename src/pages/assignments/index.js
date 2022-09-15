@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
   ImageBackground,
@@ -10,18 +10,18 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Toast from 'react-native-toast-message';
-import { connect } from 'react-redux';
+import {connect} from 'react-redux';
 import GetAssignmentsData from '../../apis/assignments/getAssignmentsData';
 import Assign from '../../apis/assignments/assign';
 import Dropdown from '../../components/dropdown';
 import Header from '../../components/header';
 import Input from '../../components/input';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import styles from './styles';
-import { dropDownZIndex } from '../../components/dropdown/styles'
+import {dropDownZIndex} from '../../components/dropdown/styles';
 const Assignments = props => {
-  const { navigation, route } = props;
-  const { height } = Dimensions.get('window');
+  const {navigation, route} = props;
+  const {height} = Dimensions.get('window');
   const lead = route.params.lead;
   const staffID = lead?.Request?.staff_id;
   const [id, setID] = useState(0);
@@ -31,14 +31,13 @@ const Assignments = props => {
   const [assign, setAssign] = useState(lead.Staff.id);
   const [assignError, setAssignError] = useState(false);
   const [delegate, setDelegate] = useState(
-    lead?.Request?.delegated_to
-      ? parseInt(lead?.Request?.delegated_to)
-      : lead?.Request?.delegated_to ?? 0,
+    lead?.Request?.delegated_to ? parseInt(lead?.Request?.delegated_to) : 0,
   );
   const branchId = lead?.Request?.branch_id;
   const [branch, setBranch] = useState(branchId ?? 0);
   const [department, setDepartment] = useState(lead.Department.id);
 
+  console.log(lead?.Request?.delegated_to,delegate,department,assignmentData.departments)
   useEffect(() => {
     !loading ? setLoading(true) : null;
 
@@ -52,13 +51,9 @@ const Assignments = props => {
           });
         }
 
-        // console.log(operatorsData);
-        // console.log(assign);
-        // console.log(branch,data.branches);
-
         let branchesData = [];
         for (const property in data.branches) {
-          branchesData.push({ value: property, label: data.branches[property] });
+          branchesData.push({value: property, label: data.branches[property]});
         }
 
         let departmentsData = [];
@@ -106,7 +101,7 @@ const Assignments = props => {
                 : `Request have been delegated successfully`,
           });
           staffID == null
-            ? navigation.navigate('DashboardStack', { screen: 'Dashboard' })
+            ? navigation.navigate('DashboardStack', {screen: 'Dashboard'})
             : navigation.goBack();
           setAssignLoading(false);
         })
@@ -133,7 +128,7 @@ const Assignments = props => {
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={staffID == null ? 'Assignment' : 'Delegation'}
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{top: 15}}
         />
       </ImageBackground>
 
