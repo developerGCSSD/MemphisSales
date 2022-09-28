@@ -74,8 +74,6 @@ const Message = props => {
   const [colorType, setColorType] = useState('');
   const [imageData, setImageData] = useState({});
 
-  console.log(replySubject, subject);
-
   const initialErrors = {
     toMails: [''],
     message: '',
@@ -160,6 +158,7 @@ const Message = props => {
       return true;
     }
   };
+
   const handleSendMessage = () => {
     if (checkEmailValidation() && checkSensitiveData()) {
       if (subject?.trim().length == 0) setSubjectAlert(true);

@@ -1,5 +1,5 @@
-import axios from "axios";
-import { baseUrl } from "../baseUrl";
+import axios from 'axios';
+import {baseUrl} from '../baseUrl';
 
 const getWhatsAppMessages = async (
   pageNumber,
@@ -8,12 +8,14 @@ const getWhatsAppMessages = async (
   token,
 ) => {
   console.log(recipientPhoneNumber, 'Whatsapp Number');
+  console.log('getWhatsAppMessages', `${baseUrl}/travel/whatsapp/get_messages`);
 
   let data = new URLSearchParams();
   data.append('size', 10);
   data.append('page', pageNumber);
-  data.append('client_phone', recipientPhoneNumber);
+  data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
+
   const response = await axios.post(
     `${baseUrl}/travel/whatsapp/get_messages`,
     data.toString(),

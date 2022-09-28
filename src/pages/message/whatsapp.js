@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -12,17 +12,20 @@ import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import Toast from 'react-native-toast-message';
 import {connect} from 'react-redux';
-import Header from '../../components/header';
-import Input from '../../components/input';
-import {COLORS} from '../../res/colors';
-import styles from './styles';
 import GeneratePaymentLink from '../../apis/dashboard/generatePaymentLink';
 import Autolink from 'react-native-autolink';
+import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
+import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
+import GetTemplates from '../../apis/whatsapp/getTemplates';
+import LoadableImage from '../../components/loadableImage';
 import LoadingModal from '../../components/loadingModal';
 import AuthButton from '../../components/authButton';
-import LoadableImage from '../../components/loadableImage';
-import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
+import Dropdown from '../../components/dropdown';
+import Header from '../../components/header';
+import Input from '../../components/input';
 import {hideUserData} from '../../res/Methods';
+import {COLORS} from '../../res/colors';
+import styles from './styles';
 
 const WhatsAppMessage = props => {
   const {navigation, route} = props;
@@ -32,11 +35,21 @@ const WhatsAppMessage = props => {
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(false);
   const [loadingModal, setLoadingModal] = useState(false);
-
+  const [templates, setTemplates] = useState(null);
+  const [templateOpen, setTemplateOpen] = useState(false);
+  const [selectedTemplate, setSelectedTemplate] = useState(null);
   const initialErrors = {
     message: '',
   };
   const [errorsScheme, setErrorsScheme] = useState(initialErrors);
+
+  useEffect(() => {
+    GetTemplates(props.systemUser.token)
+      .then(data => {
+        setTemplates([{value: 0, label: 'Choose Template'}, ...data?.msg]);
+      })
+      .catch(error => console.error('GetTemplates Whatsapp', error));
+  }, []);
 
   const checkWhatsAppValidation = () => {
     if (message?.trim().length == 0) {
@@ -77,7 +90,43 @@ const WhatsAppMessage = props => {
         });
 
         setLoading(false);
-        console.error('WHATSAPP Error: ', error);
+        console.error('WHATSAPP Error: ', error?.response, error);
+      });
+  };
+
+  const callSendWhatsAppTemplate = () => {
+    const clientPhoneNumber = request.Client.phone;
+    const filtered = templates?.filter(
+      temp => temp?.WaTemplate?.id == selectedTemplate,
+    )[0];
+    SendWhatsAppTemplate(
+      filtered?.WaTemplate?.template_name,
+      clientPhoneNumber,
+      request.Request.id,
+      props.systemUser.token,
+    )
+      .then(() => {
+        Toast.show({
+          position: 'bottom',
+          bottomOffset: styles.toastOffset,
+          type: 'success',
+          text1: 'WhatsApp',
+          text2: 'WhatsApp Message sent successfully',
+        });
+        navigation.goBack();
+        setLoading(false);
+      })
+      .catch(error => {
+        Toast.show({
+          position: 'bottom',
+          bottomOffset: styles.toastOffset,
+          type: 'error',
+          text1: 'WhatsApp Message',
+          text2: error?.message,
+        });
+
+        setLoading(false);
+        console.error('WHATSAPP Template Error: ', error, error?.response);
       });
   };
 
@@ -98,9 +147,18 @@ const WhatsAppMessage = props => {
   };
 
   const handleSendMessage = () => {
-    if (checkWhatsAppValidation() && checkSensitiveData()) {
+    if (
+      checkWhatsAppValidation() &&
+      checkSensitiveData() &&
+      !selectedTemplate
+    ) {
+      console.log('No Template');
       setLoading(true);
       callSendWhatsAppMessage();
+    } else {
+      console.log('Template');
+      setLoading(true);
+      callSendWhatsAppTemplate();
     }
   };
 
@@ -190,10 +248,76 @@ const WhatsAppMessage = props => {
           />
         </View>
 
+        {messageDetails ? null : (
+          <View
+            style={{
+              ...styles.textInputView,
+              marginTop: 10,
+            }}>
+            <Text style={styles.text}>Template</Text>
+
+            <Dropdown
+              zIndex={2000}
+              placeholder="Choose Template"
+              open={templateOpen}
+              value={selectedTemplate}
+              items={
+                templates?.map(item => {
+                  if (item.value == 0)
+                    return {
+                      label: item?.label,
+                      value: item?.value,
+                    };
+                  else
+                    return {
+                      label: `${item?.WaTemplate?.title}`,
+                      value: item?.WaTemplate?.id,
+                    };
+                }) ?? []
+              }
+              onSelectItem={selectedItem => {
+                if (selectedItem.value == 0) {
+                  setSelectedTemplate(null);
+                  setMessage('');
+                } else {
+                  setSelectedTemplate(selectedItem);
+                  const filtered = templates?.filter(
+                    temp => temp?.WaTemplate?.id == selectedItem?.value,
+                  )[0];
+                  setMessage(filtered?.WaTemplate.body);
+                }
+              }}
+              setOpen={setTemplateOpen}
+              setValue={setSelectedTemplate}
+              multiple={false}
+              dropdownStyle={{borderWidth: 1, borderColor: COLORS.lightGrey3}}
+              style={{width: width * 0.79}}
+            />
+          </View>
+        )}
+
         {messageDetails ? (
-          messageDetails.messageType == 'text' ? (
-            <View style={styles.messageView}>
-              <Text>{hideUserData(messageDetails.message)}</Text>
+          messageDetails.messageType == 'text' ||
+          messageDetails.messageType == 'template' ? (
+            <View style={{width: width}}>
+              <View
+                style={{
+                  ...styles.messageView,
+                  marginBottom: messageDetails ? 0 : height / 12,
+                }}>
+                <Text>{hideUserData(messageDetails.message)}</Text>
+              </View>
+
+              {messageDetails.error ? (
+                <Text
+                  style={{
+                    ...styles.errorText,
+                    alignSelf: 'flex-start',
+                    marginLeft: width / 20,
+                  }}>
+                  {messageDetails?.error}
+                </Text>
+              ) : null}
             </View>
           ) : messageDetails.messageType == 'image' ? (
             <LoadableImage

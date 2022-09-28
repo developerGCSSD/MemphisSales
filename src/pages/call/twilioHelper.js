@@ -7,7 +7,6 @@ import {
 } from 'react-native-permissions';
 import { Platform, Alert } from 'react-native';
 import { RNTwilioPhone } from 'react-native-twilio-phone';
-import RNCallKeep from 'react-native-callkeep';
 
 const askForPermissions = () =>
   new Promise((resolve, reject) => {

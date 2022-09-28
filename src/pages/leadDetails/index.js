@@ -323,11 +323,16 @@ const LeadDetails = props => {
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    disabled={lead.Client.phone == null}
+                    disabled={
+                      lead.Client.phone == null || lead.Client.phone.length == 0
+                    }
                     style={{
                       ...styles.newReplyOpacity,
                       backgroundColor:
-                        lead.Client.phone == null ? '#F5F5F5' : COLORS.blue,
+                        lead.Client.phone == null ||
+                        lead.Client.phone.length == 0
+                          ? '#F5F5F5'
+                          : COLORS.blue,
                     }}
                     onPress={() => {
                       setSmsModal(true);
@@ -336,7 +341,8 @@ const LeadDetails = props => {
                       style={{
                         ...styles.text,
                         color:
-                          lead.Client.phone == null
+                          lead.Client.phone == null ||
+                          lead.Client.phone.length == 0
                             ? 'rgba(0,0,0,0.2)'
                             : COLORS.white,
                       }}>
@@ -351,18 +357,24 @@ const LeadDetails = props => {
                   </TouchableOpacity>
 
                   <TouchableOpacity
-                    disabled={lead.Client.phone == null}
+                    disabled={
+                      lead.Client.phone == null || lead.Client.phone.length == 0
+                    }
                     style={{
                       ...styles.newReplyOpacity,
                       backgroundColor:
-                        lead.Client.phone == null ? '#F5F5F5' : COLORS.blue,
+                        lead.Client.phone == null ||
+                        lead.Client.phone.length == 0
+                          ? '#F5F5F5'
+                          : COLORS.blue,
                     }}
                     onPress={handleTwilioCall}>
                     <Text
                       style={{
                         ...styles.text,
                         color:
-                          lead.Client.phone == null
+                          lead.Client.phone == null ||
+                          lead.Client.phone.length == 0
                             ? 'rgba(0,0,0,0.2)'
                             : COLORS.white,
                       }}>
@@ -511,8 +523,12 @@ const LeadDetails = props => {
           {communicationTypeData.map(item => {
             return (
               <Card
+                disabled={
+                  (lead.Client.phone == null ||
+                    lead.Client.phone.length == 0) &&
+                  item.type == 'WhatsApp'
+                }
                 count={item.type == latestMessage}
-                disabled={item.type == 'WhatsApp' ? true : false}
                 mainViewStyles={{bottom: 0}}
                 countStyles={styles.cardLatestMessageHint}
                 color={
@@ -522,7 +538,13 @@ const LeadDetails = props => {
                 onPress={() => {
                   setType('all'), setCommunicationType(item.type);
                 }}
-                image={item.image}
+                image={
+                  (lead.Client.phone == null ||
+                    lead.Client.phone.length == 0) &&
+                  item.type == 'WhatsApp'
+                    ? item?.dimmedImage
+                    : item.image
+                }
                 cardStyles={styles.card}
                 details={true}
               />
@@ -605,6 +627,7 @@ const LeadDetails = props => {
           showsVerticalScrollIndicator={false}
           data={whatsappMessages[type]}
           style={styles.flatList}
+          contentContainerStyle={{paddingBottom: 10}}
           keyboardShouldPersistTaps="handled"
           renderItem={({item, index}) => (
             <MessageCard
@@ -612,10 +635,14 @@ const LeadDetails = props => {
               messages={whatsappMessages[type]}
               isSalesMessage={!item.WaMes.dir}
               subject={
-                item.WaMes.type == 'text' ? item.WaMes.text : 'Attachment'
+                item.WaMes.error_title
+                  ? item.WaMes.status + ` - ${item.WaMes.error_title}`
+                  : item.WaMes.status ?? item.WaMes.text
               }
+              status={item.WaMes.status}
+              error={item.WaMes.error_title}
               fullMessage={
-                item.WaMes.type == 'text'
+                item.WaMes.type == 'text' || item.WaMes.type == 'template'
                   ? item.WaMes.text
                   : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`
               }

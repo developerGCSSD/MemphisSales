@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
 
   quesOpacity: {
     backgroundColor: COLORS.grey,
-    padding: 10,
+    padding: 5,
   },
 
   view: {
@@ -39,7 +39,6 @@ const styles = StyleSheet.create({
   msgName: {
     fontSize: 12,
     fontWeight: '500',
-    color: COLORS.purple,
   },
 
   msgDate: {
