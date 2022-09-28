@@ -344,6 +344,7 @@ const WhatsAppMessage = props => {
                 setMessage(text);
                 setErrorsScheme({...errorsScheme, message: ''});
               }}
+              editable={selectedTemplate ? false : true}
             />
 
             <View style={styles.sendMessageOptions}>
