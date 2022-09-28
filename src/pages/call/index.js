@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { SafeAreaView } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {SafeAreaView} from 'react-native';
 import RNCallKeep from 'react-native-callkeep';
 import {
   EventType,
@@ -8,12 +8,12 @@ import {
   TwilioPhone,
 } from 'react-native-twilio-phone';
 import LoadingView from '../../components/loadingView';
-import { COLORS } from '../../res/colors';
+import {COLORS} from '../../res/colors';
 import CallUI from './callUI';
+import {hidePhoneNumber} from '../../res/Methods';
 import styles from './styles';
-import { hidePhoneNumber } from '../../res/Methods';
 
-export default function Call({ navigation, route: { params } }) {
+export default function Call({navigation, route: {params}}) {
   const [callStarted, setCallStarted] = useState(false);
   const [callSid, setCallSid] = useState('');
 
@@ -48,12 +48,12 @@ export default function Call({ navigation, route: { params } }) {
   }, []);
 
   useEffect(() => {
-    RNCallKeep.addEventListener('endCall', ({ callUUID }) => {
+    RNCallKeep.addEventListener('endCall', ({callUUID}) => {
       console.log('EventType.CallEnded', callUUID);
       onEndCall();
     });
     const subscriptions = [
-      twilioPhoneEmitter.addListener(EventType.CallConnected, ({ callSid }) => {
+      twilioPhoneEmitter.addListener(EventType.CallConnected, ({callSid}) => {
         console.log('EventType.CallConnected,', callSid);
         setCallSid(callSid);
       }),

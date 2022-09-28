@@ -64,7 +64,6 @@ const styles = StyleSheet.create({
     width: width * 0.93,
     alignSelf: 'center',
     marginTop: 15,
-    marginBottom: height / 12,
     borderColor: COLORS.lightGrey3,
     borderWidth: 1,
     padding: 10,
@@ -134,6 +133,7 @@ const styles = StyleSheet.create({
   sendMessageContainer: {
     marginTop: 15,
     alignSelf: 'center',
+    zIndex:-1
   },
 
   linkStyle: {color: '#0000EE'},

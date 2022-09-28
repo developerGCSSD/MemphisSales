@@ -2,6 +2,7 @@ import React from 'react';
 import {View, TouchableOpacity, Image, Text, Platform} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import styles from './styles';
+import {COLORS} from '../../res/colors';
 
 const MessageCard = ({
   subject,
@@ -13,6 +14,8 @@ const MessageCard = ({
   messages,
   getScreenName,
   lead,
+  status,
+  error,
 }) => {
   const navigation = useNavigation();
 
@@ -45,6 +48,7 @@ const MessageCard = ({
             message: {
               message: fullMessage,
               messageType,
+              error,
             },
             subject: subject,
             isSalesMessage: isSalesMessage,
@@ -69,11 +73,14 @@ const MessageCard = ({
               {isSalesMessage ? lead.Staff.name : lead.Client.name}
             </Text>
 
-            {index == messages.length - 1 ? null : (
-              <Text numberOfLines={1} style={styles.msgName}>
-                {subject}
-              </Text>
-            )}
+            <Text
+              numberOfLines={1}
+              style={{
+                ...styles.msg,
+                color: status == 'failed' ? COLORS.red : COLORS.purple,
+              }}>
+              {subject}
+            </Text>
           </View>
 
           <View

@@ -190,7 +190,11 @@ export const topTabData = [
 
 export const communicationTypeData = [
   {type: 'Email', image: require('../../assets/images/mail.png')},
-  {type: 'WhatsApp', image: require('../../assets/images/dimmedWhatsapp.png')},
+  {
+    type: 'WhatsApp',
+    image: require('../../assets/images/whatsapp.png'),
+    dimmedImage: require('../../assets/images/dimmedWhatsapp.png'),
+  },
   {type: 'Other', image: require('../../assets/images/other.png')},
 ];
 
