@@ -7,7 +7,6 @@ const styles = StyleSheet.create({
   mainView: {
     backgroundColor: COLORS.white,
     flex: 1,
-    
   },
 
   imageBackground: {
@@ -133,7 +132,7 @@ const styles = StyleSheet.create({
   sendMessageContainer: {
     marginTop: 15,
     alignSelf: 'center',
-    zIndex:-1
+    zIndex: -1,
   },
 
   linkStyle: {color: '#0000EE'},
@@ -143,6 +142,7 @@ const styles = StyleSheet.create({
     paddingTop: 10,
     paddingHorizontal: 10,
     fontSize: 16,
+    color: COLORS.black,
   },
 
   sendMessageOptions: {
