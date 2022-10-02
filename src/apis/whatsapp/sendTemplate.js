@@ -5,15 +5,28 @@ export const SendWhatsAppTemplate = async (
   templateName,
   recipientPhoneNumber,
   requestId,
+  body,
+  clientName,
+  staffName,
   token,
 ) => {
-  console.log(templateName, recipientPhoneNumber, requestId, token);
+  console.log(
+    templateName,
+    recipientPhoneNumber,
+    requestId,
+    body,
+    clientName,
+    staffName,
+    token,
+  );
   var data = new URLSearchParams();
   data.append('template_name', templateName);
   data.append('type', 'template');
   data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
-  data.append('components', {});
+  data.append('body', body);
+  data.append('client_name', clientName);
+  data.append('staff_name', staffName);
 
   console.log(
     'SendWhatsAppTemplate',
@@ -28,6 +41,7 @@ export const SendWhatsAppTemplate = async (
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
         JWToken: token,
         type: 'api',
+        Cookie: 'CAKEPHP=p5jnhbqupjaieugtc6o2mt1srf',
       },
     },
   );

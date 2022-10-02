@@ -103,6 +103,9 @@ const WhatsAppMessage = props => {
       filtered?.WaTemplate?.template_name,
       clientPhoneNumber,
       request.Request.id,
+      message,
+      request.Client.name,
+      request.Staff.name,
       props.systemUser.token,
     )
       .then(() => {
@@ -284,7 +287,13 @@ const WhatsAppMessage = props => {
                   const filtered = templates?.filter(
                     temp => temp?.WaTemplate?.id == selectedItem?.value,
                   )[0];
-                  setMessage(filtered?.WaTemplate.body);
+                  if (filtered?.WaTemplate?.has_body == false)
+                    setMessage(
+                      filtered?.WaTemplate?.body
+                        ?.replace('{{1}}', request.Client.name)
+                        ?.replace('{{2}}', request.Staff.name),
+                    );
+                  else setMessage('');
                 }
               }}
               setOpen={setTemplateOpen}
@@ -344,7 +353,14 @@ const WhatsAppMessage = props => {
                 setMessage(text);
                 setErrorsScheme({...errorsScheme, message: ''});
               }}
-              editable={selectedTemplate ? false : true}
+              editable={
+                selectedTemplate &&
+                templates?.filter(
+                  temp => temp?.WaTemplate?.id == selectedTemplate,
+                )[0]?.WaTemplate?.has_body == false
+                  ? false
+                  : true
+              }
             />
 
             <View style={styles.sendMessageOptions}>
