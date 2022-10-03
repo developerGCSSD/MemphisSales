@@ -152,7 +152,7 @@ steps:
   - task: AppCenterDistribute@3
     displayName: 'Upload IPA to AppCenter'
     inputs:
-      serverEndpoint: 'Memphis Sales AppCenter IOS'
+      serverEndpoint: 'Memphis Sales AppCenter-iOS'
       appSlug: 'GCSSD/Memphis-Sales-iOS'
       appFile: '**/*.ipa' 
       releaseNotesOption: 'input'
