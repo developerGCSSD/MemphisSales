@@ -41,7 +41,6 @@ export const SendWhatsAppTemplate = async (
         'Content-Type': 'application/x-www-form-urlencoded;charset=utf-8',
         JWToken: token,
         type: 'api',
-        Cookie: 'CAKEPHP=p5jnhbqupjaieugtc6o2mt1srf',
       },
     },
   );

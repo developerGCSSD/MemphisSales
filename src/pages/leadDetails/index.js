@@ -525,7 +525,7 @@ const LeadDetails = props => {
               <Card
                 disabled={
                   (lead.Client.phone == null ||
-                    lead.Client.phone.length == 0) &&
+                    lead.Client.phone?.length == 0) &&
                   item.type == 'WhatsApp'
                 }
                 count={item.type == latestMessage}
@@ -540,7 +540,7 @@ const LeadDetails = props => {
                 }}
                 image={
                   (lead.Client.phone == null ||
-                    lead.Client.phone.length == 0) &&
+                    lead.Client.phone?.length == 0) &&
                   item.type == 'WhatsApp'
                     ? item?.dimmedImage
                     : item.image
