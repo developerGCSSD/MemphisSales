@@ -15,6 +15,8 @@ const askForPermissions = () =>
       android: [
         PERMISSIONS.ANDROID.CALL_PHONE,
         PERMISSIONS.ANDROID.RECORD_AUDIO,
+        PERMISSIONS.ANDROID.READ_PHONE_NUMBERS,
+
       ],
     };
 
