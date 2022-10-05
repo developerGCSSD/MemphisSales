@@ -61,12 +61,11 @@ const styles = StyleSheet.create({
 
   footerView: {marginBottom: height * 0.05},
 
-  loadingView: {paddingVertical: height / 10, justifyContent: 'center'},
+  loadingView: {justifyContent: 'center'},
 
   noContentView: {
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: height / 8,
   },
 
   noContentText: {
@@ -92,8 +91,6 @@ const styles = StyleSheet.create({
   alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
 
   cardsView: {
-    flexGrow: 1,
-    marginBottom: 20,
     flexDirection: 'row',
     justifyContent: 'space-around',
     width: width * 0.95,
@@ -122,6 +119,7 @@ const styles = StyleSheet.create({
   flatList: {
     width: '95%',
     alignSelf: 'center',
+    zIndex: -1,
   },
 
   modalView: {
