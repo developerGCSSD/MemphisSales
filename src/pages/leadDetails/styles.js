@@ -122,6 +122,42 @@ const styles = StyleSheet.create({
     zIndex: -1,
   },
 
+  imageViewModal: {
+    height: height,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  imageViewSafeArea: {
+    backgroundColor: 'rgba(0,0,0,0.8)',
+    height: height,
+    width: width,
+    alignItems: 'center',
+  },
+
+  imageViewOpacity: {
+    alignSelf: 'flex-end',
+    position: 'absolute',
+    top: Platform.OS === 'android' ? 15 : 30,
+    right: 20,
+    zIndex: 1,
+  },
+
+  imageViewImage: {width: 20, height: 20},
+
+  videoViewImage: {
+    backgroundColor: 'black',
+    width: width * 0.95,
+    alignSelf: 'center',
+    borderRadius: 10,
+    bottom: height / 20,
+  },
+
+  loadingView: {
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
   modalView: {
     backgroundColor: COLORS.white,
     padding: 20,
