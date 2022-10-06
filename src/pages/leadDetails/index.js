@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {createRef, useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -10,9 +10,13 @@ import {
   SafeAreaView,
   ImageBackground,
   TextInput,
+  Modal as NativeModal,
+  Keyboard,
+  InteractionManager,
 } from 'react-native';
-import Ionicons from 'react-native-vector-icons/Ionicons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import VideoPlayer from 'react-native-video-player';
 import {useIsFocused} from '@react-navigation/native';
 import {GiftedChat} from 'react-native-gifted-chat';
 import Toast from 'react-native-toast-message';
@@ -61,20 +65,26 @@ const LeadDetails = props => {
   const [smsModal, setSmsModal] = useState(false);
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
+
+  const [scrollEnd, setScrollEnd] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [customLimitAlert, setCustomLimitAlert] = useState(false);
   const [whatsappModal, setWhatsappModal] = useState(false);
   const [templateValue, setTemplateValue] = useState('');
   const [templates, setTemplates] = useState(null);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
+  const [videoVisible, setVideoVisible] = useState(false);
+  const [videoURL, setVideoURL] = useState('');
+  const [videoLoading, setVideoLoading] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const [whatsappText, setWhatsappText] = useState('');
   const [whatsappMessages, setWhatsappMessages] = useState([]);
-  const [pageNumber, setPageNumber] = useState(1);
   const [emailsLoading, setEmailsLoading] = useState(true);
-  const [whatsAppLoading, setWhatsAppLoading] = useState(true);
   const [type, setType] = useState('all');
   const [communicationType, setCommunicationType] = useState('Email');
   const [latestMessage, setLatestMessage] = useState('');
+  const inputRef = createRef();
   const isFocused = useIsFocused();
   const viewMessagesPermission =
     props.systemUser?.AccessPermissions['Lead Communications']?._read;
@@ -184,12 +194,12 @@ const LeadDetails = props => {
         .finally(() => setEmailsLoading(false));
     });
 
-  const getWhatsAppConversation = (pageNumber, {getLatestMessage}) =>
+  const getWhatsAppConversation = getLatestMessage =>
     new Promise((resolve, reject) => {
-      setWhatsAppLoading(true);
+      console.log(currentPage, 'PAGE');
       const clientPhoneNumber = lead.Client.phone ?? '';
       getWhatsAppMessages(
-        pageNumber,
+        currentPage,
         clientPhoneNumber,
         lead?.Request?.id,
         props.systemUser.token,
@@ -199,45 +209,91 @@ const LeadDetails = props => {
             response.msg == 'client not found' ||
             response.msg == 'no conversations for this client'
               ? []
-              : pageNumber > 1
+              : currentPage > 1
               ? [...whatsappMessages, ...response.msg]
               : response.msg;
 
+          setTotalPages(response.pages);
           setWhatsappMessages(
             allMessages.map(item => {
-              return {
-                _id: item.WaMes.id,
-                text: item.WaMes.text,
-                createdAt: new Date(item.WaMes.created),
-                user: {
-                  _id: item.WaMes.dir == true ? 2 : 1,
-                  name: item.WaMes.dir == true ? clientName : lead.Staff.name,
-                  avatar: item.WaMes.dir == true ? lead.Client.profile_url : '',
-                },
-                sent:
-                  item.WaMes.status == 'sent' && item.WaMes.dir == false
-                    ? true
-                    : null,
-                received:
-                  item.WaMes.status == 'delivered' && item.WaMes.dir == false
-                    ? true
-                    : null,
-                read:
-                  item.WaMes.status == 'read' && item.WaMes.dir == false
-                    ? true
-                    : null,
-                pending:
-                  (!item.WaMes.status || item.WaMes.status == 'failed') &&
-                  item.WaMes.dir == false
-                    ? true
-                    : null,
+              const returnData = {
+                _id: Object.keys(item)?.includes('_id')
+                  ? item._id
+                  : item.WaMes.id,
+                createdAt: new Date(
+                  Object.keys(item)?.includes('createdAt')
+                    ? item.createdAt
+                    : item.WaMes.created,
+                ),
+                user: Object.keys(item)?.includes('user')
+                  ? item.user
+                  : {
+                      _id: item.WaMes.dir == true ? 2 : 1,
+                      name:
+                        item.WaMes.dir == true ? clientName : lead.Staff.name,
+                      avatar:
+                        item.WaMes.dir == true ? lead.Client.profile_url : '',
+                    },
+                sent: Object.keys(item)?.includes('sent')
+                  ? item.sent
+                  : item.WaMes.status == 'sent' && item.WaMes.dir == false
+                  ? true
+                  : null,
+                received: Object.keys(item)?.includes('received')
+                  ? item.received
+                  : item.WaMes.status == 'delivered' && item.WaMes.dir == false
+                  ? true
+                  : null,
+                read: Object.keys(item)?.includes('read')
+                  ? item.read
+                  : item.WaMes.status == 'read' && item.WaMes.dir == false
+                  ? true
+                  : null,
+                pending: Object.keys(item)?.includes('pending')
+                  ? item.pending
+                  : (!item.WaMes.status || item.WaMes.status == 'failed') &&
+                    item.WaMes.dir == false
+                  ? true
+                  : null,
               };
+
+              if (
+                item.WaMes?.type == 'image' ||
+                Object.keys(item)?.includes('image')
+              ) {
+                return {
+                  ...returnData,
+                  text: Object.keys(item)?.includes('text')
+                    ? item.text
+                    : item.WaMes.media_caption,
+                  image: Object.keys(item)?.includes('image')
+                    ? item.image
+                    : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+                };
+              } else if (
+                item.WaMes?.type == 'video' ||
+                Object.keys(item)?.includes('video')
+              )
+                return {
+                  ...returnData,
+                  text: Object.keys(item)?.includes('text')
+                    ? item.text
+                    : item.WaMes.media_caption,
+                  video: Object.keys(item)?.includes('video')
+                    ? item.video
+                    : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+                };
+              else
+                return {
+                  ...returnData,
+                  text: item.text ? item.text : item.WaMes.text,
+                };
             }),
           );
 
           if (getLatestMessage) {
             const latestMessage =
-              allMessages.length > 0 && pageNumber == 1
+              allMessages.length > 0 && currentPage == 1
                 ? {date: allMessages[0]?.WaMes?.created, type: 'WhatsApp'}
                 : [];
             resolve(latestMessage);
@@ -246,8 +302,7 @@ const LeadDetails = props => {
         .catch(error => {
           console.error('getWhatsAppConversation Error', error);
           reject(error);
-        })
-        .finally(() => setWhatsAppLoading(false));
+        });
     });
 
   const callSendWhatsAppMessage = () => {
@@ -259,7 +314,8 @@ const LeadDetails = props => {
       props.systemUser.token,
     )
       .then(() => {
-        getWhatsAppConversation(pageNumber, {getLatestMessage: false});
+        setSelectedTemplate(null);
+        getWhatsAppConversation(false);
       })
       .catch(error => {
         Toast.show({
@@ -288,7 +344,8 @@ const LeadDetails = props => {
       props.systemUser.token,
     )
       .then(() => {
-        getWhatsAppConversation(pageNumber, {getLatestMessage: false});
+        setSelectedTemplate(null);
+        getWhatsAppConversation(false);
       })
       .catch(error => {
         Toast.show({
@@ -351,15 +408,15 @@ const LeadDetails = props => {
     });
 
   const getMessagesWithLatestIndication = () => {
-    if (pageNumber > 1) {
-      setPageNumber(1);
+    if (currentPage > 1) {
+      setCurrentPage(1);
       setWhatsappMessages({all: []});
     }
     setMessages([]);
     setLatestMessage('');
 
     Promise.all([
-      getWhatsAppConversation(1, {getLatestMessage: true}),
+      getWhatsAppConversation(true),
       getEmailMessages({getLatestMessage: true}),
     ])
       .then(values => {
@@ -370,10 +427,24 @@ const LeadDetails = props => {
       .catch(error => console.log('allSettled error', error));
   };
 
+  console.log(whatsappMessages.length, 'ALL');
+
   const handleLoadMore = () => {
-    const newPageNumber = pageNumber + 1;
-    setPageNumber(newPageNumber);
-    getWhatsAppConversation(newPageNumber, {getLatestMessage: false});
+    console.log('handleLoadMore');
+    setCurrentPage(currentPage + 1);
+    getWhatsAppConversation(false);
+  };
+
+  const closeVideoModal = () => {
+    setVideoLoading(false);
+    setVideoVisible(false);
+  };
+
+  const focusInputWithKeyboard = () => {
+    console.log('Enter', inputRef, inputRef?.current?.isFocused());
+    InteractionManager.runAfterInteractions(() => {
+      setTimeout(() => inputRef?.current?.focus(), 150);
+    });
   };
 
   const HeaderComponent = () => {
@@ -561,13 +632,6 @@ const LeadDetails = props => {
     );
   };
 
-  const FooterComponent = () => {
-    return (
-      whatsAppLoading &&
-      pageNumber > 1 && <ListFooterComponent viewStyles={styles.footerView} />
-    );
-  };
-
   const EmptyLoadingComponent = (messages, loading) => {
     return (
       <>
@@ -719,6 +783,52 @@ const LeadDetails = props => {
         </View>
       </Modal>
 
+      <NativeModal
+        visible={videoVisible}
+        transparent
+        onRequestClose={closeVideoModal}>
+        <SafeAreaView style={styles.imageViewModal}>
+          <SafeAreaView
+            style={{
+              ...styles.imageViewSafeArea,
+              justifyContent: 'center',
+            }}>
+            <TouchableOpacity
+              style={styles.imageViewOpacity}
+              onPress={closeVideoModal}>
+              <Image
+                style={styles.imageViewImage}
+                source={require('../../../assets/images/hide.png')}
+              />
+            </TouchableOpacity>
+
+            <View style={styles.videoViewImage}>
+              {videoLoading ? (
+                <ActivityIndicator
+                  color={COLORS.white}
+                  style={{top: height * 0.125}}
+                />
+              ) : null}
+
+              <VideoPlayer
+                onLoadStart={() => {
+                  setVideoLoading(true);
+                }}
+                onLoad={() => {
+                  setVideoLoading(false);
+                }}
+                showDuration
+                autoplay={false}
+                video={{
+                  uri: videoURL,
+                }}
+                style={{borderRadius: 10}}
+              />
+            </View>
+          </SafeAreaView>
+        </SafeAreaView>
+      </NativeModal>
+
       <ImageBackground
         style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
@@ -765,10 +875,10 @@ const LeadDetails = props => {
                 onPress={() => {
                   setType('all');
                   setCommunicationType(item.type);
-                  if (communicationType == 'WhatsApp')
-                    getWhatsAppConversation(pageNumber, {
-                      getLatestMessage: false,
-                    });
+                  if (communicationType == 'WhatsApp') {
+                    getWhatsAppConversation(false);
+                    setSelectedTemplate(null);
+                  }
                 }}
                 image={
                   (lead.Client.phone == null ||
@@ -858,14 +968,36 @@ const LeadDetails = props => {
             name: lead.Staff.name,
             avatar: '',
           }}
-          renderUsernameOnMessage
+          renderUsernameOnMessage={true}
+          loadEarlier={scrollEnd && currentPage <= totalPages}
+          isLoadingEarlier={scrollEnd && currentPage <= totalPages}
+          listViewProps={{
+            onEndReached: () => setScrollEnd(true),
+            onEndReachedThreshold: 0.1,
+            onMomentumScrollEnd: () => {
+              scrollEnd && currentPage <= totalPages ? handleLoadMore() : null;
+              setScrollEnd(false);
+            },
+          }}
+          renderLoading={() => (
+            <ActivityIndicator
+              style={{marginTop: height / 4.2}}
+              size="large"
+              color={COLORS.purple}
+            />
+          )}
+          renderLoadEarlier={() => (
+            <ActivityIndicator
+              style={{marginBottom: 15}}
+              color={COLORS.purple}
+            />
+          )}
           renderComposer={() => (
             <View
               style={{
                 flexDirection: 'row',
                 position: 'absolute',
                 bottom: 0,
-                zIndex: 1000,
                 width: width,
                 paddingHorizontal: 5,
                 justifyContent: 'space-between',
@@ -883,18 +1015,21 @@ const LeadDetails = props => {
                   paddingHorizontal: 10,
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  maxHeight: 100,
+                  maxHeight: 65,
                   minHeight: 50,
                 }}>
                 <TextInput
-                  editable={
-                    selectedTemplate &&
-                    templates?.filter(
-                      temp => temp?.WaTemplate?.id == selectedTemplate,
-                    )[0]?.WaTemplate?.has_body == false
-                      ? false
-                      : true
-                  }
+                  ref={inputRef}
+                  selection={{start: 0}}
+                  //onPressIn={focusInputWithKeyboard}
+                  // editable={
+                  //   selectedTemplate &&
+                  //   templates?.filter(
+                  //     temp => temp?.WaTemplate?.id == selectedTemplate,
+                  //   )[0]?.WaTemplate?.has_body == false
+                  //     ? false
+                  //     : true
+                  // }
                   style={{
                     width: '90%',
                     color: COLORS.black,
@@ -906,9 +1041,6 @@ const LeadDetails = props => {
                   multiline
                   value={whatsappText?.text}
                   onChangeText={txt => {
-                    console.log(
-                      (parseInt(whatsappMessages[0]?._id) + 1).toString(),
-                    );
                     setWhatsappText({
                       _id: (parseInt(whatsappMessages[0]?._id) + 1).toString(),
                       createdAt: new Date(),
@@ -955,7 +1087,6 @@ const LeadDetails = props => {
             </View>
           )}
           renderTicks={message => {
-            console.log('MSGGG', message);
             return message.pending == true ? (
               <AntDesign
                 name={'clockcircleo'}
@@ -979,102 +1110,34 @@ const LeadDetails = props => {
               />
             ) : null;
           }}
-        />
-      ) : /* <View
-            style={{
-              flexDirection: 'row',
-              position: 'absolute',
-              bottom: 5,
-              zIndex: 1000,
-              width: width,
-              paddingHorizontal: 5,
-              justifyContent: 'space-between',
-              zIndex: 1000,
-              alignItems: 'center',
-            }}>
-            <View
-              style={{
-                flexDirection: 'row',
-                width: '85%',
-                backgroundColor: COLORS.lightGrey3,
-                borderRadius: 20,
-                paddingHorizontal: 20,
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                maxHeight: 100,
-              }}>
-              <TextInput
-                style={{
-                  width: '90%',
+          renderMessageVideo={messages => {
+            return (
+              <TouchableOpacity
+                onPress={() => {
+                  setVideoURL(messages.currentMessage.video);
+                  setVideoVisible(true);
                 }}
-                placeholder="Enter Your Message"
-                multiline
-              />
-
-              <TouchableOpacity>
+                style={{
+                  height: 110,
+                  borderRadius: 10,
+                  width: 157,
+                  marginBottom: 5,
+                }}>
                 <Image
-                  style={{width: 20, height: 20}}
-                  source={require('../../../assets/images/template.png')}></Image>
+                  source={{
+                    uri: `https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcToKQNjs3EoTANQ57I-jdn5U6ZiNxjydRnfL1ye23GtMlKot0a4L-j0jsFxv0EHckArcDs&usqp=CAU`,
+                  }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    borderTopRightRadius: 10,
+                    borderTopLeftRadius: 10,
+                  }}></Image>
               </TouchableOpacity>
-            </View>
-
-            <TouchableOpacity
-              style={{
-                width: 50,
-                height: 50,
-                borderRadius: 25,
-                backgroundColor: COLORS.blue,
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}>
-              <Image
-                style={{width: 25, height: 25}}
-                source={require('../../../assets/images/send.png')}></Image>
-            </TouchableOpacity>
-          </View> */
-
-      /* <FlatList
-            ListHeaderComponent={HeaderComponent()}
-            ListEmptyComponent={EmptyLoadingComponent(
-              whatsappMessages,
-              whatsAppLoading,
-            )}
-            showsVerticalScrollIndicator={false}
-            data={whatsappMessages[type]}
-            style={styles.flatList}
-            contentContainerStyle={{paddingBottom: 10}}
-            keyboardShouldPersistTaps="handled"
-            renderItem={({item, index}) => (
-              <MessageCard
-                index={index}
-                messages={whatsappMessages[type]}
-                isSalesMessage={!item.WaMes.dir}
-                subject={
-                  item.WaMes.error_title
-                    ? item.WaMes.status + ` - ${item.WaMes.error_title}`
-                    : item.WaMes.status ?? item.WaMes.text
-                }
-                status={item.WaMes.status}
-                error={item.WaMes.error_title}
-                fullMessage={
-                  item.WaMes.type == 'text' || item.WaMes.type == 'template'
-                    ? item.WaMes.text
-                    : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`
-                }
-                date={item.WaMes.created.split(' ')[0]}
-                messageType={item.WaMes.type}
-                getScreenName={getScreenName}
-                lead={lead}
-              />
-            )}
-            onEndReachedThreshold={0.1}
-            onEndReached={() => setOnScrollEnd(true)}
-            onMomentumScrollEnd={() => {
-              onScrollEnd && handleLoadMore();
-              setOnScrollEnd(false);
-            }}
-            ListFooterComponent={FooterComponent()}></FlatList>*/
-      null}
+            );
+          }}
+        />
+      ) : null}
     </SafeAreaView>
   );
 };
