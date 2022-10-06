@@ -11,8 +11,6 @@ import {
   ImageBackground,
   TextInput,
   Modal as NativeModal,
-  Keyboard,
-  InteractionManager,
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -23,7 +21,6 @@ import Toast from 'react-native-toast-message';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
-import ListFooterComponent from '../../components/listFooterComponent';
 import getWhatsAppMessages from '../../apis/whatsapp/getMessages';
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import MessageCard from '../../components/messageCard';
@@ -65,7 +62,6 @@ const LeadDetails = props => {
   const [smsModal, setSmsModal] = useState(false);
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
-
   const [scrollEnd, setScrollEnd] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -84,7 +80,6 @@ const LeadDetails = props => {
   const [type, setType] = useState('all');
   const [communicationType, setCommunicationType] = useState('Email');
   const [latestMessage, setLatestMessage] = useState('');
-  const inputRef = createRef();
   const isFocused = useIsFocused();
   const viewMessagesPermission =
     props.systemUser?.AccessPermissions['Lead Communications']?._read;
@@ -427,8 +422,6 @@ const LeadDetails = props => {
       .catch(error => console.log('allSettled error', error));
   };
 
-  console.log(whatsappMessages.length, 'ALL');
-
   const handleLoadMore = () => {
     console.log('handleLoadMore');
     setCurrentPage(currentPage + 1);
@@ -438,13 +431,6 @@ const LeadDetails = props => {
   const closeVideoModal = () => {
     setVideoLoading(false);
     setVideoVisible(false);
-  };
-
-  const focusInputWithKeyboard = () => {
-    console.log('Enter', inputRef, inputRef?.current?.isFocused());
-    InteractionManager.runAfterInteractions(() => {
-      setTimeout(() => inputRef?.current?.focus(), 150);
-    });
   };
 
   const HeaderComponent = () => {
@@ -972,6 +958,7 @@ const LeadDetails = props => {
           loadEarlier={scrollEnd && currentPage <= totalPages}
           isLoadingEarlier={scrollEnd && currentPage <= totalPages}
           listViewProps={{
+            showsVerticalScrollIndicator: false,
             onEndReached: () => setScrollEnd(true),
             onEndReachedThreshold: 0.1,
             onMomentumScrollEnd: () => {
@@ -992,72 +979,65 @@ const LeadDetails = props => {
               color={COLORS.purple}
             />
           )}
+          messagesContainerStyle={{
+            paddingBottom: 10,
+          }}
           renderComposer={() => (
             <View
               style={{
                 flexDirection: 'row',
-                position: 'absolute',
-                bottom: 0,
                 width: width,
-                paddingHorizontal: 5,
-                justifyContent: 'space-between',
-                zIndex: 1000,
                 alignItems: 'center',
-                backgroundColor: COLORS.white,
-                borderTopWidth: 1,
-                borderTopColor: COLORS.lightGrey3,
               }}>
-              <View
+              <TextInput
+                selection={
+                  selectedTemplate &&
+                  templates?.filter(
+                    temp => temp?.WaTemplate?.id == selectedTemplate,
+                  )[0]?.WaTemplate?.has_body == false
+                    ? {start: 0}
+                    : {}
+                }
+                editable={
+                  selectedTemplate &&
+                  templates?.filter(
+                    temp => temp?.WaTemplate?.id == selectedTemplate,
+                  )[0]?.WaTemplate?.has_body == false
+                    ? false
+                    : true
+                }
                 style={{
-                  flexDirection: 'row',
-                  width: '90%',
-                  backgroundColor: COLORS.white,
-                  paddingHorizontal: 10,
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  maxHeight: 65,
+                  width: '80%',
+                  color: COLORS.black,
+                  paddingVertical: 5,
+                  margin: 0,
+                  borderWidth: 0,
                   minHeight: 50,
-                }}>
-                <TextInput
-                  ref={inputRef}
-                  selection={{start: 0}}
-                  //onPressIn={focusInputWithKeyboard}
-                  // editable={
-                  //   selectedTemplate &&
-                  //   templates?.filter(
-                  //     temp => temp?.WaTemplate?.id == selectedTemplate,
-                  //   )[0]?.WaTemplate?.has_body == false
-                  //     ? false
-                  //     : true
-                  // }
-                  style={{
-                    width: '90%',
-                    color: COLORS.black,
-                    paddingVertical: 5,
-                    margin: 0,
-                    borderWidth: 0,
-                  }}
-                  placeholder="Enter Your Message"
-                  multiline
-                  value={whatsappText?.text}
-                  onChangeText={txt => {
-                    setWhatsappText({
-                      _id: (parseInt(whatsappMessages[0]?._id) + 1).toString(),
-                      createdAt: new Date(),
-                      text: txt,
-                      user: {_id: 1, avatar: '', name: lead.Staff.name},
-                    });
-                  }}
-                />
+                  maxHeight: 100,
+                }}
+                placeholder="Enter Your Message"
+                multiline
+                onFocus={() => console.log('focus')}
+                scrollEnabled={true}
+                value={whatsappText?.text}
+                onChangeText={txt => {
+                  setWhatsappText({
+                    _id: (parseInt(whatsappMessages[0]?._id) + 1).toString(),
+                    createdAt: new Date(),
+                    text: txt,
+                    user: {_id: 1, avatar: '', name: lead.Staff.name},
+                  });
+                }}
+              />
 
-                <TouchableOpacity
-                  onPress={() => setWhatsappModal(true)}
-                  hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
-                  <Image
-                    style={{width: 20, height: 20, resizeMode: 'contain'}}
-                    source={require('../../../assets/images/layout.png')}></Image>
-                </TouchableOpacity>
-              </View>
+              <TouchableOpacity
+                style={{width: '10%', alignItems: 'center'}}
+                onPress={() => setWhatsappModal(true)}
+                hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
+                <Image
+                  style={{width: 20, height: 20, resizeMode: 'contain'}}
+                  source={require('../../../assets/images/layout.png')}></Image>
+              </TouchableOpacity>
 
               {whatsappText?.text?.trim()?.length > 0 ? (
                 <TouchableOpacity
