@@ -1,4 +1,4 @@
-import React, {createRef, useEffect, useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -10,6 +10,7 @@ import {
   SafeAreaView,
   ImageBackground,
   TextInput,
+  ScrollView,
   Modal as NativeModal,
 } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -33,6 +34,9 @@ import {
   startZoomMeeting,
   sendZoomMeetingInvitation,
 } from '../../apis/zoom/ZoomAPIs';
+import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
+import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
+import GetTemplates from '../../apis/whatsapp/getTemplates';
 import {baseUrl} from '../../apis/baseUrl';
 import {
   overdueColors,
@@ -44,9 +48,6 @@ import {
 import {hideUserData} from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import GetTemplates from '../../apis/whatsapp/getTemplates';
-import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
-import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
@@ -200,91 +201,66 @@ const LeadDetails = props => {
         props.systemUser.token,
       )
         .then(response => {
-          const allMessages =
+          const formatResponse =
             response.msg == 'client not found' ||
             response.msg == 'no conversations for this client'
               ? []
-              : currentPage > 1
-              ? [...whatsappMessages, ...response.msg]
-              : response.msg;
-
-          setTotalPages(response.pages);
-          setWhatsappMessages(
-            allMessages.map(item => {
-              const returnData = {
-                _id: Object.keys(item)?.includes('_id')
-                  ? item._id
-                  : item.WaMes.id,
-                createdAt: new Date(
-                  Object.keys(item)?.includes('createdAt')
-                    ? item.createdAt
-                    : item.WaMes.created,
-                ),
-                user: Object.keys(item)?.includes('user')
-                  ? item.user
-                  : {
+              : response.msg?.map(item => {
+                  const mainFormat = {
+                    _id: item.WaMes.id,
+                    createdAt: new Date(item.WaMes.created),
+                    user: {
                       _id: item.WaMes.dir == true ? 2 : 1,
                       name:
                         item.WaMes.dir == true ? clientName : lead.Staff.name,
                       avatar:
                         item.WaMes.dir == true ? lead.Client.profile_url : '',
                     },
-                sent: Object.keys(item)?.includes('sent')
-                  ? item.sent
-                  : item.WaMes.status == 'sent' && item.WaMes.dir == false
-                  ? true
-                  : null,
-                received: Object.keys(item)?.includes('received')
-                  ? item.received
-                  : item.WaMes.status == 'delivered' && item.WaMes.dir == false
-                  ? true
-                  : null,
-                read: Object.keys(item)?.includes('read')
-                  ? item.read
-                  : item.WaMes.status == 'read' && item.WaMes.dir == false
-                  ? true
-                  : null,
-                pending: Object.keys(item)?.includes('pending')
-                  ? item.pending
-                  : (!item.WaMes.status || item.WaMes.status == 'failed') &&
-                    item.WaMes.dir == false
-                  ? true
-                  : null,
-              };
+                    sent:
+                      item.WaMes.status == 'sent' && item.WaMes.dir == false
+                        ? true
+                        : null,
+                    received:
+                      item.WaMes.status == 'delivered' &&
+                      item.WaMes.dir == false
+                        ? true
+                        : null,
+                    read:
+                      item.WaMes.status == 'read' && item.WaMes.dir == false
+                        ? true
+                        : null,
+                    pending:
+                      (!item.WaMes.status || item.WaMes.status == 'failed') &&
+                      item.WaMes.dir == false
+                        ? true
+                        : null,
+                  };
+                  if (item.WaMes?.type == 'image')
+                    return {
+                      ...mainFormat,
+                      text: item.WaMes.media_caption,
+                      image: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+                    };
+                  else if (item.WaMes?.type == 'video')
+                    return {
+                      ...mainFormat,
+                      text: item.WaMes.media_caption,
+                      video: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+                    };
+                  else
+                    return {
+                      ...mainFormat,
+                      text: item.WaMes.text,
+                    };
+                });
 
-              if (
-                item.WaMes?.type == 'image' ||
-                Object.keys(item)?.includes('image')
-              ) {
-                return {
-                  ...returnData,
-                  text: Object.keys(item)?.includes('text')
-                    ? item.text
-                    : item.WaMes.media_caption,
-                  image: Object.keys(item)?.includes('image')
-                    ? item.image
-                    : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
-                };
-              } else if (
-                item.WaMes?.type == 'video' ||
-                Object.keys(item)?.includes('video')
-              )
-                return {
-                  ...returnData,
-                  text: Object.keys(item)?.includes('text')
-                    ? item.text
-                    : item.WaMes.media_caption,
-                  video: Object.keys(item)?.includes('video')
-                    ? item.video
-                    : `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
-                };
-              else
-                return {
-                  ...returnData,
-                  text: item.text ? item.text : item.WaMes.text,
-                };
-            }),
-          );
+          const allMessages =
+            currentPage > 1
+              ? [...whatsappMessages, ...formatResponse]
+              : formatResponse;
+
+          setTotalPages(response.pages);
+          setWhatsappMessages(allMessages);
 
           if (getLatestMessage) {
             const latestMessage =
@@ -955,6 +931,7 @@ const LeadDetails = props => {
             avatar: '',
           }}
           renderUsernameOnMessage={true}
+          minInputToolbarHeight={60}
           loadEarlier={scrollEnd && currentPage <= totalPages}
           isLoadingEarlier={scrollEnd && currentPage <= totalPages}
           listViewProps={{
@@ -966,6 +943,7 @@ const LeadDetails = props => {
               setScrollEnd(false);
             },
           }}
+          containerStyle={{position: 'absolute', marginTop: 15}}
           renderLoading={() => (
             <ActivityIndicator
               style={{marginTop: height / 4.2}}
@@ -979,9 +957,6 @@ const LeadDetails = props => {
               color={COLORS.purple}
             />
           )}
-          messagesContainerStyle={{
-            paddingBottom: 10,
-          }}
           renderComposer={() => (
             <View
               style={{
@@ -989,46 +964,51 @@ const LeadDetails = props => {
                 width: width,
                 alignItems: 'center',
               }}>
-              <TextInput
-                selection={
-                  selectedTemplate &&
-                  templates?.filter(
-                    temp => temp?.WaTemplate?.id == selectedTemplate,
-                  )[0]?.WaTemplate?.has_body == false
-                    ? {start: 0}
-                    : {}
-                }
-                editable={
-                  selectedTemplate &&
-                  templates?.filter(
-                    temp => temp?.WaTemplate?.id == selectedTemplate,
-                  )[0]?.WaTemplate?.has_body == false
-                    ? false
-                    : true
-                }
-                style={{
-                  width: '80%',
-                  color: COLORS.black,
-                  paddingVertical: 5,
-                  margin: 0,
-                  borderWidth: 0,
-                  minHeight: 50,
-                  maxHeight: 100,
-                }}
-                placeholder="Enter Your Message"
-                multiline
-                onFocus={() => console.log('focus')}
-                scrollEnabled={true}
-                value={whatsappText?.text}
-                onChangeText={txt => {
-                  setWhatsappText({
-                    _id: (parseInt(whatsappMessages[0]?._id) + 1).toString(),
-                    createdAt: new Date(),
-                    text: txt,
-                    user: {_id: 1, avatar: '', name: lead.Staff.name},
-                  });
-                }}
-              />
+              {selectedTemplate &&
+              templates?.filter(
+                temp => temp?.WaTemplate?.id == selectedTemplate,
+              )[0]?.WaTemplate?.has_body == false ? (
+                <ScrollView
+                  showsVerticalScrollIndicator={false}
+                  style={{padding: 5, minHeight: 50, maxHeight: 65}}
+                  contentContainerStyle={{paddingBottom: 10}}>
+                  <Text>
+                    {whatsappText?.text}
+                    {whatsappText?.text}
+                  </Text>
+                </ScrollView>
+              ) : (
+                <TextInput
+                  selection={
+                    selectedTemplate &&
+                    templates?.filter(
+                      temp => temp?.WaTemplate?.id == selectedTemplate,
+                    )[0]?.WaTemplate?.has_body == false
+                      ? {start: 0}
+                      : {}
+                  }
+                  style={{
+                    width: '80%',
+                    color: COLORS.black,
+                    paddingVertical: 5,
+                    margin: 0,
+                    borderWidth: 0,
+                    minHeight: 50,
+                    maxHeight: 65,
+                  }}
+                  placeholder="Enter Your Message"
+                  multiline
+                  value={whatsappText?.text}
+                  onChangeText={txt => {
+                    setWhatsappText({
+                      _id: (parseInt(whatsappMessages[0]?._id) + 1).toString(),
+                      createdAt: new Date(),
+                      text: txt,
+                      user: {_id: 1, avatar: '', name: lead.Staff.name},
+                    });
+                  }}
+                />
+              )}
 
               <TouchableOpacity
                 style={{width: '10%', alignItems: 'center'}}
