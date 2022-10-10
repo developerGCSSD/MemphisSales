@@ -38,7 +38,7 @@ import {hideEmail, hideUserData} from '../../res/Methods';
 
 const Message = props => {
   const {navigation, route} = props;
-  const {width} = Dimensions.get('window');
+  const {width,height} = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
   const replySubject = route.params.subject;
@@ -173,12 +173,12 @@ const Message = props => {
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
           rightImage={
             messageDetails && !isSalesMessage
               ? require('../../../assets/images/whiteReply.png')

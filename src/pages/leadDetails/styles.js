@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   },
 
   mainView: {
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.white,
     flex: 1,
   },
 
@@ -133,12 +133,13 @@ const styles = StyleSheet.create({
     height: height,
     width: width,
     alignItems: 'center',
+    bottom:6.6
   },
 
   imageViewOpacity: {
     alignSelf: 'flex-end',
     position: 'absolute',
-    top: Platform.OS === 'android' ? 15 : 30,
+    top: Platform.OS === 'android' ? 15 : height/17,
     right: 20,
     zIndex: 1,
   },
@@ -176,8 +177,8 @@ const styles = StyleSheet.create({
   chooseText: {color: COLORS.white, fontSize: 12, fontWeight: '400'},
 
   imageBackground: {
-    marginBottom: height / 30,
-    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+    
+    height: Platform.OS == 'android' ? height / 10 : height / 9.1,
   },
 });
 

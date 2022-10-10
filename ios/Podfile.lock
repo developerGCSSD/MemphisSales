@@ -368,6 +368,11 @@ PODS:
   - react-native-twilio-phone (1.10.0):
     - React
     - TwilioVoice (~> 6.3)
+  - react-native-video (5.2.1):
+    - React-Core
+    - react-native-video/Video (= 5.2.1)
+  - react-native-video/Video (5.2.1):
+    - React-Core
   - react-native-webview (11.18.2):
     - React-Core
   - React-perflogger (0.68.1)
@@ -456,6 +461,8 @@ PODS:
     - RNFBApp
   - RNGestureHandler (2.4.2):
     - React-Core
+  - RNKeyboard (1.0.5):
+    - React
   - RNNotifee (5.2.2):
     - React-Core
     - RNNotifee/NotifeeCore (= 5.2.2)
@@ -531,6 +538,7 @@ DEPENDENCIES:
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-twilio-phone (from `../node_modules/react-native-twilio-phone`)
+  - react-native-video (from `../node_modules/react-native-video`)
   - react-native-webview (from `../node_modules/react-native-webview`)
   - React-perflogger (from `../node_modules/react-native/ReactCommon/reactperflogger`)
   - React-RCTActionSheet (from `../node_modules/react-native/Libraries/ActionSheetIOS`)
@@ -552,6 +560,7 @@ DEPENDENCIES:
   - "RNFBCrashlytics (from `../node_modules/@react-native-firebase/crashlytics`)"
   - "RNFBMessaging (from `../node_modules/@react-native-firebase/messaging`)"
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
+  - RNKeyboard (from `../node_modules/react-native-keyboard-area`)
   - "RNNotifee (from `../node_modules/@notifee/react-native`)"
   - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNScreens (from `../node_modules/react-native-screens`)
@@ -643,6 +652,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-safe-area-context"
   react-native-twilio-phone:
     :path: "../node_modules/react-native-twilio-phone"
+  react-native-video:
+    :path: "../node_modules/react-native-video"
   react-native-webview:
     :path: "../node_modules/react-native-webview"
   React-perflogger:
@@ -685,6 +696,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-firebase/messaging"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
+  RNKeyboard:
+    :path: "../node_modules/react-native-keyboard-area"
   RNNotifee:
     :path: "../node_modules/@notifee/react-native"
   RNPermissions:
@@ -728,10 +741,10 @@ SPEC CHECKSUMS:
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   nanopb: a0ba3315591a9ae0a16a309ee504766e90db0c96
   OpenSSL-Universal: ebc357f1e6bc71fa463ccb2fe676756aff50e88c
-  Permission-BluetoothPeripheral: a408e2ba4b43e60c5a4b8b4d442bb8abc93394b2
-  Permission-Camera: bae27a8503530770c35aadfecbb97ec71823382a
-  Permission-Microphone: 13922195a81b9d46d2df8050c225006eae126d49
-  Permission-PhotoLibrary: ddb5a158725b29cb12e9e477e8a5f5151c66cc3c
+  Permission-BluetoothPeripheral: 0b7f3b744bfa5586b32dee4e54b8731b25b7a806
+  Permission-Camera: 273b78e214eae8d734d1c497b67aa0030838c006
+  Permission-Microphone: e9f59403b7964d46299c6b6c523f14c51c9f36f5
+  Permission-PhotoLibrary: 4b514739911744def3b903a5a48a20037cd01795
   PromisesObjC: ab77feca74fa2823e7af4249b8326368e61014cb
   RCT-Folly: 4d8508a426467c48885f1151029bc15fa5d7b3b8
   RCTRequired: 00581111c53531e39e3c6346ef0d2c0cf52a5a37
@@ -746,11 +759,12 @@ SPEC CHECKSUMS:
   React-jsiexecutor: 4a4bae5671b064a2248a690cf75957669489d08c
   React-jsinspector: 218a2503198ff28a085f8e16622a8d8f507c8019
   React-logger: f79dd3cc0f9b44f5611c6c7862badd891a862cf8
-  react-native-encrypted-storage: e78d848ce0fb663c2ce306e37921d026809322e6
-  react-native-netinfo: 129bd99f607a2dc5bb096168f3e5c150fd1f1c95
-  react-native-safe-area-context: ebf8c413eb8b5f7c392a036a315eb7b46b96845f
-  react-native-twilio-phone: 80da6832c92cd6415bca8f31d2c24e34ea9bec20
-  react-native-webview: 8ec7ddf9eb4ddcd92b32cee7907efec19a9ec7cb
+  react-native-encrypted-storage: 837c733334debf626204f03d867c7e01d8741e2f
+  react-native-netinfo: f473620bc118d6f44ce65669dd4810a7cfb36a7d
+  react-native-safe-area-context: 923e8a02d3bd88ca7a6b6c9b3db1b94591044b0c
+  react-native-twilio-phone: 6960d7519e2cf55f4c8fa01344ea54e39a5d825c
+  react-native-video: 79a186e378d327b6c08bc3982c17ef455c6bd75c
+  react-native-webview: e742836e562288f0e66e26f436decba163dd93f9
   React-perflogger: 30ab8d6db10e175626069e742eead3ebe8f24fd5
   React-RCTActionSheet: 4b45da334a175b24dabe75f856b98fed3dfd6201
   React-RCTAnimation: d6237386cb04500889877845b3e9e9291146bc2e
@@ -763,19 +777,20 @@ SPEC CHECKSUMS:
   React-RCTVibration: 9e344c840176b0af9c84d5019eb4fed8b3c105a1
   React-runtimeexecutor: 7285b499d0339104b2813a1f58ad1ada4adbd6c0
   ReactCommon: bf2888a826ceedf54b99ad1b6182d1bc4a8a3984
-  RNCallKeep: 0654c8913d1bd24a3441c588b22503828793ad63
-  RNCAsyncStorage: 81187912cc9a5c2591ddb161e03e587688afb764
-  RNCClipboard: f1736c75ab85b627a4d57587edb4b60999c4dd80
-  RNDateTimePicker: 95e0cb71cba4c2f08c62444029f834e6168a2b96
+  RNCallKeep: fff3a0edab4c710de5e7c12d78dc71b06d78c8a4
+  RNCAsyncStorage: e405f7684be5a2066f5418bb1a4729129ae4feb3
+  RNCClipboard: 1e95982fa4866808ad5036314e34d47c876a1f44
+  RNDateTimePicker: e7f2141515e148c920f41dfe34a69d466034afbf
   RNFBApp: b6276fc67748c7174275cace56776f0228ae58b2
   RNFBCrashlytics: 060164c05ace3cce7dde2a4ae28eb0ee626ac11e
   RNFBMessaging: e63d8895af6513cef5fc2e4173f2e098c5ad0e4a
   RNGestureHandler: 61628a2c859172551aa2100d3e73d1e57878392f
+  RNKeyboard: db56fd069d52fdee894e8e4d212565ddcc9c5f62
   RNNotifee: d90cdc08df61ace410b4f98aeff97a5ac12e2ce6
-  RNPermissions: 34d678157c800b25b22a488e4d8babb57456e796
+  RNPermissions: 7ad8d93b004e6bc85c89e27a102afcde90e07efa
   RNScreens: 40a2cb40a02a609938137a1e0acfbf8fc9eebf19
   RNVectorIcons: 7923e585eaeb139b9f4531d25a125a1500162a0b
-  RNVoipPushNotification: 14bb5a389588ea1cbee4706a55df99950687fd6d
+  RNVoipPushNotification: 024d316cf810e8409132c520ab3dc23628e327c1
   RNZoomUs: 89ea5081c709114c3db8a7cfbf8fa37014499bf5
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
   TwilioVoice: 577a3c58f77032a141a56c4050a8fb802618835c
@@ -783,6 +798,6 @@ SPEC CHECKSUMS:
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
   ZoomSDK: ec21cf6a159bc0586de3fcad60e1594a25dd5ed8
 
-PODFILE CHECKSUM: 726135beafb77557d760bc3f41e4eadf3770fabe
+PODFILE CHECKSUM: 5429cfe58c783f8f5cc1615590b314ef02a520c0
 
-COCOAPODS: 1.11.2
+COCOAPODS: 1.11.3

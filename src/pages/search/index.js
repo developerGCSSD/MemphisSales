@@ -68,13 +68,13 @@ const Search = props => {
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="Search"
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
         />
       </ImageBackground>
 

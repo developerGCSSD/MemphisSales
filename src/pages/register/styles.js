@@ -37,8 +37,8 @@ const styles = StyleSheet.create({
 
 
   imageBackground: {
-    marginBottom: height / 30,
-    height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+    bottom:height/18,
+    height: Platform.OS == 'android' ? height / 10 : height / 9,
   },
   phoneInputContainer: {
     width: '92%',

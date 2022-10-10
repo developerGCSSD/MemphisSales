@@ -14,8 +14,10 @@ const styles = StyleSheet.create({
     width: width,
     alignItems: 'center',
     padding: 15,
-    height: Platform.OS == 'ios' ? height / 9 : height / 7,
+    height: Platform.OS == 'ios' ? height /6  : height / 7,
     flexDirection: 'row',
+    bottom:height/18,
+    paddingTop:height/20
   },
 
   rowView: {
@@ -46,7 +48,7 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
-  scrollView: {width: width, marginTop: height / 30},
+  scrollView: {width: width,bottom:height/24},
 
   scrollViewContentContainer: {
     alignItems: 'center',

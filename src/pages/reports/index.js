@@ -19,7 +19,7 @@ import styles from './styles';
 
 const Reports = props => {
   const {navigation} = props;
-  const {width} = Dimensions.get('window');
+  const {width,height} = Dimensions.get('window');
   const [type, setType] = useState(1);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filter, setFilter] = useState(false);
@@ -117,12 +117,12 @@ const Reports = props => {
 
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText="Reports"
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
           rightImage={
             data ? require('../../../assets/images/filter.png') : null
           }

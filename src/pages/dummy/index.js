@@ -1,18 +1,19 @@
 import React from 'react';
-import { Text, Image, ImageBackground, SafeAreaView, View } from 'react-native';
+import { Text, Image, ImageBackground, SafeAreaView, View, Dimensions } from 'react-native';
 import styles from './styles';
 import Header from '../../components/header'
 const Dummy = ({ navigation }) => {
+  const { height} = Dimensions.get('window');
 
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftText={''}
           centerText="Dashboard"
-          mainViewStyle={{ top: 15 }}
+          mainViewStyle={{ top: height/24 }}
           leftIconImage={require('../../../assets/images/search.png')}
           menu
           menuPress={() => navigation.navigate('DummyMenu')}

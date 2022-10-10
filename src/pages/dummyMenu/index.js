@@ -6,6 +6,7 @@ import {
   Text,
   Image,
   SafeAreaView,
+  Dimensions,
 } from 'react-native';
 import MenuItem from '../../components/menuItem/menuItem';
 import {removeUserSession} from '../../res/Methods';
@@ -14,6 +15,7 @@ import {connect} from 'react-redux';
 import deleteAccount from '../../apis/auth/deleteAccount';
 const DummyMenu = props => {
   const {navigation} = props;
+  const {height} = Dimensions.get('window')
   const clearSessionAndNavigate = () => {
     removeUserSession('userToken').then(() => {
       navigation.reset({
@@ -30,8 +32,9 @@ const DummyMenu = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
+      resizeMode='stretch'
         style={styles.imageBackground}
-        source={require('../../../assets/images/menuRectangle.png')}>
+        source={require('../../../assets/images/rectangle.png')}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.rowView}>
@@ -51,6 +54,8 @@ const DummyMenu = props => {
         </View>
       </ImageBackground>
 
+<View style={{bottom:height/25}}>
+
       <MenuItem
         title="Delete Account"
         removeArrow
@@ -65,6 +70,8 @@ const DummyMenu = props => {
         removeArrow
         onPress={clearSessionAndNavigate}
       />
+      </View>
+
     </SafeAreaView>
   );
 };

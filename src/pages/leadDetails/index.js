@@ -12,7 +12,9 @@ import {
   TextInput,
   ScrollView,
   Modal as NativeModal,
+  Platform,
 } from 'react-native';
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import VideoPlayer from 'react-native-video-player';
@@ -208,7 +210,7 @@ const LeadDetails = props => {
               : response.msg?.map(item => {
                   const mainFormat = {
                     _id: item.WaMes.id,
-                    createdAt: new Date(item.WaMes.created),
+                    createdAt: item.WaMes.created,
                     user: {
                       _id: item.WaMes.dir == true ? 2 : 1,
                       name:
@@ -246,6 +248,7 @@ const LeadDetails = props => {
                       ...mainFormat,
                       text: item.WaMes.media_caption,
                       video: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+                      videoType:item.WaMes?.media_mime_type?.split("/")[1]
                     };
                   else
                     return {
@@ -275,7 +278,7 @@ const LeadDetails = props => {
           reject(error);
         });
     });
-
+console.log("videoURL",videoURL);
   const callSendWhatsAppMessage = () => {
     const clientPhoneNumber = lead.Client.phone;
     SendWhatsAppMessage(
@@ -624,7 +627,32 @@ const LeadDetails = props => {
   };
 
   return (
-    <SafeAreaView style={styles.mainView}>
+    <>
+     <ImageBackground
+        style={styles.imageBackground}
+        source={require('../../../assets/images/menuRectangle.png')}>
+        <Header
+          leftIcon
+          leftPress={() => {
+            navigation.goBack();
+          }}
+          leftViewStyle={{bottom: 7}}
+          centerText="Lead Details"
+          centerViewStyle={{right: 10}}
+          notifications
+          notificationsCount={notificationsCount}
+          notificationsPress={() => navigation.navigate('Notifications')}
+          notificationsViewStyle={{
+            left: notificationsCount > 0 ? width / 6 : width / 4.5,
+            width: width / 8,
+          }}
+          mainViewStyle={{top:height/24}}
+        />
+      </ImageBackground>
+    <KeyboardAwareScrollView 
+      keyboardDismissMode='on-drag'
+      style={styles.mainView}
+      >
       <AwesomeAlert
         show={customLimitAlert}
         showProgress={false}
@@ -768,11 +796,10 @@ const LeadDetails = props => {
               {videoLoading ? (
                 <ActivityIndicator
                   color={COLORS.white}
-                  style={{top: height * 0.125}}
+                  style={{top: height/7,zIndex:1}}
                 />
               ) : null}
-
-              <VideoPlayer
+              <VideoPlayer 
                 onLoadStart={() => {
                   setVideoLoading(true);
                 }}
@@ -784,34 +811,12 @@ const LeadDetails = props => {
                 video={{
                   uri: videoURL,
                 }}
-                style={{borderRadius: 10}}
+                style={{borderRadius: 10,zIndex:0}}
               />
             </View>
           </SafeAreaView>
         </SafeAreaView>
       </NativeModal>
-
-      <ImageBackground
-        style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
-        <Header
-          leftIcon
-          leftPress={() => {
-            navigation.goBack();
-          }}
-          leftViewStyle={{bottom: 7}}
-          centerText="Lead Details"
-          centerViewStyle={{right: 10}}
-          notifications
-          notificationsCount={notificationsCount}
-          notificationsPress={() => navigation.navigate('Notifications')}
-          notificationsViewStyle={{
-            left: notificationsCount > 0 ? width / 6 : width / 4.5,
-            width: width / 8,
-          }}
-          mainViewStyle={{top: 15}}
-        />
-      </ImageBackground>
 
       {viewMessagesPermission == 1 ? (
         <View
@@ -931,10 +936,12 @@ const LeadDetails = props => {
             avatar: '',
           }}
           renderUsernameOnMessage={true}
+          messagesContainerStyle={{height:height/1.5}}
           minInputToolbarHeight={60}
           loadEarlier={scrollEnd && currentPage <= totalPages}
           isLoadingEarlier={scrollEnd && currentPage <= totalPages}
           listViewProps={{
+            style:{bottom:Platform.OS=="ios"&& height/25,paddingTop:10},
             showsVerticalScrollIndicator: false,
             onEndReached: () => setScrollEnd(true),
             onEndReachedThreshold: 0.1,
@@ -943,7 +950,6 @@ const LeadDetails = props => {
               setScrollEnd(false);
             },
           }}
-          containerStyle={{position: 'absolute', marginTop: 15}}
           renderLoading={() => (
             <ActivityIndicator
               style={{marginTop: height / 4.2}}
@@ -958,11 +964,15 @@ const LeadDetails = props => {
             />
           )}
           renderComposer={() => (
+            <View style={{marginBottom:40,backgroundColor:"red"}}>
             <View
               style={{
                 flexDirection: 'row',
                 width: width,
                 alignItems: 'center',
+                position:"absolute",
+                top:0,     
+                justifyContent:'space-between',
               }}>
               {selectedTemplate &&
               templates?.filter(
@@ -974,27 +984,20 @@ const LeadDetails = props => {
                   contentContainerStyle={{paddingBottom: 10}}>
                   <Text>
                     {whatsappText?.text}
-                    {whatsappText?.text}
                   </Text>
                 </ScrollView>
               ) : (
                 <TextInput
-                  selection={
-                    selectedTemplate &&
-                    templates?.filter(
-                      temp => temp?.WaTemplate?.id == selectedTemplate,
-                    )[0]?.WaTemplate?.has_body == false
-                      ? {start: 0}
-                      : {}
-                  }
+                  autoComplete='off'
                   style={{
-                    width: '80%',
+                    width: '70%',
                     color: COLORS.black,
-                    paddingVertical: 5,
                     margin: 0,
                     borderWidth: 0,
                     minHeight: 50,
                     maxHeight: 65,
+                    top:10,
+                    left:10,
                   }}
                   placeholder="Enter Your Message"
                   multiline
@@ -1010,8 +1013,9 @@ const LeadDetails = props => {
                 />
               )}
 
+        <View style={{width:'25%',alignItems:'center',flexDirection:'row'}}>
               <TouchableOpacity
-                style={{width: '10%', alignItems: 'center'}}
+                style={{ width:'50%',alignItems: 'center'}}
                 onPress={() => setWhatsappModal(true)}
                 hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
                 <Image
@@ -1023,7 +1027,7 @@ const LeadDetails = props => {
                 <TouchableOpacity
                   onPress={onSend}
                   style={{
-                    width: '10%',
+                    width: '50%',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
@@ -1035,7 +1039,7 @@ const LeadDetails = props => {
                 <TouchableOpacity
                   disabled={true}
                   style={{
-                    width: '10%',
+                    width: '50%',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
@@ -1044,6 +1048,8 @@ const LeadDetails = props => {
                     source={require('../../../assets/images/dimmedSend.png')}></Image>
                 </TouchableOpacity>
               )}
+              </View>
+            </View>
             </View>
           )}
           renderTicks={message => {
@@ -1074,7 +1080,12 @@ const LeadDetails = props => {
             return (
               <TouchableOpacity
                 onPress={() => {
-                  setVideoURL(messages.currentMessage.video);
+                  if(Platform.OS=="ios"){
+                    setVideoURL(`${messages.currentMessage.video}.${messages.currentMessage.videoType}`);
+                  }
+                  else{
+                    setVideoURL(messages.currentMessage.video);
+                  }
                   setVideoVisible(true);
                 }}
                 style={{
@@ -1098,7 +1109,9 @@ const LeadDetails = props => {
           }}
         />
       ) : null}
-    </SafeAreaView>
+
+    </KeyboardAwareScrollView>
+  </>
   );
 };
 

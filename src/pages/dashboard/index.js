@@ -20,7 +20,7 @@ import styles from './styles';
 
 const Dashboard = props => {
   const {navigation} = props;
-  const {width} = Dimensions.get('window');
+  const {width,height} = Dimensions.get('window');
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [searchText, setSearchText] = useState(null);
@@ -67,7 +67,7 @@ const Dashboard = props => {
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftText={''}
           centerText="Dashboard"
@@ -78,7 +78,7 @@ const Dashboard = props => {
             left: unReadNotifications > 0 ? width / 6 : width / 4.5,
             width: width / 8,
           }}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
           rightImage={require('../../../assets/images/search.png')}
           rightPress={() => setModalVisible(true)}
           rightViewStyle={{
@@ -108,7 +108,7 @@ const Dashboard = props => {
           mainViewStyle={{
             backgroundColor: COLORS.white,
             width: width * 0.95,
-            top: Platform.OS == 'ios' ? 10 : 0,
+            top: Platform.OS == 'ios' ? height/18 : 0,
           }}
         />
       </Modal>
