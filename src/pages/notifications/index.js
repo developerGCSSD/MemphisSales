@@ -29,15 +29,16 @@ const Notifications = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{height: Platform.OS == 'android' ? height / 10 : height / 11.5}}
-        source={require('../../../assets/images/rectangle.png')}>
+        style={{    bottom:height/18,
+        height: Platform.OS == 'android' ? height / 10 : height / 9,}}
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => {
             navigation.goBack();
           }}
           centerText={'Notifications'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
         />
       </ImageBackground>
 

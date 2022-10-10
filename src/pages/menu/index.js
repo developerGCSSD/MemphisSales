@@ -42,8 +42,9 @@ const Menu = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
-        source={require('../../../assets/images/menuRectangle.png')}>
+        source={require('../../../assets/images/rectangle.png')}>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.rowView}>

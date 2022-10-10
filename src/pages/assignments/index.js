@@ -123,12 +123,12 @@ const Assignments = props => {
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={staffID == null ? 'Assignment' : 'Delegation'}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
         />
       </ImageBackground>
 

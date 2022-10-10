@@ -72,13 +72,13 @@ const SMS = props => {
 
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="SMS"
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
         />
       </ImageBackground>
 

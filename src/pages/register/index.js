@@ -5,7 +5,8 @@ import {
   Text,
   TouchableOpacity,
   ImageBackground,
-  Platform
+  Platform,
+  Dimensions
 } from 'react-native';
 import { Formik } from 'formik';
 import * as yup from 'yup';
@@ -21,6 +22,7 @@ import Toast from 'react-native-toast-message';
 
 const Register = props => {
   const { navigation } = props;
+  const {height} = Dimensions.get('window')
   const [loading, setLoading] = useState(false);
   const [isDateModalVisible, setDateModalVisible] = useState(false);
   const phoneInput = useRef();
@@ -100,7 +102,7 @@ const Register = props => {
             source={require('../../../assets/images/rectangle.png')}>
             <Header
               centerText="Register"
-              mainViewStyle={{ top: 15 }}
+              mainViewStyle={{ top: height/24 }}
               leftIconImage={require('../../../assets/images/whiteBack.png')}
               leftPress={() => navigation.goBack()}
 

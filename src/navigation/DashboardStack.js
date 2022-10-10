@@ -1,7 +1,6 @@
 import React from 'react';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import DepartmentRequests from '../pages/departmentRequests';
-import WhatsAppMessage from '../pages/message/whatsapp';
 import Notifications from '../pages/notifications';
 import Assignments from '../pages/assignments';
 import LeadsByType from '../pages/leadsByType';
@@ -74,12 +73,6 @@ export default function DashboardStack({ route }) {
       <Stack.Screen
         name="Message"
         component={Message}
-        options={{ headerShown: false, animation: 'none' }}
-      />
-
-      <Stack.Screen
-        name="WhatsAppMessage"
-        component={WhatsAppMessage}
         options={{ headerShown: false, animation: 'none' }}
       />
 

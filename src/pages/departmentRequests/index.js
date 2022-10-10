@@ -184,7 +184,7 @@ const DepartmentRequests = props => {
 
       <ImageBackground
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftViewStyle={{bottom: unReadNotifications ? 7 : 0}}
@@ -210,7 +210,7 @@ const DepartmentRequests = props => {
             left: unReadNotifications > 0 ? -width / 7.5 : -width / 10,
             width: width / 8,
           }}
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
           search={true}
           searchPress={() => setModalVisible(true)}
           searchStyle={{

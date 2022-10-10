@@ -22,15 +22,15 @@ const Profile = props => {
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         style={{
-          marginBottom: height / 30,
-          height: Platform.OS == 'android' ? height / 10 : height / 11.5,
+          bottom:height/18,
+          height: Platform.OS == 'android' ? height / 10 : height / 9,
         }}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText="Profile"
-          mainViewStyle={{top: 15}}
+          mainViewStyle={{top: height/24}}
         />
       </ImageBackground>
 
