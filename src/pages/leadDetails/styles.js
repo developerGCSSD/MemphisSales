@@ -1,4 +1,5 @@
 import {StyleSheet, Dimensions} from 'react-native';
+import { Colors } from 'react-native/Libraries/NewAppScreen';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
@@ -9,6 +10,52 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  seperator:{
+    borderWidth:0.6,
+    borderColor:COLORS.lightGrey3
+  },
+  iconStyle:{
+    width:25,
+    height:25,
+    marginRight:10,
+    left:width*0.03
+  },
+  row_View:{
+    flexDirection:"row",
+    alignItems:"center",
+    height:height*0.08,
+    width:width*0.9
+  },
+  attachment_Txt:{
+    fontSize:16,
+    fontWeight:"500",
+    left:width*0.03
+  },
+  attachment_Cancel_Txt:{
+    fontSize:16,
+    fontWeight:"700",
+    alignSelf:"center",
+    color:COLORS.blue,
+    textAlign:"center",
+    alignSelf:"center"
+
+  },
+  cancel_Btn:{
+    height:height*0.08,
+    width:width*0.95,
+    alignItems:"center",
+    position:"absolute",
+    bottom:0,
+    backgroundColor:"white",
+    alignSelf:'center',
+    borderRadius:10,
+    marginTop:5,
+    justifyContent:"center",
+    height:height*0.07,
+
+
+  },
+
 
   headerText: {
     fontSize: 14,
@@ -86,6 +133,14 @@ const styles = StyleSheet.create({
     height: 35,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  uploadAttachments:{
+    backgroundColor:"white",
+    width:width * 0.95,
+    position:"absolute",
+    bottom:height*0.08,
+    alignSelf:"center",
+    borderRadius:10,
   },
 
   alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},

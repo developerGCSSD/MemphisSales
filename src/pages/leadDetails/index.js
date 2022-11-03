@@ -1,4 +1,5 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useState,useCallback
+} from 'react';
 import {
   View,
   Text,
@@ -13,7 +14,9 @@ import {
   ScrollView,
   Modal as NativeModal,
   Platform,
+  Alert,
 } from 'react-native';
+import DocumentPicker from 'react-native-document-picker'
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -25,6 +28,8 @@ import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
 import getWhatsAppMessages from '../../apis/whatsapp/getMessages';
+import uploadImageFromGallery from '../../../helpers/Image/uploadImageFromGalleryHelper'
+import uploadFileFromPhone from '../../../helpers/File/uploadFileFromPhone'
 import LeadDetailsCard from '../../components/leadDetailsCard';
 import MessageCard from '../../components/messageCard';
 import AwesomeAlert from 'react-native-awesome-alerts';
@@ -65,6 +70,7 @@ const LeadDetails = props => {
   const [smsModal, setSmsModal] = useState(false);
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
+  const [attachmentModal, setAttachmentModal] = useState(false);
   const [scrollEnd, setScrollEnd] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -117,6 +123,8 @@ const LeadDetails = props => {
       })
       .catch(error => console.error('GetTemplates Whatsapp', error));
   }, [isFocused]);
+
+
 
   const filterRepliesByMobile = replies =>
     replies?.filter(item =>
@@ -278,7 +286,6 @@ const LeadDetails = props => {
           reject(error);
         });
     });
-console.log("videoURL",videoURL);
   const callSendWhatsAppMessage = () => {
     const clientPhoneNumber = lead.Client.phone;
     SendWhatsAppMessage(
@@ -626,6 +633,18 @@ console.log("videoURL",videoURL);
     );
   };
 
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: 'fullScreen',
+      });
+      console.log("response",response);
+    } catch (err) {
+      console.warn(err);
+    }
+  }, []);
+
+
   return (
     <>
      <ImageBackground
@@ -671,6 +690,35 @@ console.log("videoURL",videoURL);
         onDismiss={() => setCustomLimitAlert(false)}
       />
 
+
+      <Modal
+        isVisible={attachmentModal}
+        onBackdropPress={() => setAttachmentModal(false)}>
+        <View style={styles.uploadAttachments}>
+          <View>
+
+            <TouchableOpacity onPress={ () => uploadImageFromGallery().then(image => {
+              console.log("image response",image)
+              setAttachmentModal(false)
+            }).catch((err)=>{
+              console.error("error",err);
+            })
+            } style={styles.row_View}>
+              <Image style={{...styles.iconStyle,width:22,height:22}} source={require('../../../assets/images/image.png')}/>
+              <Text style={styles.attachment_Txt}>Photo</Text>
+            </TouchableOpacity>
+            <View style={styles.seperator}/>
+            <TouchableOpacity onPress={() => handleDocumentSelection()} style={styles.row_View}>
+              <Image style={styles.iconStyle} source={require('../../../assets/images/google-docs.png')}/>
+              <Text style={styles.attachment_Txt}>Document</Text>
+            </TouchableOpacity>
+
+          </View>
+        </View>
+        <TouchableOpacity onPress={()=>setAttachmentModal(!attachmentModal)} style={styles.cancel_Btn}>
+            <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
+        </TouchableOpacity>
+      </Modal>
       <Modal
         isVisible={whatsappModal}
         onBackdropPress={() => setWhatsappModal(false)}>
@@ -1013,11 +1061,22 @@ console.log("videoURL",videoURL);
                 />
               )}
 
-        <View style={{width:'25%',alignItems:'center',flexDirection:'row'}}>
+          <View style={{width:'30%',alignItems:'center',flexDirection:'row'}}>
               <TouchableOpacity
-                style={{ width:'50%',alignItems: 'center'}}
+                style={{ width:'25%',alignItems: 'center'}}
+                onPress={()=>setAttachmentModal(!attachmentModal)}
+                // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                >
+                <Image
+                  style={{width: 25, height: 25, resizeMode: 'contain'}}
+                  source={require('../../../assets/images/attachment.png')}></Image>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={{ width:'30%',alignItems: 'center'}}
                 onPress={() => setWhatsappModal(true)}
-                hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
+                // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                >
                 <Image
                   style={{width: 20, height: 20, resizeMode: 'contain'}}
                   source={require('../../../assets/images/layout.png')}></Image>
@@ -1027,7 +1086,7 @@ console.log("videoURL",videoURL);
                 <TouchableOpacity
                   onPress={onSend}
                   style={{
-                    width: '50%',
+                    width: '35%',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
@@ -1039,7 +1098,7 @@ console.log("videoURL",videoURL);
                 <TouchableOpacity
                   disabled={true}
                   style={{
-                    width: '50%',
+                    width: '35%',
                     alignItems: 'center',
                     justifyContent: 'center',
                   }}>
