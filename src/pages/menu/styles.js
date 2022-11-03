@@ -14,10 +14,10 @@ const styles = StyleSheet.create({
     width: width,
     alignItems: 'center',
     padding: 15,
-    height: Platform.OS == 'ios' ? height /6  : height / 7,
+    height: Platform.OS == 'ios' ? height / 6 : height / 7,
     flexDirection: 'row',
-    bottom:height/18,
-    paddingTop:height/20
+    bottom: Platform.OS == 'android' ? 0 : height / 18,
+    paddingTop: height / 20,
   },
 
   rowView: {
@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginLeft: width / 9,
     width: width * 0.5,
+    bottom: Platform.OS == 'android' ? 10 : 0,
   },
 
   profileImage: {width: 50, height: 50},
@@ -48,7 +49,11 @@ const styles = StyleSheet.create({
     marginTop: 5,
   },
 
-  scrollView: {width: width,bottom:height/24},
+  scrollView: {
+    width: width,
+    bottom: Platform.OS == 'ios' ? height / 24 : 0,
+    top: Platform.OS == 'ios' ? 0 : height / 50,
+  },
 
   scrollViewContentContainer: {
     alignItems: 'center',

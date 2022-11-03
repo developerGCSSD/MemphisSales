@@ -19,7 +19,7 @@ import styles from './styles';
 
 const Reports = props => {
   const {navigation} = props;
-  const {width,height} = Dimensions.get('window');
+  const {width, height} = Dimensions.get('window');
   const [type, setType] = useState(1);
   let [RBSheetRef, setRBSheetRef] = useState(createRef());
   const [filter, setFilter] = useState(false);
@@ -38,7 +38,8 @@ const Reports = props => {
     props.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
   const leadsManger =
     props.systemUser?.AccessPermissions['Leads Manager']?._read;
-  const leadsInbox = props.systemUser?.AccessPermissions['Leads Inbox']?._create;
+  const leadsInbox =
+    props.systemUser?.AccessPermissions['Leads Inbox']?._create;
 
   const renderData = [
     {
@@ -116,13 +117,14 @@ const Reports = props => {
       />
 
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText="Reports"
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
           rightImage={
             data ? require('../../../assets/images/filter.png') : null
           }

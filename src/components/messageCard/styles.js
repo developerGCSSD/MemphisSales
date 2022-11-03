@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
   arrowImage: {width: 16, height: 16},
 
   quesOpacity: {
-    backgroundColor: COLORS.grey,
+    backgroundColor: COLORS.white,
     padding: 5,
   },
 

@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { View, Image } from 'react-native';
-import notifee, { EventType } from '@notifee/react-native';
-import { connect, useDispatch } from 'react-redux';
+import React, {useEffect, useState} from 'react';
+import {View, Image} from 'react-native';
+import notifee, {EventType} from '@notifee/react-native';
+import {connect, useDispatch} from 'react-redux';
 import SyncStorage from 'sync-storage';
-import { notificationRegister } from '../../notifications/FCMService';
-import { retrieveUserSession } from '../../res/Methods';
+import {notificationRegister} from '../../notifications/FCMService';
+import {removeUserSession, retrieveUserSession} from '../../res/Methods';
 import styles from './styles';
 
 const Splash = props => {
-  const { navigation } = props;
+  const {navigation} = props;
   const [stop, setStop] = useState(false);
   const dispatch = useDispatch();
 
@@ -18,18 +18,10 @@ const Splash = props => {
       SyncStorage.set('FCMToken', token);
     };
 
-    const onOpenNotification = notification => {
-      notifee
-        .decrementBadgeCount()
-        .then(() => console.log('BADGE COUNT DECREMENT'))
-        .catch(error => console.error('BADGE COUNT DECREMENT', error));
-
-      navigation.navigate('DashboardStack');
-    };
-
     notificationRegister(onRegister, onOpenNotification);
 
-    notifee.onForegroundEvent(({ type, detail }) => {
+    notifee.onForegroundEvent(({type, detail}) => {
+      console.log(detail.notification, 'FORE');
       switch (type) {
         case EventType.DISMISSED:
           console.log('User dismissed notification', detail.notification);
@@ -51,12 +43,9 @@ const Splash = props => {
         if (userData) {
           const response = JSON.parse(userData);
           if (response.data.register_from_mobile_app)
-            navigation.replace('Dummy')
-          else
-            dispatch({ type: 'RETRIEVE_DATA', payload: response });
-        }
-        else
-          setTimeout(() => navigation.replace('Login'), 3000);
+            navigation.replace('Dummy');
+          else dispatch({type: 'RETRIEVE_DATA', payload: response});
+        } else setTimeout(() => navigation.replace('Login'), 3000);
       })
       .catch(error => console.error('RETRIEVE TOKEN', error));
   }, []);
@@ -64,9 +53,33 @@ const Splash = props => {
   useEffect(() => {
     if (props.systemData?.data?.id && stop == false) {
       setStop(true);
-      setTimeout(() => navigation.replace('DashboardStack'), 3000);
+      setTimeout(() => {
+        retrieveUserSession('notification').then(notificationData => {
+          const response = JSON.parse(notificationData);
+          if (response) onOpenNotification(response);
+          else navigation.replace('DashboardStack');
+        });
+      }, 3000);
     }
   }, [props.systemData]);
+
+  const onOpenNotification = notification => {
+    console.log(notification, 'DATA NOTIFYYYYYYYYYYY');
+    console.log(notification.data.requestId, 'DATA NOTIFYYYYYYYYYYY');
+    notifee
+      .decrementBadgeCount()
+      .then(() => console.log('BADGE COUNT DECREMENT'))
+      .catch(error => console.error('BADGE COUNT DECREMENT', error));
+
+    removeUserSession('notification');
+
+    notification?.data?.requestId
+      ? navigation.replace('DashboardStack', {
+          screen: 'leadDetails',
+          requestID: notification.data.requestId,
+        })
+      : navigation.navigate('DashboardStack');
+  };
 
   return (
     <View style={styles.mainView}>

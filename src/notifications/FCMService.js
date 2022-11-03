@@ -83,6 +83,8 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
       else notification = remoteMessage.notification;
       //onOpenNotification(remoteMessage);
 
+      console.log(notification, 'notification');
+
       const channelId = await notifee.createChannel({
         id: 'default',
         name: 'Default Channel',
@@ -105,19 +107,6 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
             pressAction: {
               id: 'nav',
             },
-            largeIcon: notification.android.imageUrl,
-            circularLargeIcon: true,
-            style: {
-              type: AndroidStyle.BIGPICTURE,
-              picture: remoteMessage.data.imageUrl,
-            },
-          },
-          ios: {
-            attachments: [
-              {
-                url: remoteMessage.data.imageUrl,
-              },
-            ],
           },
         })
         .then(res => {

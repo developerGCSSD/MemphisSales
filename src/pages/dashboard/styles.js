@@ -9,9 +9,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 
-  imageBackground: {
-    bottom:height/18,
-    height: Platform.OS == 'android' ? height / 10 : height / 9,
+   imageBackground: {
+    bottom: Platform.OS == 'android' ? height / 50 : height / 18,
+    height: Platform.OS == 'android' ? height / 8 : height / 9.1,
   },
 
   searchModal: {

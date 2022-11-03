@@ -32,13 +32,13 @@ import {
   RichToolbarActions,
   textColors,
 } from '../../res/constants';
+import {checkSensitiveData, hideEmail, hideUserData} from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import {hideEmail, hideUserData} from '../../res/Methods';
 
 const Message = props => {
   const {navigation, route} = props;
-  const {width,height} = Dimensions.get('window');
+  const {width, height} = Dimensions.get('window');
   const request = route.params.lead;
   const messageDetails = route.params.message;
   const replySubject = route.params.subject;
@@ -95,7 +95,8 @@ const Message = props => {
       let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
       const invalidEmails = [];
       toEmails.map((email, index) => {
-        if (!emailRegex.test(email)) invalidEmails.push(index);
+        if (!emailRegex.test(email.replaceAll('*', '')))
+          invalidEmails.push(index);
       });
 
       let emailsErrors = [];
@@ -143,24 +144,8 @@ const Message = props => {
       });
   };
 
-  const checkSensitiveData = () => {
-    let sensitiveData = hideUserData(message);
-    if (sensitiveData !== message) {
-      Toast.show({
-        position: 'bottom',
-        bottomOffset: styles.toastOffset,
-        type: 'error',
-        text1: 'Sensitive Data',
-        text2: 'Please remove any phone or email from message',
-      });
-      return false;
-    } else {
-      return true;
-    }
-  };
-
   const handleSendMessage = () => {
-    if (checkEmailValidation() && checkSensitiveData()) {
+    if (checkEmailValidation() && checkSensitiveData(message)) {
       if (subject?.trim().length == 0) setSubjectAlert(true);
       else {
         setLoading(true);
@@ -172,13 +157,14 @@ const Message = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={messageDetails ? 'Show Message' : 'Send Message'}
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
           rightImage={
             messageDetails && !isSalesMessage
               ? require('../../../assets/images/whiteReply.png')
@@ -457,6 +443,7 @@ const Message = props => {
               }}
               customHTMLElementModels={{font: fontElementModel}}
               debug={false}
+              defaultTextProps={{selectable: true}}
             />
           </View>
         ) : (

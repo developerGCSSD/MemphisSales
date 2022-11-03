@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   rowItemView2: {
     width: 10,
     height: 10,
-    borderRadius: 5,
+    borderRadius: 10,
     marginRight: 5,
     top: 3,
   },

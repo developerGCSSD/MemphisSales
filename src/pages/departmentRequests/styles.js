@@ -10,8 +10,8 @@ const styles = StyleSheet.create({
   },
 
   imageBackground: {
-    bottom:height/18,
-    height: Platform.OS == 'android' ? height / 10 : height / 9,
+    bottom: Platform.OS == 'android' ? height / 50 : height / 18,
+    height: Platform.OS == 'android' ? height / 8 : height / 9.1,
   },
 
   searchModal: {

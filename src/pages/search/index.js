@@ -67,6 +67,7 @@ const Search = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
@@ -74,7 +75,7 @@ const Search = props => {
           leftText="Back"
           leftPress={() => navigation.goBack()}
           centerText="Search"
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
         />
       </ImageBackground>
 
@@ -121,10 +122,7 @@ const Search = props => {
                 assignPermission={assignPermission}
                 onPress={() =>
                   navigation.navigate('leadDetails', {
-                    lead: item,
-                    statuses: requests.statuses ?? [],
-                    smsMaxCount: requests.max_sms_count,
-                    templateDisable: requests.sms_disabled_template,
+                    requestID: item.Request.id,
                   })
                 }
                 type={item.Request.request_status_id}

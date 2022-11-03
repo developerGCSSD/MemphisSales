@@ -5,10 +5,10 @@ const {width} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   mainView: {
-    paddingVertical: 15,
+    padding: 15,
     borderBottomColor: COLORS.lightGrey3,
     borderBottomWidth: 1,
-    width: width * 0.95,
+    width: width,
   },
 
   image: {width: 35, height: 35, borderRadius: 25},
