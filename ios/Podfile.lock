@@ -355,7 +355,11 @@ PODS:
   - React-jsinspector (0.68.1)
   - React-logger (0.68.1):
     - glog
+  - react-native-document-picker (8.1.2):
+    - React-Core
   - react-native-encrypted-storage (4.0.2):
+    - React-Core
+  - react-native-image-picker (4.10.0):
     - React-Core
   - react-native-netinfo (9.3.0):
     - React-Core
@@ -534,7 +538,9 @@ DEPENDENCIES:
   - React-jsiexecutor (from `../node_modules/react-native/ReactCommon/jsiexecutor`)
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
+  - react-native-document-picker (from `../node_modules/react-native-document-picker`)
   - react-native-encrypted-storage (from `../node_modules/react-native-encrypted-storage`)
+  - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-twilio-phone (from `../node_modules/react-native-twilio-phone`)
@@ -644,8 +650,12 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/jsinspector"
   React-logger:
     :path: "../node_modules/react-native/ReactCommon/logger"
+  react-native-document-picker:
+    :path: "../node_modules/react-native-document-picker"
   react-native-encrypted-storage:
     :path: "../node_modules/react-native-encrypted-storage"
+  react-native-image-picker:
+    :path: "../node_modules/react-native-image-picker"
   react-native-netinfo:
     :path: "../node_modules/@react-native-community/netinfo"
   react-native-safe-area-context:
@@ -759,7 +769,9 @@ SPEC CHECKSUMS:
   React-jsiexecutor: 4a4bae5671b064a2248a690cf75957669489d08c
   React-jsinspector: 218a2503198ff28a085f8e16622a8d8f507c8019
   React-logger: f79dd3cc0f9b44f5611c6c7862badd891a862cf8
+  react-native-document-picker: 4a959cd4d8d0a18b906e7bbff649a25fadea8df2
   react-native-encrypted-storage: 837c733334debf626204f03d867c7e01d8741e2f
+  react-native-image-picker: 35834940bc572ba914707c39b60e043a06f88178
   react-native-netinfo: f473620bc118d6f44ce65669dd4810a7cfb36a7d
   react-native-safe-area-context: 923e8a02d3bd88ca7a6b6c9b3db1b94591044b0c
   react-native-twilio-phone: 6960d7519e2cf55f4c8fa01344ea54e39a5d825c

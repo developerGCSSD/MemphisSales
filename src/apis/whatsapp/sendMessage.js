@@ -14,7 +14,7 @@ export const SendWhatsAppMessage = async (
   data.append('request_id', requestId);
 
   console.log('SendWhatsAppMessage', `${baseUrl}/travel/whatsapp/send_message`);
-
+  console.log("data from send message",data,"token",token);
   const response = await axios.post(
     `${baseUrl}/travel/whatsapp/send_message`,
     data.toString(),
