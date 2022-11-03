@@ -30,7 +30,16 @@ const Splash = props => {
           {
             notifee
               .decrementBadgeCount()
-              .then(() => console.log('BADGE COUNT DECREMENT'))
+              .then(() => {
+                detail?.notification?.data?.requestId
+              ? navigation?.replace('DashboardStack', {
+                  screen: 'leadDetails',
+                  requestID: notification.data.requestId,
+                })
+              : 
+              navigation.navigate('DashboardStack')
+              }
+              )
               .catch(error => console.error('BADGE COUNT DECREMENT', error));
             navigation.navigate('DashboardStack');
           }
@@ -41,8 +50,10 @@ const Splash = props => {
     retrieveUserSession('userToken')
       .then(userData => {
         if (userData) {
-          const response = JSON.parse(userData);
-          if (response.data.register_from_mobile_app)
+          const response = JSON?.parse(userData);
+          console.log("userData",response);
+
+          if (response?.data?.register_from_mobile_app)
             navigation.replace('Dummy');
           else dispatch({type: 'RETRIEVE_DATA', payload: response});
         } else setTimeout(() => navigation.replace('Login'), 3000);
@@ -55,7 +66,8 @@ const Splash = props => {
       setStop(true);
       setTimeout(() => {
         retrieveUserSession('notification').then(notificationData => {
-          const response = JSON.parse(notificationData);
+          console.log("notificationData",notificationData);
+          const response = JSON?.parse(notificationData);
           if (response) onOpenNotification(response);
           else navigation.replace('DashboardStack');
         });
@@ -74,7 +86,7 @@ const Splash = props => {
     removeUserSession('notification');
 
     notification?.data?.requestId
-      ? navigation.replace('DashboardStack', {
+      ? navigation?.replace('DashboardStack', {
           screen: 'leadDetails',
           requestID: notification.data.requestId,
         })
