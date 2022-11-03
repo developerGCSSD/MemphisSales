@@ -7,6 +7,7 @@ import {
   Image,
   SafeAreaView,
   Dimensions,
+  Platform,
 } from 'react-native';
 import MenuItem from '../../components/menuItem/menuItem';
 import {removeUserSession} from '../../res/Methods';
@@ -15,7 +16,7 @@ import {connect} from 'react-redux';
 import deleteAccount from '../../apis/auth/deleteAccount';
 const DummyMenu = props => {
   const {navigation} = props;
-  const {height} = Dimensions.get('window')
+  const {height} = Dimensions.get('window');
   const clearSessionAndNavigate = () => {
     removeUserSession('userToken').then(() => {
       navigation.reset({
@@ -32,7 +33,7 @@ const DummyMenu = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-      resizeMode='stretch'
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/rectangle.png')}>
         <TouchableOpacity
@@ -54,24 +55,26 @@ const DummyMenu = props => {
         </View>
       </ImageBackground>
 
-<View style={{bottom:height/25}}>
+      <View
+        style={{
+          bottom: Platform.OS == 'ios' ? height / 24 : 0,
+          top: Platform.OS == 'ios' ? 0 : height / 50,
+        }}>
+        <MenuItem
+          title="Delete Account"
+          removeArrow
+          onPress={() =>
+            deleteAccount(props.systemData?.id, clearSessionAndNavigate)
+          }
+        />
 
-      <MenuItem
-        title="Delete Account"
-        removeArrow
-        onPress={() =>
-          deleteAccount(props.systemData?.id, clearSessionAndNavigate)
-        }
-      />
-
-      <MenuItem
-        title="Logout"
-        opacityStyle={{borderBottomWidth: 0}}
-        removeArrow
-        onPress={clearSessionAndNavigate}
-      />
+        <MenuItem
+          title="Logout"
+          opacityStyle={{borderBottomWidth: 0}}
+          removeArrow
+          onPress={clearSessionAndNavigate}
+        />
       </View>
-
     </SafeAreaView>
   );
 };

@@ -29,8 +29,11 @@ const Notifications = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
-        style={{    bottom:height/18,
-        height: Platform.OS == 'android' ? height / 10 : height / 9,}}
+        resizeMode="stretch"
+        style={{
+          bottom: Platform.OS == 'android' ? height / 50 : height / 18,
+          height: Platform.OS == 'android' ? height / 8 : height / 9,
+        }}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
@@ -38,7 +41,7 @@ const Notifications = props => {
             navigation.goBack();
           }}
           centerText={'Notifications'}
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
         />
       </ImageBackground>
 

@@ -37,7 +37,12 @@ const Assignments = props => {
   const [branch, setBranch] = useState(branchId ?? 0);
   const [department, setDepartment] = useState(lead.Department.id);
 
-  console.log(lead?.Request?.delegated_to,delegate,department,assignmentData.departments)
+  console.log(
+    lead?.Request?.delegated_to,
+    delegate,
+    department,
+    assignmentData.departments,
+  );
   useEffect(() => {
     !loading ? setLoading(true) : null;
 
@@ -122,13 +127,14 @@ const Assignments = props => {
   return (
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
           leftPress={() => navigation.goBack()}
           centerText={staffID == null ? 'Assignment' : 'Delegation'}
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
         />
       </ImageBackground>
 

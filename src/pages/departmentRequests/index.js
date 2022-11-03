@@ -183,6 +183,7 @@ const DepartmentRequests = props => {
       </Modal>
 
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
@@ -210,7 +211,7 @@ const DepartmentRequests = props => {
             left: unReadNotifications > 0 ? -width / 7.5 : -width / 10,
             width: width / 8,
           }}
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
           search={true}
           searchPress={() => setModalVisible(true)}
           searchStyle={{
@@ -260,10 +261,7 @@ const DepartmentRequests = props => {
               assignPermission={assignPermission}
               onPress={() =>
                 navigation.navigate('leadDetails', {
-                  lead: item,
-                  statuses: requests.statuses,
-                  smsMaxCount: requests.max_sms_count,
-                  templateDisable: requests.sms_disabled_template,
+                  requestID: item.Request.id,
                 })
               }
               onAssignmentPress={() => {

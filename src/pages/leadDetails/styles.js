@@ -1,78 +1,10 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
 import {COLORS} from '../../res/colors';
 
 const {width, height} = Dimensions.get('window');
+
 const styles = StyleSheet.create({
-  headerView: {
-    flexDirection: 'row',
-    width: width * 0.9,
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-
-  headerText: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: COLORS.purple,
-    marginLeft: width * 0.05,
-    marginBottom: width * 0.02,
-  },
-
-  assignOpacity: {
-    backgroundColor: COLORS.blue,
-    flexDirection: 'row',
-    alignSelf: 'flex-start',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 7,
-    borderRadius: 5,
-  },
-
-  assignImage: {width: 18, height: 18, marginRight: 10},
-
-  text: {
-    color: COLORS.white,
-    fontSize: 12,
-    fontWeight: '400',
-  },
-
-  actionButtonsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-evenly',
-    marginVertical: 5,
-  },
-
-  newReplyOpacity: {
-    padding: 7,
-    backgroundColor: COLORS.blue,
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    borderRadius: 5,
-    width: width * 0.2,
-  },
-
-  topTabList: {
-    justifyContent: 'space-around',
-    paddingVertical: 10,
-  },
-
-  topTabText: {fontSize: 12, fontWeight: '400'},
-
   footerView: {marginBottom: height * 0.05},
-
-  loadingView: {justifyContent: 'center'},
-
-  noContentView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  noContentText: {
-    color: COLORS.purple,
-    fontWeight: '500',
-    fontSize: 12,
-  },
 
   mainView: {
     backgroundColor: COLORS.white,
@@ -133,13 +65,13 @@ const styles = StyleSheet.create({
     height: height,
     width: width,
     alignItems: 'center',
-    bottom:6.6
+    bottom: 6.6,
   },
 
   imageViewOpacity: {
     alignSelf: 'flex-end',
     position: 'absolute',
-    top: Platform.OS === 'android' ? 15 : height/17,
+    top: height / 17,
     right: 20,
     zIndex: 1,
   },
@@ -177,8 +109,72 @@ const styles = StyleSheet.create({
   chooseText: {color: COLORS.white, fontSize: 12, fontWeight: '400'},
 
   imageBackground: {
-    
-    height: Platform.OS == 'android' ? height / 10 : height / 9.1,
+    height: Platform.OS == 'android' ? height / 9 : height / 9.1,
+  },
+
+  messageContainer: {
+    height: Platform.OS == 'ios' ? height / 1.5 : height / 1.4,
+    paddingBottom: Platform.OS == 'ios' ? 0 : height / 13,
+  },
+
+  listView: {
+    bottom: Platform.OS == 'ios' ? height / 25 : 0,
+    paddingTop: Platform.OS == 'ios' ? 10 : 0,
+  },
+
+  composerView: {
+    flexDirection: 'row',
+    width: width,
+    alignItems: 'center',
+    position: Platform.OS == 'ios' ? 'absolute' : 'relative',
+    top: 0,
+    justifyContent: 'space-between',
+  },
+
+  composerScrollView: {
+    padding: 5,
+    minHeight: 50,
+    maxHeight: 65,
+  },
+
+  composerTextInput: {
+    width: '70%',
+    color: COLORS.black,
+    margin: 0,
+    borderWidth: 0,
+    minHeight: 50,
+    maxHeight: 65,
+    top: Platform.OS == 'ios' ? 10 : 0,
+    left: 10,
+    paddingVertical: 2,
+  },
+
+  composerButtonsView: {
+    width: '25%',
+    alignItems: 'center',
+    flexDirection: 'row',
+  },
+
+  composerButtonImage: {width: 20, height: 20, resizeMode: 'contain'},
+
+  composerOpacity: {
+    width: '50%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  videoOpacity: {
+    height: 110,
+    borderRadius: 10,
+    width: 157,
+    marginBottom: 5,
+  },
+
+  videoImage: {
+    width: '100%',
+    height: '100%',
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
   },
 });
 

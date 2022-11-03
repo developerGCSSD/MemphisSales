@@ -8,6 +8,7 @@ import {
   SafeAreaView,
   ScrollView,
   Alert,
+  Platform,
 } from 'react-native';
 import {connect} from 'react-redux';
 import MenuItem from '../../components/menuItem/menuItem';
@@ -44,7 +45,11 @@ const Menu = props => {
       <ImageBackground
         resizeMode="stretch"
         style={styles.imageBackground}
-        source={require('../../../assets/images/rectangle.png')}>
+        source={
+          Platform.OS == 'ios'
+            ? require('../../../assets/images/rectangle.png')
+            : require('../../../assets/images/menuRectangle.png')
+        }>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
           style={styles.rowView}>

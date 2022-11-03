@@ -25,7 +25,7 @@ import Search from '../../components/search';
 
 const LeadsByType = props => {
   const {navigation, route} = props;
-  const {width,height} = Dimensions.get('window');
+  const {width, height} = Dimensions.get('window');
   const type = route.params?.type;
   const header = route.params?.header;
   const [unReadNotifications, setUnReadNotifications] = useState(null);
@@ -208,12 +208,13 @@ const LeadsByType = props => {
           mainViewStyle={{
             backgroundColor: COLORS.white,
             width: width * 0.95,
-            top: Platform.OS == 'ios' ? height/18 : 0,
+            top: Platform.OS == 'ios' ? height / 18 : 0,
           }}
         />
       </Modal>
 
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
@@ -243,7 +244,7 @@ const LeadsByType = props => {
             left: unReadNotifications > 0 ? -width / 7.5 : -width / 10,
             width: width / 10,
           }}
-          mainViewStyle={{top: height/24}}
+          mainViewStyle={{top: height / 24}}
           search={true}
           searchPress={() => setModalVisible(true)}
           searchStyle={{
@@ -297,11 +298,8 @@ const LeadsByType = props => {
               assignPermission={assignPermission}
               onPress={() => {
                 navigation.navigate('leadDetails', {
-                  lead: item,
-                  statuses: requests.statuses,
+                  requestID: item.Request.id,
                   type: type,
-                  smsMaxCount: requests.max_sms_count,
-                  templateDisable: requests.sms_disabled_template,
                 });
                 clearRequests();
               }}

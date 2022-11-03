@@ -1,26 +1,22 @@
-import { StyleSheet, Dimensions, Platform } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
-
-
   contentView: {
     flex: 1,
     alignItems: 'center',
     backgroundColor: COLORS.white,
   },
   buttonStyle: {
-    bottom: height * 0.02
+    bottom: height * 0.02,
   },
 
   scrollView: {
     flexGrow: 1,
     alignItems: 'center',
   },
-
-
 
   input: {
     paddingVertical: Platform.OS == 'android' ? 0 : 7,
@@ -33,18 +29,18 @@ const styles = StyleSheet.create({
     width: '90%',
   },
 
-  inputView: { marginTop: height * 0.02, },
-
+  inputView: {marginTop: height * 0.02},
 
   imageBackground: {
-    bottom:height/18,
-    height: Platform.OS == 'android' ? height / 10 : height / 9,
+    bottom: Platform.OS == 'android' ? height / 50 : height / 18,
+    height: Platform.OS == 'android' ? height / 8 : height / 9,
   },
+
   phoneInputContainer: {
     width: '92%',
     borderBottomWidth: 0.4,
     borderBottomColor: COLORS.lightGrey1,
-    marginTop: 10
+    marginTop: 10,
   },
 
   phoneInputTextContainer: {

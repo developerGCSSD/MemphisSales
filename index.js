@@ -7,8 +7,10 @@ import messaging from '@react-native-firebase/messaging';
 import notifee from '@notifee/react-native';
 import App from './App';
 import {name as appName} from './app.json';
+import {storeUserSession} from './src/res/Methods';
 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
+  storeUserSession('notification', remoteMessage);
   notifee
     .incrementBadgeCount()
     .then(() => {

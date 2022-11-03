@@ -1,7 +1,7 @@
-import { Dimensions, Platform, StyleSheet } from 'react-native';
-import { COLORS } from '../../res/colors';
+import {Dimensions, Platform, StyleSheet} from 'react-native';
+import {COLORS} from '../../res/colors';
 
-const { width, height } = Dimensions.get('window');
+const {width, height} = Dimensions.get('window');
 
 const styles = StyleSheet.create({
   mainView: {
@@ -14,17 +14,17 @@ const styles = StyleSheet.create({
     width: width,
     alignItems: 'center',
     padding: 15,
-    height: Platform.OS == 'ios' ? height /6  : height / 7,
+    height: Platform.OS == 'ios' ? height / 6 : height / 7,
     flexDirection: 'row',
-    bottom:height/18,
-    paddingTop:height/20
+    bottom: Platform.OS == 'android' ? 0 : height / 18,
+    paddingTop: height / 20,
   },
 
   rowView: {
     flexDirection: 'row',
   },
 
-  backImage: { width: 15, height: 15 },
+  backImage: {width: 15, height: 15},
 
   backText: {
     color: COLORS.white,
@@ -40,15 +40,13 @@ const styles = StyleSheet.create({
     width: width * 0.5,
   },
 
-  profileImage: { width: 50, height: 50 },
+  profileImage: {width: 50, height: 50},
 
   profileName: {
     fontSize: 12,
     color: COLORS.white,
     marginTop: 5,
   },
-
-
 });
 
 export default styles;

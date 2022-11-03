@@ -71,6 +71,7 @@ const SMS = props => {
       <LoadingModal isVisible={loadingModal} />
 
       <ImageBackground
+        resizeMode="stretch"
         style={styles.imageBackground}
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header

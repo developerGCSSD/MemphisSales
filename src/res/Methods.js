@@ -1,4 +1,6 @@
 import EncryptedStorage from 'react-native-encrypted-storage';
+import Toast from 'react-native-toast-message';
+import { topTabData } from './constants';
 
 export const storeUserSession = async (key, value) => {
   try {
@@ -55,3 +57,32 @@ export const hideUserData = text => {
   }
   return message;
 };
+
+export const checkSensitiveData = message => {
+  let sensitiveData = hideUserData(message);
+  if (sensitiveData !== message) {
+    Toast.show({
+      position: 'bottom',
+      bottomOffset: 20,
+      type: 'error',
+      text1: 'Sensitive Data',
+      text2: 'Please remove any phone or email from message',
+    });
+    return false;
+  } else {
+    return true;
+  }
+};
+
+export const getScreenName = communicationType =>
+  communicationType == 'WhatsApp' ? 'WhatsAppMessage' : 'Message';
+
+export const getTopTabData = (communicationType) =>
+  communicationType == 'WhatsApp'
+    ? topTabData.filter(item => item.type != 'bookmark')
+    : topTabData;
+
+export const getLatestDate = array =>
+  array.reduce((a, b) => {
+    return new Date(a.date) > new Date(b.date) ? a : b;
+  });
