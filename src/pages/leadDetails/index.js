@@ -36,7 +36,6 @@ import Card from '../../components/card';
 import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
 import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
 import GetTemplates from '../../apis/whatsapp/getTemplates';
-import {baseUrl} from '../../apis/baseUrl';
 import {communicationTypeData} from '../../res/constants';
 import {
   checkSensitiveData,
@@ -184,7 +183,7 @@ const LeadDetails = props => {
       )
         .then(response => {
           const formatResponse = getMainFormat(response, lead, clientName);
-          
+
           const allMessages =
             currentPage > 1
               ? [...whatsappMessages, ...formatResponse]
