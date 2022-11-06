@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Dimensions,
   FlatList,
@@ -8,6 +8,7 @@ import {
   ImageBackground,
   Platform,
 } from 'react-native';
+import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import {connect} from 'react-redux';
 import NotificationSection from '../../components/notificationSection';
@@ -19,12 +20,12 @@ import styles from './styles';
 const Notifications = props => {
   const {navigation, notifications} = props;
   const {height} = Dimensions.get('window');
+  const [reload, setReload] = useState(false);
+  const isFocused = useIsFocused();
 
   useEffect(() => {
-    notifications == undefined
-      ? props.getNotifications(props.systemData?.id, 1, props.systemData?.token)
-      : null;
-  }, []);
+    props.getNotifications(props.systemData?.id, 1, props.systemData?.token);
+  }, [isFocused, reload]);
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -55,30 +56,37 @@ const Notifications = props => {
           data={notifications?.requestNotifications}
           renderItem={({item, index}) => (
             <NotificationSection
-              item={item}
-              navigation={navigation}
-              title={item.StaffNotification.title}
-              date={item.StaffNotification.created}
-              image={require('../../../assets/images/guestImage.png')}
-              imageUrl={item.StaffNotification.img_url}
-              read={item.StaffNotification.read}
-              onPress={flag => {
-                MarkNotifyAsRead(
-                  flag == 0
-                    ? {
-                        notification_id: item.StaffNotification.id,
-                      }
-                    : {
-                        staff_id: props.systemData?.id,
-                      },
-                  props.systemData?.token,
-                )
-                  .then(() => {
-                    navigation.navigate('Dashboard');
-                  })
-                  .catch(error => console.error(error, 'MarkNotifyAsRead'));
+              item={item.StaffNotification}
+              onPress={(flag, nav, fun) => {
+                console.log(nav, item.StaffNotification.read);
+                nav && item.StaffNotification.read
+                  ? null
+                  : MarkNotifyAsRead(
+                      flag == 0
+                        ? {
+                            notification_id: item.StaffNotification.id,
+                          }
+                        : {
+                            staff_id: props.systemData?.id,
+                          },
+                      props.systemData?.token,
+                    )
+                      .then(() => {
+                        if (fun) {
+                          setReload(!reload);
+                          fun();
+                        }
+                      })
+                      .catch(error => console.error(error, 'MarkNotifyAsRead'));
+
+                if (nav) {
+                  item.StaffNotification.request_id
+                    ? navigation.navigate('leadDetails', {
+                        requestID: item.StaffNotification.request_id,
+                      })
+                    : null;
+                }
               }}
-              index={index}
               mainViewStyle={{
                 borderBottomWidth:
                   index + 1 == notifications?.requestNotifications?.length
@@ -86,7 +94,7 @@ const Notifications = props => {
                     : 1,
                 marginBottom:
                   notifications?.requestNotifications?.length == index + 1
-                    ? height / 5
+                    ? height / 30
                     : 2,
               }}
             />

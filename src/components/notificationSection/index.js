@@ -58,7 +58,6 @@ const NotificationSection = ({item, mainViewStyle, onPress}) => {
           </TouchableOpacity>
 
           <TouchableOpacity
-            disabled={true}
             style={{
               ...styles.opacity,
               marginLeft: width / 18,
