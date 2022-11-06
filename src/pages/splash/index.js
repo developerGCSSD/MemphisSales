@@ -34,7 +34,7 @@ const Splash = props => {
                 detail?.notification?.data?.requestId
               ? navigation?.replace('DashboardStack', {
                   screen: 'leadDetails',
-                  requestID: notification.data.requestId,
+                  requestID: detail?.notification.data.requestId,
                 })
               : 
               navigation.navigate('DashboardStack')
@@ -50,7 +50,7 @@ const Splash = props => {
     retrieveUserSession('userToken')
       .then(userData => {
         if (userData) {
-          const response = JSON?.parse(userData);
+          const response = JSON.parse(userData);
           console.log("userData",response);
 
           if (response?.data?.register_from_mobile_app)
@@ -67,7 +67,7 @@ const Splash = props => {
       setTimeout(() => {
         retrieveUserSession('notification').then(notificationData => {
           console.log("notificationData",notificationData);
-          const response = JSON?.parse(notificationData);
+          const response = !!notificationData? JSON.parse(notificationData):notificationData;
           if (response) onOpenNotification(response);
           else navigation.replace('DashboardStack');
         });

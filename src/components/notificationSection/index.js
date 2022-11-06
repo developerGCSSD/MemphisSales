@@ -14,6 +14,7 @@ const NotificationSection = ({
   mainViewStyle,
   onPress,
   read,
+  item
 }) => {
   const {width} = Dimensions.get('window');
   const [loadingModal, setLoadingModal] = useState(false);
@@ -21,7 +22,13 @@ const NotificationSection = ({
 
   return (
     <>
-      <View
+      <TouchableOpacity
+      //   onPress={()=>{
+      //     navigation?.replace('DashboardStack', {
+      //       screen: 'leadDetails',
+      //       requestID: "966611",
+      //     })
+      // }}
         style={{
           ...styles.mainView,
           ...mainViewStyle,
@@ -72,7 +79,7 @@ const NotificationSection = ({
             <Text style={styles.opacityText}>Remind me after 1 hour</Text>
           </TouchableOpacity>
         </View>
-      </View>
+      </TouchableOpacity>
     </>
   );
 };

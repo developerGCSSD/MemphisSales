@@ -4,8 +4,8 @@
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
-
 #import <React/RCTAppSetupUtils.h>
+// #import <React/RCTLog.h>
 
 #if RCT_NEW_ARCH_ENABLED
 #import <React/CoreModulesPlugins.h>
@@ -50,6 +50,7 @@ static void ClearKeychainIfNecessary() {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  // [self registerForLocalNotifications];
   ClearKeychainIfNecessary();
   
   [FIRApp configure];
@@ -80,6 +81,7 @@ static void ClearKeychainIfNecessary() {
   [self.window makeKeyAndVisible];
   return YES;
 }
+
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
 {
@@ -138,5 +140,41 @@ restorationHandler:(void(^)(NSArray * __nullable restorableObjects))restorationH
            continueUserActivity:userActivity
              restorationHandler:restorationHandler];
 }
+
+
+
+
+// - (void)registerForLocalNotifications {
+   
+//    UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+//    center.delegate = self;
+// }
+
+// -(void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler{
+
+//    UIApplicationState state = [[UIApplication sharedApplication] applicationState];
+
+//   if (state == UIApplicationStateActive) {
+//       if (@available(iOS 14.0, *)) {
+//                 completionHandler(UNNotificationPresentationOptionAlert);
+
+//       } else {
+//                 completionHandler(UNNotificationPresentationOptionBanner);
+
+
+//       }
+
+//     } 
+    
+//     else {
+      
+//       if (@available(iOS 14.0, *)) {
+//         completionHandler(UNNotificationPresentationOptionSound | UNNotificationPresentationOptionBanner);
+//       } else {
+//         completionHandler(UNNotificationPresentationOptionSound | UNNotificationPresentationOptionAlert);
+//       }
+//     }
+
+// }
 
 @end

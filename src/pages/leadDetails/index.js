@@ -709,11 +709,10 @@ const LeadDetails = props => {
                   />
                 )}
                 renderComposer={() => (
-                  // <View
-                  //   style={{
-                  //     marginBottom: Platform.OS == 'ios' ? 40 : 50,
-                  //     backgroundColor: 'yellow',
-                  //   }}>
+                  <View
+                    style={{
+                      marginBottom: Platform.OS == 'ios' ? 40 : 0,
+                    }}>
                   <View style={styles.composerView}>
                     {selectedTemplate &&
                     templates?.filter(
@@ -773,7 +772,7 @@ const LeadDetails = props => {
                       )}
                     </View>
                   </View>
-                  // </View>
+                   </View>
                 )}
                 renderTicks={message => {
                   return message.pending == true ? (
