@@ -55,6 +55,7 @@ const Notifications = props => {
           data={notifications?.requestNotifications}
           renderItem={({item, index}) => (
             <NotificationSection
+              item={item}
               navigation={navigation}
               title={item.StaffNotification.title}
               date={item.StaffNotification.created}

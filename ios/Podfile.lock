@@ -461,12 +461,10 @@ PODS:
     - RNFBApp
   - RNGestureHandler (2.4.2):
     - React-Core
-  - RNKeyboard (1.0.5):
-    - React
-  - RNNotifee (5.2.2):
+  - RNNotifee (7.0.4):
     - React-Core
-    - RNNotifee/NotifeeCore (= 5.2.2)
-  - RNNotifee/NotifeeCore (5.2.2):
+    - RNNotifee/NotifeeCore (= 7.0.4)
+  - RNNotifee/NotifeeCore (7.0.4):
     - React-Core
   - RNPermissions (3.3.1):
     - React-Core
@@ -560,7 +558,6 @@ DEPENDENCIES:
   - "RNFBCrashlytics (from `../node_modules/@react-native-firebase/crashlytics`)"
   - "RNFBMessaging (from `../node_modules/@react-native-firebase/messaging`)"
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
-  - RNKeyboard (from `../node_modules/react-native-keyboard-area`)
   - "RNNotifee (from `../node_modules/@notifee/react-native`)"
   - RNPermissions (from `../node_modules/react-native-permissions`)
   - RNScreens (from `../node_modules/react-native-screens`)
@@ -696,8 +693,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-firebase/messaging"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
-  RNKeyboard:
-    :path: "../node_modules/react-native-keyboard-area"
   RNNotifee:
     :path: "../node_modules/@notifee/react-native"
   RNPermissions:
@@ -785,8 +780,7 @@ SPEC CHECKSUMS:
   RNFBCrashlytics: 060164c05ace3cce7dde2a4ae28eb0ee626ac11e
   RNFBMessaging: e63d8895af6513cef5fc2e4173f2e098c5ad0e4a
   RNGestureHandler: 61628a2c859172551aa2100d3e73d1e57878392f
-  RNKeyboard: db56fd069d52fdee894e8e4d212565ddcc9c5f62
-  RNNotifee: d90cdc08df61ace410b4f98aeff97a5ac12e2ce6
+  RNNotifee: dcb2593127f40945c4ee5fc09f61d71bbd00b9cf
   RNPermissions: 7ad8d93b004e6bc85c89e27a102afcde90e07efa
   RNScreens: 40a2cb40a02a609938137a1e0acfbf8fc9eebf19
   RNVectorIcons: 7923e585eaeb139b9f4531d25a125a1500162a0b

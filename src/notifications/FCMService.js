@@ -92,7 +92,7 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
 
       Platform.OS == 'ios'
         ? notifee
-            .requestPermission()
+            .requestPermission({alert:false,sound:false,criticalAlert:true})
             .then(res => console.log('Permission granted for', res))
             .catch(err => console.log('Permission denied', err))
         : null;
@@ -108,6 +108,16 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
               id: 'nav',
             },
           },
+          ios: {
+            critical: true,
+            interruptionLevel: 'timeSensitive',
+            foregroundPresentationOptions: {
+              badge: true,
+              sound: false,
+              banner: true,
+              alert:false,
+              list: true,
+            }}
         })
         .then(res => {
           console.log('FOREGROUND RES', res);
