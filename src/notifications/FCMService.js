@@ -26,7 +26,8 @@ export const getToken = onRegister => {
 export const requestPermission = onRegister => {
   messaging()
     .requestPermission()
-    .then(() => {
+    .then((res) => {
+      console.log("res from permession",res);
       registerAppWithFCM().then(() => {
         getToken(onRegister);
       });
@@ -78,46 +79,27 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
 
     console.log('FCM Service foreground state messages', remoteMessage);
     if (remoteMessage) {
-      let notification = null;
-      if (Platform.OS == 'ios') notification = remoteMessage.data.notification;
-      else notification = remoteMessage.notification;
-      //onOpenNotification(remoteMessage);
+      let notification = remoteMessage.notification;
 
-      console.log(notification, 'notification');
+      console.log("notification from on mesage method", notification);
 
       const channelId = await notifee.createChannel({
         id: 'default',
         name: 'Default Channel',
       });
-
-      Platform.OS == 'ios'
-        ? notifee
-            .requestPermission({alert:false,sound:false,criticalAlert:true})
-            .then(res => console.log('Permission granted for', res))
-            .catch(err => console.log('Permission denied', err))
-        : null;
-
-      // Display a notification
       notifee
         .displayNotification({
           title: notification.title,
           body: notification.body,
+          data: remoteMessage?.data,
+
           android: {
             channelId,
             pressAction: {
               id: 'nav',
             },
           },
-          ios: {
-            critical: true,
-            interruptionLevel: 'timeSensitive',
-            foregroundPresentationOptions: {
-              badge: true,
-              sound: false,
-              banner: true,
-              alert:false,
-              list: true,
-            }}
+          
         })
         .then(res => {
           console.log('FOREGROUND RES', res);

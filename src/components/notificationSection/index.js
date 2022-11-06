@@ -23,12 +23,13 @@ const NotificationSection = ({
   return (
     <>
       <TouchableOpacity
-      //   onPress={()=>{
-      //     navigation?.replace('DashboardStack', {
-      //       screen: 'leadDetails',
-      //       requestID: "966611",
-      //     })
+      //     onPress={()=>{
+      //       navigation?.replace('DashboardStack', {
+      //         screen: 'leadDetails',
+      //         requestID: "966611",
+      //       })
       // }}
+        // onPress={()=>console.log("item",item)}
         style={{
           ...styles.mainView,
           ...mainViewStyle,

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View, Image} from 'react-native';
+import {View, Image, Alert} from 'react-native';
 import notifee, {EventType} from '@notifee/react-native';
 import {connect, useDispatch} from 'react-redux';
 import SyncStorage from 'sync-storage';
@@ -28,20 +28,19 @@ const Splash = props => {
           break;
         case EventType.PRESS:
           {
-            notifee
+            detail?.notification?.data?.requestId
+            ? navigation?.replace('DashboardStack', {
+                screen: 'leadDetails',
+                requestID: detail?.notification?.data?.requestId,
+              })
+            : 
+            navigation.navigate('DashboardStack')       
               .decrementBadgeCount()
               .then(() => {
-                detail?.notification?.data?.requestId
-              ? navigation?.replace('DashboardStack', {
-                  screen: 'leadDetails',
-                  requestID: detail?.notification.data.requestId,
-                })
-              : 
-              navigation.navigate('DashboardStack')
+                console.log("decrement");
               }
               )
               .catch(error => console.error('BADGE COUNT DECREMENT', error));
-            navigation.navigate('DashboardStack');
           }
           break;
       }
