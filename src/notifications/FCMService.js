@@ -1,5 +1,5 @@
 import messaging from '@react-native-firebase/messaging';
-import notifee, {AndroidStyle} from '@notifee/react-native';
+import notifee from '@notifee/react-native';
 import {Platform} from 'react-native';
 
 export const notificationRegister = (onRegister, onOpenNotification) => {
@@ -26,8 +26,8 @@ export const getToken = onRegister => {
 export const requestPermission = onRegister => {
   messaging()
     .requestPermission()
-    .then((res) => {
-      console.log("res from permession",res);
+    .then(res => {
+      console.log('res from permession', res);
       registerAppWithFCM().then(() => {
         getToken(onRegister);
       });
@@ -81,8 +81,6 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
     if (remoteMessage) {
       let notification = remoteMessage.notification;
 
-      console.log("notification from on mesage method", notification);
-
       const channelId = await notifee.createChannel({
         id: 'default',
         name: 'Default Channel',
@@ -99,7 +97,6 @@ export const createNotificationsListners = (onRegister, onOpenNotification) => {
               id: 'nav',
             },
           },
-          
         })
         .then(res => {
           console.log('FOREGROUND RES', res);
