@@ -43,8 +43,8 @@ const styles = StyleSheet.create({
   },
 
   opacity: {
-    marginLeft: width / 8,
-    paddingVertical: 5,
+    marginLeft: width / 8.8,
+    padding: 5,
   },
 
   opacityText: {

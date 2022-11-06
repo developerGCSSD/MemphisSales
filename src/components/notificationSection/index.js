@@ -5,47 +5,38 @@ import LoadingModal from '../loadingModal';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
-const NotificationSection = ({
-  navigation,
-  title,
-  date,
-  image,
-  imageUrl,
-  mainViewStyle,
-  onPress,
-  read,
-  item
-}) => {
+const NotificationSection = ({item, mainViewStyle, onPress}) => {
   const {width} = Dimensions.get('window');
   const [loadingModal, setLoadingModal] = useState(false);
-  const time = moment(date);
+  const time = moment(item.created);
 
   return (
     <>
       <TouchableOpacity
-      //     onPress={()=>{
-      //       navigation?.replace('DashboardStack', {
-      //         screen: 'leadDetails',
-      //         requestID: "966611",
-      //       })
-      // }}
-        // onPress={()=>console.log("item",item)}
+        disabled={!item.request_id}
+        onPress={() => {
+          if (item.request_id) onPress(0, 1);
+        }}
         style={{
           ...styles.mainView,
           ...mainViewStyle,
-          backgroundColor: read ? 'white' : COLORS.grey3,
+          backgroundColor: item.read ? 'white' : COLORS.grey3,
         }}>
         <LoadingModal isVisible={loadingModal} />
 
         <View style={styles.rowView}>
-          <View style={styles.rowView} onPress={onPress}>
+          <View style={styles.rowView}>
             <Image
               style={styles.image}
-              source={imageUrl ? {uri: imageUrl} : image}
+              source={
+                item.img_url
+                  ? {uri: item.img_url}
+                  : require('../../../assets/images/guestImage.png')
+              }
             />
 
             <View style={styles.view}>
-              <Text style={styles.text1}>{title}</Text>
+              <Text style={styles.text1}>{item.title}</Text>
 
               <Text style={styles.text2}>
                 {`${time.format('MMM DD')} at ${time.format('h:mm A')}`}
@@ -59,23 +50,18 @@ const NotificationSection = ({
             style={styles.opacity}
             onPress={() => {
               setLoadingModal(true);
-              onPress(0);
+              onPress(0, 0, () => setLoadingModal(false));
             }}>
             <Text style={styles.opacityText}>
-              {read ? 'Mark as unread' : 'Mark as read'}
+              {item.read ? 'Mark as unread' : 'Mark as read'}
             </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
+            disabled={true}
             style={{
               ...styles.opacity,
-              marginLeft: width / 14,
-            }}
-            onPress={() => {
-              {
-                setLoadingModal(true);
-                navigation.navigate('Dashboard');
-              }
+              marginLeft: width / 18,
             }}>
             <Text style={styles.opacityText}>Remind me after 1 hour</Text>
           </TouchableOpacity>
