@@ -34,16 +34,12 @@ const Splash = props => {
               })
             : 
             navigation.navigate('DashboardStack')       
-              .decrementBadgeCount()
-              .then(() => console.log('BADGE COUNT DECREMENT'))
+            notifee.decrementBadgeCount()
+              .then(() => {
+                console.log("decrement");
+              }
+              )
               .catch(error => console.error('BADGE COUNT DECREMENT', error));
-
-            detail?.notification?.data?.requestId
-              ? navigation?.replace('DashboardStack', {
-                  screen: 'leadDetails',
-                  requestID: detail?.notification.data.requestId,
-                })
-              : navigation.navigate('DashboardStack');
           }
           break;
       }
