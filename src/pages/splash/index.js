@@ -21,7 +21,6 @@ const Splash = props => {
     notificationRegister(onRegister, onOpenNotification);
 
     notifee.onForegroundEvent(({type, detail}) => {
-      console.log(detail.notification, 'FORE');
       switch (type) {
         case EventType.DISMISSED:
           console.log('User dismissed notification', detail.notification);
@@ -30,18 +29,15 @@ const Splash = props => {
           {
             notifee
               .decrementBadgeCount()
-              .then(() => {
-                detail?.notification?.data?.requestId
+              .then(() => console.log('BADGE COUNT DECREMENT'))
+              .catch(error => console.error('BADGE COUNT DECREMENT', error));
+
+            detail?.notification?.data?.requestId
               ? navigation?.replace('DashboardStack', {
                   screen: 'leadDetails',
                   requestID: detail?.notification.data.requestId,
                 })
-              : 
-              navigation.navigate('DashboardStack')
-              }
-              )
-              .catch(error => console.error('BADGE COUNT DECREMENT', error));
-            navigation.navigate('DashboardStack');
+              : navigation.navigate('DashboardStack');
           }
           break;
       }
@@ -51,7 +47,6 @@ const Splash = props => {
       .then(userData => {
         if (userData) {
           const response = JSON.parse(userData);
-          console.log("userData",response);
 
           if (response?.data?.register_from_mobile_app)
             navigation.replace('Dummy');
@@ -66,8 +61,10 @@ const Splash = props => {
       setStop(true);
       setTimeout(() => {
         retrieveUserSession('notification').then(notificationData => {
-          console.log("notificationData",notificationData);
-          const response = !!notificationData? JSON.parse(notificationData):notificationData;
+          console.log('notificationData', notificationData);
+          const response = !!notificationData
+            ? JSON.parse(notificationData)
+            : notificationData;
           if (response) onOpenNotification(response);
           else navigation.replace('DashboardStack');
         });

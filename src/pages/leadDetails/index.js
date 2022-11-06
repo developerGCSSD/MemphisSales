@@ -41,6 +41,7 @@ import {communicationTypeData} from '../../res/constants';
 import {
   checkSensitiveData,
   getLatestDate,
+  getMainFormat,
   getScreenName,
 } from '../../res/Methods';
 import {COLORS} from '../../res/colors';
@@ -172,9 +173,8 @@ const LeadDetails = props => {
         .finally(() => setEmailsLoading(false));
     });
 
-  const getWhatsAppConversation = getLatestMessage =>
+  const getWhatsAppConversation = (getLatestMessage, page) =>
     new Promise((resolve, reject) => {
-      console.log(currentPage, 'PAGE');
       const clientPhoneNumber = lead?.Client.phone ?? '';
       getWhatsAppMessages(
         currentPage,
@@ -183,60 +183,8 @@ const LeadDetails = props => {
         props.systemUser.token,
       )
         .then(response => {
-          const formatResponse =
-            response.msg == 'client not found' ||
-            response.msg == 'no conversations for this client'
-              ? []
-              : response.msg?.map(item => {
-                  const mainFormat = {
-                    _id: item.WaMes.id,
-                    createdAt: item.WaMes.created,
-                    user: {
-                      _id: item.WaMes.dir == true ? 2 : 1,
-                      name:
-                        item.WaMes.dir == true ? clientName : lead?.Staff.name,
-                      avatar:
-                        item.WaMes.dir == true ? lead?.Client.profile_url : '',
-                    },
-                    sent:
-                      item.WaMes.status == 'sent' && item.WaMes.dir == false
-                        ? true
-                        : null,
-                    received:
-                      item.WaMes.status == 'delivered' &&
-                      item.WaMes.dir == false
-                        ? true
-                        : null,
-                    read:
-                      item.WaMes.status == 'read' && item.WaMes.dir == false
-                        ? true
-                        : null,
-                    pending:
-                      (!item.WaMes.status || item.WaMes.status == 'failed') &&
-                      item.WaMes.dir == false
-                        ? true
-                        : null,
-                  };
-                  if (item.WaMes?.type == 'image')
-                    return {
-                      ...mainFormat,
-                      text: item.WaMes.media_caption,
-                      image: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
-                    };
-                  else if (item.WaMes?.type == 'video')
-                    return {
-                      ...mainFormat,
-                      text: item.WaMes.media_caption,
-                      video: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
-                      videoType: item.WaMes?.media_mime_type?.split('/')[1],
-                    };
-                  else
-                    return {
-                      ...mainFormat,
-                      text: item.WaMes.text,
-                    };
-                });
-
+          const formatResponse = getMainFormat(response, lead, clientName);
+          
           const allMessages =
             currentPage > 1
               ? [...whatsappMessages, ...formatResponse]
@@ -573,7 +521,9 @@ const LeadDetails = props => {
                         setType('all');
                         setCommunicationType(item.type);
                         if (communicationType == 'WhatsApp') {
-                          getWhatsAppConversation(false);
+                          setCurrentPage(1);
+                          setWhatsappMessages([]);
+                          getWhatsAppConversation(false, 1);
                           setSelectedTemplate(null);
                         }
                       }}
@@ -713,66 +663,70 @@ const LeadDetails = props => {
                     style={{
                       marginBottom: Platform.OS == 'ios' ? 40 : 0,
                     }}>
-                  <View style={styles.composerView}>
-                    {selectedTemplate &&
-                    templates?.filter(
-                      temp => temp?.WaTemplate?.id == selectedTemplate,
-                    )[0]?.WaTemplate?.has_body == false ? (
-                      <ScrollView
-                        contentContainerStyle={{paddingBottom: 10}}
-                        showsVerticalScrollIndicator={false}
-                        style={styles.composerScrollView}>
-                        <Text>{whatsappText?.text}</Text>
-                      </ScrollView>
-                    ) : (
-                      <TextInput
-                        style={styles.composerTextInput}
-                        placeholder="Enter Your Message"
-                        multiline
-                        value={whatsappText?.text}
-                        onChangeText={txt => {
-                          setWhatsappText({
-                            _id: (
-                              parseInt(whatsappMessages[0]?._id) + 1
-                            ).toString(),
-                            createdAt: new Date(),
-                            text: txt,
-                            user: {_id: 1, avatar: '', name: lead?.Staff?.name},
-                          });
-                        }}
-                      />
-                    )}
-
-                    <View style={styles.composerButtonsView}>
-                      <TouchableOpacity
-                        style={styles.composerOpacity}
-                        onPress={() => setWhatsappModal(true)}
-                        hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
-                        <Image
-                          style={styles.composerButtonImage}
-                          source={require('../../../assets/images/layout.png')}></Image>
-                      </TouchableOpacity>
-
-                      {whatsappText?.text?.trim()?.length > 0 ? (
-                        <TouchableOpacity
-                          onPress={onSend}
-                          style={styles.composerOpacity}>
-                          <Image
-                            style={styles.composerButtonImage}
-                            source={require('../../../assets/images/send.png')}></Image>
-                        </TouchableOpacity>
+                    <View style={styles.composerView}>
+                      {selectedTemplate &&
+                      templates?.filter(
+                        temp => temp?.WaTemplate?.id == selectedTemplate,
+                      )[0]?.WaTemplate?.has_body == false ? (
+                        <ScrollView
+                          contentContainerStyle={{paddingBottom: 10}}
+                          showsVerticalScrollIndicator={false}
+                          style={styles.composerScrollView}>
+                          <Text>{whatsappText?.text}</Text>
+                        </ScrollView>
                       ) : (
+                        <TextInput
+                          style={styles.composerTextInput}
+                          placeholder="Enter Your Message"
+                          multiline
+                          value={whatsappText?.text}
+                          onChangeText={txt => {
+                            setWhatsappText({
+                              _id: (
+                                parseInt(whatsappMessages[0]?._id) + 1
+                              ).toString(),
+                              createdAt: new Date(),
+                              text: txt,
+                              user: {
+                                _id: 1,
+                                avatar: '',
+                                name: lead?.Staff?.name,
+                              },
+                            });
+                          }}
+                        />
+                      )}
+
+                      <View style={styles.composerButtonsView}>
                         <TouchableOpacity
-                          disabled={true}
-                          style={styles.composerOpacity}>
+                          style={styles.composerOpacity}
+                          onPress={() => setWhatsappModal(true)}
+                          hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
                           <Image
                             style={styles.composerButtonImage}
-                            source={require('../../../assets/images/dimmedSend.png')}></Image>
+                            source={require('../../../assets/images/layout.png')}></Image>
                         </TouchableOpacity>
-                      )}
+
+                        {whatsappText?.text?.trim()?.length > 0 ? (
+                          <TouchableOpacity
+                            onPress={onSend}
+                            style={styles.composerOpacity}>
+                            <Image
+                              style={styles.composerButtonImage}
+                              source={require('../../../assets/images/send.png')}></Image>
+                          </TouchableOpacity>
+                        ) : (
+                          <TouchableOpacity
+                            disabled={true}
+                            style={styles.composerOpacity}>
+                            <Image
+                              style={styles.composerButtonImage}
+                              source={require('../../../assets/images/dimmedSend.png')}></Image>
+                          </TouchableOpacity>
+                        )}
+                      </View>
                     </View>
                   </View>
-                   </View>
                 )}
                 renderTicks={message => {
                   return message.pending == true ? (
