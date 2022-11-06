@@ -44,120 +44,120 @@ steps:
       versionName: '1.4'
       printFile: false
 
-  - task: Gradle@2
-    displayName: 'Build APK'
-    inputs:
-      gradleWrapperFile: 'android/gradlew'
-      workingDirectory: 'android/'
-      options: '-PversionName=$(NEW_VERSION) -PversionCode=$(Build.BuildId)'
-      tasks: 'assembleRelease'
-      publishJUnitResults: false
-      javaHomeOption: 'JDKVersion'
-      jdkVersionOption: '1.11'
-      gradleOptions: '-Xmx3072m'
-      sonarQubeRunAnalysis: false
-      spotBugsAnalysis: false
-  # - script: cd Memphis%20Sales%20App/android && ./gradlew clean
+  # - task: Gradle@2
+  #   displayName: 'Build APK'
+  #   inputs:
+  #     gradleWrapperFile: 'android/gradlew'
+  #     workingDirectory: 'android/'
+  #     options: '-PversionName=$(NEW_VERSION) -PversionCode=$(Build.BuildId)'
+  #     tasks: 'assembleRelease'
+  #     publishJUnitResults: false
+  #     javaHomeOption: 'JDKVersion'
+  #     jdkVersionOption: '1.11'
+  #     gradleOptions: '-Xmx3072m'
+  #     sonarQubeRunAnalysis: false
+  #     spotBugsAnalysis: false
+  # # - script: cd Memphis%20Sales%20App/android && ./gradlew clean
 
-  - task: AndroidSigning@3
-    displayName: 'Sign APK'
-    inputs:
-      apkFiles: 'android/app/build/outputs/apk/release/*.apk'
-      apksignerKeystoreFile: 'my-release-key.keystore'
-      apksignerKeystorePassword: '$(AndroidKeyAliasPassword)'
-      apksignerKeystoreAlias: '$(AndroidKeyAlias)'
-      apksignerKeyPassword: '$(AndroidKeyAliasPassword)'
-      zipalign: true
-  - task: PublishBuildArtifacts@1
-    displayName: 'Publish APK to artifacts'
-    inputs:
-      PathtoPublish: 'android/app/build/outputs/apk/release'
-      ArtifactName: 'android'
-      publishLocation: 'Container'
-  - task: AppCenterDistribute@3
-    displayName: 'Upload APK to AppCenter'
-    inputs:
-      serverEndpoint: 'Memphis Sales AppCenter'
-      appSlug: 'GCSSD/Memphis-Sales-Android'
-      appFile: '**/*.apk'
-      # appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
-      # releaseNotesOption: 'file'
-      releaseNotesOption: 'input'
-      releaseNotesInput: 'Memphis-Sales Test android'
-      isMandatory: false
-      destinationType: 'groups'
-      distributionGroupId: '87ed291e-7ab2-4612-9462-507b53e5fea6'
-      isSilent: true
-  - script: |
-      tag="mobile_$(NEW_VERSION)"
-      echo "New tag $tag"
-      git add *
-      git commit -m "Update version from $(OLD_VERSION) to $(NEW_VERSION)"
-      git tag $tag
-      git pull --rebase origin $(Build.SourceBranchName)
-      git push origin $(Build.SourceBranchName)
-      git push --tags
-    displayName: Bump commit
-  # - task: InstallAppleCertificate@2
-  #   displayName: Install Apple Certificate
+  # - task: AndroidSigning@3
+  #   displayName: 'Sign APK'
   #   inputs:
-  #     certSecureFile: 'Memphis-Sales.p12'
-  #     certPwd: '$(AppleCertificatePassword)'
-  #     keychain: 'temp'
-  #     deleteCert: true
-  # - task: InstallAppleProvisioningProfile@1
-  #   displayName: 'Install Apple Provisioning Profile'
-  #   inputs:
-  #     provisioningProfileLocation: 'secureFiles'
-  #     provProfileSecureFile: 'MemphisSales.mobileprovision'
-  #     removeProfile: true
-  # - script: cd ios && rm Podfile.lock 
-  # - task: CocoaPods@0
-  #   displayName: 'Install CocoaPods'
-  #   inputs:
-  #     workingDirectory: 'ios'
-  #     forceRepoUpdate: true
-  # - script: rm -rf ~/Library/Developer/Xcode/DerivedData
-
-  # - task: Xcode@5
-  #   displayName: 'Build IPA'
-  #   inputs:
-  #     actions: 'build'
-  #     configuration: 'Release'
-  #     sdk: 'iphoneos'
-  #     xcWorkspacePath: 'ios/MemphisSales.xcworkspace'
-  #     scheme: 'MemphisSales'
-  #     packageApp: true
-  #     archivePath: '$(Build.ArtifactStagingDirectory)/pack'
-  #     exportPath: 'output'
-  #     signingOption: 'manual'
-  #     signingIdentity: $(APPLE_CERTIFICATE_SIGNING_IDENTITY)
-  #     provisioningProfileUuid: $(APPLE_PROV_PROFILE_UUID)  
-  #     args: '-allowProvisioningUpdates'
-
-  # - task: CopyFiles@2
-  #   displayName: 'Copy IPA'
-  #   inputs:
-  #     contents: '**/*.ipa'
-  #     targetFolder: '$(build.artifactStagingDirectory)'
-  #     overWrite: true
-  #     flattenFolders: true
+  #     apkFiles: 'android/app/build/outputs/apk/release/*.apk'
+  #     apksignerKeystoreFile: 'my-release-key.keystore'
+  #     apksignerKeystorePassword: '$(AndroidKeyAliasPassword)'
+  #     apksignerKeystoreAlias: '$(AndroidKeyAlias)'
+  #     apksignerKeyPassword: '$(AndroidKeyAliasPassword)'
+  #     zipalign: true
   # - task: PublishBuildArtifacts@1
-  #   displayName: 'Publish IPA to artifacts'
+  #   displayName: 'Publish APK to artifacts'
   #   inputs:
-  #     PathtoPublish: '$(build.artifactStagingDirectory)'
-  #     ArtifactName: 'ios'
+  #     PathtoPublish: 'android/app/build/outputs/apk/release'
+  #     ArtifactName: 'android'
   #     publishLocation: 'Container'
-    
   # - task: AppCenterDistribute@3
-  #   displayName: 'Upload IPA to AppCenter'
+  #   displayName: 'Upload APK to AppCenter'
   #   inputs:
-  #     serverEndpoint: 'Memphis Sales AppCenter-iOS'
-  #     appSlug: 'GCSSD/Memphis-Sales-iOS'
-  #     appFile: '**/*.ipa' 
+  #     serverEndpoint: 'Memphis Sales AppCenter'
+  #     appSlug: 'GCSSD/Memphis-Sales-Android'
+  #     appFile: '**/*.apk'
+  #     # appFile: 'android/app/build/outputs/apk/release/app-release-unsigned.apk'
+  #     # releaseNotesOption: 'file'
   #     releaseNotesOption: 'input'
-  #     releaseNotesInput: 'Memphis-Sales Test IOS Version'
-  #     isMandatory: true
+  #     releaseNotesInput: 'Memphis-Sales Test android'
+  #     isMandatory: false
   #     destinationType: 'groups'
-  #     distributionGroupId: '6f719b89-af73-4762-999b-4dd9761caaaf'
+  #     distributionGroupId: '87ed291e-7ab2-4612-9462-507b53e5fea6'
   #     isSilent: true
+  # - script: |
+  #     tag="mobile_$(NEW_VERSION)"
+  #     echo "New tag $tag"
+  #     git add *
+  #     git commit -m "Update version from $(OLD_VERSION) to $(NEW_VERSION)"
+  #     git tag $tag
+  #     git pull --rebase origin $(Build.SourceBranchName)
+  #     git push origin $(Build.SourceBranchName)
+  #     git push --tags
+  #   displayName: Bump commit
+  - task: InstallAppleCertificate@2
+    displayName: Install Apple Certificate
+    inputs:
+      certSecureFile: 'Memphis-Sales.p12'
+      certPwd: '$(AppleCertificatePassword)'
+      keychain: 'temp'
+      deleteCert: true
+  - task: InstallAppleProvisioningProfile@1
+    displayName: 'Install Apple Provisioning Profile'
+    inputs:
+      provisioningProfileLocation: 'secureFiles'
+      provProfileSecureFile: 'MemphisSales.mobileprovision'
+      removeProfile: true
+  - script: cd ios && rm Podfile.lock 
+  - task: CocoaPods@0
+    displayName: 'Install CocoaPods'
+    inputs:
+      workingDirectory: 'ios'
+      forceRepoUpdate: true
+  - script: rm -rf ~/Library/Developer/Xcode/DerivedData
+
+  - task: Xcode@5
+    displayName: 'Build IPA'
+    inputs:
+      actions: 'build'
+      configuration: 'Release'
+      sdk: 'iphoneos'
+      xcWorkspacePath: 'ios/MemphisSales.xcworkspace'
+      scheme: 'MemphisSales'
+      packageApp: true
+      archivePath: '$(Build.ArtifactStagingDirectory)/pack'
+      exportPath: 'output'
+      signingOption: 'manual'
+      signingIdentity: $(APPLE_CERTIFICATE_SIGNING_IDENTITY)
+      provisioningProfileUuid: $(APPLE_PROV_PROFILE_UUID)  
+      args: '-allowProvisioningUpdates'
+
+  - task: CopyFiles@2
+    displayName: 'Copy IPA'
+    inputs:
+      contents: '**/*.ipa'
+      targetFolder: '$(build.artifactStagingDirectory)'
+      overWrite: true
+      flattenFolders: true
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish IPA to artifacts'
+    inputs:
+      PathtoPublish: '$(build.artifactStagingDirectory)'
+      ArtifactName: 'ios'
+      publishLocation: 'Container'
+    
+  - task: AppCenterDistribute@3
+    displayName: 'Upload IPA to AppCenter'
+    inputs:
+      serverEndpoint: 'Memphis Sales AppCenter-iOS'
+      appSlug: 'GCSSD/Memphis-Sales-iOS'
+      appFile: '**/*.ipa' 
+      releaseNotesOption: 'input'
+      releaseNotesInput: 'Memphis-Sales Test IOS Version'
+      isMandatory: true
+      destinationType: 'groups'
+      distributionGroupId: '6f719b89-af73-4762-999b-4dd9761caaaf'
+      isSilent: true
