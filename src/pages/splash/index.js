@@ -28,17 +28,17 @@ const Splash = props => {
         case EventType.PRESS:
           {
             detail?.notification?.data?.requestId
-            ? navigation?.replace('DashboardStack', {
-                screen: 'leadDetails',
-                requestID: detail?.notification?.data?.requestId,
-              })
-            : 
-            navigation.navigate('DashboardStack')       
-            notifee.decrementBadgeCount()
+              ? navigation?.replace('DashboardStack', {
+                  screen: 'leadDetails',
+                  requestID: detail?.notification?.data?.requestId,
+                })
+              : navigation.navigate('DashboardStack');
+
+            notifee
+              .decrementBadgeCount()
               .then(() => {
-                console.log("decrement");
-              }
-              )
+                console.log('decrement');
+              })
               .catch(error => console.error('BADGE COUNT DECREMENT', error));
           }
           break;
@@ -76,8 +76,6 @@ const Splash = props => {
   }, [props.systemData]);
 
   const onOpenNotification = notification => {
-    console.log(notification, 'DATA NOTIFYYYYYYYYYYY');
-    console.log(notification.data.requestId, 'DATA NOTIFYYYYYYYYYYY');
     notifee
       .decrementBadgeCount()
       .then(() => console.log('BADGE COUNT DECREMENT'))
