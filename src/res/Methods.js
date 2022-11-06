@@ -1,6 +1,7 @@
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
-import { topTabData } from './constants';
+import { baseUrl } from '../apis/baseUrl';
+import {topTabData} from './constants';
 
 export const storeUserSession = async (key, value) => {
   try {
@@ -77,7 +78,7 @@ export const checkSensitiveData = message => {
 export const getScreenName = communicationType =>
   communicationType == 'WhatsApp' ? 'WhatsAppMessage' : 'Message';
 
-export const getTopTabData = (communicationType) =>
+export const getTopTabData = communicationType =>
   communicationType == 'WhatsApp'
     ? topTabData.filter(item => item.type != 'bookmark')
     : topTabData;
@@ -86,3 +87,58 @@ export const getLatestDate = array =>
   array.reduce((a, b) => {
     return new Date(a.date) > new Date(b.date) ? a : b;
   });
+
+export const getMainFormat = (response, lead, clientName) => {
+  const formatResponse =
+    response.msg == 'client not found' ||
+    response.msg == 'no conversations for this client'
+      ? []
+      : response.msg?.map(item => {
+          const mainFormat = {
+            _id: item.WaMes.id,
+            createdAt: item.WaMes.created,
+            user: {
+              _id: item.WaMes.dir == true ? 2 : 1,
+              name: item.WaMes.dir == true ? clientName : lead?.Staff.name,
+              avatar: item.WaMes.dir == true ? lead?.Client.profile_url : '',
+            },
+            sent:
+              item.WaMes.status == 'sent' && item.WaMes.dir == false
+                ? true
+                : null,
+            received:
+              item.WaMes.status == 'delivered' && item.WaMes.dir == false
+                ? true
+                : null,
+            read:
+              item.WaMes.status == 'read' && item.WaMes.dir == false
+                ? true
+                : null,
+            pending:
+              (!item.WaMes.status || item.WaMes.status == 'failed') &&
+              item.WaMes.dir == false
+                ? true
+                : null,
+          };
+          if (item.WaMes?.type == 'image')
+            return {
+              ...mainFormat,
+              text: item.WaMes.media_caption,
+              image: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+            };
+          else if (item.WaMes?.type == 'video')
+            return {
+              ...mainFormat,
+              text: item.WaMes.media_caption,
+              video: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+              videoType: item.WaMes?.media_mime_type?.split('/')[1],
+            };
+          else
+            return {
+              ...mainFormat,
+              text: item.WaMes.text,
+            };
+        });
+
+  return formatResponse;
+};
