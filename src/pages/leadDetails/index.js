@@ -322,6 +322,7 @@ const LeadDetails = props => {
       {lead ? (
         <>
           <KeyboardAwareScrollView
+            extraScrollHeight={20}
             enableOnAndroid={false}
             keyboardDismissMode="on-drag"
             showsVerticalScrollIndicator={false}

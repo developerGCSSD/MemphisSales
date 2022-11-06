@@ -67,7 +67,8 @@ const Splash = props => {
           const response = !!notificationData
             ? JSON.parse(notificationData)
             : notificationData;
-          if (response) onOpenNotification(response);
+          if (response) 
+          onOpenNotification(response);
           else navigation.replace('DashboardStack');
         });
       }, 3000);

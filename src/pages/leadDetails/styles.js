@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     minHeight: 50,
     maxHeight: 65,
-    top: Platform.OS == 'ios' ? 10 : 0,
+    top: Platform.OS == 'ios' ? 0 : 0,
     left: 10,
     paddingVertical: 2,
   },
