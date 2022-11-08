@@ -36,6 +36,7 @@ import Card from '../../components/card';
 import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
 import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
 import GetTemplates from '../../apis/whatsapp/getTemplates';
+import LoadingView from '../../components/loadingView';
 import {communicationTypeData} from '../../res/constants';
 import {
   checkSensitiveData,
@@ -45,7 +46,6 @@ import {
 } from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
-import LoadingView from '../../components/loadingView';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
@@ -172,7 +172,7 @@ const LeadDetails = props => {
         .finally(() => setEmailsLoading(false));
     });
 
-  const getWhatsAppConversation = (getLatestMessage, page) =>
+  const getWhatsAppConversation = getLatestMessage =>
     new Promise((resolve, reject) => {
       const clientPhoneNumber = lead?.Client.phone ?? '';
       getWhatsAppMessages(
@@ -263,7 +263,7 @@ const LeadDetails = props => {
   const getMessagesWithLatestIndication = () => {
     if (currentPage > 1) {
       setCurrentPage(1);
-      setWhatsappMessages({all: []});
+      setWhatsappMessages([]);
     }
     setMessages([]);
     setLatestMessage('');
@@ -523,7 +523,7 @@ const LeadDetails = props => {
                         if (communicationType == 'WhatsApp') {
                           setCurrentPage(1);
                           setWhatsappMessages([]);
-                          getWhatsAppConversation(false, 1);
+                          getWhatsAppConversation(false);
                           setSelectedTemplate(null);
                         }
                       }}
@@ -618,7 +618,7 @@ const LeadDetails = props => {
                       fullMessage={item.message}
                       date={item.created.split(' ')[0]}
                       messageType="text"
-                      getScreenName={getScreenName(communicationType)}
+                      getScreenName={() => getScreenName(communicationType)}
                       lead={lead}
                     />
                   );

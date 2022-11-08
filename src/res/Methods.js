@@ -1,6 +1,6 @@
 import EncryptedStorage from 'react-native-encrypted-storage';
 import Toast from 'react-native-toast-message';
-import { baseUrl } from '../apis/baseUrl';
+import {baseUrl} from '../apis/baseUrl';
 import {topTabData} from './constants';
 
 export const storeUserSession = async (key, value) => {
