@@ -20,7 +20,7 @@ import {
   overdue_status_key,
   statusColor,
 } from '../../res/constants';
-import {getScreenName, getTopTabData} from '../../res/Methods';
+import { getTopTabData} from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
@@ -171,7 +171,7 @@ const HeaderComponent = props => {
                     <TouchableOpacity
                       style={styles.newReplyOpacity}
                       onPress={() => {
-                        navigation.navigate(getScreenName(communicationType), {
+                        navigation.navigate('Message', {
                           lead: lead,
                         });
                       }}>

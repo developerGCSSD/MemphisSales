@@ -12,7 +12,6 @@ const MessageCard = ({
   messageType,
   index,
   messages,
-  getScreenName,
   lead,
   status,
   error,
@@ -28,7 +27,7 @@ const MessageCard = ({
       {isSalesMessage ? null : (
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate(getScreenName(), {
+            navigation.navigate('Message', {
               lead: lead,
               subject: subject,
               isSalesMessage: isSalesMessage,
@@ -43,7 +42,7 @@ const MessageCard = ({
 
       <TouchableOpacity
         onPress={() => {
-          navigation.navigate(getScreenName(), {
+          navigation.navigate('Message', {
             lead: lead,
             message: {
               message: fullMessage,
