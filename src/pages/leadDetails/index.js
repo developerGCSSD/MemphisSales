@@ -42,7 +42,6 @@ import {
   checkSensitiveData,
   getLatestDate,
   getMainFormat,
-  getScreenName,
 } from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
@@ -93,13 +92,15 @@ const LeadDetails = props => {
   const clientName = lead?.Client.name ?? `${first_name} ${last_name}`;
 
   useEffect(() => {
+    if (!isFocused) return;
+
     GetRequestDetails(requestID, props.systemUser.token).then(response => {
       setLead(response.requests[0]);
       setSmsMaxCount(response.max_sms_count);
       setTemplateDisable(response.sms_disabled_template);
       setStatuses(response.statuses);
     });
-  }, []);
+  }, [isFocused]);
 
   useEffect(() => {
     if (!isFocused) return;
@@ -618,7 +619,6 @@ const LeadDetails = props => {
                       fullMessage={item.message}
                       date={item.created.split(' ')[0]}
                       messageType="text"
-                      getScreenName={() => getScreenName(communicationType)}
                       lead={lead}
                     />
                   );

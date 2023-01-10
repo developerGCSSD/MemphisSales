@@ -3,7 +3,7 @@ import axios from 'axios';
 
 const GetRequestDetails = async (requestID, token) => {
   console.log(
-    'GetRequestMessages',
+    'GetRequestDetails',
     `${baseUrl}/api/requests_apis/get_request_details/${requestID}`,
   );
 
