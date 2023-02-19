@@ -1,6 +1,7 @@
 import messaging from '@react-native-firebase/messaging';
 import notifee from '@notifee/react-native';
-import {Platform} from 'react-native';
+import { Platform } from 'react-native';
+import { storeUserSession } from '../res/Methods';
 
 export const notificationRegister = (onRegister, onOpenNotification) => {
   createNotificationsListners(onRegister, onOpenNotification);
@@ -40,35 +41,43 @@ export const requestPermission = onRegister => {
 export const createNotificationsListners = (onRegister, onOpenNotification) => {
   //when the application is running, but in the background
   messaging().onNotificationOpenedApp(remoteMessage => {
+
     notifee
       .incrementBadgeCount()
       .then(() => console.log('BADGE COUNT INCREMENT'))
       .catch(error => console.log('BADGE COUNT INCREMENT', error));
 
     if (remoteMessage) {
-      console.log(
-        'FCM Service when the application is running, but in the background',
-        remoteMessage,
-      );
-      onOpenNotification(remoteMessage);
+
+      storeUserSession('notification', remoteMessage).then(() => {
+        console.log(`notification opened from a background state ${remoteMessage}`)
+        onOpenNotification(remoteMessage);
+
+      })
+
+
     }
   });
 
   //when the application is oppened from a quite state
-  messaging().getInitialNotification(remoteMessage => {
-    notifee
-      .incrementBadgeCount()
-      .then(() => console.log('BADGE COUNT INCREMENT'))
-      .catch(error => console.log('BADGE COUNT INCREMENT', error));
+  messaging().getInitialNotification()
+    .then(remoteMessage => {
 
-    console.log(
-      'FCM Service when the application is oppened from a quite state',
-      remoteMessage,
-    );
-    if (remoteMessage) {
-      onOpenNotification(remoteMessage);
-    }
-  });
+      notifee
+        .incrementBadgeCount()
+        .then(() => console.log('BADGE COUNT INCREMENT'))
+        .catch(error => console.log('BADGE COUNT INCREMENT', error));
+
+
+      if (remoteMessage) {
+        storeUserSession('notification', remoteMessage).then(() => {
+          console.log(`notification opened from a quite state ${remoteMessage}`)
+        })
+
+      }
+
+    });
+
 
   //foreground state messages
   messaging().onMessage(async remoteMessage => {
