@@ -1,18 +1,19 @@
-import React, {useEffect, useState} from 'react';
-import {View, Image, Alert} from 'react-native';
-import notifee, {EventType} from '@notifee/react-native';
-import {connect, useDispatch} from 'react-redux';
+import React, { useEffect, useState } from 'react';
+import { View, Image, Alert } from 'react-native';
+import notifee, { EventType } from '@notifee/react-native';
+import { connect, useDispatch } from 'react-redux';
 import SyncStorage from 'sync-storage';
-import {notificationRegister} from '../../notifications/FCMService';
-import {removeUserSession, retrieveUserSession} from '../../res/Methods';
+import { notificationRegister } from '../../notifications/FCMService';
+import { removeUserSession, retrieveUserSession } from '../../res/Methods';
 import styles from './styles';
 
 const Splash = props => {
-  const {navigation} = props;
+  const { navigation } = props;
   const [stop, setStop] = useState(false);
   const dispatch = useDispatch();
 
   useEffect(() => {
+
     const onRegister = token => {
       console.log('APP ON REGISTER NOTIFICATIONS', token);
       SyncStorage.set('FCMToken', token);
@@ -20,18 +21,20 @@ const Splash = props => {
 
     notificationRegister(onRegister, onOpenNotification);
 
-    notifee.onForegroundEvent(({type, detail}) => {
+    notifee.onForegroundEvent(({ type, detail }) => {
       switch (type) {
         case EventType.DISMISSED:
           console.log('User dismissed notification', detail.notification);
           break;
         case EventType.PRESS:
           {
+            console.log('User Clicked notification', detail.notification);
+
             detail?.notification?.data?.requestId
               ? navigation?.replace('DashboardStack', {
-                  screen: 'leadDetails',
-                  requestID: detail?.notification?.data?.requestId,
-                })
+                screen: 'leadDetails',
+                requestID: detail?.notification?.data?.requestId,
+              })
               : navigation.navigate('DashboardStack');
 
             notifee
@@ -52,7 +55,7 @@ const Splash = props => {
 
           if (response?.data?.register_from_mobile_app)
             navigation.replace('Dummy');
-          else dispatch({type: 'RETRIEVE_DATA', payload: response});
+          else dispatch({ type: 'RETRIEVE_DATA', payload: response });
         } else setTimeout(() => navigation.replace('Login'), 3000);
       })
       .catch(error => console.error('RETRIEVE TOKEN', error));
@@ -67,8 +70,8 @@ const Splash = props => {
           const response = !!notificationData
             ? JSON.parse(notificationData)
             : notificationData;
-          if (response) 
-          onOpenNotification(response);
+          if (response)
+            onOpenNotification(response);
           else navigation.replace('DashboardStack');
         });
       }, 3000);
@@ -82,13 +85,17 @@ const Splash = props => {
       .catch(error => console.error('BADGE COUNT DECREMENT', error));
 
     removeUserSession('notification');
-
     notification?.data?.requestId
       ? navigation?.replace('DashboardStack', {
-          screen: 'leadDetails',
-          requestID: notification.data.requestId,
-        })
+        screen: 'leadDetails',
+        requestID: notification.data.requestId,
+      })
       : navigation.navigate('DashboardStack');
+
+
+
+
+
   };
 
   return (
@@ -102,7 +109,6 @@ const Splash = props => {
 };
 
 const mapStateToProps = state => {
-  //console.log(state, 'SPLASH');
   return {
     systemData: state.authReducer.systemUser,
   };
