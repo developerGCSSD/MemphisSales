@@ -35,7 +35,8 @@ const LeadDetailsCard = ({
           <View
             style={{
               ...styles.rowItemView2,
-              backgroundColor: image == 'Status' ? statusColor : overdueColor,
+              backgroundColor:
+                image == 'Status' ? statusColor ?? 'white' : overdueColor,
             }}></View>
         ) : (
           <Image style={styles.rowItemImage} source={image} />
