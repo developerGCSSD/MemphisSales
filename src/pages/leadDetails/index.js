@@ -16,8 +16,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import DocumentPicker from 'react-native-document-picker'
-import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view'
+import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import VideoPlayer from 'react-native-video-player';
@@ -31,9 +30,6 @@ import GetRequestDetails from '../../apis/dashboard/getRequestDetails';
 import {EmptyLoading} from '../../components/leadDetailsEmptyLoading';
 import LeadDetailsHeader from '../../components/leadDetailsHeader';
 import getWhatsAppMessages from '../../apis/whatsapp/getMessages';
-import uploadImageFromGallery from '../../../helpers/Image/uploadImageFromGalleryHelper'
-import uploadFileFromPhone from '../../../helpers/File/uploadFileFromPhone'
-import LeadDetailsCard from '../../components/leadDetailsCard';
 import MessageCard from '../../components/messageCard';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import Dropdown from '../../components/dropdown';
@@ -67,8 +63,6 @@ const LeadDetails = props => {
   const [smsModal, setSmsModal] = useState(false);
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
-  const [attachmentModal, setAttachmentModal] = useState(false);
-  const [scrollEnd, setScrollEnd] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [customLimitAlert, setCustomLimitAlert] = useState(false);
@@ -217,7 +211,6 @@ const LeadDetails = props => {
           reject(error);
         });
     });
-
   const callSendWhatsAppMessage = () => {
     const clientPhoneNumber = lead?.Client?.phone;
     SendWhatsAppMessage(
@@ -302,232 +295,6 @@ const LeadDetails = props => {
     setVideoLoading(false);
     setVideoVisible(false);
   };
-
-  const HeaderComponent = () => {
-    return (
-      <>
-        {communicationType == 'Email' ? (
-          <View>
-            <View style={styles.headerView}>
-              <Text
-                style={{
-                  ...styles.headerText,
-                  width: '50%',
-                }}>
-                Lead {lead?.Request?.id}
-              </Text>
-
-              {assignPermission == 1 ? (
-                <TouchableOpacity
-                  style={styles.assignOpacity}
-                  onPress={() => {
-                    navigation.navigate('Assignments', {lead: lead});
-                  }}>
-                  <Image
-                    style={styles.assignImage}
-                    source={
-                      staffID == null
-                        ? require('../../../assets/images/assign.png')
-                        : require('../../../assets/images/whiteDelegate.png')
-                    }></Image>
-                  <Text style={styles.text}>
-                    {staffID == null ? 'Assign' : 'Delegate'}
-                  </Text>
-                </TouchableOpacity>
-              ) : null}
-            </View>
-
-            <LeadDetailsCard
-              lead={lead}
-              status={leadStatus ? leadStatus.name : lead?.RequestStatus?.title}
-              statusColor={
-                leadStatus
-                  ? statusColor.filter(item =>
-                      item.id.includes(parseInt(leadStatus.key)),
-                    )[0]?.color
-                  : statusColor.filter(item =>
-                      item.id.includes(parseInt(lead?.RequestStatus?.id)),
-                    )[0]?.color
-              }
-              overdue={
-                overdue_status_key.filter(
-                  item => item.return == lead?.Request?.overdue_status_key,
-                )[0]?.display ?? 'Missing Date'
-              }
-              overdueColor={
-                lead?.Request?.overdue_status_key
-                  ? overdueColors.filter(
-                      item => item.name == lead?.Request?.overdue_status_key,
-                    )[0].color
-                  : COLORS.orange
-              }
-              type={statusType}
-            />
-          </View>
-        ) : null}
-
-        {viewMessagesPermission == 1 ? (
-          <>
-            {communicationType != 'WhatsApp' ? (
-              <>
-                {communicationType != 'Other' ? (
-                  <Text style={styles.headerText}>Communication</Text>
-                ) : null}
-
-                {replyPermission == 1 ? (
-                  <View
-                    style={{
-                      ...styles.actionButtonsRow,
-                      width:
-                        communicationType != 'WhatsApp'
-                          ? width * 0.95
-                          : width * 0.7,
-                    }}>
-                    {communicationType != 'WhatsApp' ? (
-                      <TouchableOpacity
-                        style={styles.newReplyOpacity}
-                        onPress={() => {
-                          navigation.navigate(getScreenName(), {lead: lead});
-                        }}>
-                        <Text style={styles.text}>New Reply</Text>
-                      </TouchableOpacity>
-                    ) : null}
-
-                    <TouchableOpacity
-                      disabled={
-                        lead.Client.phone == null ||
-                        lead.Client.phone.length == 0
-                      }
-                      style={{
-                        ...styles.newReplyOpacity,
-                        backgroundColor:
-                          lead.Client.phone == null ||
-                          lead.Client.phone.length == 0
-                            ? '#F5F5F5'
-                            : COLORS.blue,
-                      }}
-                      onPress={() => {
-                        setSmsModal(true);
-                      }}>
-                      <Text
-                        style={{
-                          ...styles.text,
-                          color:
-                            lead.Client.phone == null ||
-                            lead.Client.phone.length == 0
-                              ? 'rgba(0,0,0,0.2)'
-                              : COLORS.white,
-                        }}>
-                        SMS
-                      </Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={styles.newReplyOpacity}
-                      onPress={handleZoomMeeting}>
-                      <Text style={styles.text}>Zoom</Text>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      disabled={
-                        lead.Client.phone == null ||
-                        lead.Client.phone.length == 0
-                      }
-                      style={{
-                        ...styles.newReplyOpacity,
-                        backgroundColor:
-                          lead.Client.phone == null ||
-                          lead.Client.phone.length == 0
-                            ? '#F5F5F5'
-                            : COLORS.blue,
-                      }}
-                      onPress={handleTwilioCall}>
-                      <Text
-                        style={{
-                          ...styles.text,
-                          color:
-                            lead.Client.phone == null ||
-                            lead.Client.phone.length == 0
-                              ? 'rgba(0,0,0,0.2)'
-                              : COLORS.white,
-                        }}>
-                        Call
-                      </Text>
-                    </TouchableOpacity>
-                  </View>
-                ) : null}
-              </>
-            ) : null}
-
-            <FlatList
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{
-                ...styles.topTabList,
-                width: communicationType == 'WhatsApp' ? width * 0.75 : '100%',
-              }}
-              scrollEnabled={false}
-              data={getTopTabData()}
-              renderItem={({item}) => (
-                <TouchableOpacity onPress={() => setType(item.type)}>
-                  <Text
-                    style={{
-                      ...styles.topTabText,
-                      color:
-                        type == item.type
-                          ? COLORS.black
-                          : 'rgba(51, 51, 51, 0.5)',
-                    }}>
-                    {item.text}
-                  </Text>
-                </TouchableOpacity>
-              )}></FlatList>
-          </>
-        ) : null}
-      </>
-    );
-  };
-
-  const EmptyLoadingComponent = (messages, loading) => {
-    return (
-      <>
-        {loading || !messages || (messages.length > 0 && !messages[type]) ? (
-          <View style={styles.loadingView}>
-            <ActivityIndicator
-              style={{
-                marginTop:
-                  communicationType == 'Email' ? height / 12 : height / 4,
-              }}
-              color={COLORS.purple}
-            />
-          </View>
-        ) : (
-          <View style={styles.noContentView}>
-            <Text
-              style={{
-                ...styles.noContentText,
-                marginTop:
-                  communicationType == 'Email' ? height / 12 : height / 4,
-              }}>
-              No Content Found
-            </Text>
-          </View>
-        )}
-      </>
-    );
-  };
-
-  const handleDocumentSelection = useCallback(async () => {
-    try {
-      const response = await DocumentPicker.pick({
-        presentationStyle: 'fullScreen',
-      });
-      console.log("response",response);
-    } catch (err) {
-      console.warn(err);
-    }
-  }, []);
-
 
   return (
     <>
