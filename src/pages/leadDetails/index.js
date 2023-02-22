@@ -46,6 +46,7 @@ import {
 } from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
+import DeviceInfo from 'react-native-device-info';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
@@ -321,7 +322,7 @@ const LeadDetails = props => {
       {lead ? (
         <>
           <KeyboardAwareScrollView
-            extraScrollHeight={20}
+            extraScrollHeight={DeviceInfo.hasNotch() ? 38 : 24}
             enableOnAndroid={false}
             keyboardDismissMode="on-drag"
             showsVerticalScrollIndicator={false}
@@ -676,6 +677,8 @@ const LeadDetails = props => {
                         </ScrollView>
                       ) : (
                         <TextInput
+                          autoCorrect={false}
+                          textAlignVertical='bottom'
                           style={styles.composerTextInput}
                           placeholder="Enter Your Message"
                           multiline

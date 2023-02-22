@@ -129,6 +129,7 @@ const styles = StyleSheet.create({
     position: Platform.OS == 'ios' ? 'absolute' : 'relative',
     top: 0,
     justifyContent: 'space-between',
+
   },
 
   composerScrollView: {
@@ -144,9 +145,9 @@ const styles = StyleSheet.create({
     borderWidth: 0,
     minHeight: 50,
     maxHeight: 65,
-    top: Platform.OS == 'ios' ? 0 : 0,
     left: 10,
-    paddingVertical: 2,
+    paddingVertical:2,
+    
   },
 
   composerButtonsView: {
