@@ -75,9 +75,6 @@ export const checkSensitiveData = message => {
   }
 };
 
-export const getScreenName = communicationType =>
-  communicationType == 'WhatsApp' ? 'WhatsAppMessage' : 'Message';
-
 export const getTopTabData = communicationType =>
   communicationType == 'WhatsApp'
     ? topTabData.filter(item => item.type != 'bookmark')
