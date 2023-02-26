@@ -16,7 +16,7 @@ const SendSMS = async (request_id, data, token) => {
         },
       },
     );
-
+  console.log("data from custom",data);
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('SendSMS', error, error.response);

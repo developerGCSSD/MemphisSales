@@ -71,6 +71,9 @@ const LeadsByType = props => {
     getRequests();
   }, [isFocused, filterData]);
 
+
+  console.log("type",type);
+
   const getRequests = () => {
     type == 40 && filter == false
       ? GetUnassignedRequests(

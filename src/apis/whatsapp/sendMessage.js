@@ -13,8 +13,7 @@ export const SendWhatsAppMessage = async (
   data.append('client_phone', recipientPhoneNumber.replace('+', ''));
   data.append('request_id', requestId);
 
-  console.log('SendWhatsAppMessage', `${baseUrl}/travel/whatsapp/send_message`);
-  console.log("data from send message",data,"token",token);
+  console.log("data from send message",data);
   const response = await axios.post(
     `${baseUrl}/travel/whatsapp/send_message`,
     data.toString(),
@@ -26,6 +25,6 @@ export const SendWhatsAppMessage = async (
       },
     },
   );
-
+console.log("message successfully sent",response);
   return response.data;
 };

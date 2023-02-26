@@ -27,7 +27,7 @@ const getWhatsAppMessages = async (
       },
     },
   );
-
+  console.log("response from get whatsapp messages",response);
   return response.data;
 };
 

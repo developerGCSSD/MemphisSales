@@ -44,6 +44,8 @@ export const SendWhatsAppTemplate = async (
       },
     },
   );
+  console.log(`whatsApp template send successfully`,response);
+
 
   return response.data;
 };
