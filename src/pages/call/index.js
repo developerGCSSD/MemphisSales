@@ -1,5 +1,5 @@
-import React, {useEffect, useState} from 'react';
-import {SafeAreaView} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native';
 import RNCallKeep from 'react-native-callkeep';
 import {
   EventType,
@@ -8,58 +8,58 @@ import {
   TwilioPhone,
 } from 'react-native-twilio-phone';
 import LoadingView from '../../components/loadingView';
-import {COLORS} from '../../res/colors';
+import { COLORS } from '../../res/colors';
 import CallUI from './callUI';
-import {hidePhoneNumber} from '../../res/Methods';
+import { hidePhoneNumber } from '../../res/Methods';
 import styles from './styles';
 import { SaveUserCall } from '../../apis/twillio/saveUserCall';
-export default function Call({navigation, route: {params}}) {
+import { connect } from 'react-redux';
+
+// function Call({ navigation, route: { params }, }) {
+const Call = props => {
+  const { navigation, route: { params } } = props;
+  console.log("props.systemUser.token", props.systemUser.token);
   const [callStarted, setCallStarted] = useState(false);
-  const [callSid, setCallSid] = useState('');
-
+  const [callSID, setCallSid] = useState('');
+  const from = `client:${params.identity}`;
+  const clientPhoneNumber = "+201289237239";
+  // const clientPhoneNumber = params.clientPhoneNumber;
+  const clientName = params.clientName;
+  const lead = params?.lead
   const startCall = async () => {
-    const clientPhoneNumber = params.clientPhoneNumber;
-    const from = `client:${params.identity}`;
-    const clientName = params.clientName;
-    const lead = params?.lead
-
-    console.log("lead",lead);
+    console.log("lead", lead);
 
     if (clientPhoneNumber == '') {
       return;
     }
 
     try {
-      await RNTwilioPhone.startCall(clientPhoneNumber, clientName, from).then((res)=>{
-        console.log("id after starting Call",res);
+      await RNTwilioPhone.startCall(clientPhoneNumber, clientName, from).then((res) => {
+        console.log("id after starting Call", res);
       })
       setCallStarted(true);
     } catch (e) {
-      console.log("err while starting the call",e);
+      console.log("err while starting the call", e);
       navigation.goBack();
       setCallStarted(false);
     }
   };
 
-  
 
-  const saveUserCall = async (callID) => {
 
-    await SaveUserCall(
-      lead?.Client?.phone,
-      lead?.Staff.name,
-      lead?.Staff?.id,
-      lead?.Request?.id,
-      callID
-      )
-
-  }
 
   const onEndCall = () => {
-    TwilioPhone.endCall(callSid);
-    TwilioPhone.disconnectCall(callSid);
+    SaveUserCall(
+      clientPhoneNumber,
+      from,
+      lead?.Staff?.id,
+      lead?.Request?.id,
+      callSID,
+      props.systemUser.token
+    )
+    TwilioPhone.endCall(callSID);
+    TwilioPhone.disconnectCall(callSID);
     RNCallKeep.endAllCalls();
-    saveUserCall(callSid)
     navigation.goBack();
   };
 
@@ -73,23 +73,22 @@ export default function Call({navigation, route: {params}}) {
       onEndCall();
     });
     const subscriptions = [
-      twilioPhoneEmitter.addListener(EventType.CallConnected, ({callSid}) => {
-        console.log('EventType.CallConnected,', callSid);
-        console.log("Twilio calls",RNTwilioPhone.calls);
+      twilioPhoneEmitter.addListener(EventType.CallConnected, ({ callSid }) => {
+        console.log("Twilio calls", RNTwilioPhone.calls);
         setCallSid(callSid);
+        setCallSid(RNTwilioPhone.calls[0]?.sid);
+        console.log('EventType.CallConnected,', callSID);
       }),
-      twilioPhoneEmitter.addListener(EventType.CallConnected, data => {
-        console.log('EventType.CallConnected data,', data);
-      }),
+
       twilioPhoneEmitter.addListener(EventType.CallDisconnected, (data) => {
-        console.log('EventType.CallDisconnected',data);
+        console.log('EventType.CallDisconnected', data);
         onEndCall();
       }),
       twilioPhoneEmitter.addListener(EventType.CallDisconnectedError, data => {
         console.log('EventType.CallDisconnectedError', data);
         onEndCall();
       }),
-     
+
     ];
 
     return () => {
@@ -114,3 +113,11 @@ export default function Call({navigation, route: {params}}) {
     </SafeAreaView>
   );
 }
+const mapStateToProps = state => {
+  //console.log(state, 'SMS');
+  return {
+    systemUser: state.authReducer?.systemUser?.data,
+  };
+};
+
+export default connect(mapStateToProps, null)(Call);
