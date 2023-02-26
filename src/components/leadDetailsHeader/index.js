@@ -63,6 +63,7 @@ const HeaderComponent = props => {
         clientPhoneNumber,
         identity,
         clientName,
+        lead:lead
       });
     } catch (error) {
       console.log(error);

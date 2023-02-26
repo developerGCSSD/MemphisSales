@@ -16,6 +16,8 @@ import {
   Platform,
   Alert,
 } from 'react-native';
+import DocumentPicker from 'react-native-document-picker';
+import uploadImageFromGallery from '../../../helpers/Image/uploadImageFromGalleryHelper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -58,6 +60,8 @@ const LeadDetails = props => {
   const [smsMaxCount, setSmsMaxCount] = useState();
   const [templateDisable, setTemplateDisable] = useState();
   const [statuses, setStatuses] = useState();
+  const [attachmentModal, setAttachmentModal] = useState(false);
+  const [scrollEnd, setScrollEnd] = useState(false);
   const [messages, setMessages] = useState([]);
   const [mainMessage, setMainMessage] = useState();
   const [smsModal, setSmsModal] = useState(false);
@@ -133,9 +137,10 @@ const LeadDetails = props => {
         console.log('No Template');
         callSendWhatsAppMessage();
         setWhatsappText('');
-        setWhatsappMessages(previousMessages =>
-          GiftedChat.append(previousMessages, whatsappText),
-        );
+        setWhatsappMessages([...whatsappMessages,whatsappText])
+          console.log("whatsappMessages",whatsappMessages)
+          GiftedChat.append(whatsappMessages, whatsappText)
+
       } else if (checkSensitiveData(whatsappText.text) && selectedTemplate) {
         console.log('Template');
         callSendWhatsAppTemplate();
@@ -296,6 +301,17 @@ const LeadDetails = props => {
     setVideoVisible(false);
   };
 
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: 'fullScreen',
+      });
+      console.log('response', response);
+    } catch (err) {
+      console.warn(err);
+    }
+  }, []);
+
   return (
     <>
       <ImageBackground
@@ -332,6 +348,7 @@ const LeadDetails = props => {
             showsVerticalScrollIndicator={false}
             scrollEnabled={communicationType == 'WhatsApp' ? false : true}
             style={styles.mainView}>
+              
             <AwesomeAlert
               show={customLimitAlert}
               showProgress={false}
@@ -349,6 +366,61 @@ const LeadDetails = props => {
               confirmButtonTextStyle={styles.alertConfirmButtonText}
               onDismiss={() => setCustomLimitAlert(false)}
             />
+
+          <Modal
+          isVisible={attachmentModal}
+          onBackdropPress={() => setAttachmentModal(false)}>
+          <View style={styles.uploadAttachments}>
+            <View>
+              <TouchableOpacity
+                onPress={() =>
+                  uploadImageFromGallery()
+                    .then(image => {
+                      console.log('image response', image);
+                      setAttachmentModal(false);
+                    })
+                    .catch(err => {
+                      console.error('error', err);
+                    })
+                }
+                style={styles.row_View}>
+                <Image
+                  style={{...styles.iconStyle, width: 22, height: 22}}
+                  source={require('../../../assets/images/image.png')}
+                />
+
+                <Text style={styles.attachment_Txt}>Photo</Text>
+              </TouchableOpacity>
+
+              <View style={styles.seperator} />
+
+              <TouchableOpacity
+                onPress={() =>
+                  handleDocumentSelection()
+                    .then(doc => {
+                      setAttachmentModal(false);
+                    })
+                    .catch(err => {
+                      console.error('error', err);
+                    })
+                }
+                style={styles.row_View}>
+                <Image
+                  style={styles.iconStyle}
+                  source={require('../../../assets/images/google-docs.png')}
+                />
+
+                <Text style={styles.attachment_Txt}>Document</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <TouchableOpacity
+            onPress={() => setAttachmentModal(!attachmentModal)}
+            style={styles.cancel_Btn}>
+            <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
+          </TouchableOpacity>
+        </Modal>
 
             <Modal
               isVisible={whatsappModal}
@@ -435,11 +507,9 @@ const LeadDetails = props => {
                 <TouchableOpacity
                   style={styles.chooseOpacity}
                   onPress={() => {
-                    if (
-                      smsType == 0 &&
-                      lead?.Request?.custom_sms_count >= smsMaxCount
-                    )
+                    if (smsType == 0 &&lead?.Request?.custom_sms_count >= smsMaxCount){
                       setCustomLimitAlert(true);
+                    }
                     else {
                       navigation.navigate('SMS', {
                         lead: lead,
@@ -549,20 +619,20 @@ const LeadDetails = props => {
 
             {communicationType == 'Email' || communicationType == 'Other' ? (
               <FlatList
-                ListHeaderComponent={
-                  <LeadDetailsHeader
-                    communicationType={communicationType}
-                    lead={lead}
-                    statuses={statuses}
-                    statusType={statusType}
-                    smsPress={() => {
-                      setSmsModal(true);
-                    }}
-                    tobTabPress={type => setType(type)}
-                    type={type}
-                    navigation={navigation}
+                 ListHeaderComponent={
+                   <LeadDetailsHeader
+                     communicationType={communicationType}
+                     lead={lead}
+                     statuses={statuses}
+                     statusType={statusType}
+                     smsPress={() => {
+                       setSmsModal(true);
+                     }}
+                     tobTabPress={type => setType(type)}
+                     type={type}
+                     navigation={navigation}
                   />
-                }
+                 }
                 ListEmptyComponent={EmptyLoading(
                   communicationType,
                   messages,
@@ -627,7 +697,8 @@ const LeadDetails = props => {
                     />
                   );
                 }}></FlatList>
-            ) : communicationType == 'WhatsApp' ? (
+            ) :
+             communicationType == 'WhatsApp' ? (
               <GiftedChat
                 messages={whatsappMessages}
                 onSend={messages => onSend(messages)}
@@ -704,32 +775,51 @@ const LeadDetails = props => {
                       )}
 
                       <View style={styles.composerButtonsView}>
-                        <TouchableOpacity
-                          style={styles.composerOpacity}
-                          onPress={() => setWhatsappModal(true)}
-                          hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}>
-                          <Image
-                            style={styles.composerButtonImage}
-                            source={require('../../../assets/images/layout.png')}></Image>
-                        </TouchableOpacity>
+                       <TouchableOpacity
+                      style={{width: '25%', alignItems: 'center'}}
+                      onPress={() => setAttachmentModal(!attachmentModal)}
+                      // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                    >
+                      <Image
+                        style={{width: 25, height: 25, resizeMode: 'contain'}}
+                        source={require('../../../assets/images/attachment.png')}></Image>
+                    </TouchableOpacity>
 
-                        {whatsappText?.text?.trim()?.length > 0 ? (
-                          <TouchableOpacity
-                            onPress={onSend}
-                            style={styles.composerOpacity}>
-                            <Image
-                              style={styles.composerButtonImage}
-                              source={require('../../../assets/images/send.png')}></Image>
-                          </TouchableOpacity>
-                        ) : (
-                          <TouchableOpacity
-                            disabled={true}
-                            style={styles.composerOpacity}>
-                            <Image
-                              style={styles.composerButtonImage}
-                              source={require('../../../assets/images/dimmedSend.png')}></Image>
-                          </TouchableOpacity>
-                        )}
+                    <TouchableOpacity
+                      style={{width: '30%', alignItems: 'center'}}
+                      onPress={() => setWhatsappModal(true)}
+                      // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                    >
+                      <Image
+                        style={{width: 20, height: 20, resizeMode: 'contain'}}
+                        source={require('../../../assets/images/layout.png')}></Image>
+                    </TouchableOpacity>
+
+                    {whatsappText?.text?.trim()?.length > 0 ? (
+                      <TouchableOpacity
+                        onPress={onSend}
+                        style={{
+                          width: '35%',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}>
+                        <Image
+                          style={{width: 25, height: 25}}
+                          source={require('../../../assets/images/send.png')}></Image>
+                      </TouchableOpacity>
+                    ) : (
+                      <TouchableOpacity
+                        disabled={true}
+                        style={{
+                          width: '35%',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}>
+                        <Image
+                          style={{width: 25, height: 25}}
+                          source={require('../../../assets/images/dimmedSend.png')}></Image>
+                      </TouchableOpacity>
+                      )}
                       </View>
                     </View>
                   </View>
