@@ -6,6 +6,7 @@ import {
   Platform,
   Text,
   TouchableOpacity,
+  Alert,
 } from 'react-native';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import {connect, useDispatch} from 'react-redux';
@@ -25,6 +26,7 @@ const Login = props => {
   const {height} = Dimensions.get('window');
   const [viewHeight, setViewHeight] = useState(height / 2.1);
   const [errorAlert, setErrorAlert] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null)
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
 
@@ -62,6 +64,8 @@ const Login = props => {
           systemLoginData,
           response => {
             setLoading(false);
+            SyncStorage.set('Token',response?.data?.token)
+            console.log("response from login",response);
             storeUserSession('userToken', response);
             resetForm({values: initialValues, errors: {}, touched: {}});
             if (response.data.register_from_mobile_app)
@@ -69,12 +73,17 @@ const Login = props => {
             else navigation.replace('DashboardStack');
           },
           error => {
+            console.log("error in login", error?.data?.msg);
             setLoading(false);
             if (
               error?.data?.msg == 'Invalid password for this username.' ||
               error?.data?.msg == `This username doesn't exist`
             ) {
+              setErrorMessage(error?.data?.msg)
               setErrorAlert(true);
+            }
+            else{
+              Alert.alert(error?.data?.msg)
             }
           },
         );
@@ -87,7 +96,7 @@ const Login = props => {
           <AwesomeAlert
             show={errorAlert}
             showProgress={false}
-            title="Invalid Credentials"
+            title={!!errorMessage ? errorMessage: "Invalid Credentials"}
             closeOnTouchOutside={true}
             closeOnHardwareBackPress={true}
             showConfirmButton={true}

@@ -6,6 +6,8 @@ import Login from '../pages/login';
 import Register from '../pages/register';
 import Dummy from '../pages/dummy';
 import DummyMenu from '../pages/dummyMenu';
+import {NavigationContainer} from '@react-navigation/native';
+import {navigationRef, isReadyRef, routeNameRef} from './rootNavigation';
 
 export default function AuthStack() {
   const Stack = createNativeStackNavigator();

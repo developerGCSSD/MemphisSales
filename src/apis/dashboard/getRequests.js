@@ -17,7 +17,6 @@ const GetRequests = async (
     : `${baseUrl}/request/get_sales_requests/${salesID}/${
         monthly == 1 ? 0 : type
       }/${monthly == 1 ? 1 : 0}/${page}/${count}`;
-  console.log('GetRequests', url);
 
   try {
     const response = await axios.get(url, {
@@ -26,6 +25,7 @@ const GetRequests = async (
         JWToken: token,
       },
     });
+    console.log('GetRequests Api', url);
 
     return response.data;
   } catch (error) {

@@ -14,10 +14,12 @@ import {
   ScrollView,
   Modal as NativeModal,
   Platform,
+  Pressable,
   Alert,
+  Button,
 } from 'react-native';
+import Pdf from 'react-native-pdf';
 import DocumentPicker from 'react-native-document-picker';
-import uploadImageFromGallery from '../../../helpers/Image/uploadImageFromGalleryHelper';
 import {KeyboardAwareScrollView} from 'react-native-keyboard-aware-scroll-view';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import Ionicons from 'react-native-vector-icons/Ionicons';
@@ -27,34 +29,40 @@ import {GiftedChat} from 'react-native-gifted-chat';
 import Toast from 'react-native-toast-message';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
-import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
-import GetRequestDetails from '../../apis/dashboard/getRequestDetails';
 import {EmptyLoading} from '../../components/leadDetailsEmptyLoading';
 import LeadDetailsHeader from '../../components/leadDetailsHeader';
-import getWhatsAppMessages from '../../apis/whatsapp/getMessages';
 import MessageCard from '../../components/messageCard';
 import AwesomeAlert from 'react-native-awesome-alerts';
 import Dropdown from '../../components/dropdown';
 import Header from '../../components/header';
 import Card from '../../components/card';
-import {SendWhatsAppTemplate} from '../../apis/whatsapp/sendTemplate';
-import {SendWhatsAppMessage} from '../../apis/whatsapp/sendMessage';
-import GetTemplates from '../../apis/whatsapp/getTemplates';
+import ImagerPicker from 'react-native-image-crop-picker'
 import LoadingView from '../../components/loadingView';
-import {communicationTypeData} from '../../res/constants';
 import {
   checkSensitiveData,
   getLatestDate,
   getMainFormat,
 } from '../../res/Methods';
+import notifee from '@notifee/react-native';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 import DeviceInfo from 'react-native-device-info';
+import {communicationTypeData} from '../../res/constants';
+import GetRequestMessages from '../../apis/dashboard/getRequestMessages';
+import GetRequestDetails from '../../apis/dashboard/getRequestDetails';
+import getWhatsAppMessages from '../../apis/whatsapp/getMessages';
+import GetTemplates from '../../apis/whatsapp/getTemplates';
+import { SendWhatsAppTemplate } from '../../apis/whatsapp/sendTemplate';
+import { SendWhatsAppMessage } from '../../apis/whatsapp/sendMessage';
+import { SendWhatsAppImage } from '../../apis/whatsapp/sendImage';
+import { SendWhatsAppDocument } from '../../apis/whatsapp/sendDocument';
 
 const LeadDetails = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const requestID = route.params.requestID;
+  const comeFromWhatsapp = route?.params?.whatsapp;
+  console.log("comeFromWhatsapp2",comeFromWhatsapp);
   const statusType = route.params?.type;
   const [lead, setLead] = useState(null);
   const [smsMaxCount, setSmsMaxCount] = useState();
@@ -67,6 +75,7 @@ const LeadDetails = props => {
   const [smsModal, setSmsModal] = useState(false);
   const [smsType, setSmsType] = useState('');
   const [smsOpen, setSmsOpen] = useState(false);
+  const [image, setImage] = useState(null)
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [customLimitAlert, setCustomLimitAlert] = useState(false);
@@ -78,13 +87,21 @@ const LeadDetails = props => {
   const [videoURL, setVideoURL] = useState('');
   const [videoLoading, setVideoLoading] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
-  const [whatsappText, setWhatsappText] = useState('');
+  const [whatsappText, setWhatsappText] = useState('docs');
   const [whatsappMessages, setWhatsappMessages] = useState([]);
   const [emailsLoading, setEmailsLoading] = useState(true);
   const [type, setType] = useState('all');
-  const [communicationType, setCommunicationType] = useState('Email');
+  const [communicationType, setCommunicationType] = useState(comeFromWhatsapp? "WhatsApp" : 'Email');
   const [latestMessage, setLatestMessage] = useState('');
+  const [ISource, setISource] = useState([]);
+  const [imageArray, setImageArray] = useState(null);
+  const [documentArray, setDocumentArray] = useState(null);
+  const [PdfSource, setPdfSource] = useState(null)
+  const [isLoading, setLoading]= useState(false)
+  const [showDocument, setShowDocument] = useState(false)
+  const [documentPreview, setDocumentPreview]= useState(false)
   const isFocused = useIsFocused();
+  const hasNotch = DeviceInfo?.hasNotch()
   const viewMessagesPermission =
     props.systemUser?.AccessPermissions['Lead Communications']?._read;
   const replyPermission =
@@ -97,17 +114,38 @@ const LeadDetails = props => {
       : 0;
   const {first_name, last_name} = lead?.Client ?? {};
   const clientName = lead?.Client.name ?? `${first_name} ${last_name}`;
+  const [refresh, setRefresh]= useState(false)
+  const[count,setCount] = useState(0)
 
+  useEffect(()=>{
+    notifee.onForegroundEvent(({ type, detail }) => {
+      console.warn("type",type);
+      console.warn("detail",detail);
+      setRefresh(!refresh)
+      setCount({...count,count:count+1})
+    })
+  },[])
+  
   useEffect(() => {
-    if (!isFocused) return;
-
     GetRequestDetails(requestID, props.systemUser.token).then(response => {
       setLead(response.requests[0]);
       setSmsMaxCount(response.max_sms_count);
       setTemplateDisable(response.sms_disabled_template);
       setStatuses(response.statuses);
     });
-  }, [isFocused]);
+    getWhatsAppConversation()
+  }, [refresh,count]);
+  
+  useEffect(() => {
+    if (!isFocused) return;
+    GetRequestDetails(requestID, props.systemUser.token).then(response => {
+      setLead(response.requests[0]);
+      setSmsMaxCount(response.max_sms_count);
+      setTemplateDisable(response.sms_disabled_template);
+      setStatuses(response.statuses);
+    });
+    getWhatsAppConversation()    
+  }, [isFocused,refresh,count]);
 
   useEffect(() => {
     if (!isFocused) return;
@@ -132,26 +170,37 @@ const LeadDetails = props => {
     );
 
   const onSend = () => {
-    if (whatsappText?.text?.trim()?.length > 0) {
-      if (checkSensitiveData(whatsappText.text) && !selectedTemplate) {
+    setLoading(true)
+    if (whatsappText?.text?.trim()?.length > 0 ||  !!documentArray  ) {
+      if (checkSensitiveData(whatsappText.text) && !selectedTemplate || !!documentArray) {
         console.log('No Template');
-        callSendWhatsAppMessage();
+        imageArray != null ? callSendWhatsAppImage() : documentArray != null ? callSendWhatsAppDocument() :  callSendWhatsAppMessage();
         setWhatsappText('');
-        setWhatsappMessages([...whatsappMessages,whatsappText])
-          console.log("whatsappMessages",whatsappMessages)
-          GiftedChat.append(whatsappMessages, whatsappText)
-
+        !!documentArray ? getWhatsAppMessages():
+        setWhatsappMessages([...whatsappMessages,whatsappText]);
+        GiftedChat.append(whatsappMessages, whatsappText);
+        // setWhatsappMessages(previousMessages =>
+        //   GiftedChat.append(previousMessages, whatsappText),
+        // );
       } else if (checkSensitiveData(whatsappText.text) && selectedTemplate) {
-        console.log('Template');
+        console.log('Template ');
         callSendWhatsAppTemplate();
         setWhatsappText('');
-        setWhatsappMessages(previousMessages =>
-          GiftedChat.append(previousMessages, whatsappText),
-        );
+        setWhatsappMessages([...whatsappMessages,whatsappText]);
+        GiftedChat.append(whatsappMessages, whatsappText);
+        // setWhatsappMessages(previousMessages =>
+        //   GiftedChat.append(previousMessages, whatsappText),
+        // );
       }
     }
   };
-
+  
+  const onSendImage = () => {
+        setLoading(true)
+        callSendWhatsAppImage()
+        getWhatsAppMessages()
+    }
+  
   const getEmailMessages = ({getLatestMessage}) =>
     new Promise((resolve, reject) => {
       setEmailsLoading(true);
@@ -182,8 +231,9 @@ const LeadDetails = props => {
         })
         .finally(() => setEmailsLoading(false));
     });
+    
 
-  const getWhatsAppConversation = getLatestMessage =>
+  const getWhatsAppConversation = (getLatestMessage) =>
     new Promise((resolve, reject) => {
       const clientPhoneNumber = lead?.Client.phone ?? '';
       getWhatsAppMessages(
@@ -193,6 +243,7 @@ const LeadDetails = props => {
         props.systemUser.token,
       )
         .then(response => {
+          console.warn("responsesssss",response);
           const formatResponse = getMainFormat(response, lead, clientName);
 
           const allMessages =
@@ -201,8 +252,9 @@ const LeadDetails = props => {
               : formatResponse;
 
           setTotalPages(response.pages);
+          console.log("response.pages",response);
           setWhatsappMessages(allMessages);
-
+          console.log("whatsappMessages",allMessages)
           if (getLatestMessage) {
             const latestMessage =
               allMessages.length > 0 && currentPage == 1
@@ -216,6 +268,7 @@ const LeadDetails = props => {
           reject(error);
         });
     });
+
   const callSendWhatsAppMessage = () => {
     const clientPhoneNumber = lead?.Client?.phone;
     SendWhatsAppMessage(
@@ -237,11 +290,67 @@ const LeadDetails = props => {
           text2: error?.message,
         });
         console.error('WHATSAPP Error: ', error?.response, error);
-      });
+      }).finally(()=>setLoading(false))
   };
 
+  const callSendWhatsAppImage = () => {
+    const clientPhoneNumber = lead?.Client?.phone;
+    SendWhatsAppImage(
+      clientPhoneNumber,
+      whatsappText?.text,
+      lead?.Request?.id,
+      imageArray,
+      whatsappText?.text,
+      props.systemUser.token,
+    )
+      .then(() => {
+        setSelectedTemplate(null);
+        getWhatsAppConversation(false);
+        setImageArray(null) 
+      })
+      .catch(error => {
+        Toast.show({
+          position: 'bottom',
+          bottomOffset: styles.toastOffset,
+          type: 'error',
+          text1: 'WhatsApp Message',
+          text2: error?.message,
+        });
+        console.error('WHATSAPP Error: ', error?.response, error);
+      }).finally(() => setLoading(false))
+  };
+
+  const callSendWhatsAppDocument = () => {
+    const clientPhoneNumber = lead?.Client?.phone;
+    SendWhatsAppDocument(
+      clientPhoneNumber,
+      whatsappText?.text,
+      lead?.Request?.id,
+      documentArray,
+      whatsappText?.text,
+      props.systemUser.token,
+    )
+      .then(() => {
+        setSelectedTemplate(null);
+        getWhatsAppConversation(false);
+        setDocumentArray(null) 
+         setDocumentPreview(false)
+      })
+      .catch(error => {
+        Toast.show({
+          position: 'bottom',
+          bottomOffset: styles.toastOffset,
+          type: 'error',
+          text1: 'WhatsApp Document',
+          text2: error?.message,
+        })
+        console.error('WHATSAPP Error: ', error?.response, error);
+      }).finally(()=>setLoading(false))
+  };
+  
   const callSendWhatsAppTemplate = () => {
     const clientPhoneNumber = lead?.Client?.phone;
+    // const clientPhoneNumber = "+201289237239";
     const filtered = templates?.filter(
       temp => temp?.WaTemplate?.id == selectedTemplate,
     )[0];
@@ -267,7 +376,7 @@ const LeadDetails = props => {
           text2: error?.message,
         });
         console.error('WHATSAPP Template Error: ', error, error?.response);
-      });
+      }).finally(()=>setLoading(false))
   };
 
   const getMessagesWithLatestIndication = () => {
@@ -305,12 +414,45 @@ const LeadDetails = props => {
     try {
       const response = await DocumentPicker.pick({
         presentationStyle: 'fullScreen',
-      });
-      console.log('response', response);
+      
+  
+      },
+      {
+        type: [DocumentPicker.types.pdf],
+      })
+      setPdfSource(response[0]?.uri)
+      setDocumentArray(response)
+      setAttachmentModal(false)
+      setTimeout(() => {
+        setDocumentPreview(true)
+      }, 1000);
     } catch (err) {
-      console.warn(err);
+      console.warn(err,"err in");
     }
   }, []);
+
+  
+  const options = {
+    width: 400,
+    height: 300,
+    compressImageQuality: 0.8,
+    compressImageMaxWidth: 500,
+    compressImageMaxHeight: 500,
+    multiple: true,
+    mediaType: 'any',
+    maxFiles: 1,
+    forceJpg: true,
+};
+
+  const uploadMultipleImagePicker = () =>{
+    ImagerPicker?.openPicker(options).then((response) => {
+      console.log("response",response);
+      setImageArray(response)
+      setAttachmentModal(false)
+     
+  })    
+  }
+  const source = {uri: PdfSource, cache: true };
 
   return (
     <>
@@ -321,11 +463,19 @@ const LeadDetails = props => {
         <Header
           leftIcon
           leftPress={() => {
+            if(communicationType == "WhatsApp"){
+              setCommunicationType('Email')
+              return
+            }
+            if(communicationType == "Other"){
+              setCommunicationType('WhatsApp')
+              return
+            }
             if (navigation.canGoBack()) navigation.goBack();
             else navigation.navigate('DashboardStack', {screen: 'Dashboard'});
           }}
           centerText="Lead Details"
-          centerViewStyle={{right: 10}}
+          centerViewStyle={{right:Platform.OS=="ios"?0: 10}}
           notifications
           notificationsCount={notificationsCount}
           notificationsPress={() => navigation.navigate('Notifications')}
@@ -338,17 +488,18 @@ const LeadDetails = props => {
           }}
         />
       </ImageBackground>
+      {/* <Button title='lead' onPress={()=>console.log("lead",lead)}/> */}
 
       {lead ? (
         <>
           <KeyboardAwareScrollView
+            keyboardShouldPersistTaps="always"
             extraScrollHeight={DeviceInfo.hasNotch() ? 38 : 24}
             enableOnAndroid={false}
             keyboardDismissMode="on-drag"
             showsVerticalScrollIndicator={false}
             scrollEnabled={communicationType == 'WhatsApp' ? false : true}
             style={styles.mainView}>
-              
             <AwesomeAlert
               show={customLimitAlert}
               showProgress={false}
@@ -366,61 +517,102 @@ const LeadDetails = props => {
               confirmButtonTextStyle={styles.alertConfirmButtonText}
               onDismiss={() => setCustomLimitAlert(false)}
             />
-
-          <Modal
-          isVisible={attachmentModal}
-          onBackdropPress={() => setAttachmentModal(false)}>
-          <View style={styles.uploadAttachments}>
-            <View>
-              <TouchableOpacity
-                onPress={() =>
-                  uploadImageFromGallery()
-                    .then(image => {
-                      console.log('image response', image);
-                      setAttachmentModal(false);
-                    })
-                    .catch(err => {
-                      console.error('error', err);
-                    })
+            <Modal
+              isVisible={documentPreview}
+              onBackdropPress={() => setDocumentPreview(false)}>
+              <View style={styles.uploadDocumentModal}>
+              {documentArray?.length > 0 && documentArray[0]?.type?.includes("pdf") || showDocument?
+              <>
+                {!isLoading ?
+                <>
+                {!showDocument ?
+                <View style={styles.uploadDocumentView}>
+                    <TouchableOpacity
+                        onPress={() => setDocumentPreview(!documentPreview)}>
+                        <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
+                      </TouchableOpacity> 
+                    <TouchableOpacity
+                        onPress={onSend}>
+                        <Text style={styles.attachment_Cancel_Txt}>Send</Text>
+                    </TouchableOpacity>
+                </View>
+                : showDocument ?
+                <TouchableOpacity
+                  onPress={() => {
+                    setShowDocument(false)
+                    setDocumentPreview(!documentPreview);
+                    }}
+                  style={styles.cancel_Btn}>
+                  <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
+                </TouchableOpacity>
+                : null }
+                <Pdf source={source} style={styles.pdf_View}/>
+                </>
+                :
+                <View style={styles.loading_View}>
+                  <ActivityIndicator size={"small"}color={COLORS.blue} />
+                  <Text style={{...styles.loading_Txt,color:COLORS.black}}>Loading...</Text>
+                </View>
                 }
-                style={styles.row_View}>
-                <Image
-                  style={{...styles.iconStyle, width: 22, height: 22}}
-                  source={require('../../../assets/images/image.png')}
-                />
-
-                <Text style={styles.attachment_Txt}>Photo</Text>
+              </>
+              :
+              <>
+              <View style={styles.loading_View}>
+                  <Text style={styles.no_Preview_Avaliabvle}>
+                    No preview avaliable
+                  </Text>
+              </View>
+              <TouchableOpacity
+                 onPress={() => setDocumentPreview(!documentPreview)}
+                 style={styles.cancel_Btn}>
+                 <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
               </TouchableOpacity>
+              </>
+              }
+              </View>
+            </Modal>
 
-              <View style={styles.seperator} />
+            <Modal
+              isVisible={attachmentModal}
+              onBackdropPress={() => setAttachmentModal(false)}>
+              <View style={styles.uploadAttachments}>
+                <View>
+                  <TouchableOpacity
+                    onPress={uploadMultipleImagePicker}
+                    style={styles.row_View}>
+                    <Image
+                      style={{...styles.iconStyle, width: 22, height: 22}}
+                      source={require('../../../assets/images/image.png')}
+                    />
+                    <Text style={styles.attachment_Txt}>Photo</Text>
+                  </TouchableOpacity>
+                  <View style={styles.seperator} />
+                  <TouchableOpacity
+                    onPress={() =>
+                      handleDocumentSelection()
+                        .then(doc => {
+                          setAttachmentModal(false);
+                        })
+                        .catch(err => {
+                          console.error('error', err);
+                        })
+                    }
+                    style={styles.row_View}>
+                    <Image
+                      style={styles.iconStyle}
+                      source={require('../../../assets/images/google-docs.png')}
+                    />
+                    <Text style={styles.attachment_Txt}>Document</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
 
               <TouchableOpacity
-                onPress={() =>
-                  handleDocumentSelection()
-                    .then(doc => {
-                      setAttachmentModal(false);
-                    })
-                    .catch(err => {
-                      console.error('error', err);
-                    })
-                }
-                style={styles.row_View}>
-                <Image
-                  style={styles.iconStyle}
-                  source={require('../../../assets/images/google-docs.png')}
-                />
-
-                <Text style={styles.attachment_Txt}>Document</Text>
+                onPress={() => setAttachmentModal(!attachmentModal)}
+                style={styles.cancel_Btn}>
+                <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
               </TouchableOpacity>
-            </View>
-          </View>
-
-          <TouchableOpacity
-            onPress={() => setAttachmentModal(!attachmentModal)}
-            style={styles.cancel_Btn}>
-            <Text style={styles.attachment_Cancel_Txt}>Cancel</Text>
-          </TouchableOpacity>
-        </Modal>
+            </Modal>
 
             <Modal
               isVisible={whatsappModal}
@@ -507,8 +699,10 @@ const LeadDetails = props => {
                 <TouchableOpacity
                   style={styles.chooseOpacity}
                   onPress={() => {
-                    if (smsType == 0 &&lead?.Request?.custom_sms_count >= smsMaxCount){
-                      setCustomLimitAlert(true);
+                    if (smsType == 0 && lead?.Request?.custom_sms_count >= smsMaxCount){
+                      setTimeout(() => {
+                        setCustomLimitAlert(true);
+                      }, 1000);
                     }
                     else {
                       navigation.navigate('SMS', {
@@ -621,6 +815,7 @@ const LeadDetails = props => {
               <FlatList
                  ListHeaderComponent={
                    <LeadDetailsHeader
+                     doFunction={()=>setRefresh(!refresh)}
                      communicationType={communicationType}
                      lead={lead}
                      statuses={statuses}
@@ -699,6 +894,7 @@ const LeadDetails = props => {
                 }}></FlatList>
             ) :
              communicationType == 'WhatsApp' ? (
+              <>
               <GiftedChat
                 messages={whatsappMessages}
                 onSend={messages => onSend(messages)}
@@ -709,7 +905,7 @@ const LeadDetails = props => {
                 }}
                 renderUsernameOnMessage={true}
                 messagesContainerStyle={styles.messageContainer}
-                minInputToolbarHeight={60}
+                minInputToolbarHeight={70}
                 loadEarlier={currentPage < totalPages}
                 isLoadingEarlier={currentPage < totalPages}
                 listViewProps={{
@@ -729,18 +925,15 @@ const LeadDetails = props => {
                 )}
                 renderLoadEarlier={() => (
                   <ActivityIndicator
-                    style={{marginBottom: 15}}
+                    style={{marginBottom: 15,top: 10}}
                     color={COLORS.purple}
                   />
                 )}
                 renderComposer={() => (
-                  <View
-                    style={{
-                      marginBottom: Platform.OS == 'ios' ? 40 : 0,
-                    }}>
+                  <View style={{marginBottom: Platform.OS == 'ios' && hasNotch ? 45 : Platform.OS == 'ios' && !hasNotch ? 40 : 0}}>
+                    {!isLoading ?
                     <View style={styles.composerView}>
-                      {selectedTemplate &&
-                      templates?.filter(
+                      {selectedTemplate && templates?.filter(
                         temp => temp?.WaTemplate?.id == selectedTemplate,
                       )[0]?.WaTemplate?.has_body == false ? (
                         <ScrollView
@@ -756,6 +949,7 @@ const LeadDetails = props => {
                           style={styles.composerTextInput}
                           placeholder="Enter Your Message"
                           multiline
+                          // value={lead?.Client?.phone}
                           value={whatsappText?.text}
                           onChangeText={txt => {
                             setWhatsappText({
@@ -775,54 +969,107 @@ const LeadDetails = props => {
                       )}
 
                       <View style={styles.composerButtonsView}>
-                       <TouchableOpacity
-                      style={{width: '25%', alignItems: 'center'}}
-                      onPress={() => setAttachmentModal(!attachmentModal)}
-                      // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
-                    >
-                      <Image
-                        style={{width: 25, height: 25, resizeMode: 'contain'}}
-                        source={require('../../../assets/images/attachment.png')}></Image>
-                    </TouchableOpacity>
-
-                    <TouchableOpacity
-                      style={{width: '30%', alignItems: 'center'}}
-                      onPress={() => setWhatsappModal(true)}
-                      // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
-                    >
-                      <Image
-                        style={{width: 20, height: 20, resizeMode: 'contain'}}
-                        source={require('../../../assets/images/layout.png')}></Image>
-                    </TouchableOpacity>
-
-                    {whatsappText?.text?.trim()?.length > 0 ? (
-                      <TouchableOpacity
-                        onPress={onSend}
-                        style={{
-                          width: '35%',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}>
-                        <Image
-                          style={{width: 25, height: 25}}
-                          source={require('../../../assets/images/send.png')}></Image>
+                       {/* <TouchableOpacity style={{width: '25%', alignItems: 'center'}} */}
+                       <TouchableOpacity style={{ alignItems: 'center'}}
+                          onPress={() => { 
+                            setShowDocument(false)
+                            setAttachmentModal(!attachmentModal);
+                            setImageArray(null);
+                            setDocumentArray(null);
+                          }}
+                          // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                        >
+                          <Image
+                            style={{width: 25, height: 25, resizeMode: 'contain'}}
+                            source={require('../../../assets/images/attachment.png')}
+                          />
                       </TouchableOpacity>
-                    ) : (
-                      <TouchableOpacity
-                        disabled={true}
-                        style={{
-                          width: '35%',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}>
+                      {/* <TouchableOpacity style={{width: '30%', alignItems: 'center'}} */}
+                      <TouchableOpacity style={{ alignItems: 'center'}}
+                        onPress={() => setWhatsappModal(true)}
+                        // hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                        >
                         <Image
-                          style={{width: 25, height: 25}}
-                          source={require('../../../assets/images/dimmedSend.png')}></Image>
+                          style={{width: 20, height: 20, resizeMode: 'contain'}}
+                          source={require('../../../assets/images/layout.png')}/>
                       </TouchableOpacity>
-                      )}
+                      {whatsappText?.text?.trim()?.length > 0 || imageArray?.length > 0 ? (
+                        <TouchableOpacity
+                          onPress={imageArray?.length > 0 ? onSendImage : onSend}
+                          style={{
+                            // width: '35%',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}>
+                          <Image
+                            style={{width: 25, height: 25}}
+                            source={require('../../../assets/images/send.png')}/>
+                        </TouchableOpacity>
+                      ) : (
+                        <TouchableOpacity
+                          disabled={true}
+                          style={{
+                            // width: '35%',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}>
+                          <Image 
+                            source={require('../../../assets/images/dimmedSend.png')}
+                            style={{width: 25, height: 25}}
+                          />
+                        </TouchableOpacity>
+                        )}
                       </View>
                     </View>
-                  </View>
+                    :
+                    <View style={{...styles.loading_View,left:width*0.4,position:Platform.OS=="ios"?"absolute":"relative" }}>
+                      <ActivityIndicator size={'small'}color={COLORS.blue} />
+                      <Text style={{...styles.loading_Txt,color:COLORS.black}}>Sending...</Text>
+                    </View>
+                    }
+                    {imageArray?.length > 0 && (
+                      <View style={{position:"absolute",bottom:Platform.OS=='android'? height * 0.075 : 10, margin:2, marginTop:5}}>
+                        <FlatList
+                          showsVerticalScrollIndicator={false}
+                          keyExtractor={(item, index) => index}
+                          numColumns={1}
+                          data={imageArray}
+                          renderItem={({item, index}) => (
+                            <View style={{alignItems:"center",justifyContent:"center",margin:2}}>
+                              <Pressable 
+                                onPress={() => {
+                                  console.log("item",item);
+                                  setImageArray(imageArray.filter(itm => itm !== item));
+                                  setISource(ISource.filter(itm => itm !== item));
+                                }}
+                                style={{zIndex:1,position:"absolute"}}>
+                                <Ionicons
+                                  name={'close'}
+                                  size={20}
+                                  color={COLORS.white}
+                                />
+                              </Pressable>
+                                <Image 
+                                    style={{width:45,height:45,borderRadius:22.5}} 
+                                    source={{uri: `${item.path}`}}
+                                />
+                                <View style={{
+                                  position: 'absolute',
+                                  top: 0,
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  backgroundColor:"black",
+                                  borderRadius:22.5,
+                                  opacity:0.4
+                                }}
+                                />
+                              </View>
+                          )}
+                        />
+                      </View>
+                    )}
+                </View>
                 )}
                 renderTicks={message => {
                   return message.pending == true ? (
@@ -870,7 +1117,58 @@ const LeadDetails = props => {
                     </TouchableOpacity>
                   );
                 }}
+                renderMessageImage={messages => {
+                  return (
+                    <View style={styles.videoOpacity}>
+                      <Image
+                        source={{
+                          uri: `${messages.currentMessage?.image}`
+                        }}
+                        style={styles.videoImage}
+                      />
+                    </View>
+                  );
+                }} 
+                renderCustomView={messages => {
+                  return (
+                    messages.currentMessage.document?
+                    <Pressable 
+                      onPress={() =>
+                      {
+                        setShowDocument(true)
+                        setPdfSource(messages?.currentMessage?.document)
+                        console.log("messages?.currentMessage", messages?.currentMessage);
+                        setTimeout(() => {
+                          setDocumentPreview(true)
+                        }, 1000);
+                      }}
+                     style={{...styles.videoOpacity,height:20,marginBottom:0,margin:9,flexDirection:"row",alignItems:"center"}}
+                     >
+                      <AntDesign
+                        name={'pdffile1'}
+                        size={16}
+                        style={{paddingRight: 5}}
+                        color={COLORS.white}
+                      />
+                      <Text style={{color:COLORS.white,textDecorationLine:"underline",fontWeight:"700",marginRight:10}}>
+                        Preview file
+                      </Text>
+                    </Pressable>
+                    :
+                    messages.currentMessage.sticker?
+                    <View style={styles.videoOpacity}>
+                    <Image
+                      source={{
+                        uri: `${messages.currentMessage?.sticker}`
+                      }}
+                      style={styles.videoImage}
+                    />
+                  </View>
+                    :null
+                  );
+                }}                 
               />
+              </>
             ) : null}
           </KeyboardAwareScrollView>
         </>

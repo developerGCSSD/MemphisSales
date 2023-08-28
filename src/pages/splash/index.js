@@ -6,6 +6,7 @@ import SyncStorage from 'sync-storage';
 import { notificationRegister } from '../../notifications/FCMService';
 import { removeUserSession, retrieveUserSession } from '../../res/Methods';
 import styles from './styles';
+import * as rootNavigation from '../../navigation/rootNavigation'
 
 const Splash = props => {
   const { navigation } = props;
@@ -29,13 +30,14 @@ const Splash = props => {
         case EventType.PRESS:
           {
             console.log('User Clicked notification', detail.notification);
-
             detail?.notification?.data?.requestId
-              ? navigation?.replace('DashboardStack', {
+              ? rootNavigation?.replace('DashboardStack', {
                 screen: 'leadDetails',
                 requestID: detail?.notification?.data?.requestId,
+                params:{requestID: detail?.notification.data.requestId, whatsapp: true} 
+
               })
-              : navigation.navigate('DashboardStack');
+              : rootNavigation.navigate('DashboardStack');
 
             notifee
               .decrementBadgeCount()
@@ -52,7 +54,7 @@ const Splash = props => {
       .then(userData => {
         if (userData) {
           const response = JSON.parse(userData);
-
+          console.log("response rfom splach", response);
           if (response?.data?.register_from_mobile_app)
             navigation.replace('Dummy');
           else dispatch({ type: 'RETRIEVE_DATA', payload: response });
@@ -83,19 +85,14 @@ const Splash = props => {
       .decrementBadgeCount()
       .then(() => console.log('BADGE COUNT DECREMENT'))
       .catch(error => console.error('BADGE COUNT DECREMENT', error));
-
     removeUserSession('notification');
     notification?.data?.requestId
-      ? navigation?.replace('DashboardStack', {
+      ? rootNavigation?.replace('DashboardStack', {
         screen: 'leadDetails',
         requestID: notification.data.requestId,
+        params:{requestID: notification.data.requestId, whatsapp: true} 
       })
-      : navigation.navigate('DashboardStack');
-
-
-
-
-
+      : rootNavigation?.navigate('DashboardStack');
   };
 
   return (

@@ -5,6 +5,7 @@ import {
   SafeAreaView,
   ImageBackground,
   Platform,
+  Alert,
 } from 'react-native';
 import {useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
@@ -12,6 +13,8 @@ import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
 import {getNotifications} from '../../redux/actions/settingDataActions';
 import {getStatusCount} from '../../redux/actions/settingDataActions';
+import GetRequests from '../../apis/dashboard/getRequests';
+import GetUnassignedRequests from '../../apis/dashboard/getUnassignedRequests'
 import Header from '../../components/header';
 import Search from '../../components/search';
 import Card from '../../components/card';
@@ -24,14 +27,23 @@ const Dashboard = props => {
   const [unReadNotifications, setUnReadNotifications] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const [searchText, setSearchText] = useState(null);
+  const [newRequestNum, setNewRequestNum] = useState(0);
+  const [pendingReplyNum, setPendingReplyNum] = useState(0);
+  const [pendingOperatorNum, setPendingOperatorNum] = useState(0);
+  const [confirmedFileNum, setConfirmedFileNum] = useState(0);
+  const [postponedFileNum, setPostponedFileNum] = useState(0);
+  const [canceledFileNum, setCanceledFileNum] = useState(0);
+  const [assignmentsFileNum, setAssignmentsFileNum] = useState(0);
+  const [monthlyNum, setMonthlyNum] = useState(0);
+
   const isFocused = useIsFocused();
   let flatListRef = useRef();
   const assignPermission =
-    props.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
+    props?.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
   const salesManagerReports =
-    props.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
+    props?.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
   const salesReports =
-    props.systemUser?.AccessPermissions['Sales Reports']?._read;
+    props?.systemUser?.AccessPermissions['Sales Reports']?._read;
 
   useEffect(() => {
     if (!isFocused) return;
@@ -44,6 +56,13 @@ const Dashboard = props => {
     props.getStatusCount(props.systemUser?.id, props.systemUser?.token);
   }, [isFocused]);
 
+
+
+
+  useEffect(()=>{
+    getStatusCount(props.systemUser?.id, props.systemUser?.token)
+  },[])
+  
   useEffect(() => {
     let unRead = [];
     if (props.notifications) {
@@ -62,6 +81,36 @@ const Dashboard = props => {
       });
     }
   };
+
+  useEffect(() => {
+      GetRequests(props.systemUser.id,6,0,1,100,null,props.systemUser.token).then((res)=>{
+      setNewRequestNum(res?.requests?.length)
+      
+    })
+      GetRequests(props.systemUser.id,4,0,1,100,null,props.systemUser.token).then((res)=>{
+      setPendingReplyNum(res?.requests?.length)
+    })
+      GetRequests(props.systemUser.id,2,0,1,100,null,props.systemUser.token).then((res)=>{
+      setPendingOperatorNum(res?.requests?.length)
+      console.warn("setPendingOperatorNum",res?.requests);
+    })
+      GetRequests(props.systemUser.id,1,0,1,100,1,props.systemUser.token).then((res)=>{
+      setConfirmedFileNum(res?.requests?.length)
+    })
+      GetRequests(props.systemUser.id,1,0,1,100,4,props.systemUser.token).then((res)=>{
+      setPostponedFileNum(res?.requests?.length)
+    })
+      GetRequests(props.systemUser.id,1,0,1,100,5,props.systemUser.token).then((res)=>{
+      setCanceledFileNum(res?.requests?.length)
+    })
+      GetUnassignedRequests(props.systemUser.id,1,100,props.systemUser.token).then((res)=>{
+      setAssignmentsFileNum(res?.unassigned_requests?.length)
+    })
+      GetRequests(props.systemUser.id,0,1,1,100,null,props.systemUser.token).then((res)=>{
+      setMonthlyNum(res?.requests?.length)
+    })
+  },[])
+ 
 
   return (
     <SafeAreaView style={styles.mainView}>
@@ -124,6 +173,7 @@ const Dashboard = props => {
               header: 'New Requests',
             });
           }}
+          requestCount={newRequestNum}
           image={require('../../../assets/images/new.png')}
           count={props.statusCount ? props.statusCount['6']?.Count : null}
         />
@@ -137,6 +187,7 @@ const Dashboard = props => {
               header: 'Pending Client Reply',
             });
           }}
+          requestCount={pendingReplyNum}
           image={require('../../../assets/images/client.png')}
           count={props.statusCount ? props.statusCount['4']?.Count : null}
         />
@@ -150,6 +201,7 @@ const Dashboard = props => {
               header: 'Pending Operator Reply',
             });
           }}
+          requestCount={pendingOperatorNum}
           image={require('../../../assets/images/operator.png')}
           count={props.statusCount ? props.statusCount['2']?.Count : null}
         />
@@ -165,6 +217,7 @@ const Dashboard = props => {
               header: 'Confirmed Files',
             });
           }}
+          requestCount={confirmedFileNum}
           image={require('../../../assets/images/confirmed.png')}
           count={props.statusCount ? props.statusCount['F_1']?.Count : null}
         />
@@ -178,6 +231,7 @@ const Dashboard = props => {
               header: 'Postponed Files',
             });
           }}
+          requestCount={postponedFileNum}
           image={require('../../../assets/images/postponed.png')}
           count={props.statusCount ? props.statusCount['F_4']?.Count : null}
         />
@@ -191,6 +245,7 @@ const Dashboard = props => {
               header: 'Canceled Files',
             });
           }}
+          requestCount={canceledFileNum}
           image={require('../../../assets/images/canceled.png')}
           count={props.statusCount ? props.statusCount['F_5']?.Count : null}
         />
@@ -206,6 +261,7 @@ const Dashboard = props => {
               header: 'Assignments',
             });
           }}
+          requestCount={assignmentsFileNum}
           image={
             assignPermission == 0
               ? require('../../../assets/images/dimmedAssign.png')
@@ -224,6 +280,7 @@ const Dashboard = props => {
               header: 'Monthly',
             });
           }}
+          requestCount={monthlyNum}
           image={require('../../../assets/images/monthly.png')}
           count={props.statusCount ? props.statusCount['monthly']?.Count : null}
         />

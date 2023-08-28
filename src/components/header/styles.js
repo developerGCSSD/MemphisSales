@@ -35,6 +35,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 5,
+    position:"absolute",
+    top:8
   },
 
   countText: {

@@ -7,18 +7,28 @@ export const SaveUserCall = async (
   staffId,
   requestId,
   callSid,
+  dialCallStatus,
+  duration,
+  recordingSid,
+  recordingUrl,
   token,
+  
 ) => {
   var data = new URLSearchParams();
+
   data.append('to', to);
   data.append('from', from);
   data.append('staff_id', staffId);
   data.append('request_id', requestId);
   data.append('CallSid', callSid);
+  data.append('AccountSid', 'ACd36fc1897767e027e2691f3be915c69a');  
+  data.append('DialCallStatus', dialCallStatus);
   data.append('ApplicationSid', "APa2709c4bd02262718355a3d934111c0f");
-  data.append('single_call', 0);
+  data.append('RecordingDuration', duration);  
+  data.append('RecordingSid', recordingSid );  
+  data.append('RecordingUrl', recordingUrl);  
 
-  console.log("data from call_callback new", data);
+  console.log("data from call_callback after add DialCallStatus", data);
 
 
   try {

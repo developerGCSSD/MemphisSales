@@ -34,15 +34,16 @@ const HeaderComponent = props => {
     smsPress,
     tobTabPress,
     type,
+    doFunction
   } = props;
   const {width} = Dimensions.get('window');
   const staffID = lead?.Request?.staff_id;
   const assignPermission =
-    props.systemUser.AccessPermissions['Assign Sales Leads']?._update;
+    props?.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
   const viewMessagesPermission =
-    props.systemUser?.AccessPermissions['Lead Communications']?._read;
+    props?.systemUser?.AccessPermissions['Lead Communications']?._read;
   const replyPermission =
-    props.systemUser?.AccessPermissions['Lead Communications']?._create;
+    props?.systemUser?.AccessPermissions['Lead Communications']?._create;
   const {first_name, last_name} = lead.Client;
   const clientName = lead.Client.name ?? `${first_name} ${last_name}`;
   let leadStatus = '';
@@ -57,6 +58,7 @@ const HeaderComponent = props => {
     try {
       const identity = lead.Staff.name;
       const clientPhoneNumber = lead.Client.phone;
+      // const clientPhoneNumber = "+201289237239";
 
       await initializeTwilio(identity);
       navigation.navigate('Call', {
@@ -123,6 +125,8 @@ const HeaderComponent = props => {
           </View>
 
           <LeadDetailsCard
+            doFunction={doFunction}
+            props={props}
             lead={lead}
             status={leadStatus ? leadStatus.name : lead?.RequestStatus?.title}
             statusColor={

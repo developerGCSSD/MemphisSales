@@ -8,6 +8,7 @@ const Card = ({
   color,
   text,
   count,
+  requestCount,
   onPress,
   image,
   disabled,
@@ -61,9 +62,18 @@ const Card = ({
                   : color
                     ? color
                     : COLORS.black,
+                fontSize:11    
               }}>
               {text}
             </Text>
+              <Text style={{
+                  ...styles.text,
+                  color: COLORS.blue,
+                  marginTop:3
+                }}>
+                {requestCount}
+              </Text>
+            
           </View>
         </View>
       </TouchableOpacity>

@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   SafeAreaView,
   FlatList,
+  Alert,
 } from 'react-native';
 import {bindActionCreators} from 'redux';
 import Modal from 'react-native-modal';
@@ -41,7 +42,7 @@ const LeadsByType = props => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const assignPermission =
-    props.systemUser.AccessPermissions['Assign Sales Leads']?._update;
+    props?.systemUser?.AccessPermissions['Assign Sales Leads']?._update;
   const isFocused = useIsFocused();
   let checkValue =
     type == 40 ? requests?.unassigned_requests : requests?.requests ?? requests;
@@ -73,6 +74,7 @@ const LeadsByType = props => {
 
 
   console.log("type",type);
+  console.log("filter",filter);
 
   const getRequests = () => {
     type == 40 && filter == false
@@ -83,6 +85,7 @@ const LeadsByType = props => {
           props.systemUser.token,
         )
           .then(response => {
+            console.log('GetUnassignedRequests response', response);
             setLoading(false);
             const obj = JSON.parse(JSON.stringify(response));
             obj.unassigned_requests = requests?.unassigned_requests
@@ -144,6 +147,7 @@ const LeadsByType = props => {
           props.systemUser.token,
         )
           .then(response => {
+            console.log("jdhhsdfdhs",response);
             setLoading(false);
             const obj = JSON.parse(JSON.stringify(response));
             obj.requests = requests?.requests
@@ -222,7 +226,7 @@ const LeadsByType = props => {
         source={require('../../../assets/images/menuRectangle.png')}>
         <Header
           leftIcon
-          leftViewStyle={{bottom: unReadNotifications ? 7 : 0}}
+          leftViewStyle={{bottom: unReadNotifications ? 0 : 0}}
           leftPress={() => navigation.goBack()}
           rightImage={
             type == 40 ? null : require('../../../assets/images/filter.png')
