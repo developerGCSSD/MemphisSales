@@ -17,7 +17,10 @@ const GetUnassignedRequests = async (staff_id, page, count, token) => {
         },
       },
     );
-
+    console.log(
+      'GetUnassignedRequests',
+      response.data,
+    );
     return response.data;
   } catch (error) {
     if (__DEV__) console.error('GetUnassignedRequests', error, error.response);

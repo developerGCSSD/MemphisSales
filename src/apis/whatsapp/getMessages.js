@@ -7,8 +7,6 @@ const getWhatsAppMessages = async (
   requestId,
   token,
 ) => {
-  console.log(recipientPhoneNumber, 'Whatsapp Number');
-  console.log('getWhatsAppMessages', `${baseUrl}/travel/whatsapp/get_messages`);
 
   let data = new URLSearchParams();
   data.append('size', 10);
@@ -27,7 +25,7 @@ const getWhatsAppMessages = async (
       },
     },
   );
-  console.log("response from get whatsapp messages",response);
+  // console.log("response from get whatsapp messages",response?.data?.msg);
   return response.data;
 };
 

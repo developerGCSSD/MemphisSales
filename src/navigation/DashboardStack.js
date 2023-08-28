@@ -13,6 +13,8 @@ import Search from '../pages/search';
 import Menu from '../pages/menu';
 import Call from '../pages/call';
 import SMS from '../pages/sms';
+import {navigationRef, isReadyRef, routeNameRef} from './rootNavigation';
+import {NavigationContainer} from '@react-navigation/native';
 
 export default function DashboardStack({route}) {
   const Stack = createNativeStackNavigator();
@@ -20,6 +22,7 @@ export default function DashboardStack({route}) {
   const requestID = route.params?.requestID;
 
   return (
+   
     <Stack.Navigator
       initialRouteName={screen ?? 'Dashboard'}
       screenOptions={{gestureEnabled: false}}>

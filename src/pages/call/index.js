@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView } from 'react-native';
+import { Alert, SafeAreaView } from 'react-native';
 import RNCallKeep from 'react-native-callkeep';
 import {
   EventType,
@@ -8,35 +8,34 @@ import {
   TwilioPhone,
 } from 'react-native-twilio-phone';
 import LoadingView from '../../components/loadingView';
-import { COLORS } from '../../res/colors';
 import CallUI from './callUI';
-import { hidePhoneNumber } from '../../res/Methods';
 import styles from './styles';
+import { hidePhoneNumber } from '../../res/Methods';
+import { COLORS } from '../../res/colors';
 import { SaveUserCall } from '../../apis/twillio/saveUserCall';
+import { RecordUserCall,GetRecordUserCall } from '../../apis/twillio/createCallRecord';
 import { connect } from 'react-redux';
-
-// function Call({ navigation, route: { params }, }) {
+import SyncStorage from 'sync-storage'
 const Call = props => {
   const { navigation, route: { params } } = props;
-  console.log("props.systemUser.token", props.systemUser.token);
   const [callStarted, setCallStarted] = useState(false);
   const [callSID, setCallSid] = useState('');
   const from = `client:${params.identity}`;
-  const clientPhoneNumber = "+201289237239";
-  // const clientPhoneNumber = params.clientPhoneNumber;
+  // const clientPhoneNumber = "+201289237239";
+  // const clientPhoneNumber = "+201009562124";
+  
+  const clientPhoneNumber = params.clientPhoneNumber;
   const clientName = params.clientName;
   const lead = params?.lead
+
   const startCall = async () => {
-    console.log("lead", lead);
 
     if (clientPhoneNumber == '') {
       return;
     }
 
     try {
-      await RNTwilioPhone.startCall(clientPhoneNumber, clientName, from).then((res) => {
-        console.log("id after starting Call", res);
-      })
+      await RNTwilioPhone.startCall(clientPhoneNumber, clientName, from)
       setCallStarted(true);
     } catch (e) {
       console.log("err while starting the call", e);
@@ -46,17 +45,23 @@ const Call = props => {
   };
 
 
-
-
-  const onEndCall = () => {
-    SaveUserCall(
-      clientPhoneNumber,
-      from,
-      lead?.Staff?.id,
-      lead?.Request?.id,
-      callSID,
-      props.systemUser.token
-    )
+  const onEndCall = (callID) => {
+    setTimeout(() => {
+      GetRecordUserCall(!!callSID?callSID:callID,"GET").then((res)=>{
+        SaveUserCall(
+          clientPhoneNumber,
+          from,
+          lead?.Staff?.id,
+          lead?.Request?.id,
+          !!callSID?callSID:callID,
+          res?.recordings[0]?.status,
+          res?.recordings[0]?.duration,
+          res?.recordings[0]?.sid,
+          res?.recordings[0]?.media_url,
+          props.systemUser.token
+        )
+      })
+    }, 800);
     TwilioPhone.endCall(callSID);
     TwilioPhone.disconnectCall(callSID);
     RNCallKeep.endAllCalls();
@@ -72,23 +77,28 @@ const Call = props => {
       console.log('EventType.CallEnded', data);
       onEndCall();
     });
+
     const subscriptions = [
       twilioPhoneEmitter.addListener(EventType.CallConnected, ({ callSid }) => {
-        console.log("Twilio calls", RNTwilioPhone.calls);
-        setCallSid(callSid);
+        console.log('RNTwilioPhone.calls[0]?.sid 1', RNTwilioPhone.calls[0]?.sid);
+        console.log('RNTwilioPhone.calls[0]?.sid 2',callSid );
+        SyncStorage.set("callSID",RNTwilioPhone.calls[0]?.sid)
         setCallSid(RNTwilioPhone.calls[0]?.sid);
-        console.log('EventType.CallConnected,', callSID);
+        setCallSid(callSid);
+        setTimeout(() => {
+          RecordUserCall(callSid,"POST")
+        }, 1500);
       }),
 
-      twilioPhoneEmitter.addListener(EventType.CallDisconnected, (data) => {
-        console.log('EventType.CallDisconnected', data);
-        onEndCall();
+      twilioPhoneEmitter.addListener(EventType.CallDisconnected, ({ callSid }) => {
+        console.log('EventType.CallDisconnected', callSid);
+        onEndCall(callSid);
       }),
+
       twilioPhoneEmitter.addListener(EventType.CallDisconnectedError, data => {
         console.log('EventType.CallDisconnectedError', data);
         onEndCall();
       }),
-
     ];
 
     return () => {
@@ -107,7 +117,7 @@ const Call = props => {
       ) : (
         <CallUI
           clientPhoneNumber={hidePhoneNumber(params.clientPhoneNumber)}
-          onEndCall={onEndCall}
+          onEndCall={()=>onEndCall(callSID,"completed")}
         />
       )}
     </SafeAreaView>

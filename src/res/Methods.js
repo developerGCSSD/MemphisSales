@@ -43,17 +43,17 @@ export const hideUserData = text => {
     /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/g;
 
   let message = text;
-  if (message.match(emailRegex) != null) {
-    message.match(emailRegex).forEach(function (txt) {
-      message = message.replace(txt, hideEmail(txt));
+  if (message?.match(emailRegex) != null) {
+    message?.match(emailRegex).forEach(function (txt) {
+      message = message?.replace(txt, hideEmail(txt));
     });
   }
 
   const phoneRegex = /(?:[-+() ]*\d){10,13}/g;
 
-  if (message.match(phoneRegex) != null) {
-    message.match(phoneRegex).forEach(function (txt) {
-      message = message.replace(txt, hidePhoneNumber(txt));
+  if (message?.match(phoneRegex) != null) {
+    message?.match(phoneRegex).forEach(function (txt) {
+      message = message?.replace(txt, hidePhoneNumber(txt));
     });
   }
   return message;
@@ -122,6 +122,18 @@ export const getMainFormat = (response, lead, clientName) => {
               ...mainFormat,
               text: item.WaMes.media_caption,
               image: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+            };
+          if (item.WaMes?.type == "document")
+            return {
+              ...mainFormat,
+              text:item.WaMes.media_caption ,
+              document: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
+            };
+            if (item.WaMes?.type == "sticker")
+            return {
+              ...mainFormat,
+              text:item.WaMes.media_caption ,
+              sticker: `${baseUrl}/travel/whatsapp/get_media/${item.WaMes.media_id}/${lead?.Request?.id}`,
             };
           else if (item.WaMes?.type == 'video')
             return {

@@ -18,6 +18,7 @@ export const getToken = onRegister => {
   messaging()
     .getToken()
     .then(fcmToken => {
+      console.log("fcm Token",fcmToken);
       if (fcmToken) onRegister(fcmToken);
       else console.error(`FCM Service user doesn't have a device token`);
     })
@@ -41,14 +42,12 @@ export const requestPermission = onRegister => {
 export const createNotificationsListners = (onRegister, onOpenNotification) => {
   //when the application is running, but in the background
   messaging().onNotificationOpenedApp(remoteMessage => {
-
     notifee
       .incrementBadgeCount()
       .then(() => console.log('BADGE COUNT INCREMENT'))
       .catch(error => console.log('BADGE COUNT INCREMENT', error));
 
     if (remoteMessage) {
-
       storeUserSession('notification', remoteMessage).then(() => {
         console.log(`notification opened from a background state ${remoteMessage}`)
         onOpenNotification(remoteMessage);

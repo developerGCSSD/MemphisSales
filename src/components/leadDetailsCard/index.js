@@ -1,9 +1,12 @@
 import React, {useState} from 'react';
-import {View, Text, Image} from 'react-native';
+import {View, Text, Image, TouchableOpacity, Alert, Dimensions} from 'react-native';
 import moment from 'moment';
 import styles from './styles';
 import {hideEmail} from '../../res/Methods';
-
+import { TextInput } from 'react-native-gesture-handler';
+import { COLORS } from '../../res/colors';
+const {width, height} = Dimensions.get("window")
+import EditClientPhoneNumber from '../../apis/client/editPhoneNumber'
 const LeadDetailsCard = ({
   lead,
   status,
@@ -11,6 +14,8 @@ const LeadDetailsCard = ({
   overdue,
   overdueColor,
   type,
+  props,
+  doFunction
 }) => {
   const [number, setNumber] = useState({
     11: 1,
@@ -26,8 +31,10 @@ const LeadDetailsCard = ({
     61: 1,
     62: 1,
   });
-  const name = lead.Client.first_name || lead.Client.last_name;
-
+  const name = lead.Client.first_name || lead.Client.last_ne;
+  console.log("lead",lead);
+  const [clientPhoneNumber, setClienPhoneNumber] = useState(lead?.Client?.phone)
+  const [canEditPhoneNumber, setCanEditPhoneNumber]= useState(false)
   const rowItem = (image, text, itemNum) => {
     return (
       <View style={styles.rowItemView}>
@@ -62,13 +69,30 @@ const LeadDetailsCard = ({
     );
   };
 
+  const askToEditPhoneNumber = () => {
+    Alert.alert(
+      ('Memphis sales'),
+      ('Are you sure you want to edit client phone number ?'),
+      [
+        {text: 'Yes',
+         onPress: () => setCanEditPhoneNumber(true)
+      },
+        {
+          text: 'No',
+          onPress: () => console.log('No Pressed'),
+          style: 'cancel',
+        },
+      ],
+      {cancelable: false},
+    );
+  };
+
   const Row = (rowNum, image1, text1, image2, text2) => (
     <View style={styles.rowView}>
       {rowItem(image1, text1, rowNum + '1')}
       {rowItem(image2, text2, rowNum + '2')}
     </View>
   );
-
   return (
     <View style={styles.mainView}>
       <View style={styles.view}>
@@ -85,6 +109,58 @@ const LeadDetailsCard = ({
           require('../../../assets/images/calendar.png'),
           moment(new Date(lead?.Request?.arrival_date))?.format('DD MMMM, Y'),
         )}
+        <View style={{marginVertical:10, flexDirection:"row", alignItems:"center",right:2}}>
+            <Image 
+              style={{...styles.rowItemImage,width:12,height:12}} 
+              source={ require('../../../assets/images/iphone.png')} 
+            />
+            <TextInput
+              // editable={canEditPhoneNumber}
+              keyboardType='phone-pad'
+              style={{marginTop:10, fontSize:12, width:width*0.28,marginRight:8}}
+              placeholder='Client Phone Number'
+              value={clientPhoneNumber}
+              onChangeText={(val) => {
+                console.log("val after changeTesx",val);
+                setClienPhoneNumber(val)
+              }}
+            />
+            {/* {canEditPhoneNumber? */}
+            <TouchableOpacity
+              onPress={
+                () => EditClientPhoneNumber(lead?.Client?.id,clientPhoneNumber,props.systemUser.token).then((res)=>{
+                    console.log("res after editing client phone number",res);
+                    setCanEditPhoneNumber(!canEditPhoneNumber)
+                    doFunction()
+                }).catch((err)=>{
+                  Alert.alert("An error occured please try again.")
+                  console.error("err while editing client phone number",err);
+                })
+              }
+              style={{
+              right:0,
+              right:0,
+              top:2
+          }}>
+              <Image 
+                style={{...styles.rowItemImage,width:14,height:14}} 
+                source={ require('../../../assets/images/check-mark.png')} 
+            />
+          </TouchableOpacity>
+          {/* :
+          <TouchableOpacity
+              onPress={askToEditPhoneNumber}
+              style={{
+              right:0,
+              top:2
+            }}>
+              <Image 
+                style={{...styles.rowItemImage,width:14,height:14}} 
+                source={ require('../../../assets/images/editing.png')} 
+            />
+          </TouchableOpacity>
+        }  */}
+        </View>
       </View>
 
       <View style={styles.view}>

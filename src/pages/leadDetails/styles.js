@@ -33,11 +33,10 @@ const styles = StyleSheet.create({
   },
   attachment_Cancel_Txt:{
     fontSize:16,
-    fontWeight:"700",
+    fontWeight:"800",
     alignSelf:"center",
     color:COLORS.blue,
     textAlign:"center",
-    alignSelf:"center"
 
   },
   cancel_Btn:{
@@ -52,11 +51,7 @@ const styles = StyleSheet.create({
     marginTop:5,
     justifyContent:"center",
     height:height*0.07,
-
-
   },
-
-
   headerText: {
     fontSize: 14,
     fontWeight: '700',
@@ -125,11 +120,28 @@ const styles = StyleSheet.create({
     backgroundColor:"white",
     width:width * 0.95,
     position:"absolute",
-    bottom:height*0.08,
+    bottom:height*0.075,
     alignSelf:"center",
     borderRadius:10,
   },
-
+  uploadDocumentModal:{
+    backgroundColor:"white",
+    width:width,
+    position:"absolute",
+    alignSelf:"center",
+    borderRadius:10,
+    height:height 
+  },
+  uploadDocumentView:{
+    flexDirection:"row",
+    alignItems:"center",
+    width:width*0.92,
+    padding:10,
+    justifyContent:"space-between",
+    alignSelf:'center',
+    marginTop:height*0.045
+  },
+  
   alertConfirmButtonText: {alignSelf: 'center', fontSize: 12},
 
   cardsView: {
@@ -223,7 +235,9 @@ const styles = StyleSheet.create({
   },
 
   messageContainer: {
-    height: Platform.OS == 'ios' ? height / 1.5 : height / 1.4,
+    height: 
+    Platform.OS == 'ios' ? height / 1.5 : 
+    height / 1.4,
     paddingBottom: Platform.OS == 'ios' ? 0 : height / 13,
   },
 
@@ -239,7 +253,6 @@ const styles = StyleSheet.create({
     position: Platform.OS == 'ios' ? 'absolute' : 'relative',
     top: 0,
     justifyContent: 'space-between',
-
   },
 
   composerScrollView: {
@@ -249,21 +262,22 @@ const styles = StyleSheet.create({
   },
 
   composerTextInput: {
-    width: '70%',
+    width: '65%',
     color: COLORS.black,
     margin: 0,
     borderWidth: 0,
     minHeight: 50,
-    maxHeight: 65,
+    maxHeight: 70,
     left: 10,
-    paddingVertical:2,
-    
+    paddingVertical:10,
+    bottom:Platform.OS == 'android'? 3 : 0,
   },
 
   composerButtonsView: {
-    width: '25%',
+    width:"35%",
     alignItems: 'center',
     flexDirection: 'row',
+    justifyContent:'space-evenly'
   },
 
   composerButtonImage: {width: 20, height: 20, resizeMode: 'contain'},
@@ -287,6 +301,27 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
   },
+  loading_View:{
+  flex:1,
+  alignItems:"center",
+  justifyContent:"center"
+  },
+  pdf_View:{
+    height:height*0.92,
+    width:width*0.9,
+    alignSelf:"center"
+  },
+  no_Preview_Avaliabvle:{
+    fontSize:16,
+    fontWeight:"600",
+    alignSelf:"center"
+
+  },
+  loading_Txt:{
+    color:COLORS.blue,
+    fontSize:14  ,
+    marginTop:5
+  }
 });
 
 export default styles;

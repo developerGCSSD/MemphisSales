@@ -35,11 +35,13 @@ import {
 import {checkSensitiveData, hideEmail, hideUserData} from '../../res/Methods';
 import {COLORS} from '../../res/colors';
 import styles from './styles';
+import { array } from 'yup';
 
 const Message = props => {
   const {navigation, route} = props;
   const {width, height} = Dimensions.get('window');
   const request = route.params.lead;
+  console.log("requestrequest",request);
   const messageDetails = route.params.message;
   const replySubject = route.params.subject;
   const isSalesMessage = route.params.isSalesMessage;
@@ -95,7 +97,7 @@ const Message = props => {
       let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
       const invalidEmails = [];
       toEmails.map((email, index) => {
-        if (!emailRegex.test(email.replaceAll('*', '')))
+        if (!emailRegex.test(email.replace(/[*]/g,'')))
           invalidEmails.push(index);
       });
 
@@ -115,13 +117,25 @@ const Message = props => {
     }
   };
 
+
+  const trimEmail = (email) => {
+    const res =  email.substring(0, email.indexOf("@"));
+    // let fromEmail = res+'@'+request.Request?.mail_domain+':'+request.Request?.domain_title
+    let fromEmail = res+'@'+request.Request?.mail_domain
+    console.log("fromEmail",fromEmail);
+    return fromEmail
+  }
+
+
   const callSendMessage = () => {
+
     SendMessage(
       request.Request.id,
       props.systemUser.id,
       {
         to_re_mail: toEmails.join(),
-        from_mail: request.Staff.system_mail,
+        // from_mail: request.Staff.system_mail,
+        from_mail:trimEmail(request.Staff.system_mail),
         reply: message,
         subject: subject,
         submitted_by: 1,

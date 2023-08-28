@@ -35,11 +35,11 @@ const Reports = props => {
   const [filterStaff, setFilterStaff] = useState(0);
   const [currency, setCurrency] = useState(0);
   const salesManagerReports =
-    props.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
+    props?.systemUser?.AccessPermissions['Sales Manager Reports']?._read;
   const leadsManger =
-    props.systemUser?.AccessPermissions['Leads Manager']?._read;
+    props?.systemUser?.AccessPermissions['Leads Manager']?._read;
   const leadsInbox =
-    props.systemUser?.AccessPermissions['Leads Inbox']?._create;
+    props?.systemUser?.AccessPermissions['Leads Inbox']?._create;
 
   const renderData = [
     {
