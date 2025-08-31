@@ -10,7 +10,7 @@ import {
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
-const Header = ({
+const Header = ({ 
   mainViewStyle,
   leftImage,
   leftImageStyle,

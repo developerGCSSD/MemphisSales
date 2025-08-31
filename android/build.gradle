@@ -21,8 +21,8 @@ buildscript {
         compileSdkVersion = 31
         targetSdkVersion = 31
         androidXCore = "1.7.0"
-        versionName = "2.3"
-        versionCode = 18
+        versionName = "2.5"
+        versionCode = 20
         // versionName = getMyVersionName()
         // versionCode = getMyVersionCode()
         

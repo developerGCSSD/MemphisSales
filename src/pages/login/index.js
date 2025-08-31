@@ -13,7 +13,7 @@ import {connect, useDispatch} from 'react-redux';
 import {bindActionCreators} from 'redux';
 import SyncStorage from 'sync-storage';
 import {Formik} from 'formik';
-import * as yup from 'yup';
+import * as yup from 'yup'; 
 import {systemLogin} from '../../redux/actions/authActions';
 import AuthButton from '../../components/authButton';
 import Input from '../../components/input';
@@ -29,7 +29,7 @@ const Login = props => {
   const [errorMessage, setErrorMessage] = useState(null)
   const [loading, setLoading] = useState(false);
   const dispatch = useDispatch();
-
+console.log("props log",props);
   const initialValues = {
     username: '',
     password: '',
@@ -68,7 +68,7 @@ const Login = props => {
             console.log("response from login",response);
             storeUserSession('userToken', response);
             resetForm({values: initialValues, errors: {}, touched: {}});
-            if (response.data.register_from_mobile_app)
+            if (response.data?.register_from_mobile_app)
               navigation.replace('Dummy');
             else navigation.replace('DashboardStack');
           },

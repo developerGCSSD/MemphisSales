@@ -90,7 +90,7 @@ const Search = props => {
           </View>
         ) : requests?.requests?.length > 0 ? (
           <FlatList
-            ref={flatListRef}
+            ref={flatListRef} 
             showsVerticalScrollIndicator={false}
             style={{marginTop: 10}}
             data={requests.requests}

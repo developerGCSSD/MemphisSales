@@ -9,7 +9,7 @@ import {
 import {COLORS} from '../../res/colors';
 import styles from './styles';
 
-const Search = ({
+const Search = ({ 
   mainViewStyle,
   textInputStyle,
   placeholderTextColor,

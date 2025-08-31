@@ -43,7 +43,7 @@ export const SaveUserCall = async (
         },
       },
     );
-    console.log("calling saved", response?.data);
+    console.log("calling saved", response);
     return response?.data
   } catch (error) {
     console.error("calling err in save call log", error);

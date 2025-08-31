@@ -182,7 +182,7 @@ const LeadsByType = props => {
 
   return (
     <SafeAreaView style={styles.mainView}>
-      <Filter
+      <Filter 
         RBSheetRef={RBSheetRef}
         setRef={val => setRBSheetRef(val)}
         status={type}

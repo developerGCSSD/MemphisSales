@@ -94,7 +94,8 @@ const Message = props => {
       setErrorsScheme({...errorsScheme, message: ['Message is required']});
       return false;
     } else {
-      let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
+      let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z-Z0-9]+\.[A-Za-z]{2,3}`);
+      // let emailRegex = new RegExp(`[a-zA-Z0-9]+@[A-Za-z]+\.[A-Za-z]{2,3}`);
       const invalidEmails = [];
       toEmails.map((email, index) => {
         if (!emailRegex.test(email.replace(/[*]/g,'')))

@@ -96,7 +96,7 @@ const LeadDetailsCard = ({
   return (
     <View style={styles.mainView}>
       <View style={styles.view}>
-        <Text style={styles.header}>Client Details</Text>
+        <Text style={styles.header}></Text>
 
         {Row(
           1,

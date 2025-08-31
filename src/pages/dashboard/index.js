@@ -1,4 +1,4 @@
-import React, {useEffect, useState, useRef} from 'react';
+import React, {useEffect, useState, useRef, useCallback} from 'react';
 import {
   View,
   Dimensions,
@@ -7,7 +7,7 @@ import {
   Platform,
   Alert,
 } from 'react-native';
-import {useIsFocused} from '@react-navigation/native';
+import {useFocusEffect, useIsFocused} from '@react-navigation/native';
 import {bindActionCreators} from 'redux';
 import Modal from 'react-native-modal';
 import {connect} from 'react-redux';
@@ -81,6 +81,38 @@ const Dashboard = props => {
       });
     }
   };
+  console.warn("props.systemUser",props)
+
+
+  useFocusEffect(
+    useCallback(() => { 
+        GetRequests(props.systemUser?.id,6,0,1,10000,null,props.systemUser?.token).then((res)=>{
+        setNewRequestNum(res?.requests?.length)
+      })
+        GetRequests(props.systemUser?.id,4,0,1,10000,null,props.systemUser?.token).then((res)=>{
+        setPendingReplyNum(res?.requests?.length)
+      })
+        GetRequests(props.systemUser?.id,2,0,1,10000,null,props.systemUser?.token).then((res)=>{
+        setPendingOperatorNum(res?.requests?.length)
+      })
+        GetRequests(props.systemUser?.id,1,0,1,10000,1,props.systemUser?.token).then((res)=>{
+        setConfirmedFileNum(res?.requests?.length)
+      })
+        GetRequests(props.systemUser?.id,1,0,1,10000,4,props.systemUser?.token).then((res)=>{
+        setPostponedFileNum(res?.requests?.length)
+      })
+        GetRequests(props.systemUser?.id,1,0,1,10000,5,props.systemUser?.token).then((res)=>{
+        setCanceledFileNum(res?.requests?.length)
+      })
+        GetUnassignedRequests(props.systemUser?.id,1,10000,props.systemUser?.token).then((res)=>{
+        setAssignmentsFileNum(res?.unassigned_requests?.length)
+      })
+        GetRequests(props.systemUser?.id,0,1,1,10000,null,props.systemUser?.token).then((res)=>{
+        setMonthlyNum(res?.requests?.length)
+      })  
+    }, [])
+  )
+  
 
   useEffect(() => {
       GetRequests(props.systemUser.id,6,0,1,100,null,props.systemUser.token).then((res)=>{
@@ -112,7 +144,7 @@ const Dashboard = props => {
   },[])
  
 
-  return (
+  return ( 
     <SafeAreaView style={styles.mainView}>
       <ImageBackground
         resizeMode="stretch"

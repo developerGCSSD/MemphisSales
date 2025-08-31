@@ -73,7 +73,7 @@ const LeadCard = ({
           ) : null}
         </View>
 
-        <Text style={styles.header}>Client Details</Text>
+        <Text style={styles.header}></Text>
 
         {Row(
           require('../../../assets/images/user.png'),

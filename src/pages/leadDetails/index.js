@@ -62,7 +62,6 @@ const LeadDetails = props => {
   const {width, height} = Dimensions.get('window');
   const requestID = route.params.requestID;
   const comeFromWhatsapp = route?.params?.whatsapp;
-  console.log("comeFromWhatsapp2",comeFromWhatsapp);
   const statusType = route.params?.type;
   const [lead, setLead] = useState(null);
   const [smsMaxCount, setSmsMaxCount] = useState();
@@ -176,6 +175,7 @@ const LeadDetails = props => {
         console.log('No Template');
         imageArray != null ? callSendWhatsAppImage() : documentArray != null ? callSendWhatsAppDocument() :  callSendWhatsAppMessage();
         setWhatsappText('');
+        setRefresh(!refresh)
         !!documentArray ? getWhatsAppMessages():
         setWhatsappMessages([...whatsappMessages,whatsappText]);
         GiftedChat.append(whatsappMessages, whatsappText);
@@ -488,7 +488,6 @@ const LeadDetails = props => {
           }}
         />
       </ImageBackground>
-      {/* <Button title='lead' onPress={()=>console.log("lead",lead)}/> */}
 
       {lead ? (
         <>
@@ -787,6 +786,7 @@ const LeadDetails = props => {
                       }
                       text={item.type}
                       onPress={() => {
+                        setRefresh(!refresh)
                         setType('all');
                         setCommunicationType(item.type);
                         if (communicationType == 'WhatsApp') {
@@ -1072,7 +1072,7 @@ const LeadDetails = props => {
                 </View>
                 )}
                 renderTicks={message => {
-                  return message.pending == true ? (
+                  return message.pending == true && !message.received ? (
                     <AntDesign
                       name={'clockcircleo'}
                       size={11}

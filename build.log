@@ -1,0 +1,10 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -workspace MemphisSales.xcworkspace -scheme MemphisSales -configuration Debug -sdk iphonesimulator -arch x86_64 -destination "platform=iOS Simulator,name=iPhone 16 Pro"
+
+User defaults from command line:
+    IDEPackageSupportUseBuiltinSCM = YES
+
+Build settings from command line:
+    ARCHS = x86_64
+    SDKROOT = iphonesimulator18.2
+

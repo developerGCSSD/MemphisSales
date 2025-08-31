@@ -48,13 +48,14 @@ const Call = props => {
   const onEndCall = (callID) => {
     setTimeout(() => {
       GetRecordUserCall(!!callSID?callSID:callID,"GET").then((res)=>{
+        console.log("GetRecordUserCall",res);
         SaveUserCall(
           clientPhoneNumber,
           from,
           lead?.Staff?.id,
           lead?.Request?.id,
           !!callSID?callSID:callID,
-          res?.recordings[0]?.status,
+          res?.recordings[0]?.status == "processing"? "completed" : res?.recordings[0]?.status,
           res?.recordings[0]?.duration,
           res?.recordings[0]?.sid,
           res?.recordings[0]?.media_url,

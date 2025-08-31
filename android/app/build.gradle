@@ -159,8 +159,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         resConfigs "en"
-        versionCode 18
-        versionName "2.3"
+        versionCode 20
+        versionName "2.5"
         // versionCode rootProject.ext.versionCode
         // versionName rootProject.ext.versionName
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
