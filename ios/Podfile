@@ -1,13 +1,12 @@
 require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
 
-platform :ios, '12.0'
+platform :ios, '14.0'
 install! 'cocoapods', :deterministic_uuids => false
 
 source 'https://github.com/CocoaPods/Specs.git'
 
 target 'MemphisSales' do
-  # --- Auto-link React Native ---
   config = use_native_modules!
   flags = get_default_flags()
 
@@ -18,17 +17,8 @@ target 'MemphisSales' do
   pod 'Permission-BluetoothPeripheral', :path => "#{permissions_path}/BluetoothPeripheral"
   pod 'Permission-PhotoLibrary', :path => "#{permissions_path}/PhotoLibrary"
 
-  # --- Boost (fix for RN 0.68.1) ---
-# --- Boost ---
-  # pod 'boost', :podspec => '../node_modules/react-native/third-party-podspecs/boost.podspec'
-  # --- Boost (manual extraction with podspec) ---
-# pod 'boost', :podspec => './boost_1_76_0/boost.podspec'
-
-pod 'boost', :podspec => '../third-party-podspecs/boost.podspec'
-
-
-
-
+  # --- Boost ---
+    pod 'boost', :podspec => '../node_modules/react-native/third-party-podspecs/boost.podspec'
 
   # --- React Native ---
   use_react_native!(
@@ -48,25 +38,43 @@ pod 'boost', :podspec => '../third-party-podspecs/boost.podspec'
     inherit! :complete
   end
 
-  # --- Flipper (optional) ---
+  # --- Flipper ---
   use_flipper!({
-    'Flipper' => '0.125.0',
-    'Flipper-Folly' => '2.6.10',
-    'Flipper-RSocket' => '1.4.3'
-  })
 
+    'Flipper' => '0.125.0',
+    'Flipper-Folly' => '2.6.9',
+    'Flipper-RSocket' => '1.4.3'
+
+    # 'Flipper' => '0.125.0',
+    # 'Flipper-Folly' => '2.6.10',
+    # 'Flipper-RSocket' => '1.4.3'
+  })
 
   # --- Post-install fixes ---
   post_install do |installer|
+    installer.pods_project.targets.each do |target|
+      if target.name == 'Flipper'
+        file_path = 'Pods/Flipper/xplat/Flipper/FlipperTransportTypes.h'
+        contents = File.read(file_path)
+        unless contents.include?('#include <functional>')
+          File.chmod(0755, file_path)
+          File.open(file_path, 'w') do |file|
+            file.puts('#include <functional>')
+            file.puts(contents)
+          end
+        end
+      end
+    end
     react_native_post_install(installer)
     __apply_Xcode_12_5_M1_post_install_workaround(installer)
 
     installer.pods_project.targets.each do |target|
       target.build_configurations.each do |config|
-        # إصلاح مشاكل C++
+        # C++ settings for RCT-Folly
         config.build_settings['CLANG_CXX_LANGUAGE_STANDARD'] = 'c++17'
         config.build_settings['CLANG_CXX_LIBRARY'] = 'libc++'
         config.build_settings['OTHER_CPLUSPLUSFLAGS'] ||= ['-std=c++17']
+
       end
     end
   end

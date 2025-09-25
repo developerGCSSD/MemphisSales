@@ -1,15 +1,38 @@
-Pod::Spec.new do |s|
-  s.name     = "boost"
-  s.version  = "1.76.0"
-  s.summary  = "Boost C++ Libraries for React Native"
-  s.homepage = "https://www.boost.org"
-  s.license  = { :type => "Boost Software License" }
-  s.authors  = "Boost"
-  s.source   = { :http => "https://archives.boost.io/release/1.76.0/source/boost_1_76_0.tar.gz" }
+[!] Unknown command: `boost,`
+Did you mean: list?
 
-  s.requires_arc = false
-  s.source_files        = "boost_1_76_0/boost/**/*.hpp"
-  s.public_header_files = "boost_1_76_0/boost/**/*.hpp"
-  s.header_mappings_dir = "boost_1_76_0/boost"
-  s.preserve_paths      = "boost_1_76_0"
-end
+Usage:
+
+    $ pod COMMAND
+
+      CocoaPods, the Cocoa library package manager.
+
+Commands:
+
+    + cache         Manipulate the CocoaPods cache
+    + deintegrate   Deintegrate CocoaPods from your project
+    + env           Display pod environment
+    + init          Generate a Podfile for the current directory
+    + install       Install project dependencies according to versions from a
+                    Podfile.lock
+    + ipc           Inter-process communication
+    + lib           Develop pods
+    + list          List pods
+    + outdated      Show outdated project dependencies
+    + plugins       Show available CocoaPods plugins
+    + repo          Manage spec-repositories
+    + search        Search for pods
+    + setup         Set up the CocoaPods environment
+    + spec          Manage pod specs
+    + trunk         Interact with the CocoaPods API (e.g. publishing new specs)
+    + try           Try a Pod!
+    + update        Update outdated project dependencies and create new Podfile.lock
+
+Options:
+
+    --allow-root    Allows CocoaPods to run as root
+    --silent        Show nothing
+    --version       Show the version of the tool
+    --verbose       Show more debugging information
+    --no-ansi       Show output without ANSI codes
+    --help          Show help banner of specified command
