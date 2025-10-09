@@ -15,7 +15,6 @@ import {
   openSettings,
 } from 'react-native-permissions';
 import {Platform, Alert} from 'react-native';
-import ZoomUs from 'react-native-zoom-us';
 import oauth from 'axios-oauth-client';
 import KJUR from 'jsrsasign';
 
